@@ -1021,3 +1021,44 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
  .request-card--review .review-section{padding:13px}
  .request-card--review .admin-actions button{width:100%}
 }
+
+
+/* Work Order: clear scan-first layout */
+.panel--orders{background:#f4f8fc;border:2px solid #9fb8ce}
+.panel--orders>.panel-heading{background:#153f63;color:#fff;margin:-20px -22px 18px;padding:17px 22px;border-radius:12px 12px 0 0;border:0}
+.panel--orders>.panel-heading h2,.panel--orders>.panel-heading .eyebrow{color:#fff}
+.panel--orders>.panel-heading .eyebrow{opacity:.78}
+.panel--orders .panel-heading .count{background:#e3eff8;color:#17486c;border:1px solid #c1d6e6}
+.panel--orders .group-switch{display:flex;gap:10px;margin:0 0 14px}
+.panel--orders .group-tab{min-width:100px;min-height:44px;font-size:16px;font-weight:700}
+.panel--orders .toolbar{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;margin:0 0 16px}
+.panel--orders .toolbar input,.panel--orders .toolbar select{min-height:48px;font-size:15px}
+.work-order-card-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.work-order-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:17px;background:#fff;border:1px solid #b9ccdc;border-left:5px solid #2776a8;border-radius:13px;box-shadow:0 3px 10px rgba(25,62,91,.07)}
+.work-order-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.work-order-identity{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.work-order-identity .request-group{flex:0 0 auto;background:#e2eef8;color:#164d75;border:1px solid #c4d9e9;border-radius:7px;padding:5px 9px;font-size:13px;font-weight:700}
+.work-order-identity strong{font-size:20px;line-height:1.35;color:#153d5c;overflow-wrap:anywhere}
+.work-order-type{flex:0 0 auto;padding:5px 10px;border-radius:7px;background:#edf3f8;color:#395b75;border:1px solid #d3e0ea;font-size:13px;font-weight:700}
+.work-order-description{padding:12px 14px;background:#f1f6fa;border:1px solid #dce7ef;border-radius:9px}
+.work-order-description>span{display:block;margin-bottom:5px;color:#55748d;font-size:11px;font-weight:700;letter-spacing:.6px}
+.work-order-description p{margin:0;color:#263f55;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+.work-order-card-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:auto;padding-top:2px}
+.work-order-card-actions .create-from-order{min-width:150px;min-height:44px;background:#16834b;color:#fff;border:1px solid #116b3d;font-size:15px;font-weight:700}
+.work-order-card-actions .consider-change-from-order{min-height:44px;font-size:14px}
+.work-order-card-actions .permit-requested-badge{margin-right:auto;padding:7px 11px;border-radius:8px;background:#fff3d5;color:#825400;border:1px solid #efd99e;font-size:13px;font-weight:700}
+.panel--orders .empty-note{padding:20px;border:1px dashed #b8cbd9;border-radius:10px;background:#fff;text-align:center;font-size:15px}
+@media(max-width:900px){.work-order-card-list{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .panel--orders>.panel-heading{margin:-14px -14px 15px;padding:15px 14px;border-radius:11px 11px 0 0}
+ .panel--orders .panel-heading h2{font-size:20px}
+ .panel--orders .panel-heading-actions{gap:7px}
+ .panel--orders .group-switch{gap:8px}
+ .panel--orders .group-tab{flex:1;min-width:0;min-height:46px}
+ .panel--orders .toolbar{grid-template-columns:1fr;gap:9px}
+ .work-order-card{padding:14px;gap:10px}
+ .work-order-identity strong{font-size:19px}
+ .work-order-description p{font-size:14px}
+ .work-order-card-actions{justify-content:stretch}
+ .work-order-card-actions .create-from-order,.work-order-card-actions .consider-change-from-order{width:100%;min-width:0}
+}
