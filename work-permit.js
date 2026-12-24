@@ -336,7 +336,7 @@ function renderPermits() {
     }
   }));
 }
-function renderAll(){ renderOrders(); renderPermits(); }
+function renderAll(){ renderOrders(); renderPermits(); renderRequestViews(); }
 document.querySelectorAll('.group-tab').forEach(tab => tab.addEventListener('click', () => { currentGroup = tab.dataset.group; const url = new URL(location.href); url.searchParams.set('group',currentGroup); history.replaceState({},'',url); document.querySelectorAll('.group-tab').forEach(x=>x.classList.toggle('is-active',x===tab)); renderAll(); }));
 $('order-search').addEventListener('input',renderOrders); $('type-filter').addEventListener('change',renderOrders); $('permit-search').addEventListener('input',renderPermits); $('permit-month-filter').addEventListener('change',renderPermits);
 $('close-dialog').addEventListener('click',()=>dialog.close()); $('cancel-dialog').addEventListener('click',()=>dialog.close());
@@ -449,6 +449,54 @@ $('permit-form').addEventListener('submit',event=>{
   form.reset();form.dataset.changeReview='0';dialog.close();renderAll();
 });
 
+
+function currentDeviceId(){return localStorage.getItem('bpe-work-device-id-v1')||'';}
+function statusClass(status){return status==='อนุมัติ'?'approved':status==='ขอไม่ได้'?'rejected':status==='รอแก้ไข'?'revision':status==='ปิดงาน'?'closed':'pending';}
+function renderRequestCard(p,admin=false){
+ const status=p.status||'รออนุมัติ';
+ return `<article class="request-card">
+  <div class="request-card-top"><div><span class="request-group">${escapeHtml(p.group)}</span><strong>${escapeHtml(p.workOrder)}</strong></div><span class="request-status ${statusClass(status)}">${escapeHtml(status)}</span></div>
+  <p class="request-description">${escapeHtml(p.description||'')}</p>
+  <div class="request-meta"><span>ผู้ขอ <b>${escapeHtml(p.requesterName||'-')}</b></span><span>PIC <b>${escapeHtml(p.pic||'-')}</b></span></div>
+  <div class="request-meta"><span>วันที่ <b>${thaiDate(p.startDate)} – ${thaiDate(p.endDate)}</b></span><span>เวลา <b>${escapeHtml(p.startTime||'-')} – ${escapeHtml(p.endTime||'-')}</b></span></div>
+  <div class="request-tags">${(p.workTypes||[]).map(x=>'<span>'+escapeHtml(x)+'</span>').join('')}${(p.equipment||[]).map(x=>'<span>'+escapeHtml(x)+'</span>').join('')}</div>
+  ${p.adminNote?`<div class="request-note"><b>หมายเหตุจากผู้ดูแล</b><p>${escapeHtml(p.adminNote)}</p></div>`:''}
+  ${admin?`<div class="admin-actions"><button data-request-action="approve" data-id="${escapeHtml(p.id)}">อนุมัติ</button><button data-request-action="reject" data-id="${escapeHtml(p.id)}">ขอไม่ได้</button><button data-request-action="revise" data-id="${escapeHtml(p.id)}">ขอข้อมูลเพิ่ม</button><button data-request-action="close" data-id="${escapeHtml(p.id)}">ปิดงาน</button></div>`:''}
+ </article>`;
+}
+function renderRequestViews(){
+ const mine=permits.filter(p=>p.ownerDeviceId===currentDeviceId()).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+ const mineList=$('mobile-request-list');
+ if(mineList){mineList.innerHTML=mine.map(p=>renderRequestCard(p,false)).join('');$('mobile-request-empty').hidden=mine.length>0;}
+ const q=($('admin-request-search')?.value||'').trim().toLowerCase();
+ const status=$('admin-status-filter')?.value||'ALL';
+ const all=permits.filter(p=>(status==='ALL'||(p.status||'รออนุมัติ')===status)&&[p.workOrder,p.requesterName,p.pic,p.group,p.description].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+ const list=$('admin-request-list');
+ if(list){list.innerHTML=all.map(p=>renderRequestCard(p,true)).join('');$('admin-queue-count').textContent=all.length+' คำขอ';$('admin-queue-empty').hidden=all.length>0;}
+}
+function setMobileView(view){
+ document.querySelectorAll('.mobile-nav-item').forEach(b=>b.classList.toggle('is-active',b.dataset.mobileView===view));
+ const orders=$('.panel--orders'), saved=$('.panel--permits'), mine=$('mobile-my-requests');
+ if(orders)orders.hidden=view!=='orders';
+ if(saved)saved.hidden=true;
+ if(mine)mine.hidden=view!=='mine';
+ if(view==='calendar'||view==='more'){if(mine){mine.hidden=false;mine.querySelector('.mobile-section-intro h2').textContent=view==='calendar'?'ปฏิทินงาน':'เพิ่มเติม';mine.querySelector('.mobile-section-intro p').textContent=view==='calendar'?'ดูช่วงเวลาของคำขอและงานที่กำลังดำเนินการ':'ข้อมูลการใช้งาน Work Permit';$('mobile-request-list').innerHTML='<p class="empty-note">ส่วนนี้กำลังเตรียมข้อมูล</p>';$('mobile-request-empty').hidden=true;}}
+}
+document.querySelectorAll('.mobile-nav-item').forEach(b=>b.addEventListener('click',()=>setMobileView(b.dataset.mobileView)));
+$('admin-request-search')?.addEventListener('input',renderRequestViews);
+$('admin-status-filter')?.addEventListener('change',renderRequestViews);
+$('admin-request-list')?.addEventListener('click',event=>{
+ const button=event.target.closest('[data-request-action]');if(!button)return;
+ const p=permits.find(x=>x.id===button.dataset.id);if(!p)return;
+ const action=button.dataset.requestAction;let note='';
+ if(action==='reject'||action==='revise'){note=window.prompt(action==='reject'?'ระบุเหตุผลที่ขอไม่ได้':'ระบุข้อมูลที่ต้องการให้ช่างเพิ่มเติม',p.adminNote||'');if(note===null)return;if(!note.trim()){alert('กรุณาระบุเหตุผลหรือรายละเอียด');return;}}
+ if(action==='approve')p.status='อนุมัติ';
+ if(action==='reject'){p.status='ขอไม่ได้';p.adminNote=note.trim();}
+ if(action==='revise'){p.status='รอแก้ไข';p.adminNote=note.trim();}
+ if(action==='close') {if(!confirm('ยืนยันปิดงาน Work Order '+p.workOrder+' ?'))return;p.status='ปิดงาน';}
+ savePermits();renderAll();renderRequestViews();
+});
+
 async function initializeCloudAccess() {
   const dashboard = document.querySelector('.dashboard');
   if (dashboard) dashboard.hidden = true;
@@ -483,6 +531,7 @@ async function initializeCloudAccess() {
 }
 
 initializeCloudAccess();
+if(window.matchMedia('(max-width: 760px)').matches){setMobileView('orders');}else{const mineNav=document.querySelector('.mobile-bottom-nav');if(mineNav)mineNav.hidden=true;}
 document.querySelectorAll('.group-tab').forEach(tab=>tab.classList.toggle('is-active',tab.dataset.group===currentGroup));renderAll();
 // Re-evaluate active Permit locks after midnight or when returning to this tab.
 let lastRenderedLocalDate = localTodayISO();
