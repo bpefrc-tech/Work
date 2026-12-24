@@ -1,4 +1,36 @@
-const permits = [];
+const PERMITS_STORAGE_KEY = 'bpe-work-permit-permits-v1';
+function loadPermits() {
+  try {
+    const saved = localStorage.getItem(PERMITS_STORAGE_KEY);
+    if (!saved) return [];
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(p =>
+      p && typeof p.id === 'string' &&
+      typeof p.workOrder === 'string' &&
+      ['IBL', 'BLE'].includes(p.group) &&
+      typeof p.startDate === 'string' &&
+      typeof p.endDate === 'string'
+    ).map(p => ({
+      ...p,
+      workTypes: Array.isArray(p.workTypes) ? p.workTypes : [],
+      equipment: Array.isArray(p.equipment) ? p.equipment : []
+    }));
+  } catch (error) {
+    console.warn('ไม่สามารถอ่านข้อมูล Permit จาก Browser Storage ได้', error);
+    return [];
+  }
+}
+let permits = loadPermits();
+function savePermits() {
+  try {
+    localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+    return true;
+  } catch (error) {
+    console.error('ไม่สามารถบันทึกข้อมูล Permit ลง Browser Storage ได้', error);
+    return false;
+  }
+}
 const WORK_ORDERS_STORAGE_KEY = 'bpe-work-permit-work-orders-v1';
 let currentGroup = new URLSearchParams(location.search).get('group') === 'BLE' ? 'BLE' : 'IBL';
 function loadWorkOrders() {
@@ -123,10 +155,12 @@ function renderPermits() {
       p.requestNo = input.value;
       p.requestNoLocked = true;
       p.status = 'รออนุมัติ';
+      savePermits();
       renderPermits();
     } else {
       p.requestNo = input.value;
       p.status = '';
+      savePermits();
       const status = input.closest('tr').querySelector('.status-select');
       status.textContent = 'รอกรอกเลข Permit Req. No.';
       status.className = 'status-select status--empty';
@@ -141,9 +175,11 @@ function renderPermits() {
       p.approval = input.value;
       p.approvalLocked = true;
       p.status = 'อนุมัติ';
+      savePermits();
       renderPermits();
     } else {
       p.approval = input.value;
+      savePermits();
     }
   }));
 }
@@ -180,6 +216,11 @@ $('permit-form').addEventListener('submit',event=>{
     dialog.close();renderOrders();return;
   }
   permits.push({id:`permit-${Date.now()}-${permits.length}`,group,workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,pic:String(data.get('pic')||''),startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:''});
+  if (!savePermits()) {
+    permits.pop();
+    alert('ไม่สามารถบันทึก Permit ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของ Browser แล้วลองอีกครั้ง');
+    return;
+  }
   form.reset();form.dataset.changeReview='0';dialog.close();renderAll();
 });
 if(location.hash==='#import-data')setTimeout(()=>$('excel-import').click(),250);
