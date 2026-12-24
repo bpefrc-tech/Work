@@ -132,15 +132,27 @@ function localTodayISO() {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 }
+function normalizeWorkOrder(value) {
+  // Treat case and accidental spaces as the same Work Order identifier.
+  return String(value ?? '').trim().replace(/\\s+/g, ' ').toUpperCase();
+}
+function sameWorkOrder(a, b) {
+  return a.group === b.group &&
+    normalizeWorkOrder(a.workOrder) !== '' &&
+    normalizeWorkOrder(a.workOrder) === normalizeWorkOrder(b.workOrder);
+}
 function activePermitForOrder(row) {
   const today = localTodayISO();
-  return permits.find(p => p.group === row.group && p.workOrder === row.workOrder && p.startDate && p.endDate && p.startDate <= today && p.endDate >= today);
+  return permits.find(p =>
+    sameWorkOrder(p, row) &&
+    p.startDate && p.endDate &&
+    p.startDate <= today && p.endDate >= today
+  );
 }
 function overlappingPermits(row, startDate, endDate) {
-  // Inclusive overlap: an end date equal to the new start date is still a conflict.
+  // Inclusive overlap: any shared calendar date is a duplicate/conflict.
   return permits.filter(p =>
-    p.group === row.group &&
-    p.workOrder === row.workOrder &&
+    sameWorkOrder(p, row) &&
     p.startDate && p.endDate &&
     p.startDate <= endDate &&
     p.endDate >= startDate
