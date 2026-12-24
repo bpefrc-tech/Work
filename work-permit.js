@@ -84,7 +84,7 @@ function renderOrders() {
   $('orders-body').innerHTML = rows.map((row,i) => {
     const activePermit = activePermitForOrder(row);
     const action = activePermit
-      ? '<div class="permit-order-actions"><span class="permit-requested-badge">มี Permit แล้ว</span><button class="button button--primary create-from-order" type="button" disabled aria-disabled="true">สร้าง Permit</button><button class="button button--quiet consider-change-from-order" data-index="'+i+'">พิจารณาเปลี่ยนประเภทงาน/อุปกรณ์</button></div>'
+      ? '<div class="permit-order-actions"><span class="permit-requested-badge">มี Permit แล้ว</span><button class="button button--quiet consider-change-from-order" data-index="'+i+'">พิจารณาเปลี่ยนประเภทงาน/อุปกรณ์</button></div>'
       : `<button class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
     return `<tr><td>${action}</td><td>${escapeHtml(row.workOrder)}</td><td>${escapeHtml(row.description)}</td></tr>`;
   }).join('');
@@ -163,11 +163,12 @@ $('permit-form').addEventListener('submit',event=>{
   if(!workTypes.length){alert('กรุณาเลือกประเภทงานอย่างน้อย 1 รายการ');return;}
   if(!equipment.length){alert('กรุณาเลือกอุปกรณ์ที่ใช้อย่างน้อย 1 รายการ');return;}
   const conflicts=overlappingPermits(row,startDate,endDate);
-  if(conflicts.length){
-    // A date overlap is blocked by default. The explicit review path is allowed
-    // only when at least one of work type or equipment differs from EVERY
-    // overlapping Permit for this Work Order (inclusive date boundaries).
-    const allowedByChange=changeReview && conflicts.every(existing => selectionChanged(existing,workTypes,equipment));
+  if(conflicts.length > 0){
+    // Inclusive boundaries are conflicts. In the explicit review path, EACH
+    // overlapping Permit must differ in work type OR equipment. One matching
+    // Permit is enough to reject the new request.
+    const allowedByChange = changeReview &&
+      conflicts.every(existing => selectionChanged(existing, workTypes, equipment));
     if(!allowedByChange){
       alert(changeReview
         ? 'ไม่สามารถสร้าง Permit ได้ เนื่องจากประเภทงานหรืออุปกรณ์ที่ใช้ยังไม่แตกต่างจาก Permit เดิมที่ทับซ้อนครบทุก Permit'
