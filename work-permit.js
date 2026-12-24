@@ -127,6 +127,9 @@ if (pageParams.has('view') && (viewMode === 'orders' || viewMode === 'permits'))
   const heading = document.querySelector('.app-header h1');
   if (heading) heading.textContent = viewMode === 'orders' ? 'รายการ Work Order' : 'Permit ที่บันทึกแล้ว';
   document.querySelectorAll('.work-page-nav a').forEach(link => link.classList.toggle('is-active', link.dataset.page === viewMode));
+  if (viewMode === 'permits') {
+    document.querySelectorAll('.work-page-nav a').forEach(link => { link.hidden = link.dataset.page !== 'permits'; });
+  }
   const welcome = document.querySelector('.welcome-strip');
   if (welcome) welcome.hidden = true;
   const notice = document.querySelector('.notice');
