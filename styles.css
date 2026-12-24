@@ -536,3 +536,11 @@ dialog form{padding:22px}
  .mobile-bottom-nav,.mobile-my-requests{display:none!important}
  .welcome-strip{margin-bottom:2px}
 }
+
+.mobile-utility-panel{display:none}
+.more-actions{display:grid;gap:10px}
+.more-action{display:block;width:100%;min-height:46px;padding:11px 13px;border:1px solid #d5e3ed;border-radius:10px;background:#edf5fb;color:#18577f;font:600 14px 'IBM Plex Sans Thai';cursor:pointer;text-align:center;text-decoration:none}
+.calendar-card{display:flex;gap:13px;align-items:center;padding:13px;border:1px solid #dce7ef;border-radius:13px;background:#fff;margin-bottom:9px}
+.calendar-date{min-width:94px;display:grid;gap:4px;color:#17699b}.calendar-date b{font:700 13px 'Prompt'}.calendar-date span{font-size:11px;color:#72889b}
+.calendar-detail{display:grid;gap:3px;min-width:0}.calendar-detail strong{font:700 14px 'Prompt';color:#183d5b}.calendar-detail span,.calendar-detail small{font-size:11px;color:#70869a}
+@media(max-width:760px){.mobile-utility-panel{display:block!important;width:100%;padding:16px;border-radius:17px}.mobile-utility-panel[hidden]{display:none!important}}
