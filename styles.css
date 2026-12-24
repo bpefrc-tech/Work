@@ -694,3 +694,66 @@ dialog form{padding:22px}
 .work-page-nav a.is-active{border-color:#155f91;background:linear-gradient(110deg,#123f66,#176f9f);color:#fff;box-shadow:0 5px 14px #174c7022}
 .dashboard>.panel--orders[hidden],.dashboard>.panel--permits[hidden]{display:none!important}
 @media(max-width:760px){.work-page-nav{position:sticky;top:0;z-index:20;margin:0;padding:10px 12px;background:#f0f4f8;gap:8px}.work-page-nav a{flex:1;min-height:46px;padding:8px 9px;text-align:center;font-size:12px;border-radius:11px}.dashboard{padding-top:10px}}
+
+
+/* BPE Work Permit dashboard — faithful layout to the approved reference */
+.app-body{background:#eaf4ff;color:#102f50;font-family:'IBM Plex Sans Thai','Prompt',sans-serif}
+.app-header{min-height:132px;padding:24px clamp(22px,4vw,52px);gap:28px;align-items:center;background:linear-gradient(105deg,#064887 0%,#0873cf 48%,#0b579d 100%);position:relative;overflow:hidden}
+.app-header:after{content:"";position:absolute;inset:0 0 0 52%;background:linear-gradient(90deg,#075aa8aa,#075aa800),url('https://images.pexels.com/photos/19391051/pexels-photo-19391051.jpeg?auto=compress&cs=tinysrgb&h=650&w=940') center 48%/cover;opacity:.9;pointer-events:none}
+.bpe-brand,.app-brand{position:relative;z-index:1}
+.bpe-brand{display:flex;flex-direction:column;align-items:center;min-width:210px;padding-right:28px;border-right:3px solid #d7eaff;color:#fff;text-decoration:none}
+.bpe-brand-mark{font:700 42px 'Prompt';letter-spacing:-2px;line-height:1}
+.bpe-brand-caption{font-size:9px;color:#d9edff}
+.app-header .app-brand h1{font:700 clamp(27px,3vw,40px) 'Prompt';letter-spacing:-.5px}
+.app-header .app-brand p{margin:0;color:#e4f2ff;font-size:18px;font-weight:600}
+.env-label{display:none}
+.work-page-nav{max-width:none;margin:0 3.4%;padding:0;min-height:62px;display:flex;align-items:stretch;gap:0;background:#f8fbff;border-radius:0 0 26px 26px;box-shadow:0 7px 18px #1a4d7622;overflow:hidden;position:relative;z-index:3}
+.work-page-nav a{flex:1;border:0;border-radius:0;min-height:62px;padding:10px 16px;background:transparent;color:#244969;font:700 16px 'IBM Plex Sans Thai';gap:12px}
+.work-page-nav a:hover{background:#e7f2ff;color:#075fb5}
+.work-page-nav a.is-active{background:#0873df;color:#fff;box-shadow:none}
+.menu-icon{font-size:25px;line-height:1}
+.dashboard{max-width:none;padding:26px clamp(16px,2.5vw,34px);gap:18px}
+.panel{border:1px solid #d9e9f8;border-radius:23px;padding:20px;background:linear-gradient(145deg,#f9fcff,#eaf4ff);box-shadow:0 6px 20px #24578318}
+.panel-heading{margin-bottom:17px}
+.panel h2{font:700 25px 'Prompt';color:#102f50}
+.panel .eyebrow{color:#3983bd}
+.panel--orders .group-switch{display:none}
+.panel--orders .toolbar{max-width:100%;display:grid;grid-template-columns:1fr 180px;gap:12px}
+.toolbar input,.toolbar select{border:1px solid #d3e1ee;border-radius:14px;min-height:48px;padding:11px 16px;background:#fff;box-shadow:0 2px 6px #163d5c0b}
+.work-order-card-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.work-order-card{border:1px solid #d9e7f4;border-radius:17px;padding:18px;background:linear-gradient(145deg,#fff,#f5faff);box-shadow:0 5px 14px #244e7017}
+.work-order-identity strong{font:700 18px 'Prompt';color:#102f50}
+.work-order-description{background:#f4f8fc;border:1px solid #e4edf6;border-radius:11px}
+.work-order-card-actions .create-from-order{background:#0871d7;color:#fff;border-radius:12px}
+.work-order-card-actions button,.work-order-card-actions a{border-radius:12px}
+.panel--permits{min-width:0}
+.month-heading{background:#075bb1;color:#fff;border:0;border-radius:12px;padding:12px 16px}
+.permit-month-list,.month-group{min-width:0}
+.work-footer{min-height:78px;display:flex;align-items:center;gap:26px;padding:16px 3%;background:linear-gradient(100deg,#064987,#0a68b8);color:#fff;font-size:15px}
+.work-footer strong{font:700 28px 'Prompt';padding-right:24px;border-right:2px solid #d7eaff}
+.mobile-bottom-nav{display:none}
+.mobile-section-intro{display:none}
+.notice{display:none}
+@media(max-width:900px){
+ .work-order-card-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .work-page-nav a{font-size:13px;padding:9px}
+}
+@media(max-width:760px){
+ .app-header{min-height:105px;padding:15px;gap:14px}
+ .bpe-brand{min-width:94px;padding-right:13px;border-right-width:2px}
+ .bpe-brand-mark{font-size:30px}
+ .bpe-brand-caption{font-size:6px}
+ .app-header .app-brand h1{font-size:24px}
+ .app-header .app-brand p{font-size:12px}
+ .work-page-nav{margin:0 10px;border-radius:0 0 16px 16px;overflow-x:auto}
+ .work-page-nav a{min-width:130px;min-height:55px;font-size:11px;gap:5px;flex-direction:column}
+ .menu-icon{font-size:18px}
+ .dashboard{padding:14px 10px 90px;gap:13px}
+ .panel{padding:14px;border-radius:17px}
+ .panel h2{font-size:19px}
+ .panel--orders .toolbar{grid-template-columns:1fr}
+ .work-order-card-list{grid-template-columns:1fr}
+ .mobile-bottom-nav{display:none!important}
+ .work-footer{min-height:60px;font-size:11px;gap:12px}
+ .work-footer strong{font-size:21px;padding-right:12px}
+}
