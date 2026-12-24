@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="app-body">
-<header class="app-header"><a class="back-link" href="index.html">← Portal</a><div><p class="eyebrow">BPE WORK MANAGEMENT</p><h1>Work Permit</h1></div><span class="env-label">โหมดตัวอย่างในเบราว์เซอร์</span></header>
+<header class="app-header"><a class="back-link" href="index.html">← Portal</a><div><p class="eyebrow">BPE WORK MANAGEMENT</p><h1>Work Permit</h1></div><span class="env-label">ฐานข้อมูลกลาง BPE</span></header>
 <main class="dashboard">
   <section class="panel panel--orders">
     <div class="panel-heading"><div><p class="eyebrow">WORK ORDER</p><h2>รายการ Work Order</h2></div><div class="panel-heading-actions"><label class="button button--import" for="excel-import"><span aria-hidden="true">⇧</span> นำเข้า / อัปเดต Excel</label><input id="excel-import" type="file" accept=".xlsx,.xls,.csv" hidden><span class="count" id="order-count">0 รายการ</span></div></div>
@@ -23,7 +23,7 @@
     <div id="permits-month-groups"></div>
     <p class="empty-note" id="permits-empty">ยังไม่มี Permit ที่บันทึกไว้</p>
   </section>
-  <p class="notice">หมายเหตุ: ชุดนี้ยังเก็บข้อมูลตัวอย่างในหน่วยความจำของเบราว์เซอร์ ไม่ได้เชื่อมฐานข้อมูลหรือระบบ Production</p>
+  <p class="notice">ข้อมูล Work Permit จัดเก็บในฐานข้อมูลกลาง ใช้งานร่วมกันได้หลายเครื่อง และแยกจากระบบ Production</p>
 </main>
 <dialog id="permit-dialog">
 <form id="permit-form">
@@ -39,5 +39,5 @@
   <div class="dialog-actions"><button class="button button--quiet" type="button" id="cancel-dialog">ยกเลิก</button><button class="button button--primary" type="submit">บันทึก Permit</button></div>
 </form>
 </dialog>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="work-permit.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="work-permit.js?v=cloud1"></script>
 </body></html>
