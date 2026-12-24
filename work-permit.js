@@ -129,7 +129,9 @@ const fixedGroup = document.body.dataset.workGroup;
 const allGroupsView = viewMode === 'all' && !fixedGroup;
 let currentGroup = fixedGroup || (pageParams.get('group') === 'BLE' ? 'BLE' : 'IBL');
 if (fixedGroup) {
-  document.querySelectorAll('.group-switch').forEach(el => el.hidden = true);
+  // Dedicated IBL/BLE pages must never show a group selector. Remove it from
+  // the DOM (CSS display rules can otherwise override the browser [hidden] style).
+  document.querySelectorAll('.group-switch').forEach(el => el.remove());
   const heading = document.querySelector('.app-header h1');
   if (heading) heading.textContent = `Work Permit – ${fixedGroup}`;
   const intro = document.querySelector('.welcome-strip h2');
