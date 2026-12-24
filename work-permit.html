@@ -5,7 +5,7 @@
   <title>Work Permit | BPE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=clean-workpermit-20261224">
+  <link rel="stylesheet" href="styles.css?v=corporate-blue-20261224">
 </head>
 <body class="app-body">
 <header class="app-header">
@@ -36,12 +36,12 @@
   <label>Description<input name="description" readonly placeholder="รายละเอียดงาน"></label>
   <fieldset><legend>ประเภทงาน</legend><div class="checks"><label><input type="checkbox" name="workType" value="HI"> HI</label><label><input type="checkbox" name="workType" value="CE"> CE</label><label><input type="checkbox" name="workType" value="HT"> HT</label><label><input type="checkbox" name="workType" value="CF"> CF</label><label><input type="checkbox" name="workType" value="DE"> DE</label></div></fieldset>
   <fieldset><legend>อุปกรณ์ที่ใช้</legend><div class="checks"><label><input type="checkbox" name="equipment" value="บันได"> บันได</label><label><input type="checkbox" name="equipment" value="รถกระเช้า"> รถกระเช้า</label><label><input type="checkbox" name="equipment" value="PL"> PL</label><label><input type="checkbox" name="equipment" value="รถ Lift"> รถ Lift</label></div></fieldset>
-  <label>PIC BPE-<input name="pic" placeholder="ระบุชื่อ PIC ต่อจาก BPE-"></label>
+  <div class="form-row"><label>ชื่อผู้ขอ / ช่าง<input name="requesterName" required autocomplete="name" placeholder="ชื่อ-นามสกุลผู้ขอ"></label><label>PIC BPE-<input name="pic" required autocomplete="off" placeholder="ระบุ PIC ต่อจาก BPE-"></label></div>
   <div class="form-row"><label>วันที่เริ่มปฏิบัติงาน<input name="startDate" type="date" required></label><label>วันที่สิ้นสุดปฏิบัติงาน<input name="endDate" type="date" required></label></div>
   <div class="form-row"><label>เวลาเริ่ม<input name="startTime" type="time" required></label><label>เวลาสิ้นสุด<input name="endTime" type="time" required></label></div>
   <label>หมายเหตุ<textarea name="notes" rows="3" placeholder="หมายเหตุเพิ่มเติม (ถ้ามี)"></textarea></label>
   <div class="dialog-actions"><button class="button button--quiet" type="button" id="cancel-dialog">ยกเลิก</button><button class="button button--primary" type="submit">บันทึก Permit</button></div>
 </form>
 </dialog>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="work-permit.js?v=clean-workpermit-20261224"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="work-permit.js?v=corporate-blue-20261224"></script>
 </body></html>
