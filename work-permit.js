@@ -125,7 +125,7 @@ const dateRange = (start, end) => {
   return `${thaiDate(start)}-${thaiDate(end)}`;
 };
 const monthInfo = date => { const [year,month] = date.split('-').map(Number); return {key:`${year}-${String(month).padStart(2,'0')}`, year, month}; };
-const monthHeading = (items, info) => { const days = items.map(p => Number(p.startDate.slice(8,10))); const first = Math.min(...days); const last = new Date(info.year, info.month, 0).getDate(); return `${String(first).padStart(2,'0')}-${String(last).padStart(2,'0')}/${String(info.month).padStart(2,'0')}/${buddhistYear(info.year)}`; };
+const monthHeading = (items, info) => new Intl.DateTimeFormat('th-TH', { month: 'long' }).format(new Date(info.year, info.month - 1, 1));
 // A Permit remains active through its end date (inclusive). Use local calendar
 // dates so the lock changes at midnight in the user's timezone.
 function localTodayISO() {
