@@ -299,3 +299,68 @@ dialog form>label input[readonly]{background:#f2f6fa;color:#50677c}
  .permit-order-actions{width:100%}
  .notice{font-size:12px;padding:11px 12px}
 }
+
+
+/* Clean field-friendly Work Permit layout */
+.app-header{padding:18px clamp(14px,3vw,38px);gap:14px;background:linear-gradient(110deg,#123b63,#1c5d88)}
+.app-brand{min-width:0}
+.app-header h1{font-size:clamp(22px,2.2vw,29px);margin:0}
+.app-header .eyebrow{margin:0 0 3px}
+.env-label{margin-left:auto}
+.dashboard{max-width:1600px;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:16px;padding:18px clamp(12px,2vw,28px) 24px}
+.panel{padding:16px;border-radius:13px;box-shadow:0 3px 14px rgba(25,55,82,.045)}
+.panel--orders .panel-heading,.panel--permits .panel-heading{margin:-16px -16px 14px;padding:13px 16px;border-radius:12px 12px 0 0;background:#174b73;display:flex;align-items:center;gap:12px}
+.panel--orders .panel-heading h2,.panel--permits .panel-heading h2{color:#fff;font-size:18px;margin:0}
+.panel--orders .panel-heading .eyebrow,.panel--permits .panel-heading .eyebrow{display:none}
+.panel-heading-actions{gap:8px}
+.panel-heading-actions .button--import{min-height:36px;padding:7px 10px;font-size:12px;background:#ffffff16;color:#fff;border-color:#ffffff45}
+.panel-heading .count{background:#ffffff18;color:#fff;border-color:#ffffff35}
+.group-switch{margin:0 0 12px;gap:8px}
+.group-tab{flex:1;min-height:44px;border-radius:9px;font-size:15px}
+.group-tab.is-active{background:#1769a8;border-color:#1769a8}
+.toolbar{display:flex;gap:8px;margin:0 0 12px}
+.toolbar input{flex:1;min-width:0}
+.toolbar select{width:112px;min-width:112px}
+.panel--orders .table-wrap{border:0;border-radius:0;overflow-x:auto}
+.panel--orders table{width:100%;min-width:520px}
+.panel--orders th{background:#edf4fa;color:#31516d;padding:10px 12px}
+.panel--orders td{padding:10px 12px}
+.panel--orders .create-from-order{min-width:112px;min-height:42px;padding:8px 12px;border-radius:8px;background:#16834d;border-color:#16834d}
+.panel--orders .create-from-order:hover:not(:disabled){background:#116b3e}
+.panel--orders .permit-order-actions{min-width:0}
+.panel--orders .consider-change-from-order{font-size:11px}
+.panel--permits .toolbar input{width:auto;min-width:0}
+.panel--permits .month-group{margin-bottom:14px}
+.panel--permits .month-heading{padding:8px 11px;font-size:14px;margin-bottom:8px}
+.panel--permits .table-wrap{border-radius:9px}
+.panel--permits .permit-table{min-width:850px}
+.notice{grid-column:1/-1;margin:0;padding:10px 13px;font-size:12px;background:#f0f6fb;border:1px solid #e1ebf3;border-radius:9px;color:#526b80}
+.empty-note{padding:18px 10px}
+@media(max-width:1100px){.dashboard{grid-template-columns:minmax(0,1fr);max-width:100%}.panel--orders{position:static}}
+@media(max-width:760px){
+ .app-header{padding:14px;align-items:center}
+ .app-brand{flex:1}
+ .app-header h1{font-size:22px}
+ .env-label{font-size:11px;margin:0}
+ .dashboard{padding:12px;gap:12px}
+ .panel{padding:13px}
+ .panel--orders .panel-heading,.panel--permits .panel-heading{margin:-13px -13px 12px;padding:12px 13px}
+ .panel--orders .panel-heading h2,.panel--permits .panel-heading h2{font-size:17px}
+ .panel-heading-actions{width:auto}
+ .panel-heading-actions .button--import{font-size:11px}
+ .group-tab{min-height:46px}
+ .toolbar{flex-direction:row;align-items:center}
+ .toolbar input{width:100%;font-size:13px}
+ .toolbar select{width:94px;min-width:94px;font-size:13px}
+ .panel--orders table{min-width:500px}
+ .panel--orders .create-from-order{min-height:44px}
+ .notice{font-size:11px}
+}
+@media(max-width:420px){
+ .app-header{align-items:flex-start}
+ .env-label{width:auto;margin-left:0}
+ .panel-heading-actions .count{display:none}
+ .toolbar{flex-direction:column;align-items:stretch}
+ .toolbar select{width:100%}
+ .panel--orders table{min-width:470px}
+}
