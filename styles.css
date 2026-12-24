@@ -450,3 +450,89 @@ dialog form{padding:22px}
  dialog form{padding:16px}
 }
 @media(max-width:420px){.toolbar{grid-template-columns:1fr}.toolbar select{width:100%}.panel--orders table{min-width:490px}}
+
+
+/* BPE APP — redesigned workspace, not a color-only refresh */
+.welcome-strip{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:25px 30px;border-radius:20px;color:#fff;background:linear-gradient(115deg,#092d50 0%,#145b89 62%,#1681a8 100%);box-shadow:0 14px 34px rgba(12,48,77,.18);position:relative;overflow:hidden}
+.welcome-strip:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff24;border-radius:50%;right:8%;top:-180px;box-shadow:0 0 0 28px #ffffff09,0 0 0 58px #ffffff08}
+.welcome-strip h2{font:600 clamp(22px,2.5vw,30px) 'Prompt';margin:4px 0;color:white}
+.welcome-strip p{margin:0;color:#c5dff0;font-size:13px}
+.welcome-kicker{font:600 10px 'Prompt';letter-spacing:2.5px;color:#8ed9f2}
+.welcome-mark{position:relative;z-index:1;border:1px solid #ffffff55;border-radius:16px;padding:13px 17px;font:700 19px 'Prompt';letter-spacing:1px;background:#ffffff12}
+.welcome-mark span{display:block;font-size:9px;letter-spacing:3px;color:#b9e4f2;text-align:center}
+.mobile-section-intro{display:none}
+.mobile-bottom-nav{display:none}
+.admin-queue-panel{grid-column:1/-1;border-top:5px solid #164f79}
+.admin-queue-panel .panel-heading{margin:-20px -20px 18px;padding:18px 20px;background:#f5f9fc;border-bottom:1px solid #e1eaf2}
+.admin-queue-panel .panel-heading h2{font-size:21px;color:#173d5d}
+.panel-subtitle{font-size:12px;color:#71889b;margin:5px 0 0}
+.admin-filter-row{display:flex;gap:10px;margin-bottom:14px}
+.admin-filter-row input,.admin-filter-row select{min-height:42px;border:1px solid #d6e2ec;border-radius:10px;padding:9px 12px;font:inherit;background:#fff}
+.admin-filter-row input{flex:1}
+.admin-request-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.request-card{border:1px solid #dce7ef;border-radius:15px;padding:16px;background:#fff;box-shadow:0 4px 14px #183b5710;min-width:0}
+.request-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.request-card-top>div{display:flex;align-items:center;gap:9px;min-width:0}
+.request-card-top strong{font:700 17px 'Prompt';color:#183d5b;overflow-wrap:anywhere}
+.request-group{font:700 10px 'Prompt';padding:5px 8px;border-radius:7px;background:#eaf3fa;color:#21628b}
+.request-status{font-size:11px;font-weight:700;padding:6px 10px;border-radius:99px;white-space:nowrap}
+.request-status.pending{background:#fff3cc;color:#8a6100}.request-status.approved{background:#dcf5e8;color:#176c43}.request-status.rejected{background:#ffe4e4;color:#a32e36}.request-status.revision{background:#e4efff;color:#285a9b}.request-status.closed{background:#e9edf1;color:#536678}
+.request-description{font-size:13px;color:#647b8e;margin:0 0 12px;line-height:1.55}
+.request-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11px;color:#7890a3;margin:7px 0}
+.request-meta b{color:#294b66;font-weight:600}
+.request-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.request-tags span{font-size:10px;font-weight:600;padding:5px 8px;border-radius:7px;background:#eef4f8;color:#42647e}
+.request-note{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff7e5;border-left:3px solid #e6ad35;color:#725318;font-size:12px}
+.request-note p{margin:4px 0 0}
+.admin-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid #edf1f5}
+.admin-actions button{border:0;border-radius:8px;padding:9px 11px;font:600 11px 'IBM Plex Sans Thai';cursor:pointer;background:#edf3f7;color:#31536d}
+.admin-actions button:first-child{background:#e0f4e9;color:#176b43}
+.admin-actions button:nth-child(2){background:#fff0ef;color:#a33535}
+.admin-actions button:hover{filter:brightness(.96)}
+.mobile-my-requests{display:none}
+@media(max-width:760px){
+ .app-body{padding-bottom:82px;background:#f0f4f8}
+ .welcome-strip{padding:18px 18px;border-radius:0 0 20px 20px;min-height:130px}
+ .welcome-strip h2{font-size:21px}.welcome-strip p{font-size:11px}
+ .welcome-mark{font-size:15px;padding:10px 12px}
+ .dashboard{display:flex;flex-direction:column;padding:12px 12px 22px;gap:13px}
+ .mobile-bottom-nav{display:grid;position:fixed;z-index:30;bottom:0;left:0;right:0;grid-template-columns:repeat(4,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce6ee;box-shadow:0 -7px 22px #173c5914}
+ .mobile-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:#7b8fa0;font:600 10px 'IBM Plex Sans Thai';padding:4px 2px}
+ .mobile-nav-item .nav-symbol{font-size:19px;line-height:22px}
+ .mobile-nav-item.is-active{color:#12669a}
+ .mobile-nav-item.is-active .nav-symbol{background:#e7f3fb;border-radius:10px;padding:2px 13px}
+ .panel--orders{width:100%;padding:16px;border-radius:17px;border-top:4px solid #1681b6}
+ .panel--orders .panel-heading{background:transparent;margin:0 0 13px;padding:0;border:0;min-height:0}
+ .mobile-section-intro{display:block;margin:0 0 15px}
+ .mobile-section-intro h2{font:600 20px 'Prompt';color:#173e5d;margin:5px 0}
+ .mobile-section-intro p{font-size:12px;color:#7a8fa1;margin:0}
+ .section-chip{font:700 9px 'Prompt';letter-spacing:1.8px;color:#2b83ae}
+ .panel--orders .panel-heading h2{font-size:17px;color:#214968}
+ .panel--orders .panel-heading .eyebrow{display:block}
+ .panel-heading-actions .button--import{display:none}
+ .panel--orders .table-wrap{border:0;overflow:visible}
+ .panel--orders table,.panel--orders thead,.panel--orders tbody,.panel--orders tr,.panel--orders td{display:block;width:100%;min-width:0}
+ .panel--orders thead{display:none}
+ .panel--orders tbody{display:grid;gap:10px}
+ .panel--orders tbody tr{padding:13px;border:1px solid #dce7ef;border-radius:13px;background:#fff;box-shadow:0 3px 10px #1b49640c}
+ .panel--orders td{padding:3px 0;border:0}
+ .panel--orders td:nth-child(2){font:700 16px 'Prompt';color:#173e5d}
+ .panel--orders td:nth-child(3){font-size:12px;color:#73889a;line-height:1.5}
+ .panel--orders .create-from-order{width:100%;margin-bottom:7px}
+ .panel--orders .permit-order-actions{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+ .panel--orders .permit-requested-badge{text-align:center}
+ .group-switch{margin:0 0 12px}
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr) 100px}
+ .toolbar input,.toolbar select{width:100%;min-height:45px}
+ .panel--permits,.admin-queue-panel,.notice{display:none!important}
+ .mobile-my-requests{display:block!important;width:100%;padding:16px;border-radius:17px;border-top:4px solid #1b9462}
+ .mobile-my-requests .mobile-section-intro{display:block}
+ .mobile-my-requests .request-card{margin-bottom:11px;padding:14px}
+ .mobile-my-requests .request-card-top strong{font-size:15px}
+ .mobile-my-requests .request-meta{display:grid;gap:4px}
+ .empty-note{font-size:12px}
+}
+@media(min-width:761px){
+ .mobile-bottom-nav,.mobile-my-requests{display:none!important}
+ .welcome-strip{margin-bottom:2px}
+}
