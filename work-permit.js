@@ -113,11 +113,11 @@ async function saveImportedDocument(file, group) {
 }
 const WORK_ORDERS_STORAGE_KEY = 'bpe-work-permit-work-orders-v1';
 const pageParams = new URLSearchParams(location.search);
-const viewMode = ['orders','permits','all'].includes(pageParams.get('view')) ? pageParams.get('view') : 'orders';
+const viewMode = ['orders','permits','all'].includes(pageParams.get('view')) ? pageParams.get('view') : 'all';
 const allGroupsView = viewMode === 'all';
 let currentGroup = pageParams.get('group') === 'BLE' ? 'BLE' : 'IBL';
 document.querySelectorAll('.group-tab').forEach(tab => tab.classList.toggle('is-active', tab.dataset.group === currentGroup));
-if (viewMode === 'orders' || viewMode === 'permits') {
+if (pageParams.has('view') && (viewMode === 'orders' || viewMode === 'permits')) {
   const ordersPanel = document.querySelector('.panel--orders');
   const permitsPanel = document.querySelector('.panel--permits');
   if (ordersPanel) ordersPanel.hidden = viewMode !== 'orders';
