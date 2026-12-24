@@ -80,3 +80,32 @@ button { font: inherit; }
   .service-description { font-size: .62rem; }
 }
 @media(prefers-reduced-motion:reduce) { .service-card,.portal-status { transition: none; } }
+
+
+/* Portal typography and visual hierarchy refresh */
+:root{font-family:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;text-rendering:optimizeLegibility}
+body{font-family:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif}
+.portal-heading h1{font-family:'Prompt','IBM Plex Sans Thai',sans-serif;font-weight:600;letter-spacing:-.4px}
+.portal-description{font-size:1rem;line-height:1.8;font-weight:400}
+.service-card{
+  min-height:150px;border-radius:14px;
+  background:linear-gradient(145deg,rgba(45,111,166,.97),rgba(28,75,125,.97));
+  border:1px solid rgba(255,255,255,.52);
+  box-shadow:0 16px 34px rgba(7,29,52,.28),inset 0 1px rgba(255,255,255,.2);
+}
+.service-card::before{inset:7px;border-radius:9px;border-color:rgba(255,255,255,.16)}
+.service-card:hover,.service-card:focus-visible,.service-card.is-selected{
+  background:linear-gradient(145deg,#347fb6,#214f84);
+  transform:translateY(-4px);
+  box-shadow:0 20px 38px rgba(7,29,52,.34),inset 0 1px rgba(255,255,255,.25)
+}
+.service-title{font-family:'Prompt','IBM Plex Sans Thai',sans-serif;font-size:1.18rem;font-weight:600;letter-spacing:.04em}
+.service-category{font-size:.8rem;font-weight:500}
+.service-description{font-size:.76rem;line-height:1.6}
+.portal-status{font-size:.88rem;line-height:1.6}
+@media(max-width:700px){
+ .portal-description{font-size:.88rem;line-height:1.7}
+ .service-card{min-height:124px;border-radius:12px}
+ .service-title{font-size:1.08rem}
+ .service-description{font-size:.68rem}
+}
