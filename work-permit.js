@@ -120,8 +120,10 @@ document.querySelectorAll('.group-tab').forEach(tab => tab.classList.toggle('is-
 if (pageParams.has('view') && (viewMode === 'orders' || viewMode === 'permits')) {
   const ordersPanel = document.querySelector('.panel--orders');
   const permitsPanel = document.querySelector('.panel--permits');
+  const adminQueue = document.querySelector('.admin-queue-panel');
   if (ordersPanel) ordersPanel.hidden = viewMode !== 'orders';
   if (permitsPanel) permitsPanel.hidden = viewMode !== 'permits';
+  if (adminQueue) adminQueue.hidden = true;
   const heading = document.querySelector('.app-header h1');
   if (heading) heading.textContent = viewMode === 'orders' ? 'รายการ Work Order' : 'Permit ที่บันทึกแล้ว';
   document.querySelectorAll('.work-page-nav a').forEach(link => link.classList.toggle('is-active', link.dataset.page === viewMode));
@@ -303,10 +305,19 @@ function renderPermits() {
     <td>${p.requestNoLocked ? `<span class="request-no-locked">${escapeHtml(p.requestNo)}</span>` : `<input class="request-no-input" data-request-id="${escapeHtml(p.id)}" type="text" minlength="12" maxlength="12" autocomplete="off" value="${escapeHtml(p.requestNo)}" placeholder="12 ตัวอักษร" aria-label="Permit Req. No. กรอก 12 ตัวอักษร">`}</td>
     <td>${escapeHtml(p.workTypes.join(', '))}</td><td>${escapeHtml(p.equipment.join(', '))}</td>
     <td>${dateRange(p.startDate,p.endDate)}</td><td>${escapeHtml(thaiTime(p.startTime))}-${escapeHtml(thaiTime(p.endTime))}</td>
-    <td><span class="status-select ${p.status==='อนุมัติ'?'status--approved':p.status==='รออนุมัติ'?'status--pending':'status--empty'}">${p.status || 'รอกรอกเลข Permit Req. No.'}</span></td>
-    <td><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
-  </tr>`).join('');
+    <td><span class="status-select ${p.status==='อนุมัติ'?'status--approved':p.status==='รออนุมัติ'?'status--pending':p.status==='ขอไม่ได้'?'status--rejected':p.status==='รอแก้ไข'?'status--revision':'status--empty'}">${p.status || 'รอกรอกเลข Permit Req. No.'}</span></td>
+    <td class="permit-row-actions"><button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
+  </tr>
+  <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}" hidden><td colspan="11"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>ศูนย์ตรวจสอบคำขอ</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
   $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table"><table class="permit-table"><thead><tr><th>เดือน / วันที่เริ่ม</th><th>กลุ่ม</th><th>Work Order</th><th>WP Approval</th><th>Permit Req. No.</th><th>ประเภทงาน</th><th>อุปกรณ์ที่ใช้</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  document.querySelectorAll('[data-permit-more]').forEach(button => button.addEventListener('click', () => {
+    const panel = $('permit-request-detail-' + button.dataset.permitMore);
+    if (!panel) return;
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    button.setAttribute('aria-expanded', String(opening));
+    button.textContent = opening ? 'ซ่อน −' : 'เพิ่มเติม ＋';
+  }));
   document.querySelectorAll('.button--delete[data-delete-permit]').forEach(button => button.addEventListener('click', async () => {
     const permitId = button.dataset.deletePermit;
     const target = permits.find(p => p.id === permitId);
@@ -513,7 +524,7 @@ document.querySelectorAll('.mobile-nav-item').forEach(b=>b.addEventListener('cli
 $('admin-request-search')?.addEventListener('input',renderRequestViews);
 $('admin-status-filter')?.addEventListener('change',renderRequestViews);
 document.addEventListener('click',event=>{const btn=event.target.closest('[data-request-detail]');if(!btn)return;const panel=$('request-detail-'+btn.dataset.requestDetail);if(!panel)return;const opening=panel.hidden;panel.hidden=!opening;btn.setAttribute('aria-expanded',String(opening));btn.innerHTML=opening?'ซ่อนรายละเอียด <span>−</span>':'ดูรายละเอียดเพิ่มเติม <span>＋</span>';});
-$('admin-request-list')?.addEventListener('click',event=>{
+document.addEventListener('click',event=>{
  const button=event.target.closest('[data-request-action]');if(!button)return;
  const p=permits.find(x=>x.id===button.dataset.id);if(!p)return;
  const action=button.dataset.requestAction;let note='';
