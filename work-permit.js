@@ -235,13 +235,20 @@ function selectionChanged(existing, workTypes, equipment) {
 function renderOrders() {
   const query = $('order-search').value.trim().toLowerCase(), type = $('type-filter').value;
   const rows = workOrders.filter(row => (allGroupsView || row.group === currentGroup) && (type === 'ALL' || row.type === type) && `${row.workOrder} ${row.description} ${row.type}`.toLowerCase().includes(query));
-  $('order-count').textContent = `${rows.length} รายการ`; $('orders-empty').hidden = rows.length > 0;
+  $('order-count').textContent = `${rows.length} รายการ`;
+  $('orders-empty').hidden = rows.length > 0;
   $('orders-body').innerHTML = rows.map((row,i) => {
     const activePermit = activePermitForOrder(row);
     const action = activePermit
-      ? '<div class="permit-order-actions"><span class="permit-requested-badge">มี Permit แล้ว</span><button class="button button--quiet consider-change-from-order" data-index="'+i+'">พิจารณาเปลี่ยนประเภทงาน/อุปกรณ์</button></div>'
-      : `<button class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
-    return `<tr class="order-row"><td>${action}</td><td><strong>${escapeHtml(row.workOrder)}</strong><button type="button" class="detail-toggle" data-order-detail="${i}" aria-expanded="false">ดูรายละเอียด <span>＋</span></button><div class="order-detail" id="order-detail-${i}" hidden><div class="detail-grid"><div><small>กลุ่มงาน</small><b>${escapeHtml(row.group)}</b></div><div><small>ประเภท</small><b>${escapeHtml(row.type||'-')}</b></div><div class="detail-wide"><small>Description</small><p>${escapeHtml(row.description||'ไม่มีรายละเอียด')}</p></div></div></div></td><td>${escapeHtml(row.description)}</td></tr>`;
+      ? '<span class="permit-requested-badge">มี Permit แล้ว</span><button type="button" class="button button--quiet consider-change-from-order" data-index="'+i+'">พิจารณาเปลี่ยนประเภทงาน/อุปกรณ์</button>'
+      : `<button type="button" class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
+    return `<article class="work-order-card">
+      <div class="work-order-card-head"><div class="work-order-identity"><span class="request-group">${escapeHtml(row.group)}</span><strong>${escapeHtml(row.workOrder)}</strong></div><span class="work-order-type">${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span></div>
+      <div class="work-order-description"><span>DESCRIPTION</span><p>${escapeHtml(row.description || 'ไม่มีรายละเอียด')}</p></div>
+      <div class="work-order-card-actions">${action}</div>
+      <button type="button" class="detail-toggle order-card-detail-toggle" data-order-detail="${i}" aria-expanded="false">ดูรายละเอียดเพิ่มเติม <span>＋</span></button>
+      <div class="order-detail" id="order-detail-${i}" hidden><div class="detail-grid"><div><small>กลุ่มงาน</small><b>${escapeHtml(row.group)}</b></div><div><small>ประเภทงาน</small><b>${escapeHtml(row.type || '-')}</b></div><div class="detail-wide"><small>รายละเอียดงาน (Description)</small><p>${escapeHtml(row.description || 'ไม่มีรายละเอียด')}</p></div></div></div>
+    </article>`;
   }).join('');
   const openPermitForm = (button, isChangeReview) => {
     const row = rows[Number(button.dataset.index)];
@@ -263,7 +270,14 @@ function renderOrders() {
   };
   document.querySelectorAll('.create-from-order').forEach(button => button.addEventListener('click', () => openPermitForm(button, false)));
   document.querySelectorAll('.consider-change-from-order').forEach(button => button.addEventListener('click', () => openPermitForm(button, true)));
-  document.querySelectorAll('[data-order-detail]').forEach(button=>button.addEventListener('click',()=>{const panel=$('order-detail-'+button.dataset.orderDetail);if(!panel)return;const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.innerHTML=opening?'ซ่อนรายละเอียด <span>−</span>':'ดูรายละเอียด <span>＋</span>';}));
+  document.querySelectorAll('[data-order-detail]').forEach(button => button.addEventListener('click', () => {
+    const panel = $('order-detail-' + button.dataset.orderDetail);
+    if (!panel) return;
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    button.setAttribute('aria-expanded', String(opening));
+    button.innerHTML = opening ? 'ซ่อนรายละเอียด <span>−</span>' : 'ดูรายละเอียดเพิ่มเติม <span>＋</span>';
+  }));
 }
 function renderPermits() {
   const query = $('permit-search').value.trim().toLowerCase();
