@@ -261,3 +261,41 @@ legend{font-size:13px;font-weight:600;color:#38536c}
   .panel--orders .panel-heading{margin:-13px -13px 14px;padding:13px}
   .app-header h1{font-size:21px}
 }
+
+
+/* Field-friendly navigation and touch-first usability */
+.app-header{display:flex;align-items:center;gap:clamp(10px,2vw,24px);flex-wrap:wrap}
+.app-brand{min-width:150px}
+.app-quick-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+.app-quick-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid #ffffff45;border-radius:10px;color:#f5faff;text-decoration:none;font-size:13px;font-weight:600;background:#ffffff12;white-space:nowrap}
+.app-quick-nav a:hover,.app-quick-nav a:focus-visible{background:#ffffff28;outline:2px solid #b8dcff;outline-offset:2px}
+.panel--orders .toolbar input,.panel--permits .toolbar input{min-width:180px}
+.panel--orders .toolbar select,.panel--permits .toolbar select{min-width:145px}
+.group-tab{min-width:100px;font-size:14px}
+.panel--orders .create-from-order{min-width:112px;min-height:44px;font-size:13px}
+.permit-order-actions{min-width:160px}
+.empty-note{line-height:1.8}
+.notice{background:#eef6fc;border:1px solid #d8e9f6;border-radius:11px;padding:13px 16px;line-height:1.8}
+.app-body button:focus-visible,.app-body a:focus-visible,.app-body input:focus-visible,.app-body select:focus-visible{outline:3px solid #7ab7e4;outline-offset:2px}
+dialog form{display:flex;flex-direction:column;gap:4px}
+dialog form>label input[readonly]{background:#f2f6fa;color:#50677c}
+.dialog-actions{padding-top:12px;border-top:1px solid #edf1f5}
+@media(max-width:900px){
+ .app-header{align-items:flex-start}
+ .app-brand{flex:1}
+ .app-quick-nav{order:4;width:100%;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .app-quick-nav a{padding:8px 6px;font-size:12px}
+ .env-label{margin-left:auto}
+}
+@media(max-width:560px){
+ .app-header{padding:14px 12px;gap:8px}
+ .app-brand{min-width:0}
+ .app-quick-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .app-quick-nav a{min-height:44px;font-size:13px}
+ .panel-heading{flex-wrap:wrap}
+ .panel-heading-actions{width:100%;justify-content:space-between}
+ .group-tab{min-height:46px;font-size:15px}
+ .panel--orders .create-from-order{width:100%;min-height:48px;font-size:14px}
+ .permit-order-actions{width:100%}
+ .notice{font-size:12px;padding:11px 12px}
+}
