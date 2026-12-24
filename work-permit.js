@@ -177,7 +177,7 @@ function localTodayISO() {
 }
 function normalizeWorkOrder(value) {
   // Treat case and accidental spaces as the same Work Order identifier.
-  return String(value ?? '').trim().replace(/\\s+/g, ' ').toUpperCase();
+  return String(value ?? '').trim().replace(/\s+/g, ' ').toUpperCase();
 }
 function sameWorkOrder(a, b) {
   return a.group === b.group &&
