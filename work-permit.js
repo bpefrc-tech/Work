@@ -31,6 +31,65 @@ function savePermits() {
     return false;
   }
 }
+const IMPORTED_DOCUMENTS_DB = 'bpe-work-permit-imported-documents';
+const IMPORTED_DOCUMENTS_STORE = 'documents';
+function openImportedDocumentsDB() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) {
+      reject(new Error('Browser นี้ไม่รองรับการจัดเก็บไฟล์เอกสาร'));
+      return;
+    }
+    const request = indexedDB.open(IMPORTED_DOCUMENTS_DB, 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(IMPORTED_DOCUMENTS_STORE)) {
+        db.createObjectStore(IMPORTED_DOCUMENTS_STORE, { keyPath: 'id' });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('เปิดพื้นที่จัดเก็บไฟล์เอกสารไม่สำเร็จ'));
+    request.onblocked = () => reject(new Error('พื้นที่จัดเก็บไฟล์เอกสารถูกใช้งานค้างอยู่ กรุณาปิดแท็บเว็บไซต์อื่นแล้วลองใหม่'));
+  });
+}
+async function saveImportedDocument(file, group) {
+  const db = await openImportedDocumentsDB();
+  const id = `import-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+  try {
+    await new Promise((resolve, reject) => {
+      const transaction = db.transaction(IMPORTED_DOCUMENTS_STORE, 'readwrite');
+      transaction.objectStore(IMPORTED_DOCUMENTS_STORE).put({
+        id,
+        name: file.name,
+        type: file.type || '',
+        size: file.size,
+        lastModified: file.lastModified || 0,
+        importedAt: new Date().toISOString(),
+        group,
+        blob: file
+      });
+      transaction.oncomplete = resolve;
+      transaction.onerror = () => reject(transaction.error || new Error('บันทึกไฟล์ Excel ไม่สำเร็จ'));
+      transaction.onabort = () => reject(transaction.error || new Error('การบันทึกไฟล์ Excel ถูกยกเลิก'));
+    });
+    return id;
+  } finally {
+    db.close();
+  }
+}
+async function deleteImportedDocument(id) {
+  const db = await openImportedDocumentsDB();
+  try {
+    await new Promise((resolve, reject) => {
+      const transaction = db.transaction(IMPORTED_DOCUMENTS_STORE, 'readwrite');
+      transaction.objectStore(IMPORTED_DOCUMENTS_STORE).delete(id);
+      transaction.oncomplete = resolve;
+      transaction.onerror = () => reject(transaction.error || new Error('ย้อนคืนไฟล์นำเข้าไม่สำเร็จ'));
+      transaction.onabort = () => reject(transaction.error || new Error('ย้อนคืนไฟล์นำเข้าถูกยกเลิก'));
+    });
+  } finally {
+    db.close();
+  }
+}
 const WORK_ORDERS_STORAGE_KEY = 'bpe-work-permit-work-orders-v1';
 let currentGroup = new URLSearchParams(location.search).get('group') === 'BLE' ? 'BLE' : 'IBL';
 function loadWorkOrders() {
@@ -187,7 +246,64 @@ function renderAll(){ renderOrders(); renderPermits(); }
 document.querySelectorAll('.group-tab').forEach(tab => tab.addEventListener('click', () => { currentGroup = tab.dataset.group; const url = new URL(location.href); url.searchParams.set('group',currentGroup); history.replaceState({},'',url); document.querySelectorAll('.group-tab').forEach(x=>x.classList.toggle('is-active',x===tab)); renderAll(); }));
 $('order-search').addEventListener('input',renderOrders); $('type-filter').addEventListener('change',renderOrders); $('permit-search').addEventListener('input',renderPermits); $('permit-month-filter').addEventListener('change',renderPermits);
 $('close-dialog').addEventListener('click',()=>dialog.close()); $('cancel-dialog').addEventListener('click',()=>dialog.close());
-$('excel-import').addEventListener('change',async event=>{ const file=event.target.files?.[0]; if(!file)return; const feedback=$('import-feedback'); try { if(!window.XLSX)throw new Error('ไม่สามารถโหลดตัวอ่าน Excel ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่'); const workbook=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true}); let added=0,updated=0,skipped=0; for(const sheetName of workbook.SheetNames){ const raw=XLSX.utils.sheet_to_json(workbook.Sheets[sheetName],{defval:''}); if(!raw.length)continue; const keys=Object.keys(raw[0]); const findKey=names=>keys.find(k=>names.some(n=>String(k).trim().toLowerCase()===n.toLowerCase())); const woKey=findKey(['Work Order','WorkOrder','WO','เลขที่ Work Order']),descKey=findKey(['Description','รายละเอียด','รายละเอียดงาน']),typeKey=findKey(['Type','ประเภท','ประเภทงาน','Order Type']),groupKey=findKey(['Group','กลุ่ม','กลุ่มงาน']); if(!woKey||!descKey){skipped+=raw.length;continue;} raw.forEach(row=>{const workOrder=String(row[woKey]??'').trim();if(!workOrder){skipped++;return;} const groupValue=groupKey?String(row[groupKey]).trim().toUpperCase():currentGroup; const group=['IBL','BLE'].includes(groupValue)?groupValue:currentGroup; const record={workOrder,description:String(row[descKey]??'').trim(),type:typeKey?String(row[typeKey]??'').trim().toUpperCase():'',group}; const index=workOrders.findIndex(x=>x.group===group&&x.workOrder.toLowerCase()===workOrder.toLowerCase()); if(index>=0){workOrders[index]=record;updated++;}else{workOrders.push(record);added++;}}); } const saved = saveWorkOrders(); renderAll(); feedback.textContent=saved ? `นำเข้าและบันทึก ${file.name} แล้ว: เพิ่ม ${added}, อัปเดต ${updated}, ข้าม ${skipped} รายการ จาก ${workbook.SheetNames.length} ชีต` : `นำเข้าได้แต่บันทึกไม่สำเร็จ: พื้นที่จัดเก็บ Browser อาจเต็มหรือถูกปิดใช้งาน กรุณาส่งออก/สำรองข้อมูลแล้วลองใหม่`; feedback.style.color=saved?'#247447':'#a33333'; }catch(error){feedback.textContent=`นำเข้าไม่สำเร็จ: ${error.message}`;feedback.style.color='#a33333';}finally{event.target.value='';}});
+$('excel-import').addEventListener('change', async event => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const feedback = $('import-feedback');
+  const previousOrders = workOrders;
+  try {
+    if (!window.XLSX) throw new Error('ไม่สามารถโหลดตัวอ่าน Excel ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่');
+    const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
+    let added = 0, updated = 0, skipped = 0;
+    const nextOrders = workOrders.map(row => ({ ...row }));
+    for (const sheetName of workbook.SheetNames) {
+      const raw = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: '' });
+      if (!raw.length) continue;
+      const keys = Object.keys(raw[0]);
+      const findKey = names => keys.find(k => names.some(n => String(k).trim().toLowerCase() === n.toLowerCase()));
+      const woKey = findKey(['Work Order', 'WorkOrder', 'WO', 'เลขที่ Work Order']);
+      const descKey = findKey(['Description', 'รายละเอียด', 'รายละเอียดงาน']);
+      const typeKey = findKey(['Type', 'ประเภท', 'ประเภทงาน', 'Order Type']);
+      const groupKey = findKey(['Group', 'กลุ่ม', 'กลุ่มงาน']);
+      if (!woKey || !descKey) { skipped += raw.length; continue; }
+      raw.forEach(row => {
+        const workOrder = String(row[woKey] ?? '').trim();
+        if (!workOrder) { skipped++; return; }
+        const groupValue = groupKey ? String(row[groupKey]).trim().toUpperCase() : currentGroup;
+        const group = ['IBL', 'BLE'].includes(groupValue) ? groupValue : currentGroup;
+        const record = {
+          workOrder,
+          description: String(row[descKey] ?? '').trim(),
+          type: typeKey ? String(row[typeKey] ?? '').trim().toUpperCase() : '',
+          group
+        };
+        const index = nextOrders.findIndex(x => x.group === group && x.workOrder.toLowerCase() === workOrder.toLowerCase());
+        if (index >= 0) { nextOrders[index] = record; updated++; }
+        else { nextOrders.push(record); added++; }
+      });
+    }
+    if (added + updated === 0) throw new Error('ไม่พบรายการ Work Order ที่นำเข้าได้ กรุณาตรวจสอบหัวคอลัมน์ Work Order และ Description');
+    // Save the original Excel file first. If row storage fails, remove the file
+    // so the import is not reported as fully saved when only part succeeded.
+    const documentId = await saveImportedDocument(file, currentGroup);
+    workOrders = nextOrders;
+    if (!saveWorkOrders()) {
+      workOrders = previousOrders;
+      try { await deleteImportedDocument(documentId); } catch (cleanupError) {
+        console.error('ไม่สามารถย้อนคืนไฟล์ Excel หลังบันทึกข้อมูลรายการไม่สำเร็จ', cleanupError);
+      }
+      throw new Error('บันทึกข้อมูลรายการ Work Order ไม่สำเร็จ จึงยกเลิกการนำเข้า กรุณาตรวจสอบพื้นที่จัดเก็บ Browser');
+    }
+    renderAll();
+    feedback.textContent = `นำเข้าและบันทึกไฟล์ต้นฉบับ ${file.name} แล้ว: เพิ่ม ${added}, อัปเดต ${updated}, ข้าม ${skipped} รายการ จาก ${workbook.SheetNames.length} ชีต`;
+    feedback.style.color = '#247447';
+  } catch (error) {
+    feedback.textContent = `นำเข้าไม่สำเร็จ: ${error.message}`;
+    feedback.style.color = '#a33333';
+  } finally {
+    event.target.value = '';
+  }
+});
 $('permit-form').addEventListener('submit',event=>{
   event.preventDefault();
   const form=event.currentTarget,data=new FormData(form),startDate=String(data.get('startDate')||''),endDate=String(data.get('endDate')||''),group=form.dataset.group||currentGroup,workOrder=String(data.get('workOrder')||'');
