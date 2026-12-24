@@ -81,3 +81,5 @@
 }
 .panel--orders .create-from-order:hover:not(:disabled){background:#157347;filter:none}
 @media(max-width:700px){.panel--orders .panel-heading{margin:-14px -14px 14px;padding:13px 14px}}
+
+.button--delete{background:#fde8e8;color:#a33333;border:1px solid #f2caca;padding:7px 10px;font-size:11px;white-space:nowrap}.button--delete:hover{background:#fbdada;color:#842727}
