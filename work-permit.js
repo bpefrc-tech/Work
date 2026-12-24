@@ -1,3 +1,39 @@
+const BPE_WORK_API_URL = 'https://sztagqafqplarggxhvny.supabase.co/functions/v1/bpe-work-api';
+const CLOUD_CODE_KEY = 'bpe-work-shared-access-code';
+let cloudAccessCode = sessionStorage.getItem(CLOUD_CODE_KEY) || '';
+let cloudReady = false;
+let cloudSyncTimers = {};
+async function cloudApi(action, payload = {}, code = cloudAccessCode) {
+  const response = await fetch(BPE_WORK_API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code, action, payload })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.message || result.error || 'เชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ');
+  return result;
+}
+function cloudSyncStatus(message, isError = false) {
+  const badge = document.querySelector('.env-label');
+  if (badge) {
+    badge.textContent = message;
+    badge.style.borderColor = isError ? '#e2a4a4' : '#8bbce8';
+    badge.style.color = isError ? '#ffd7d7' : '#d5e8fa';
+  }
+}
+function queueCloudSave(action, records) {
+  if (!cloudReady) return;
+  clearTimeout(cloudSyncTimers[action]);
+  cloudSyncTimers[action] = setTimeout(async () => {
+    try {
+      await cloudApi(action, records);
+      cloudSyncStatus('เชื่อมต่อฐานข้อมูลกลางแล้ว');
+    } catch (error) {
+      console.error('Cloud save failed:', error);
+      cloudSyncStatus('บันทึกฐานข้อมูลไม่สำเร็จ', true);
+    }
+  }, 450);
+}
 const PERMITS_STORAGE_KEY = 'bpe-work-permit-permits-v1';
 function loadPermits() {
   try {
@@ -25,6 +61,7 @@ let permits = loadPermits();
 function savePermits() {
   try {
     localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+    queueCloudSave('upsert_permits', permits.map(p => ({ id: p.id, group: p.group, data: p })));
     return true;
   } catch (error) {
     console.error('ไม่สามารถบันทึกข้อมูล Permit ลง Browser Storage ได้', error);
@@ -98,6 +135,12 @@ let workOrders = loadWorkOrders();
 function saveWorkOrders() {
   try {
     localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
+    const records = workOrders.map(row => ({
+      id: `${row.group}:${String(row.workOrder || '').trim().replace(/\s+/g, ' ').toUpperCase()}`,
+      group: row.group,
+      data: row
+    }));
+    queueCloudSave('upsert_work_orders', records);
     return true;
   } catch (error) {
     console.error('ไม่สามารถบันทึกข้อมูล Work Order ลง Browser Storage ได้', error);
@@ -203,7 +246,7 @@ function renderPermits() {
   const groups = new Map();
   visible.filter(p => p.startDate).sort((a,b) => a.startDate.localeCompare(b.startDate)).forEach(p => { const info = monthInfo(p.startDate); if (!groups.has(info.key)) groups.set(info.key,{info,items:[]}); groups.get(info.key).items.push(p); });
   $('permits-month-groups').innerHTML = [...groups.values()].map(({info,items}) => `<section class="month-group"><h3 class="month-heading">${monthHeading(items,info)}</h3><div class="table-wrap"><table class="permit-table"><thead><tr><th>Work Order</th><th>WP Approval</th><th>Permit Req. No.</th><th>ประเภทงาน</th><th>อุปกรณ์ที่ใช้</th><th>วันที่เริ่ม – วันที่สิ้นสุด</th><th>เวลาเริ่ม – เวลาสิ้นสุด</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${items.map(p => `<tr><td>${escapeHtml(p.workOrder)}</td><td>${p.approvalLocked ? `<span class="approval-locked">${escapeHtml(p.approval)}</span>` : `<input class="approval-input" data-approval-id="${p.id}" type="text" minlength="13" maxlength="13" autocomplete="off" value="${escapeHtml(p.approval)}" placeholder="13 ตัวอักษร" aria-label="WP Approval กรอก 13 ตัวอักษร" ${p.requestNoLocked ? '' : 'disabled'}>`}</td><td>${p.requestNoLocked ? `<span class="request-no-locked">${escapeHtml(p.requestNo)}</span>` : `<input class="request-no-input" data-request-id="${p.id}" type="text" minlength="12" maxlength="12" autocomplete="off" value="${escapeHtml(p.requestNo)}" placeholder="12 ตัวอักษร" aria-label="Permit Req. No. กรอก 12 ตัวอักษร">`}</td><td><span class="permit-red-text">${escapeHtml(p.workTypes.join(', '))}</span></td><td><span class="permit-red-text">${escapeHtml(p.equipment.join(', '))}</span></td><td>${dateRange(p.startDate,p.endDate)}</td><td>${escapeHtml(thaiTime(p.startTime))}-${escapeHtml(thaiTime(p.endTime))}</td><td><span class="status-select ${p.status==='อนุมัติ'?'status--approved':p.status==='รออนุมัติ'?'status--pending':'status--empty'}" aria-label="สถานะ Permit">${p.status || 'รอกรอกเลข Permit Req. No.'}</span></td><td><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบรายการ</button></td></tr>`).join('')}</tbody></table></div></section>`).join('');
-  document.querySelectorAll('.button--delete[data-delete-permit]').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('.button--delete[data-delete-permit]').forEach(button => button.addEventListener('click', async () => {
     const permitId = button.dataset.deletePermit;
     const target = permits.find(p => p.id === permitId);
     if (!target) return;
@@ -216,7 +259,15 @@ function renderPermits() {
       alert('ลบรายการไม่สำเร็จ ไม่สามารถบันทึกการเปลี่ยนแปลงได้ กรุณาลองอีกครั้ง');
       return;
     }
-    renderAll();
+    try {
+      await cloudApi('delete_permit', { id: permitId });
+      renderAll();
+    } catch (error) {
+      permits = previousPermits;
+      savePermits();
+      alert('ลบข้อมูลจากฐานข้อมูลกลางไม่สำเร็จ: ' + error.message);
+      renderAll();
+    }
   }));
   document.querySelectorAll('.request-no-input').forEach(input => input.addEventListener('input', () => {
     const p = permits.find(x => x.id === input.dataset.requestId);
@@ -357,7 +408,87 @@ $('permit-form').addEventListener('submit',event=>{
   }
   form.reset();form.dataset.changeReview='0';dialog.close();renderAll();
 });
-if(location.hash==='#import-data')setTimeout(()=>$('excel-import').click(),250);
+
+async function initializeCloudAccess() {
+  const dashboard = document.querySelector('.dashboard');
+  if (dashboard) dashboard.hidden = true;
+  const gate = document.createElement('div');
+  gate.id = 'cloud-access-gate';
+  gate.innerHTML = `
+    <form class="cloud-access-card">
+      <div class="cloud-access-mark">BPE</div>
+      <h2>Work Permit</h2>
+      <p>กรอกรหัสเข้าใช้งานร่วมกัน เพื่อเชื่อมต่อฐานข้อมูลกลาง</p>
+      <label for="cloud-access-code">รหัสเข้าใช้งาน</label>
+      <input id="cloud-access-code" type="password" autocomplete="current-password" required>
+      <button type="submit">เข้าสู่ระบบ</button>
+      <p class="cloud-access-error" role="alert"></p>
+      <small>ไม่ต้องสมัครสมาชิกหรือใช้บัญชีส่วนตัว</small>
+    </form>`;
+  const style = document.createElement('style');
+  style.textContent = `
+    #cloud-access-gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#0b2744,#1b527d)}
+    .cloud-access-card{width:min(420px,100%);padding:30px;border-radius:18px;background:#fff;box-shadow:0 20px 60px #06182b66;display:grid;gap:12px}
+    .cloud-access-mark{width:54px;height:54px;display:grid;place-items:center;border-radius:14px;background:#16385c;color:#fff;font:700 18px Prompt,sans-serif}
+    .cloud-access-card h2{margin:0;color:#16385c;font:600 24px Prompt,sans-serif}
+    .cloud-access-card p{margin:0;color:#60758b;font-size:13px}
+    .cloud-access-card label{font-size:12px;color:#34516d}
+    .cloud-access-card input{padding:12px;border:1px solid #cbd8e5;border-radius:8px;font:inherit}
+    .cloud-access-card button{padding:12px;border:0;border-radius:8px;background:#198754;color:#fff;font:600 14px 'Noto Sans Thai';cursor:pointer}
+    .cloud-access-card small{color:#8493a1;text-align:center;font-size:11px}
+    .cloud-access-error{min-height:18px;color:#b42318!important}
+  `;
+  document.head.appendChild(style);
+  document.body.appendChild(gate);
+  const form = gate.querySelector('form');
+  const input = gate.querySelector('#cloud-access-code');
+  const errorBox = gate.querySelector('.cloud-access-error');
+  async function attempt(code) {
+    try {
+      form.querySelector('button').disabled = true;
+      errorBox.textContent = 'กำลังตรวจสอบและโหลดข้อมูล...';
+      const cloud = await cloudApi('load', {}, code);
+      cloudAccessCode = code;
+      sessionStorage.setItem(CLOUD_CODE_KEY, code);
+      const orderMap = new Map();
+      workOrders.forEach(row => orderMap.set(`${row.group}|${normalizeWorkOrder(row.workOrder)}`, row));
+      (cloud.workOrders || []).forEach(record => {
+        const row = { ...(record.data || {}), group: record.group, workOrder: record.data?.workOrder || '', description: record.data?.description || '', type: record.data?.type || '' };
+        orderMap.set(`${row.group}|${normalizeWorkOrder(row.workOrder)}`, row);
+      });
+      workOrders = [...orderMap.values()];
+      const permitMap = new Map(permits.map(p => [p.id, p]));
+      (cloud.permits || []).forEach(record => permitMap.set(record.id, { ...(record.data || {}), id: record.id, group: record.group }));
+      permits = [...permitMap.values()];
+      localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
+      localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+      cloudReady = true;
+      saveWorkOrders();
+      savePermits();
+      gate.remove();
+      if (dashboard) dashboard.hidden = false;
+      cloudSyncStatus('เชื่อมต่อฐานข้อมูลกลางแล้ว');
+      renderAll();
+      if (location.hash === '#import-data') setTimeout(() => $('excel-import').click(), 250);
+    } catch (error) {
+      errorBox.textContent = 'รหัสไม่ถูกต้อง หรือเชื่อมต่อฐานข้อมูลไม่ได้ กรุณาลองอีกครั้ง';
+      console.warn(error);
+      sessionStorage.removeItem(CLOUD_CODE_KEY);
+      cloudAccessCode = '';
+    } finally {
+      form.querySelector('button').disabled = false;
+    }
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const code = input.value.trim();
+    if (code) attempt(code);
+  });
+  if (cloudAccessCode) attempt(cloudAccessCode);
+  else input.focus();
+}
+
+initializeCloudAccess();
 document.querySelectorAll('.group-tab').forEach(tab=>tab.classList.toggle('is-active',tab.dataset.group===currentGroup));renderAll();
 // Re-evaluate active Permit locks after midnight or when returning to this tab.
 let lastRenderedLocalDate = localTodayISO();
