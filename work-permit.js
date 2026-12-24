@@ -455,16 +455,41 @@ function currentDeviceId(){return localStorage.getItem('bpe-work-device-id-v1')|
 function statusClass(status){return status==='อนุมัติ'?'approved':status==='ขอไม่ได้'?'rejected':status==='รอแก้ไข'?'revision':status==='ปิดงาน'?'closed':'pending';}
 function renderRequestCard(p,admin=false){
  const status=p.status||'รออนุมัติ';
+ const requester=p.requesterName||'ไม่ระบุชื่อผู้ขอ';
+ const pic=p.pic?(/^(BPE[- ]?)/i.test(p.pic)?p.pic:'BPE-'+p.pic):'ไม่ระบุ PIC';
+ const types=(p.workTypes||[]).join(', ')||'ไม่ระบุ';
+ const equipment=(p.equipment||[]).join(', ')||'ไม่ระบุ';
  return `<article class="request-card">
   <div class="request-card-top"><div><span class="request-group">${escapeHtml(p.group)}</span><strong>${escapeHtml(p.workOrder)}</strong></div><span class="request-status ${statusClass(status)}">${escapeHtml(status)}</span></div>
-  <p class="request-description">${escapeHtml(p.description||'')}</p>
-  <div class="request-meta"><span>ผู้ขอ <b>${escapeHtml(p.requesterName||'-')}</b></span><span>PIC <b>${escapeHtml(p.pic||'-')}</b></span></div>
-  <div class="request-meta"><span>วันที่ <b>${thaiDate(p.startDate)} – ${thaiDate(p.endDate)}</b></span><span>เวลา <b>${escapeHtml(p.startTime||'-')} – ${escapeHtml(p.endTime||'-')}</b></span></div>
+  <p class="request-description">${escapeHtml(p.description||'ไม่มีรายละเอียดงาน')}</p>
+  <div class="request-people">
+   <div class="request-person request-person--requester"><span class="person-icon">ผข</span><div><small>ผู้ขอ / ช่าง</small><strong>${escapeHtml(requester)}</strong></div></div>
+   <div class="request-person request-person--pic"><span class="person-icon">PIC</span><div><small>ผู้รับผิดชอบ (PIC)</small><strong>${escapeHtml(pic)}</strong></div></div>
+  </div>
+  <div class="request-meta"><span>ช่วงปฏิบัติงาน <b>${thaiDate(p.startDate)} – ${thaiDate(p.endDate)}</b></span><span>เวลา <b>${escapeHtml(p.startTime||'-')} – ${escapeHtml(p.endTime||'-')}</b></span></div>
   <div class="request-tags">${(p.workTypes||[]).map(x=>'<span>'+escapeHtml(x)+'</span>').join('')}${(p.equipment||[]).map(x=>'<span>'+escapeHtml(x)+'</span>').join('')}</div>
   ${p.adminNote?`<div class="request-note"><b>หมายเหตุจากผู้ดูแล</b><p>${escapeHtml(p.adminNote)}</p></div>`:''}
+  <button type="button" class="detail-toggle request-detail-toggle" data-request-detail="${escapeHtml(p.id)}" aria-expanded="false">ดูรายละเอียดทั้งหมด <span>＋</span></button>
+  <div class="request-extra-detail" id="request-detail-${escapeHtml(p.id)}" hidden>
+   <section class="detail-section"><h4>ผู้เกี่ยวข้อง</h4><div class="detail-people-grid">
+    <div class="detail-person"><small>ผู้ขอ / ช่าง</small><strong>${escapeHtml(requester)}</strong></div>
+    <div class="detail-person detail-person--pic"><small>ผู้รับผิดชอบ (PIC)</small><strong>${escapeHtml(pic)}</strong></div>
+   </div></section>
+   <section class="detail-section"><h4>ข้อมูลงาน</h4><div class="detail-grid">
+    <div><small>กลุ่มงาน</small><b>${escapeHtml(p.group||'-')}</b></div><div><small>Work Order</small><b>${escapeHtml(p.workOrder||'-')}</b></div>
+    <div><small>ประเภทงาน</small><b>${escapeHtml(types)}</b></div><div><small>อุปกรณ์</small><b>${escapeHtml(equipment)}</b></div>
+    <div class="detail-wide"><small>Description</small><p>${escapeHtml(p.description||'ไม่มีรายละเอียด')}</p></div>
+   </div></section>
+   <section class="detail-section"><h4>กำหนดการปฏิบัติงาน</h4><div class="detail-grid">
+    <div><small>วันที่เริ่ม</small><b>${escapeHtml(thaiDate(p.startDate)||'-')}</b></div><div><small>วันที่สิ้นสุด</small><b>${escapeHtml(thaiDate(p.endDate)||'-')}</b></div>
+    <div><small>เวลาเริ่ม</small><b>${escapeHtml(p.startTime||'-')}</b></div><div><small>เวลาสิ้นสุด</small><b>${escapeHtml(p.endTime||'-')}</b></div>
+   </div></section>
+   <section class="detail-section"><h4>หมายเหตุและการตอบกลับ</h4><div class="detail-grid">
+    <div class="detail-wide"><small>หมายเหตุจากผู้ขอ</small><p>${escapeHtml(p.notes||'ไม่มีหมายเหตุ')}</p></div>
+    <div class="detail-wide"><small>หมายเหตุจากผู้ดูแล</small><p>${escapeHtml(p.adminNote||'ยังไม่มีการตอบกลับ')}</p></div>
+   </div></section>
+  </div>
   ${admin?'<div class="admin-actions"><button data-request-action="approve" data-id="'+escapeHtml(p.id)+'">อนุมัติ</button><button data-request-action="reject" data-id="'+escapeHtml(p.id)+'">ขอไม่ได้</button><button data-request-action="revise" data-id="'+escapeHtml(p.id)+'">ขอข้อมูลเพิ่ม</button><button data-request-action="close" data-id="'+escapeHtml(p.id)+'">ปิดงาน</button></div>':''}
-  <button type="button" class="detail-toggle request-detail-toggle" data-request-detail="${escapeHtml(p.id)}" aria-expanded="false">ดูรายละเอียดเพิ่มเติม <span>＋</span></button>
-  <div class="request-extra-detail" id="request-detail-${escapeHtml(p.id)}" hidden><div class="detail-grid"><div><small>กลุ่มงาน</small><b>${escapeHtml(p.group)}</b></div><div><small>Work Order</small><b>${escapeHtml(p.workOrder)}</b></div><div><small>ผู้ขอ</small><b>${escapeHtml(p.requesterName||'-')}</b></div><div><small>PIC</small><b>${escapeHtml(p.pic||'-')}</b></div><div><small>วันที่เริ่ม</small><b>${escapeHtml(thaiDate(p.startDate))}</b></div><div><small>วันที่สิ้นสุด</small><b>${escapeHtml(thaiDate(p.endDate))}</b></div><div><small>เวลา</small><b>${escapeHtml(p.startTime||'-')} – ${escapeHtml(p.endTime||'-')}</b></div><div><small>ประเภทงาน</small><b>${escapeHtml((p.workTypes||[]).join(', ')||'-')}</b></div><div class="detail-wide"><small>อุปกรณ์</small><b>${escapeHtml((p.equipment||[]).join(', ')||'-')}</b></div><div class="detail-wide"><small>หมายเหตุผู้ขอ</small><p>${escapeHtml(p.notes||'-')}</p></div><div class="detail-wide"><small>Description</small><p>${escapeHtml(p.description||'-')}</p></div></div></div>
  </article>`;
 }
 function renderRequestViews(){
