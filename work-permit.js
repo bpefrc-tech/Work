@@ -1,0 +1,159 @@
+const permits = [];
+let currentGroup = new URLSearchParams(location.search).get('group') === 'BLE' ? 'BLE' : 'IBL';
+let workOrders = [];
+const $ = id => document.getElementById(id);
+const dialog = $('permit-dialog');
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const buddhistYear = year => year >= 2400 ? year : year + 543;
+const thaiDate = value => { if (!value) return ''; const [y,m,d] = value.split('-').map(Number); return `${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${buddhistYear(y)}`; };
+const thaiTime = value => {
+  // Keep the exact 24-hour wall-clock time entered when the Permit was created.
+  if (!value) return '';
+  const match = String(value).match(/^(\d{2}):(\d{2})$/);
+  return match ? `${match[1]}:${match[2]}` : '';
+};
+const dateRange = (start, end) => {
+  if (!start || !end) return '';
+  const [sy, sm, sd] = start.split('-').map(Number);
+  const [ey, em, ed] = end.split('-').map(Number);
+  const startText = `${String(sd).padStart(2,'0')}`;
+  const endText = `${String(ed).padStart(2,'0')}`;
+  if (sy === ey && sm === em) return `${startText}-${endText}/${String(sm).padStart(2,'0')}/${buddhistYear(sy)}`;
+  return `${thaiDate(start)}-${thaiDate(end)}`;
+};
+const monthInfo = date => { const [year,month] = date.split('-').map(Number); return {key:`${year}-${String(month).padStart(2,'0')}`, year, month}; };
+const monthHeading = (items, info) => { const days = items.map(p => Number(p.startDate.slice(8,10))); const first = Math.min(...days); const last = new Date(info.year, info.month, 0).getDate(); return `${String(first).padStart(2,'0')}-${String(last).padStart(2,'0')}/${String(info.month).padStart(2,'0')}/${buddhistYear(info.year)}`; };
+// A Permit remains active through its end date (inclusive). Use local calendar
+// dates so the lock changes at midnight in the user's timezone.
+function localTodayISO() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+}
+function activePermitForOrder(row) {
+  const today = localTodayISO();
+  return permits.find(p => p.group === row.group && p.workOrder === row.workOrder && p.startDate && p.endDate && p.startDate <= today && p.endDate >= today);
+}
+function overlappingPermits(row, startDate, endDate) {
+  // Inclusive overlap: an end date equal to the new start date is still a conflict.
+  return permits.filter(p =>
+    p.group === row.group &&
+    p.workOrder === row.workOrder &&
+    p.startDate && p.endDate &&
+    p.startDate <= endDate &&
+    p.endDate >= startDate
+  );
+}
+function sameSelection(a, b) {
+  const normalize = values => [...(values || [])].map(String).sort().join('|');
+  return normalize(a) === normalize(b);
+}
+function selectionChanged(existing, workTypes, equipment) {
+  // The exception applies when either the work type OR the equipment differs.
+  return !sameSelection(existing.workTypes, workTypes) || !sameSelection(existing.equipment, equipment);
+}
+function renderOrders() {
+  const query = $('order-search').value.trim().toLowerCase(), type = $('type-filter').value;
+  const rows = workOrders.filter(row => row.group === currentGroup && (type === 'ALL' || row.type === type) && `${row.workOrder} ${row.description} ${row.type}`.toLowerCase().includes(query));
+  $('order-count').textContent = `${rows.length} รายการ`; $('orders-empty').hidden = rows.length > 0;
+  $('orders-body').innerHTML = rows.map((row,i) => {
+    const activePermit = activePermitForOrder(row);
+    const action = activePermit
+      ? '<div class="permit-order-actions"><span class="permit-requested-badge">มี Permit แล้ว</span><button class="button button--quiet consider-change-from-order" data-index="'+i+'">พิจารณาเปลี่ยนประเภทงาน/อุปกรณ์</button></div>'
+      : `<button class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
+    return `<tr><td>${action}</td><td>${escapeHtml(row.workOrder)}</td><td>${escapeHtml(row.description)}</td></tr>`;
+  }).join('');
+  const openPermitForm = (button, isChangeReview) => {
+    const row = rows[Number(button.dataset.index)];
+    if (!row || (!isChangeReview && activePermitForOrder(row))) { renderOrders(); return; }
+    const form = $('permit-form');
+    form.reset();
+    form.elements.workOrder.value = row.workOrder;
+    form.elements.description.value = row.description;
+    form.dataset.group = row.group;
+    form.dataset.changeReview = isChangeReview ? '1' : '0';
+    dialog.showModal();
+  };
+  document.querySelectorAll('.create-from-order').forEach(button => button.addEventListener('click', () => openPermitForm(button, false)));
+  document.querySelectorAll('.consider-change-from-order').forEach(button => button.addEventListener('click', () => openPermitForm(button, true)));
+}
+function renderPermits() {
+  const query = $('permit-search').value.trim().toLowerCase();
+  const monthSelect = $('permit-month-filter');
+  const selectedMonth = monthSelect.value;
+  const availableMonths = [...new Set(permits.filter(p => p.group === currentGroup && p.startDate).map(p => monthInfo(p.startDate).key))].sort();
+  monthSelect.innerHTML = '<option value="ALL">ทุกเดือน</option>' + availableMonths.map(key => { const [year,month] = key.split('-').map(Number); return `<option value="${key}">${new Intl.DateTimeFormat('th-TH',{month:'long'}).format(new Date(year,month-1,1))} ${year+543}</option>`; }).join('');
+  monthSelect.value = availableMonths.includes(selectedMonth) ? selectedMonth : 'ALL';
+  const visible = permits.filter(p => p.group === currentGroup && (monthSelect.value === 'ALL' || monthInfo(p.startDate).key === monthSelect.value) && [p.workOrder,p.description,p.sap,p.approval,p.requestNo,p.pic].join(' ').toLowerCase().includes(query));
+  $('permit-count').textContent = `${visible.length} รายการ`; $('permits-empty').hidden = visible.length > 0;
+  const groups = new Map();
+  visible.filter(p => p.startDate).sort((a,b) => a.startDate.localeCompare(b.startDate)).forEach(p => { const info = monthInfo(p.startDate); if (!groups.has(info.key)) groups.set(info.key,{info,items:[]}); groups.get(info.key).items.push(p); });
+  $('permits-month-groups').innerHTML = [...groups.values()].map(({info,items}) => `<section class="month-group"><h3 class="month-heading">${monthHeading(items,info)}</h3><div class="table-wrap"><table class="permit-table"><thead><tr><th>Work Order</th><th>WP Approval</th><th>Permit Req. No.</th><th>ประเภทงาน</th><th>อุปกรณ์ที่ใช้</th><th>วันที่เริ่ม – วันที่สิ้นสุด</th><th>เวลาเริ่ม – เวลาสิ้นสุด</th><th>สถานะ</th></tr></thead><tbody>${items.map(p => `<tr><td>${escapeHtml(p.workOrder)}</td><td>${p.approvalLocked ? `<span class="approval-locked">${escapeHtml(p.approval)}</span>` : `<input class="approval-input" data-approval-id="${p.id}" type="text" minlength="13" maxlength="13" autocomplete="off" value="${escapeHtml(p.approval)}" placeholder="13 ตัวอักษร" aria-label="WP Approval กรอก 13 ตัวอักษร" ${p.requestNoLocked ? '' : 'disabled'}>`}</td><td>${p.requestNoLocked ? `<span class="request-no-locked">${escapeHtml(p.requestNo)}</span>` : `<input class="request-no-input" data-request-id="${p.id}" type="text" minlength="12" maxlength="12" autocomplete="off" value="${escapeHtml(p.requestNo)}" placeholder="12 ตัวอักษร" aria-label="Permit Req. No. กรอก 12 ตัวอักษร">`}</td><td><span class="permit-red-text">${escapeHtml(p.workTypes.join(', '))}</span></td><td><span class="permit-red-text">${escapeHtml(p.equipment.join(', '))}</span></td><td>${dateRange(p.startDate,p.endDate)}</td><td>${escapeHtml(thaiTime(p.startTime))}-${escapeHtml(thaiTime(p.endTime))}</td><td><span class="status-select ${p.status==='อนุมัติ'?'status--approved':p.status==='รออนุมัติ'?'status--pending':'status--empty'}" aria-label="สถานะ Permit">${p.status || 'รอกรอกเลข Permit Req. No.'}</span></td></tr>`).join('')}</tbody></table></div></section>`).join('');
+  document.querySelectorAll('.request-no-input').forEach(input => input.addEventListener('input', () => {
+    const p = permits.find(x => x.id === input.dataset.requestId);
+    if (!p) return;
+    const chars = Array.from(input.value);
+    if (chars.length > 12) input.value = chars.slice(0,12).join('');
+    if (Array.from(input.value).length === 12) {
+      p.requestNo = input.value;
+      p.requestNoLocked = true;
+      p.status = 'รออนุมัติ';
+      renderPermits();
+    } else {
+      p.requestNo = input.value;
+      p.status = '';
+      const status = input.closest('tr').querySelector('.status-select');
+      status.textContent = 'รอกรอกเลข Permit Req. No.';
+      status.className = 'status-select status--empty';
+    }
+  }));
+  document.querySelectorAll('.approval-input').forEach(input => input.addEventListener('input', () => {
+    const p = permits.find(x => x.id === input.dataset.approvalId);
+    if (!p) return;
+    const chars = Array.from(input.value);
+    if (chars.length > 13) input.value = chars.slice(0,13).join('');
+    if (Array.from(input.value).length === 13) {
+      p.approval = input.value;
+      p.approvalLocked = true;
+      p.status = 'อนุมัติ';
+      renderPermits();
+    } else {
+      p.approval = input.value;
+    }
+  }));
+}
+function renderAll(){ renderOrders(); renderPermits(); }
+document.querySelectorAll('.group-tab').forEach(tab => tab.addEventListener('click', () => { currentGroup = tab.dataset.group; const url = new URL(location.href); url.searchParams.set('group',currentGroup); history.replaceState({},'',url); document.querySelectorAll('.group-tab').forEach(x=>x.classList.toggle('is-active',x===tab)); renderAll(); }));
+$('order-search').addEventListener('input',renderOrders); $('type-filter').addEventListener('change',renderOrders); $('permit-search').addEventListener('input',renderPermits); $('permit-month-filter').addEventListener('change',renderPermits);
+$('close-dialog').addEventListener('click',()=>dialog.close()); $('cancel-dialog').addEventListener('click',()=>dialog.close());
+$('excel-import').addEventListener('change',async event=>{ const file=event.target.files?.[0]; if(!file)return; const feedback=$('import-feedback'); try { if(!window.XLSX)throw new Error('ไม่สามารถโหลดตัวอ่าน Excel ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่'); const workbook=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true}); let added=0,updated=0,skipped=0; for(const sheetName of workbook.SheetNames){ const raw=XLSX.utils.sheet_to_json(workbook.Sheets[sheetName],{defval:''}); if(!raw.length)continue; const keys=Object.keys(raw[0]); const findKey=names=>keys.find(k=>names.some(n=>String(k).trim().toLowerCase()===n.toLowerCase())); const woKey=findKey(['Work Order','WorkOrder','WO','เลขที่ Work Order']),descKey=findKey(['Description','รายละเอียด','รายละเอียดงาน']),typeKey=findKey(['Type','ประเภท','ประเภทงาน','Order Type']),groupKey=findKey(['Group','กลุ่ม','กลุ่มงาน']); if(!woKey||!descKey){skipped+=raw.length;continue;} raw.forEach(row=>{const workOrder=String(row[woKey]??'').trim();if(!workOrder){skipped++;return;} const groupValue=groupKey?String(row[groupKey]).trim().toUpperCase():currentGroup; const group=['IBL','BLE'].includes(groupValue)?groupValue:currentGroup; const record={workOrder,description:String(row[descKey]??'').trim(),type:typeKey?String(row[typeKey]??'').trim().toUpperCase():'',group}; const index=workOrders.findIndex(x=>x.group===group&&x.workOrder.toLowerCase()===workOrder.toLowerCase()); if(index>=0){workOrders[index]=record;updated++;}else{workOrders.push(record);added++;}}); } renderAll(); feedback.textContent=`นำเข้า ${file.name}: เพิ่ม ${added}, อัปเดต ${updated}, ข้าม ${skipped} รายการ จาก ${workbook.SheetNames.length} ชีต`; feedback.style.color='#247447'; }catch(error){feedback.textContent=`นำเข้าไม่สำเร็จ: ${error.message}`;feedback.style.color='#a33333';}finally{event.target.value='';}});
+$('permit-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const form=event.currentTarget,data=new FormData(form),startDate=String(data.get('startDate')||''),endDate=String(data.get('endDate')||''),group=form.dataset.group||currentGroup,workOrder=String(data.get('workOrder')||'');
+  if(!startDate || !endDate){alert('กรุณาระบุวันที่เริ่มและวันที่สิ้นสุด');return;}
+  if(endDate<startDate){alert('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มปฏิบัติงาน');return;}
+  const row={group,workOrder};
+  const workTypes=data.getAll('workType'), equipment=data.getAll('equipment');
+  const conflicts=overlappingPermits(row,startDate,endDate);
+  const changeReview=form.dataset.changeReview==='1';
+  if(conflicts.length){
+    const allowedByChange=changeReview && conflicts.every(existing => selectionChanged(existing,workTypes,equipment));
+    if(!allowedByChange){
+      alert(changeReview
+        ? 'ไม่สามารถสร้าง Permit ได้ เนื่องจากประเภทงานและอุปกรณ์ที่ใช้ไม่แตกต่างจาก Permit เดิมที่ทับซ้อน'
+        : 'ช่วงวันที่ที่เลือกทับซ้อนกับ Permit ที่บันทึกไว้ กรุณาตรวจสอบวันที่อีกครั้ง');
+      return;
+    }
+  } else if(activePermitForOrder(row) && !changeReview){
+    alert('Work Order นี้มี Permit ที่กำลังใช้งานอยู่ กรุณารอจนพ้นวันสิ้นสุด หรือเลือกพิจารณาเปลี่ยนประเภทงาน/อุปกรณ์');
+    dialog.close();renderOrders();return;
+  }
+  permits.push({id:`permit-${Date.now()}-${permits.length}`,group,workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,pic:String(data.get('pic')||''),startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:''});
+  form.reset();form.dataset.changeReview='0';dialog.close();renderAll();
+});
+if(location.hash==='#import-data')setTimeout(()=>$('excel-import').click(),250);
+document.querySelectorAll('.group-tab').forEach(tab=>tab.classList.toggle('is-active',tab.dataset.group===currentGroup));renderAll();
+// Re-evaluate active Permit locks after midnight or when returning to this tab.
+let lastRenderedLocalDate = localTodayISO();
+window.addEventListener('focus', () => { if (localTodayISO() !== lastRenderedLocalDate) { lastRenderedLocalDate = localTodayISO(); renderOrders(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && localTodayISO() !== lastRenderedLocalDate) { lastRenderedLocalDate = localTodayISO(); renderOrders(); } });
+setInterval(() => { const today = localTodayISO(); if (today !== lastRenderedLocalDate) { lastRenderedLocalDate = today; renderOrders(); } }, 60 * 1000);
