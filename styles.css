@@ -601,3 +601,31 @@ dialog form{padding:22px}
  .request-person{padding:13px}
  .request-person strong{font-size:14px}
 }
+
+
+/* Work Order listing as responsive cards on desktop and mobile */
+.work-order-card-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.work-order-card{min-width:0;padding:17px;border:1px solid #dce7ef;border-radius:15px;background:#fff;box-shadow:0 4px 14px rgba(24,59,87,.06);display:flex;flex-direction:column;gap:11px}
+.work-order-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.work-order-identity{display:flex;align-items:center;gap:9px;min-width:0}
+.work-order-identity strong{font:700 17px 'Prompt';color:#183d5b;overflow-wrap:anywhere}
+.work-order-type{flex:0 0 auto;padding:5px 9px;border-radius:8px;background:#f0f4f8;color:#526f87;font-size:11px;font-weight:700}
+.work-order-description{padding:11px 12px;border-radius:10px;background:#f6f9fc;min-height:74px}
+.work-order-description>span{font:700 9px 'Prompt';letter-spacing:1.5px;color:#8199ac}
+.work-order-description p{margin:5px 0 0;color:#49677f;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.work-order-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.work-order-card-actions .create-from-order{min-height:43px;padding:9px 17px}
+.work-order-card-actions .consider-change-from-order{min-height:40px}
+.work-order-card-actions .permit-requested-badge{padding:7px 10px;border-radius:8px;background:#fff3cc;color:#8a6100;font-size:11px;font-weight:700}
+.work-order-card .order-card-detail-toggle{align-self:flex-start;margin-top:0}
+.work-order-card .order-detail{margin-top:0}
+@media(max-width:900px){.work-order-card-list{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .work-order-card-list{grid-template-columns:1fr;gap:10px}
+ .work-order-card{padding:14px;border-radius:13px;gap:9px}
+ .work-order-identity strong{font-size:16px}
+ .work-order-description{min-height:0}
+ .work-order-card-actions{display:grid;grid-template-columns:1fr;width:100%}
+ .work-order-card-actions .create-from-order,.work-order-card-actions .consider-change-from-order{width:100%;min-height:46px}
+ .work-order-card .order-card-detail-toggle{min-height:42px}
+}
