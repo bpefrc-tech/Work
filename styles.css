@@ -386,3 +386,67 @@ dialog form>label input,dialog form>label textarea,.form-row input{background:#f
   dialog form{gap:10px}
   dialog input:not([type=checkbox]),dialog select{min-height:46px}
 }
+
+
+/* BPE Work Permit UI refresh 2 — stronger visual redesign */
+:root{--bpe-ink:#142f49;--bpe-muted:#647b91;--bpe-border:#d7e3ee;--bpe-surface:#fff;--bpe-page:#edf3f8;--bpe-primary:#155b91}
+.app-body{background:linear-gradient(180deg,#eaf1f7 0,#f5f8fb 360px);color:var(--bpe-ink)}
+.app-header{min-height:104px;padding:18px clamp(16px,3.5vw,54px);background:linear-gradient(115deg,#092b4c 0%,#124d78 55%,#1876a5 100%);box-shadow:0 10px 30px rgba(9,39,66,.2);position:relative}
+.app-header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#48b4d8,#8ed7ee,#48b4d8)}
+.back-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #ffffff45;border-radius:11px;background:#ffffff12;font-weight:600}
+.app-brand h1{font-size:clamp(25px,3vw,34px);letter-spacing:-.5px}
+.app-brand .eyebrow{font-size:10px;letter-spacing:2.4px;color:#9ddcf2}
+.env-label{background:#ffffff12;border-color:#ffffff50;padding:8px 13px;font-weight:600}
+.dashboard{max-width:1880px;gap:22px;padding:26px clamp(14px,2.6vw,42px) 36px;align-items:start}
+.panel{border:1px solid #d9e5ef;border-radius:18px;padding:20px;background:rgba(255,255,255,.97);box-shadow:0 12px 32px rgba(26,62,91,.08);overflow:hidden}
+.panel--orders{border-top:5px solid #1681b6}
+.panel--permits{border-top:5px solid #1b9462}
+.panel--orders .panel-heading,.panel--permits .panel-heading{margin:-20px -20px 18px;padding:18px 20px;background:#f6f9fc;border-bottom:1px solid #e2ebf3;border-radius:0;min-height:82px}
+.panel--orders .panel-heading h2,.panel--permits .panel-heading h2{color:#173b59;font-size:20px}
+.panel--orders .panel-heading .eyebrow,.panel--permits .panel-heading .eyebrow{display:block;color:#7a9ab4;font-size:9px;letter-spacing:2px}
+.panel-heading .count{background:#e8f1f8;color:#285574;font-weight:700}
+.panel-heading-actions .button--import{background:#e8f2fa;color:#17527e;border:1px solid #c9ddeb;border-radius:10px;font-weight:700}
+.group-switch{display:flex;padding:5px;border-radius:13px;background:#edf3f8;gap:5px;margin-bottom:16px}
+.group-tab{border:0;border-radius:10px;background:transparent;color:#526f87;font-weight:700;min-height:46px}
+.group-tab.is-active{background:linear-gradient(120deg,#155b91,#2385b6);box-shadow:0 4px 10px #155b9130;color:#fff}
+.toolbar{gap:10px;margin-bottom:16px}
+.toolbar input,.toolbar select{min-height:44px;border:1px solid #d6e2ec;border-radius:11px;background:#fbfdff;padding:10px 13px}
+.table-wrap{border:1px solid #e1eaf2;border-radius:13px;overflow:auto}
+.panel--orders th,.panel--permits th{background:#edf4f9;color:#315875;font-size:12px;font-weight:700}
+.panel--orders td,.panel--permits td{border-bottom:1px solid #edf2f6;padding:13px 12px}
+.panel--orders tbody tr:hover,.panel--permits tbody tr:hover{background:#f5faff}
+.panel--orders .create-from-order{min-height:42px;border-radius:10px;font-weight:700}
+.panel--permits .month-heading{background:#eaf3f9;border-left:4px solid #1c78a8;border-radius:9px;color:#234d6c;padding:11px 14px}
+.notice{padding:14px 17px;border-radius:12px;background:#e8f2f9;border-color:#d2e3ef;color:#3d607b}
+.empty-note{color:#8296a8;padding:30px 14px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;overflow:auto}
+dialog::backdrop{background:rgba(7,28,48,.58);backdrop-filter:blur(3px)}
+dialog form{padding:22px}
+.dialog-heading h2{font-size:23px;color:#153d5d}
+.dialog-actions{position:sticky;bottom:0;background:#fff;padding:14px 0 2px}
+@media(max-width:1100px){.dashboard{grid-template-columns:1fr}.panel--orders,.panel--permits{width:100%}}
+@media(max-width:760px){
+ .app-header{min-height:0;padding:14px 14px 18px;display:grid;grid-template-columns:auto 1fr;gap:10px}
+ .back-link{grid-row:1;grid-column:1;font-size:12px;padding:8px 10px}
+ .app-brand{grid-row:1;grid-column:2;text-align:right}
+ .app-brand h1{font-size:22px}
+ .app-brand .eyebrow{font-size:8px}
+ .env-label{grid-column:1/-1;justify-self:start;margin:0;font-size:10px;padding:5px 9px}
+ .dashboard{padding:14px 11px 28px;gap:14px}
+ .panel{padding:14px;border-radius:16px}
+ .panel--orders .panel-heading,.panel--permits .panel-heading{margin:-14px -14px 14px;padding:13px 14px;min-height:68px}
+ .panel--orders .panel-heading h2,.panel--permits .panel-heading h2{font-size:17px}
+ .panel--orders .panel-heading .eyebrow,.panel--permits .panel-heading .eyebrow{font-size:8px}
+ .panel-heading-actions .button--import{display:none}
+ .group-tab{min-height:48px;font-size:15px}
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr) 100px}
+ .toolbar input,.toolbar select{width:100%;min-height:46px;font-size:13px}
+ .panel--orders .table-wrap,.panel--permits .table-wrap{border-radius:11px}
+ .panel--orders table{min-width:510px}
+ .panel--permits .permit-table{min-width:850px}
+ .panel--orders .create-from-order{min-height:46px}
+ .notice{font-size:11px;line-height:1.6}
+ dialog{width:calc(100vw - 18px);max-width:560px;max-height:90vh}
+ dialog form{padding:16px}
+}
+@media(max-width:420px){.toolbar{grid-template-columns:1fr}.toolbar select{width:100%}.panel--orders table{min-width:490px}}
