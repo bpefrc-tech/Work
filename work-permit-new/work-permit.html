@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16385c">
+  <title>Work Permit | BPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-body">
+  <header class="app-header">
+    <a class="back-link" href="index.html">← Portal</a>
+    <div><p class="eyebrow">BPE WORK MANAGEMENT</p><h1>Work Permit</h1></div>
+    <span class="env-label">โครงสร้างเริ่มต้น</span>
+  </header>
+  <main class="dashboard">
+    <section class="panel panel--orders">
+      <div class="panel-heading"><div><p class="eyebrow">WORK ORDER</p><h2>รายการ Work Order</h2></div>
+        <div class="panel-heading-actions"><label class="button button--import" for="excel-import"><span aria-hidden="true">⇧</span> นำเข้า / อัปเดต Excel</label><input id="excel-import" type="file" accept=".xlsx,.xls,.csv" hidden><span class="count" id="order-count">0 รายการ</span></div></div>
+      <div class="group-switch" role="group" aria-label="เลือกกลุ่มงาน"><button type="button" class="group-tab is-active" data-group="IBL">IBL</button><button type="button" class="group-tab" data-group="BLE">BLE</button></div>
+      <div class="toolbar">
+        <input id="order-search" type="search" placeholder="ค้นหา Work Order หรือ Description" aria-label="ค้นหา Work Order">
+        <select id="type-filter" aria-label="กรองประเภท"><option value="ALL">ทุกประเภท</option><option value="CM">CM</option><option value="MS">MS</option></select>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>ดำเนินการ</th><th>Work Order</th><th>Description</th></tr></thead><tbody id="orders-body"></tbody></table></div>
+      <p class="empty-note" id="orders-empty">ยังไม่มีข้อมูล Work Order — เลือกนำเข้าไฟล์ Excel เพื่อเพิ่มหรืออัปเดตข้อมูล</p>
+      <p class="import-feedback" id="import-feedback" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel panel--permits">
+      <div class="panel-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>Permit ที่บันทึกแล้ว</h2></div><span class="count" id="permit-count">0 รายการ</span></div>
+      <div class="toolbar"><input id="permit-search" type="search" placeholder="ค้นหา Permit / Work Order / Permit Req. No." aria-label="ค้นหา Permit"></div>
+      <div class="table-wrap"><table class="permit-table"><thead><tr>
+        <th>Work Order</th><th>WP Approval (13 ตัวอักษร)</th><th>Permit Req. No.</th><th>ประเภทงาน</th>
+        <th>อุปกรณ์ที่ใช้</th><th>วันที่เริ่ม – วันที่สิ้นสุด</th><th>เวลาเริ่ม – เวลาสิ้นสุด</th><th>สถานะ</th>
+      </tr></thead><tbody id="permits-body"></tbody></table></div>
+      <p class="empty-note" id="permits-empty">ยังไม่มี Permit ที่บันทึกไว้</p>
+    </section>
+    <p class="notice">หมายเหตุ: ชุดไฟล์นี้เก็บข้อมูลใน localStorage ของเบราว์เซอร์ ยังไม่ได้เชื่อมต่อฐานข้อมูลหรือระบบ Production</p>
+  </main>
+  <dialog id="permit-dialog">
+    <form method="dialog" id="permit-form">
+      <div class="dialog-heading"><div><p class="eyebrow">NEW RECORD</p><h2>สร้าง Permit</h2></div><button class="icon-button" value="cancel" aria-label="ปิด">×</button></div>
+      <div class="form-row"><label>Work Order<input name="workOrder" required placeholder="ระบุ Work Order"></label><label>Description<input name="description" placeholder="รายละเอียดงาน"></label></div>
+      <fieldset><legend>ประเภทงาน</legend><div class="checks"><label><input type="checkbox" name="workType" value="HI"> HI</label><label><input type="checkbox" name="workType" value="CE"> CE</label><label><input type="checkbox" name="workType" value="HT"> HT</label><label><input type="checkbox" name="workType" value="CF"> CF</label><label><input type="checkbox" name="workType" value="DE"> DE</label></div></fieldset>
+      <fieldset><legend>อุปกรณ์ที่ใช้</legend><div class="checks"><label><input type="checkbox" name="equipment" value="บันได"> บันได</label><label><input type="checkbox" name="equipment" value="รถกระเช้า"> รถกระเช้า</label><label><input type="checkbox" name="equipment" value="PL"> PL</label><label><input type="checkbox" name="equipment" value="รถ Lift"> รถ Lift</label></div></fieldset>
+      <label>PIC BPE-<input name="pic" placeholder="ระบุผู้รับผิดชอบ BPE"></label>
+      <div class="form-row"><label>วันที่เริ่ม<input name="startDate" type="date" required></label><label>วันที่สิ้นสุด<input name="endDate" type="date" required></label></div>
+      <div class="form-row"><label>เวลาเริ่ม<input name="startTime" type="time" required></label><label>เวลาที่สิ้นสุด<input name="endTime" type="time" required></label></div>
+      <label>หมายเหตุ<textarea name="notes" rows="3" placeholder="ระบุหมายเหตุเพิ่มเติม"></textarea></label>
+      <p class="import-feedback" id="permit-duplicate-warning" role="alert" aria-live="assertive"></p><div class="dialog-actions"><button class="button button--quiet" type="button" id="cancel-permit">ยกเลิก</button><button class="button button--primary" id="save-permit" type="submit">บันทึก Permit</button></div>
+    </form>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/work-permit.js"></script>
+  <script>document.getElementById('cancel-permit').addEventListener('click',()=>document.getElementById('permit-dialog').close());</script>
+</body>
+</html>
