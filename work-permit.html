@@ -5,33 +5,29 @@
   <title>Work Permit | BPE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=field-friendly-ux-20261224">
+  <link rel="stylesheet" href="styles.css?v=clean-workpermit-20261224">
 </head>
 <body class="app-body">
 <header class="app-header">
   <a class="back-link" href="index.html">← หน้าหลัก</a>
   <div class="app-brand"><p class="eyebrow">BPE WORK MANAGEMENT</p><h1>Work Permit</h1></div>
-  <nav class="app-quick-nav" aria-label="เมนูด่วน">
-    <a href="work-permit.html?group=IBL">IBL</a>
-    <a href="work-permit.html?group=BLE">BLE</a>
-  </nav>
-  <span class="env-label">ฐานข้อมูลกลาง BPE</span>
+  <span class="env-label">ระบบ Work Permit</span>
 </header>
 <main class="dashboard">
   <section class="panel panel--orders">
-    <div class="panel-heading"><div><p class="eyebrow">WORK ORDER</p><h2>รายการ Work Order</h2></div><div class="panel-heading-actions"><label class="button button--import" for="excel-import"><span aria-hidden="true">⇧</span> นำเข้า / อัปเดต Excel</label><input id="excel-import" type="file" accept=".xlsx,.xls,.csv" hidden><span class="count" id="order-count">0 รายการ</span></div></div>
+    <div class="panel-heading"><div><p class="eyebrow">WORK ORDER</p><h2>รายการ Work Order</h2></div><div class="panel-heading-actions"><label class="button button--import" for="excel-import"><span aria-hidden="true">⇧</span> นำเข้า Excel</label><input id="excel-import" type="file" accept=".xlsx,.xls,.csv" hidden><span class="count" id="order-count">0 รายการ</span></div></div>
     <div class="group-switch" role="group" aria-label="เลือกกลุ่มงาน"><button type="button" class="group-tab is-active" data-group="IBL">IBL</button><button type="button" class="group-tab" data-group="BLE">BLE</button></div>
-    <div class="toolbar"><input id="order-search" type="search" placeholder="พิมพ์เลข Work Order หรือคำในรายละเอียดงาน" aria-label="ค้นหา Work Order"><select id="type-filter" aria-label="กรองประเภท"><option value="ALL">ทุกประเภท</option><option value="CM">CM</option><option value="MS">MS</option></select></div>
+    <div class="toolbar"><input id="order-search" type="search" placeholder="ค้นหาเลข WO หรือรายละเอียดงาน" aria-label="ค้นหา Work Order"><select id="type-filter" aria-label="กรองประเภท"><option value="ALL">ทุกประเภท</option><option value="CM">CM</option><option value="MS">MS</option></select></div>
     <div class="table-wrap"><table><thead><tr><th>ดำเนินการ</th><th>Work Order</th><th>Description</th></tr></thead><tbody id="orders-body"></tbody></table></div>
     <p class="empty-note" id="orders-empty">ยังไม่มีข้อมูล Work Order — เลือกนำเข้าไฟล์ Excel เพื่อเพิ่มหรืออัปเดตข้อมูล</p><p class="import-feedback" id="import-feedback" role="status" aria-live="polite"></p>
   </section>
   <section class="panel panel--permits">
     <div class="panel-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>Permit ที่บันทึกแล้ว</h2></div><span class="count" id="permit-count">0 รายการ</span></div>
-    <div class="toolbar"><input id="permit-search" type="search" placeholder="ค้นหา Work Order, เลข Permit หรือ WP Approval" aria-label="ค้นหา Permit"><select id="permit-month-filter" aria-label="เลือกดู Permit ตามเดือน"><option value="ALL">ทุกเดือน</option></select></div>
+    <div class="toolbar"><input id="permit-search" type="search" placeholder="ค้นหาเลข WO หรือ WP Approval" aria-label="ค้นหา Permit"><select id="permit-month-filter" aria-label="เลือกดู Permit ตามเดือน"><option value="ALL">ทุกเดือน</option></select></div>
     <div id="permits-month-groups"></div>
     <p class="empty-note" id="permits-empty">ยังไม่มี Permit ที่บันทึกไว้</p>
   </section>
-  <p class="notice"><strong>วิธีใช้งาน:</strong> เลือก IBL / BLE → ค้นหา Work Order → กด “สร้าง Permit” → เลือกประเภทงาน อุปกรณ์ และวันเวลา → บันทึก • ข้อมูลจัดเก็บในฐานข้อมูลกลางแยกจาก Production</p>
+  <p class="notice"><strong>เริ่มใช้งาน:</strong> เลือกพื้นที่ IBL หรือ BLE จากปุ่มด้านบนรายการงาน แล้วค้นหา Work Order เพื่อสร้าง Permit</p>
 </main>
 <dialog id="permit-dialog">
 <form id="permit-form">
