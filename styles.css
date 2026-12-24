@@ -878,3 +878,71 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
  .permit-request-detail-wrap{padding:9px}
  .request-card{padding:11px}
 }
+
+
+/* High-contrast readability pass */
+.app-body{background:#e8eef4;color:#172f46;font-size:15px}
+.dashboard{gap:20px}
+.panel{background:#f8fafc;border:2px solid #c8d5e1;border-radius:15px;box-shadow:0 3px 10px rgba(20,48,72,.08)}
+.panel--orders{background:#f2f7fc;border-color:#9fb8ce}
+.panel--permits{background:#f4f7fa;border:2px solid #9fb3c5}
+.panel-heading{padding-bottom:12px;border-bottom:2px solid #d6e0e9}
+.panel h2{font-size:24px;color:#153b5b}
+.panel .eyebrow{font-size:12px;color:#426987;letter-spacing:.8px}
+.count{font-size:14px;font-weight:700;background:#dce8f1;color:#254c69;border:1px solid #b8cad9;padding:7px 12px}
+.work-page-nav{background:#e4edf5;border:1px solid #b7c9d8;border-top:0;box-shadow:0 3px 10px #183d5a15}
+.work-page-nav a{font-size:15px;color:#294a64;border-right:1px solid #c8d6e2}
+.work-page-nav a:last-child{border-right:0}
+.work-page-nav a.is-active{background:#145b8c;color:#fff;box-shadow:inset 0 -4px #7fc0ec}
+.toolbar input,.toolbar select{font-size:15px;min-height:48px;border:2px solid #b8c9d8;background:#fff;color:#183b56}
+.toolbar input::placeholder{color:#718397;opacity:1}
+.group-tab{font-size:15px;border:2px solid #a9bfd1;background:#e8f0f6;color:#244b68;padding:9px 24px}
+.group-tab.is-active{background:#145b8c;border-color:#145b8c;color:#fff}
+.work-order-card-list{gap:15px}
+.work-order-card{background:#fff;border:2px solid #c5d5e2;border-radius:14px;box-shadow:0 3px 9px #183d5a12;padding:17px}
+.work-order-identity strong{font-size:19px;color:#153c5c}
+.work-order-description{font-size:15px;line-height:1.75;background:#eaf1f7;border:1px solid #d1dee8;border-radius:9px;color:#263f55}
+.work-order-card-actions .create-from-order{font-size:15px;min-height:42px;background:#125d91}
+.button{font-size:14px;min-height:39px}
+.button--primary{background:#125d91}
+.permit-single-table{border:2px solid #aebfce;border-radius:12px;background:#fff}
+.permit-single-table table{font-size:14px;min-width:1160px}
+.permit-single-table thead th{font-size:13px;background:#dce8f1;color:#193f5c;border-bottom:2px solid #9fb4c6;padding:13px 12px}
+.permit-single-table tbody tr:not(.permit-request-detail-row) td{font-size:14px;color:#203b52;padding:13px 12px;border-bottom:1px solid #d8e1e9}
+.permit-single-table tbody tr:not(.permit-request-detail-row):nth-child(even) td{background:#f0f5f9}
+.permit-single-table tbody tr:not(.permit-request-detail-row):hover td{background:#e4f0f8}
+.permit-row-actions .button{font-size:13px;min-height:37px}
+.approval-input,.request-no-input{font-size:13px;min-height:36px;border:2px solid #b8c9d8}
+.status-select,.request-status{font-size:13px;padding:6px 10px;font-weight:700}
+.permit-request-detail-row>td{background:#e6eef5!important;border-top:2px solid #b7c9d8;border-bottom:2px solid #b7c9d8}
+.permit-request-detail-wrap{border:2px solid #b8c9d8;background:#f8fbfd}
+.permit-request-detail-heading strong{font-size:17px;color:#153e5d}
+.request-card{border:2px solid #c5d5e2;background:#fff}
+.request-card-top strong{font-size:18px}
+.request-description{font-size:15px;line-height:1.75}
+.request-person strong,.detail-person strong{font-size:15px}
+.request-meta span{font-size:13px}
+.request-tags span{font-size:13px}
+.detail-section{border:1px solid #cbd8e2;background:#f2f6f9}
+.detail-section h4{font-size:15px}
+.detail-section small{font-size:13px;color:#526b80}
+.detail-section b,.detail-section p{font-size:14px;color:#203b52}
+.admin-actions button{font-size:14px;min-height:42px}
+.empty-note{font-size:15px;color:#526a7e}
+.notice{font-size:13px}
+@media(max-width:760px){
+ .app-body{font-size:15px}
+ .work-page-nav a{font-size:12px;min-width:120px}
+ .panel{border-width:2px;padding:14px}
+ .panel h2{font-size:20px}
+ .panel .eyebrow{font-size:11px}
+ .toolbar input,.toolbar select{font-size:15px;min-height:46px}
+ .work-order-card{border-width:2px;padding:14px}
+ .work-order-identity strong{font-size:18px}
+ .work-order-description{font-size:14px}
+ .permit-single-table table{font-size:14px}
+ .permit-single-table thead th{font-size:13px}
+ .permit-single-table tbody tr:not(.permit-request-detail-row) td{font-size:14px}
+ .request-card-top strong{font-size:17px}
+ .request-description{font-size:14px}
+}
