@@ -985,3 +985,39 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
  .request-card--review .request-person{padding:10px}
  .review-facts strong{font-size:14px}
 }
+
+
+/* Typography normalization: saved-permit request details */
+.permit-request-detail-wrap,
+.permit-request-detail-wrap *{font-family:'Anuphan',sans-serif!important;box-sizing:border-box}
+.permit-request-detail-heading strong{font-size:20px!important;line-height:1.4;font-weight:700}
+.permit-request-detail-heading span{font-size:14px!important;line-height:1.5}
+.request-card--review{gap:12px}
+.request-card--review .request-card-top strong{font-size:18px!important;line-height:1.4;font-weight:700}
+.request-card--review .request-group,
+.request-card--review .request-status{font-size:14px!important;line-height:1.4;font-weight:700;padding:7px 11px}
+.request-card--review .review-section h4{font-size:16px!important;line-height:1.45;font-weight:700}
+.request-card--review .request-description,
+.request-card--review .review-note p{font-size:15px!important;line-height:1.7;font-weight:400}
+.request-card--review .review-facts small,
+.request-card--review .request-person small{font-size:13px!important;line-height:1.45;font-weight:500;color:#4c657a}
+.request-card--review .review-facts strong,
+.request-card--review .request-person strong{font-size:16px!important;line-height:1.5;font-weight:700;color:#193d59}
+.request-card--review .person-icon{font-size:12px!important;font-weight:700}
+.request-card--review .admin-actions button{font-size:15px!important;line-height:1.4;font-weight:700;min-height:46px;padding:11px 16px}
+.request-card--review .review-section{padding:15px 16px}
+.request-card--review .review-facts>div{padding:12px 14px;gap:5px}
+.request-card--review .request-person{min-height:64px;padding:12px 14px}
+@media(max-width:760px){
+ .permit-request-detail-heading strong{font-size:19px!important}
+ .request-card--review .request-card-top strong{font-size:17px!important}
+ .request-card--review .review-section h4{font-size:16px!important}
+ .request-card--review .request-description,
+ .request-card--review .review-note p{font-size:15px!important}
+ .request-card--review .review-facts strong,
+ .request-card--review .request-person strong{font-size:16px!important}
+ .request-card--review .review-facts small,
+ .request-card--review .request-person small{font-size:13px!important}
+ .request-card--review .review-section{padding:13px}
+ .request-card--review .admin-actions button{width:100%}
+}
