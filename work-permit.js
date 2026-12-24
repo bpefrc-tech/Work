@@ -248,6 +248,13 @@ function renderOrders() {
     if (!row || (!isChangeReview && activePermitForOrder(row))) { renderOrders(); return; }
     const form = $('permit-form');
     form.reset();
+    try {
+      const profile = JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1') || 'null');
+      if (profile) {
+        form.elements.requesterName.value = profile.requesterName || '';
+        form.elements.pic.value = profile.pic || '';
+      }
+    } catch (error) { console.warn('อ่านข้อมูลผู้ขอไม่สำเร็จ', error); }
     form.elements.workOrder.value = row.workOrder;
     form.elements.description.value = row.description;
     form.dataset.group = row.group;
