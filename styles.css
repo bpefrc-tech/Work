@@ -83,3 +83,84 @@
 @media(max-width:700px){.panel--orders .panel-heading{margin:-14px -14px 14px;padding:13px 14px}}
 
 .button--delete{background:#fde8e8;color:#a33333;border:1px solid #f2caca;padding:7px 10px;font-size:11px;white-space:nowrap}.button--delete:hover{background:#fbdada;color:#842727}
+
+
+/* Responsive layout for phones and tablets */
+html{min-width:320px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+button,a,input,select,textarea{touch-action:manipulation}
+.app-header{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:14px}
+.back-link{display:inline-flex;align-items:center;min-height:42px;padding:8px 10px;margin:-8px 0}
+.dashboard{width:100%;padding-left:clamp(10px,2.5vw,36px);padding-right:clamp(10px,2.5vw,36px)}
+.panel{min-width:0}
+.table-wrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.toolbar input,.toolbar select{min-height:44px}
+.button,.group-tab,.icon-button{min-height:42px}
+dialog{padding:clamp(16px,3vw,24px);padding-bottom:max(16px,env(safe-area-inset-bottom));max-height:calc(100dvh - 24px)}
+dialog input:not([type=checkbox]),dialog select{min-height:44px}
+dialog textarea{min-height:88px}
+@media(max-width:1100px){
+  .dashboard{grid-template-columns:minmax(0,1fr);max-width:100%}
+  .panel--orders{position:static}
+}
+@media(max-width:760px){
+  .app-header{gap:8px 12px;padding-left:14px;padding-right:14px}
+  .app-header h1{font-size:22px}
+  .env-label{font-size:10px;margin-left:auto;max-width:100%;white-space:normal}
+  .dashboard{gap:14px;padding-top:14px;padding-bottom:18px}
+  .panel{padding:14px;border-radius:11px}
+  .panel h2{font-size:18px}
+  .panel-heading{align-items:flex-start;gap:8px}
+  .panel-heading-actions{gap:7px}
+  .panel-heading-actions .button{min-height:42px}
+  .group-switch{gap:8px}
+  .group-tab{flex:1;padding:9px 12px}
+  .toolbar{gap:8px}
+  .toolbar input,.toolbar select{width:100%;font-size:14px}
+  .panel--orders .table-wrap,.permit-table{border:0;overflow:visible}
+  .panel--orders table,.permit-table{width:100%;min-width:0;border-collapse:separate;border-spacing:0 10px}
+  .panel--orders table thead,.permit-table thead{display:none}
+  .panel--orders table tbody tr,.permit-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:0 0 12px;padding:8px 12px;border:1px solid #e1e8f0;border-radius:10px;background:#fff;box-shadow:0 3px 12px rgba(22,56,92,.045)}
+  .panel--orders table tbody td,.permit-table tbody td{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:9px 2px;border-bottom:1px solid #edf1f5;font-size:12px}
+  .panel--orders table tbody td::before,.permit-table tbody td::before{font-size:10px;font-weight:700;color:#607b95;letter-spacing:.02em}
+  .panel--orders table tbody td:nth-child(1){grid-column:1/-1}
+  .panel--orders table tbody td:nth-child(1)::before{content:"ดำเนินการ"}
+  .panel--orders table tbody td:nth-child(2)::before{content:"Work Order"}
+  .panel--orders table tbody td:nth-child(3)::before{content:"Description"}
+  .panel--orders table tbody td:nth-child(3){grid-column:1/-1}
+  .panel--orders table tbody td:last-child,.permit-table tbody td:last-child{border-bottom:0}
+  .panel--orders .create-from-order{width:100%;min-height:44px}
+  .permit-table tbody tr{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 11px}
+  .permit-table tbody td:nth-child(1){grid-column:1/-1;font-size:14px;font-weight:700;color:#183b5f}
+  .permit-table tbody td:nth-child(1)::before{content:"Work Order"}
+  .permit-table tbody td:nth-child(2)::before{content:"WP Approval"}
+  .permit-table tbody td:nth-child(3)::before{content:"Permit Req. No."}
+  .permit-table tbody td:nth-child(4)::before{content:"ประเภทงาน"}
+  .permit-table tbody td:nth-child(5)::before{content:"อุปกรณ์ที่ใช้"}
+  .permit-table tbody td:nth-child(6)::before{content:"วันที่เริ่ม – วันที่สิ้นสุด"}
+  .permit-table tbody td:nth-child(7)::before{content:"เวลาเริ่ม – เวลาสิ้นสุด"}
+  .permit-table tbody td:nth-child(8)::before{content:"สถานะ"}
+  .permit-table tbody td:nth-child(9)::before{content:"จัดการ"}
+  .permit-table .approval-input,.permit-table .request-no-input{width:100%;min-width:0;max-width:100%;font-size:12px;min-height:40px}
+  .permit-table .request-no-locked{width:100%;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .permit-table .button--delete{width:100%;min-height:42px}
+  .month-heading{font-size:14px;padding:9px 11px}
+  .form-row{grid-template-columns:1fr;gap:0}
+  .dialog-actions{position:sticky;bottom:calc(-1 * max(16px,env(safe-area-inset-bottom)));padding:12px 0 max(8px,env(safe-area-inset-bottom));background:#fff}
+  .dialog-actions .button{flex:1;min-height:46px}
+}
+@media(max-width:420px){
+  .app-header{align-items:flex-start}
+  .app-header>div{min-width:0;flex:1}
+  .app-header h1{font-size:20px}
+  .env-label{width:100%;margin:0}
+  .panel-heading-actions{justify-content:flex-start}
+  .panel-heading-actions .button{white-space:normal;text-align:center}
+  .permit-table tbody tr{grid-template-columns:minmax(0,1fr)}
+  .permit-table tbody td:nth-child(n){grid-column:1}
+  .permit-table tbody td:nth-child(1){grid-column:1}
+  .panel--orders table tbody tr{grid-template-columns:minmax(0,1fr)}
+  .panel--orders table tbody td:nth-child(n){grid-column:1}
+  .checks{gap:12px}
+}
+@media(hover:none){.button:hover{filter:none}.service-card:hover{transform:none}}
