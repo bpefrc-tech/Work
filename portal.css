@@ -165,3 +165,22 @@ body{font-family:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif}
  .service-description{font-size:.62rem}
  .service-arrow{display:none}
 }
+
+
+/* Focus portal on the two Work Permit areas only */
+.service-grid-two{max-width:980px;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.service-grid-two .service-card{min-height:230px;padding:30px 34px}
+.service-grid-two .service-icon{width:76px;height:76px;font-size:40px}
+.service-grid-two .service-title{font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.service-grid-two .service-category{font-size:1rem}
+.service-grid-two .service-description{font-size:.9rem;max-width:340px}
+.service-grid-two .service-arrow{width:48px;height:48px;flex-basis:48px;font-size:38px}
+@media(max-width:700px){
+ .service-grid-two{grid-template-columns:1fr;max-width:480px;gap:14px}
+ .service-grid-two .service-card{min-height:170px;padding:20px}
+ .service-grid-two .service-icon{width:58px;height:58px;font-size:30px}
+ .service-grid-two .service-title{font-size:1.25rem}
+ .service-grid-two .service-category{font-size:.86rem}
+ .service-grid-two .service-description{font-size:.78rem}
+ .service-grid-two .service-arrow{width:40px;height:40px;flex-basis:40px;font-size:32px}
+}
