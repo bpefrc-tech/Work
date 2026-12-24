@@ -143,7 +143,11 @@ function setDesktopPage(page) {
     calendar: $('mobile-calendar-panel'),
     more: $('mobile-more-panel')
   };
-  Object.entries(targets).forEach(([key, panel]) => { if (panel) panel.hidden = key !== page; });
+  Object.entries(targets).forEach(([key, panel]) => {
+    if (!panel) return;
+    panel.hidden = key !== page;
+    if (key === 'calendar' || key === 'more') panel.style.display = key === page ? 'block' : '';
+  });
   document.querySelectorAll('.work-page-nav a').forEach(link => link.classList.toggle('is-active', link.dataset.page === page));
   const heading = document.querySelector('.app-header h1');
   if (heading) heading.textContent = ({orders:'รายการ Work Order', permits:'Permit ที่บันทึกแล้ว', calendar:'ปฏิทินการทำงาน', more:'เพิ่มเติม'})[page] || 'Work Permit';
