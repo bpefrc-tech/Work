@@ -112,7 +112,22 @@ async function saveImportedDocument(file, group) {
   }
 }
 const WORK_ORDERS_STORAGE_KEY = 'bpe-work-permit-work-orders-v1';
-let currentGroup = new URLSearchParams(location.search).get('group') === 'BLE' ? 'BLE' : 'IBL';
+const pageParams = new URLSearchParams(location.search);
+const viewMode = pageParams.get('view') === 'orders' ? 'orders' : pageParams.get('view') === 'all' ? 'all' : 'group';
+const allGroupsView = viewMode !== 'group';
+let currentGroup = pageParams.get('group') === 'BLE' ? 'BLE' : 'IBL';
+if (viewMode === 'orders') {
+  const ordersPanel = document.querySelector('.panel--orders');
+  const permitsPanel = document.querySelector('.panel--permits');
+  if (permitsPanel) permitsPanel.hidden = true;
+  document.querySelectorAll('.group-switch').forEach(el => el.hidden = true);
+  const heading = document.querySelector('.app-header h1');
+  if (heading) heading.textContent = 'Work Order';
+} else if (viewMode === 'all') {
+  document.querySelectorAll('.group-switch').forEach(el => el.hidden = true);
+  const heading = document.querySelector('.app-header h1');
+  if (heading) heading.textContent = 'ข้อมูลทั้งหมด';
+}
 function loadWorkOrders() {
   try {
     const saved = localStorage.getItem(WORK_ORDERS_STORAGE_KEY);
@@ -209,7 +224,7 @@ function selectionChanged(existing, workTypes, equipment) {
 }
 function renderOrders() {
   const query = $('order-search').value.trim().toLowerCase(), type = $('type-filter').value;
-  const rows = workOrders.filter(row => row.group === currentGroup && (type === 'ALL' || row.type === type) && `${row.workOrder} ${row.description} ${row.type}`.toLowerCase().includes(query));
+  const rows = workOrders.filter(row => (allGroupsView || row.group === currentGroup) && (type === 'ALL' || row.type === type) && `${row.workOrder} ${row.description} ${row.type}`.toLowerCase().includes(query));
   $('order-count').textContent = `${rows.length} รายการ`; $('orders-empty').hidden = rows.length > 0;
   $('orders-body').innerHTML = rows.map((row,i) => {
     const activePermit = activePermitForOrder(row);
@@ -236,10 +251,10 @@ function renderPermits() {
   const query = $('permit-search').value.trim().toLowerCase();
   const monthSelect = $('permit-month-filter');
   const selectedMonth = monthSelect.value;
-  const availableMonths = [...new Set(permits.filter(p => p.group === currentGroup && p.startDate).map(p => monthInfo(p.startDate).key))].sort();
+  const availableMonths = [...new Set(permits.filter(p => (allGroupsView || p.group === currentGroup) && p.startDate).map(p => monthInfo(p.startDate).key))].sort();
   monthSelect.innerHTML = '<option value="ALL">ทุกเดือน</option>' + availableMonths.map(key => { const [year,month] = key.split('-').map(Number); return `<option value="${key}">${new Intl.DateTimeFormat('th-TH',{month:'long'}).format(new Date(year,month-1,1))} ${year+543}</option>`; }).join('');
   monthSelect.value = availableMonths.includes(selectedMonth) ? selectedMonth : 'ALL';
-  const visible = permits.filter(p => p.group === currentGroup && (monthSelect.value === 'ALL' || monthInfo(p.startDate).key === monthSelect.value) && [p.workOrder,p.description,p.sap,p.approval,p.requestNo,p.pic].join(' ').toLowerCase().includes(query));
+  const visible = permits.filter(p => (allGroupsView || p.group === currentGroup) && (monthSelect.value === 'ALL' || monthInfo(p.startDate).key === monthSelect.value) && [p.workOrder,p.description,p.sap,p.approval,p.requestNo,p.pic].join(' ').toLowerCase().includes(query));
   $('permit-count').textContent = `${visible.length} รายการ`; $('permits-empty').hidden = visible.length > 0;
   const groups = new Map();
   visible.filter(p => p.startDate).sort((a,b) => a.startDate.localeCompare(b.startDate)).forEach(p => { const info = monthInfo(p.startDate); if (!groups.has(info.key)) groups.set(info.key,{info,items:[]}); groups.get(info.key).items.push(p); });
