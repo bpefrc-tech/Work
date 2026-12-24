@@ -760,3 +760,40 @@ dialog form{padding:22px}
 
 /* Keep the two main sections stacked exactly as in the approved dashboard */
 @media(min-width:900px){.dashboard{grid-template-columns:minmax(0,1fr)}.panel--orders{position:static;top:auto}}
+
+
+/* Clean saved Permit list and per-record review card */
+.panel--permits{background:#f7faff;border-color:#dce8f3;box-shadow:0 4px 16px rgba(24,62,94,.07)}
+.panel--permits .panel-heading{align-items:center}
+.panel--permits .toolbar{display:grid;grid-template-columns:minmax(220px,1fr) 210px;gap:12px;margin:14px 0 18px}
+.permit-single-table{border:1px solid #e0e9f2;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(30,65,95,.04)}
+.permit-single-table table{border-collapse:separate;border-spacing:0;min-width:1120px}
+.permit-single-table thead th{background:#edf4fa;color:#35536d;font-weight:700;border-bottom:1px solid #dce7f0}
+.permit-single-table tbody tr:not(.permit-request-detail-row) td{background:#fff;border-bottom:1px solid #edf1f5;color:#29445d}
+.permit-single-table tbody tr:not(.permit-request-detail-row):hover td{background:#f8fbfe}
+.permit-single-table .status--approved{background:#e3f5eb;color:#187044;border:1px solid #c7ead7}
+.permit-single-table .status--pending{background:#fff4d8;color:#8a5a00;border:1px solid #f2dfad}
+.permit-single-table .status--rejected{background:#fde9e9;color:#a33b3b;border:1px solid #f4cece}
+.permit-single-table .status--revision{background:#e8f1ff;color:#285b9b;border:1px solid #d1e1fb}
+.permit-row-actions{white-space:nowrap;display:flex;align-items:center;gap:7px}
+.permit-row-actions .button{min-height:34px;padding:7px 11px;border-radius:9px;font-size:12px}
+.permit-request-detail-row>td{padding:14px!important;background:#f3f7fb!important;border-bottom:1px solid #e4ebf2}
+.permit-request-detail-wrap{max-width:1080px;margin:0 auto;padding:14px;border:1px solid #dce7f0;border-radius:16px;background:#fff;box-shadow:0 3px 12px rgba(26,60,90,.06)}
+.permit-request-detail-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;color:#244b6b}
+.permit-request-detail-heading strong{font-size:16px}
+.permit-request-detail-heading span{font-size:12px;color:#6c8194}
+.permit-request-detail-wrap .request-card{margin:0;border-color:#e3ebf2;box-shadow:none}
+.permit-request-detail-wrap .request-status{border-radius:999px}
+.permit-request-detail-wrap .admin-actions button{border:0;background:#edf4fa;color:#315570}
+.permit-request-detail-wrap .admin-actions button:first-child{background:#e3f5eb;color:#187044}
+.permit-request-detail-wrap .admin-actions button:nth-child(2){background:#fde9e9;color:#a33b3b}
+.permit-request-detail-wrap .admin-actions button:nth-child(3){background:#e8f1ff;color:#285b9b}
+.permit-request-detail-wrap .admin-actions button:nth-child(4){background:#edf0f3;color:#45596b}
+@media(max-width:760px){
+ .panel--permits .toolbar{grid-template-columns:1fr}
+ .permit-request-detail-row>td{padding:8px!important}
+ .permit-request-detail-wrap{padding:9px}
+ .permit-request-detail-heading{align-items:flex-start;flex-direction:column}
+ .permit-row-actions{display:flex;flex-direction:column;align-items:stretch}
+ .permit-row-actions .button{width:100%}
+}
