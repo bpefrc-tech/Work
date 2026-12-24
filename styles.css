@@ -757,3 +757,6 @@ dialog form{padding:22px}
  .work-footer{min-height:60px;font-size:11px;gap:12px}
  .work-footer strong{font-size:21px;padding-right:12px}
 }
+
+/* Keep the two main sections stacked exactly as in the approved dashboard */
+@media(min-width:900px){.dashboard{grid-template-columns:minmax(0,1fr)}.panel--orders{position:static;top:auto}}
