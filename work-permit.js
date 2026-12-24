@@ -1,6 +1,32 @@
 const permits = [];
+const WORK_ORDERS_STORAGE_KEY = 'bpe-work-permit-work-orders-v1';
 let currentGroup = new URLSearchParams(location.search).get('group') === 'BLE' ? 'BLE' : 'IBL';
-let workOrders = [];
+function loadWorkOrders() {
+  try {
+    const saved = localStorage.getItem(WORK_ORDERS_STORAGE_KEY);
+    if (!saved) return [];
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(row =>
+      row && typeof row.workOrder === 'string' &&
+      typeof row.description === 'string' &&
+      ['IBL', 'BLE'].includes(row.group)
+    );
+  } catch (error) {
+    console.warn('ไม่สามารถอ่านข้อมูล Work Order จาก Browser Storage ได้', error);
+    return [];
+  }
+}
+let workOrders = loadWorkOrders();
+function saveWorkOrders() {
+  try {
+    localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
+    return true;
+  } catch (error) {
+    console.error('ไม่สามารถบันทึกข้อมูล Work Order ลง Browser Storage ได้', error);
+    return false;
+  }
+}
 const $ = id => document.getElementById(id);
 const dialog = $('permit-dialog');
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -125,7 +151,7 @@ function renderAll(){ renderOrders(); renderPermits(); }
 document.querySelectorAll('.group-tab').forEach(tab => tab.addEventListener('click', () => { currentGroup = tab.dataset.group; const url = new URL(location.href); url.searchParams.set('group',currentGroup); history.replaceState({},'',url); document.querySelectorAll('.group-tab').forEach(x=>x.classList.toggle('is-active',x===tab)); renderAll(); }));
 $('order-search').addEventListener('input',renderOrders); $('type-filter').addEventListener('change',renderOrders); $('permit-search').addEventListener('input',renderPermits); $('permit-month-filter').addEventListener('change',renderPermits);
 $('close-dialog').addEventListener('click',()=>dialog.close()); $('cancel-dialog').addEventListener('click',()=>dialog.close());
-$('excel-import').addEventListener('change',async event=>{ const file=event.target.files?.[0]; if(!file)return; const feedback=$('import-feedback'); try { if(!window.XLSX)throw new Error('ไม่สามารถโหลดตัวอ่าน Excel ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่'); const workbook=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true}); let added=0,updated=0,skipped=0; for(const sheetName of workbook.SheetNames){ const raw=XLSX.utils.sheet_to_json(workbook.Sheets[sheetName],{defval:''}); if(!raw.length)continue; const keys=Object.keys(raw[0]); const findKey=names=>keys.find(k=>names.some(n=>String(k).trim().toLowerCase()===n.toLowerCase())); const woKey=findKey(['Work Order','WorkOrder','WO','เลขที่ Work Order']),descKey=findKey(['Description','รายละเอียด','รายละเอียดงาน']),typeKey=findKey(['Type','ประเภท','ประเภทงาน','Order Type']),groupKey=findKey(['Group','กลุ่ม','กลุ่มงาน']); if(!woKey||!descKey){skipped+=raw.length;continue;} raw.forEach(row=>{const workOrder=String(row[woKey]??'').trim();if(!workOrder){skipped++;return;} const groupValue=groupKey?String(row[groupKey]).trim().toUpperCase():currentGroup; const group=['IBL','BLE'].includes(groupValue)?groupValue:currentGroup; const record={workOrder,description:String(row[descKey]??'').trim(),type:typeKey?String(row[typeKey]??'').trim().toUpperCase():'',group}; const index=workOrders.findIndex(x=>x.group===group&&x.workOrder.toLowerCase()===workOrder.toLowerCase()); if(index>=0){workOrders[index]=record;updated++;}else{workOrders.push(record);added++;}}); } renderAll(); feedback.textContent=`นำเข้า ${file.name}: เพิ่ม ${added}, อัปเดต ${updated}, ข้าม ${skipped} รายการ จาก ${workbook.SheetNames.length} ชีต`; feedback.style.color='#247447'; }catch(error){feedback.textContent=`นำเข้าไม่สำเร็จ: ${error.message}`;feedback.style.color='#a33333';}finally{event.target.value='';}});
+$('excel-import').addEventListener('change',async event=>{ const file=event.target.files?.[0]; if(!file)return; const feedback=$('import-feedback'); try { if(!window.XLSX)throw new Error('ไม่สามารถโหลดตัวอ่าน Excel ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่'); const workbook=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true}); let added=0,updated=0,skipped=0; for(const sheetName of workbook.SheetNames){ const raw=XLSX.utils.sheet_to_json(workbook.Sheets[sheetName],{defval:''}); if(!raw.length)continue; const keys=Object.keys(raw[0]); const findKey=names=>keys.find(k=>names.some(n=>String(k).trim().toLowerCase()===n.toLowerCase())); const woKey=findKey(['Work Order','WorkOrder','WO','เลขที่ Work Order']),descKey=findKey(['Description','รายละเอียด','รายละเอียดงาน']),typeKey=findKey(['Type','ประเภท','ประเภทงาน','Order Type']),groupKey=findKey(['Group','กลุ่ม','กลุ่มงาน']); if(!woKey||!descKey){skipped+=raw.length;continue;} raw.forEach(row=>{const workOrder=String(row[woKey]??'').trim();if(!workOrder){skipped++;return;} const groupValue=groupKey?String(row[groupKey]).trim().toUpperCase():currentGroup; const group=['IBL','BLE'].includes(groupValue)?groupValue:currentGroup; const record={workOrder,description:String(row[descKey]??'').trim(),type:typeKey?String(row[typeKey]??'').trim().toUpperCase():'',group}; const index=workOrders.findIndex(x=>x.group===group&&x.workOrder.toLowerCase()===workOrder.toLowerCase()); if(index>=0){workOrders[index]=record;updated++;}else{workOrders.push(record);added++;}}); } const saved = saveWorkOrders(); renderAll(); feedback.textContent=saved ? `นำเข้าและบันทึก ${file.name} แล้ว: เพิ่ม ${added}, อัปเดต ${updated}, ข้าม ${skipped} รายการ จาก ${workbook.SheetNames.length} ชีต` : `นำเข้าได้แต่บันทึกไม่สำเร็จ: พื้นที่จัดเก็บ Browser อาจเต็มหรือถูกปิดใช้งาน กรุณาส่งออก/สำรองข้อมูลแล้วลองใหม่`; feedback.style.color=saved?'#247447':'#a33333'; }catch(error){feedback.textContent=`นำเข้าไม่สำเร็จ: ${error.message}`;feedback.style.color='#a33333';}finally{event.target.value='';}});
 $('permit-form').addEventListener('submit',event=>{
   event.preventDefault();
   const form=event.currentTarget,data=new FormData(form),startDate=String(data.get('startDate')||''),endDate=String(data.get('endDate')||''),group=form.dataset.group||currentGroup,workOrder=String(data.get('workOrder')||'');
