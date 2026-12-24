@@ -164,3 +164,100 @@ dialog textarea{min-height:88px}
   .checks{gap:12px}
 }
 @media(hover:none){.button:hover{filter:none}.service-card:hover{transform:none}}
+
+
+/* Visual refresh: clearer Thai typography, calmer surfaces and stronger hierarchy */
+:root{
+  font-family:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;
+  color:#1b3045;
+  background:#f3f6fa;
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+}
+body,.app-body{font-family:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;color:#1b3045;background:#f3f6fa}
+.app-header{
+  background:linear-gradient(115deg,#102f50 0%,#1b4c76 58%,#24658e 100%);
+  padding-top:22px;padding-bottom:22px;
+  box-shadow:0 5px 20px rgba(12,39,65,.14)
+}
+.app-header h1{font-family:'Prompt','IBM Plex Sans Thai',sans-serif;font-size:27px;letter-spacing:-.35px}
+.app-header .eyebrow{font-size:11px;letter-spacing:1.5px}
+.back-link{font-size:14px;font-weight:500;border-radius:8px}
+.back-link:hover{background:#ffffff18;color:#fff}
+.env-label{font-size:12px;padding:7px 12px;background:#ffffff12;border-color:#ffffff45;color:#f0f7ff}
+.dashboard{gap:22px;padding-top:26px;padding-bottom:34px}
+.panel{
+  border:1px solid #e3eaf2;border-radius:16px;padding:22px;
+  box-shadow:0 8px 28px rgba(25,55,82,.055);
+  background:#fff
+}
+.panel--orders .panel-heading{
+  margin:-22px -22px 18px;padding:17px 22px;
+  border-radius:15px 15px 0 0;
+  background:linear-gradient(105deg,#153d61,#1d5b83)
+}
+.panel h2{font-family:'Prompt','IBM Plex Sans Thai',sans-serif;font-size:20px;letter-spacing:-.2px}
+.panel .eyebrow{font-size:11px;letter-spacing:1.2px}
+.count{font-size:12px;font-weight:500;padding:7px 11px}
+.toolbar{gap:12px;margin-bottom:16px}
+.toolbar input,.toolbar select,.app-body input,.app-body select,.app-body textarea{
+  font-family:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;
+  color:#20384f
+}
+.toolbar input,.toolbar select{
+  min-height:46px;border:1px solid #d8e2ec;border-radius:10px;
+  padding:11px 14px;background:#fbfdff;font-size:14px
+}
+.toolbar input:focus,.toolbar select:focus,.app-body input:focus,.app-body select:focus,.app-body textarea:focus{
+  outline:3px solid rgba(48,126,183,.16);border-color:#4388b5
+}
+.table-wrap{border:1px solid #e5ebf2;border-radius:12px}
+table{font-size:13px}
+th,td{padding:13px 15px}
+th{font-size:12px;letter-spacing:.1px}
+td{color:#30465a}
+tbody tr:hover{background:#f8fbfe}
+.button{
+  font-family:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;
+  font-weight:600;border-radius:9px;min-height:40px;
+  transition:background .16s ease,box-shadow .16s ease,transform .16s ease
+}
+.button--primary{background:linear-gradient(135deg,#1769a8,#237fb4);box-shadow:0 3px 9px rgba(23,101,165,.16)}
+.button--primary:hover{filter:none;background:#14598f;box-shadow:0 5px 13px rgba(23,101,165,.2)}
+.button--quiet{background:#edf3f8;color:#34536d}
+.button--quiet:hover{background:#e2ebf3;filter:none}
+.button--import{background:#eaf4fb;color:#17517d;border-color:#cfe2f1}
+.group-switch{gap:9px;margin-bottom:16px}
+.group-tab{font-family:'IBM Plex Sans Thai',sans-serif;font-weight:600;border-radius:9px;min-height:42px}
+.group-tab.is-active{background:#174b73;border-color:#174b73;box-shadow:0 3px 9px #16385c24}
+.month-heading{font-family:'IBM Plex Sans Thai',sans-serif;font-size:15px;background:#edf5fb;border-left-color:#2d78a8}
+.status,.status-select{font-family:'IBM Plex Sans Thai',sans-serif;font-weight:600}
+.status--pending{background:#fff2c9;color:#795500}
+.status--approved{background:#e2f5e9;color:#216a40}
+.empty-note{font-size:13px;padding:24px 14px;color:#77899a}
+.notice{font-size:12px;line-height:1.7;color:#718397}
+dialog{border-radius:18px;padding:26px}
+.dialog-heading h2{font-family:'Prompt','IBM Plex Sans Thai',sans-serif;font-size:22px}
+dialog form>label,.form-row label{font-size:13px;font-weight:500;color:#38536c;gap:8px}
+dialog input:not([type=checkbox]),dialog select,.form-row input{
+  border-radius:10px;border-color:#d8e2ec;padding:11px 12px;font-size:14px
+}
+fieldset{border-color:#e0e8f0;border-radius:11px;padding:14px}
+legend{font-size:13px;font-weight:600;color:#38536c}
+.checks{font-size:13px;gap:14px 18px}
+.checks label{cursor:pointer}
+.checks input{accent-color:#1769a8;width:17px;height:17px}
+.dialog-actions{gap:10px}
+@media(max-width:760px){
+  .panel{padding:16px}
+  .panel--orders .panel-heading{margin:-16px -16px 16px;padding:15px 16px}
+  .app-header h1{font-size:23px}
+  .dashboard{padding-top:16px;gap:16px}
+  .panel h2{font-size:18px}
+  .toolbar input,.toolbar select{font-size:14px}
+}
+@media(max-width:420px){
+  .panel{padding:13px}
+  .panel--orders .panel-heading{margin:-13px -13px 14px;padding:13px}
+  .app-header h1{font-size:21px}
+}
