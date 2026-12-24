@@ -279,9 +279,7 @@ function renderOrders() {
       <div class="work-order-card-head"><div class="work-order-identity"><span class="request-group">${escapeHtml(row.group)}</span><strong>${escapeHtml(row.workOrder)}</strong></div><span class="work-order-type">${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span></div>
       <div class="work-order-description"><span>DESCRIPTION</span><p>${escapeHtml(row.description || 'ไม่มีรายละเอียด')}</p></div>
       <div class="work-order-card-actions">${action}</div>
-      <button type="button" class="detail-toggle order-card-detail-toggle" data-order-detail="${i}" aria-expanded="false">ดูรายละเอียดเพิ่มเติม <span>＋</span></button>
-      <div class="order-detail" id="order-detail-${i}" hidden><div class="detail-grid"><div><small>กลุ่มงาน</small><b>${escapeHtml(row.group)}</b></div><div><small>ประเภทงาน</small><b>${escapeHtml(row.type || '-')}</b></div><div class="detail-wide"><small>รายละเอียดงาน (Description)</small><p>${escapeHtml(row.description || 'ไม่มีรายละเอียด')}</p></div></div></div>
-    </article>`;
+    </article>`;`;
   }).join('');
   const openPermitForm = (button, isChangeReview) => {
     const row = rows[Number(button.dataset.index)];
