@@ -53,7 +53,7 @@ function openImportedDocumentsDB() {
 }
 async function saveImportedDocument(file, group) {
   const db = await openImportedDocumentsDB();
-  const id = `import-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+  const id = 'latest-import'; // เก็บเฉพาะไฟล์ Excel ล่าสุด โดยเขียนทับไฟล์นำเข้าก่อนหน้า
   try {
     await new Promise((resolve, reject) => {
       const transaction = db.transaction(IMPORTED_DOCUMENTS_STORE, 'readwrite');
@@ -72,20 +72,6 @@ async function saveImportedDocument(file, group) {
       transaction.onabort = () => reject(transaction.error || new Error('การบันทึกไฟล์ Excel ถูกยกเลิก'));
     });
     return id;
-  } finally {
-    db.close();
-  }
-}
-async function deleteImportedDocument(id) {
-  const db = await openImportedDocumentsDB();
-  try {
-    await new Promise((resolve, reject) => {
-      const transaction = db.transaction(IMPORTED_DOCUMENTS_STORE, 'readwrite');
-      transaction.objectStore(IMPORTED_DOCUMENTS_STORE).delete(id);
-      transaction.oncomplete = resolve;
-      transaction.onerror = () => reject(transaction.error || new Error('ย้อนคืนไฟล์นำเข้าไม่สำเร็จ'));
-      transaction.onabort = () => reject(transaction.error || new Error('ย้อนคืนไฟล์นำเข้าถูกยกเลิก'));
-    });
   } finally {
     db.close();
   }
@@ -283,16 +269,21 @@ $('excel-import').addEventListener('change', async event => {
       });
     }
     if (added + updated === 0) throw new Error('ไม่พบรายการ Work Order ที่นำเข้าได้ กรุณาตรวจสอบหัวคอลัมน์ Work Order และ Description');
-    // Save the original Excel file first. If row storage fails, remove the file
-    // so the import is not reported as fully saved when only part succeeded.
-    const documentId = await saveImportedDocument(file, currentGroup);
+    // Save Work Orders, then overwrite the single retained original-file record.
+    // If the file write fails, restore the previous Work Order list.
     workOrders = nextOrders;
     if (!saveWorkOrders()) {
       workOrders = previousOrders;
-      try { await deleteImportedDocument(documentId); } catch (cleanupError) {
-        console.error('ไม่สามารถย้อนคืนไฟล์ Excel หลังบันทึกข้อมูลรายการไม่สำเร็จ', cleanupError);
-      }
       throw new Error('บันทึกข้อมูลรายการ Work Order ไม่สำเร็จ จึงยกเลิกการนำเข้า กรุณาตรวจสอบพื้นที่จัดเก็บ Browser');
+    }
+    try {
+      await saveImportedDocument(file, currentGroup);
+    } catch (documentError) {
+      workOrders = previousOrders;
+      if (!saveWorkOrders()) {
+        console.error('ไม่สามารถย้อนคืนข้อมูล Work Order หลังบันทึกไฟล์ Excel ไม่สำเร็จ', documentError);
+      }
+      throw new Error('บันทึกไฟล์ Excel ต้นฉบับไม่สำเร็จ ระบบได้พยายามย้อนคืนข้อมูล Work Order แล้ว: ' + documentError.message);
     }
     renderAll();
     feedback.textContent = `นำเข้าและบันทึกไฟล์ต้นฉบับ ${file.name} แล้ว: เพิ่ม ${added}, อัปเดต ${updated}, ข้าม ${skipped} รายการ จาก ${workbook.SheetNames.length} ชีต`;
