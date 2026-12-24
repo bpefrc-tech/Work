@@ -114,15 +114,15 @@ async function saveImportedDocument(file, group) {
 const WORK_ORDERS_STORAGE_KEY = 'bpe-work-permit-work-orders-v1';
 const pageParams = new URLSearchParams(location.search);
 const viewMode = pageParams.get('view') === 'orders' ? 'orders' : pageParams.get('view') === 'all' ? 'all' : 'group';
-const allGroupsView = viewMode !== 'group';
+const allGroupsView = viewMode === 'all';
 let currentGroup = pageParams.get('group') === 'BLE' ? 'BLE' : 'IBL';
+document.querySelectorAll('.group-tab').forEach(tab => tab.classList.toggle('is-active', tab.dataset.group === currentGroup));
 if (viewMode === 'orders') {
   const ordersPanel = document.querySelector('.panel--orders');
   const permitsPanel = document.querySelector('.panel--permits');
   if (permitsPanel) permitsPanel.hidden = true;
-  document.querySelectorAll('.group-switch').forEach(el => el.hidden = true);
   const heading = document.querySelector('.app-header h1');
-  if (heading) heading.textContent = 'Work Order';
+  if (heading) heading.textContent = 'รายการ Work Order';
 } else if (viewMode === 'all') {
   document.querySelectorAll('.group-switch').forEach(el => el.hidden = true);
   const heading = document.querySelector('.app-header h1');
