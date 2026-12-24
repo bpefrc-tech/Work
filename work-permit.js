@@ -1,13 +1,11 @@
 const BPE_WORK_API_URL = 'https://sztagqafqplarggxhvny.supabase.co/functions/v1/bpe-work-api';
-const CLOUD_CODE_KEY = 'bpe-work-shared-access-code';
-let cloudAccessCode = sessionStorage.getItem(CLOUD_CODE_KEY) || '';
 let cloudReady = false;
 let cloudSyncTimers = {};
-async function cloudApi(action, payload = {}, code = cloudAccessCode) {
+async function cloudApi(action, payload = {}) {
   const response = await fetch(BPE_WORK_API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ code, action, payload })
+    body: JSON.stringify({ action, payload })
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.message || result.error || 'เชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ');
@@ -412,80 +410,34 @@ $('permit-form').addEventListener('submit',event=>{
 async function initializeCloudAccess() {
   const dashboard = document.querySelector('.dashboard');
   if (dashboard) dashboard.hidden = true;
-  const gate = document.createElement('div');
-  gate.id = 'cloud-access-gate';
-  gate.innerHTML = `
-    <form class="cloud-access-card">
-      <div class="cloud-access-mark">BPE</div>
-      <h2>Work Permit</h2>
-      <p>กรอกรหัสเข้าใช้งานร่วมกัน เพื่อเชื่อมต่อฐานข้อมูลกลาง</p>
-      <label for="cloud-access-code">รหัสเข้าใช้งาน</label>
-      <input id="cloud-access-code" type="password" autocomplete="current-password" required>
-      <button type="submit">เข้าใช้งาน</button>
-      <p class="cloud-access-error" role="alert"></p>
-      <small>ไม่ต้องสมัครสมาชิกหรือใช้บัญชีส่วนตัว</small>
-    </form>`;
-  const style = document.createElement('style');
-  style.textContent = `
-    #cloud-access-gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#0b2744,#1b527d)}
-    .cloud-access-card{width:min(420px,100%);padding:30px;border-radius:18px;background:#fff;box-shadow:0 20px 60px #06182b66;display:grid;gap:12px}
-    .cloud-access-mark{width:54px;height:54px;display:grid;place-items:center;border-radius:14px;background:#16385c;color:#fff;font:700 18px Prompt,sans-serif}
-    .cloud-access-card h2{margin:0;color:#16385c;font:600 24px Prompt,sans-serif}
-    .cloud-access-card p{margin:0;color:#60758b;font-size:13px}
-    .cloud-access-card label{font-size:12px;color:#34516d}
-    .cloud-access-card input{padding:12px;border:1px solid #cbd8e5;border-radius:8px;font:inherit}
-    .cloud-access-card button{padding:12px;border:0;border-radius:8px;background:#198754;color:#fff;font:600 14px 'Noto Sans Thai';cursor:pointer}
-    .cloud-access-card small{color:#8493a1;text-align:center;font-size:11px}
-    .cloud-access-error{min-height:18px;color:#b42318!important}
-  `;
-  document.head.appendChild(style);
-  document.body.appendChild(gate);
-  const form = gate.querySelector('form');
-  const input = gate.querySelector('#cloud-access-code');
-  const errorBox = gate.querySelector('.cloud-access-error');
-  async function attempt(code) {
-    try {
-      form.querySelector('button').disabled = true;
-      errorBox.textContent = 'กำลังตรวจสอบและโหลดข้อมูล...';
-      const cloud = await cloudApi('load', {}, code);
-      cloudAccessCode = code;
-      sessionStorage.setItem(CLOUD_CODE_KEY, code);
-      const orderMap = new Map();
-      workOrders.forEach(row => orderMap.set(`${row.group}|${normalizeWorkOrder(row.workOrder)}`, row));
-      (cloud.workOrders || []).forEach(record => {
-        const row = { ...(record.data || {}), group: record.group, workOrder: record.data?.workOrder || '', description: record.data?.description || '', type: record.data?.type || '' };
-        orderMap.set(`${row.group}|${normalizeWorkOrder(row.workOrder)}`, row);
-      });
-      workOrders = [...orderMap.values()];
-      const permitMap = new Map(permits.map(p => [p.id, p]));
-      (cloud.permits || []).forEach(record => permitMap.set(record.id, { ...(record.data || {}), id: record.id, group: record.group }));
-      permits = [...permitMap.values()];
-      localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
-      localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
-      cloudReady = true;
-      saveWorkOrders();
-      savePermits();
-      gate.remove();
-      if (dashboard) dashboard.hidden = false;
-      cloudSyncStatus('เชื่อมต่อฐานข้อมูลกลางแล้ว');
-      renderAll();
-      if (location.hash === '#import-data') setTimeout(() => $('excel-import').click(), 250);
-    } catch (error) {
-      errorBox.textContent = 'รหัสไม่ถูกต้อง หรือเชื่อมต่อฐานข้อมูลไม่ได้ กรุณาลองอีกครั้ง';
-      console.warn(error);
-      sessionStorage.removeItem(CLOUD_CODE_KEY);
-      cloudAccessCode = '';
-    } finally {
-      form.querySelector('button').disabled = false;
-    }
+  try {
+    cloudSyncStatus('กำลังเชื่อมต่อฐานข้อมูลกลาง...');
+    const cloud = await cloudApi('load');
+    const orderMap = new Map();
+    workOrders.forEach(row => orderMap.set(`${row.group}|${normalizeWorkOrder(row.workOrder)}`, row));
+    (cloud.workOrders || []).forEach(record => {
+      const row = { ...(record.data || {}), group: record.group, workOrder: record.data?.workOrder || '', description: record.data?.description || '', type: record.data?.type || '' };
+      orderMap.set(`${row.group}|${normalizeWorkOrder(row.workOrder)}`, row);
+    });
+    workOrders = [...orderMap.values()];
+    const permitMap = new Map(permits.map(p => [p.id, p]));
+    (cloud.permits || []).forEach(record => permitMap.set(record.id, { ...(record.data || {}), id: record.id, group: record.group }));
+    permits = [...permitMap.values()];
+    localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
+    localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+    cloudReady = true;
+    saveWorkOrders();
+    savePermits();
+    if (dashboard) dashboard.hidden = false;
+    cloudSyncStatus('เชื่อมต่อฐานข้อมูลกลางแล้ว');
+    renderAll();
+    if (location.hash === '#import-data') setTimeout(() => $('excel-import').click(), 250);
+  } catch (error) {
+    console.error('Cloud initialization failed:', error);
+    if (dashboard) dashboard.hidden = false;
+    cloudSyncStatus('เชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ', true);
+    renderAll();
   }
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const code = input.value.trim();
-    if (code) attempt(code);
-  });
-  if (cloudAccessCode) attempt(cloudAccessCode);
-  else input.focus();
 }
 
 initializeCloudAccess();
