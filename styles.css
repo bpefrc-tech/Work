@@ -364,3 +364,25 @@ dialog form>label input[readonly]{background:#f2f6fa;color:#50677c}
  .toolbar select{width:100%}
  .panel--orders table{min-width:470px}
 }
+
+
+/* Corporate Blue refresh – request form and field-device ergonomics */
+:root{--bpe-navy:#103b67;--bpe-blue:#1769a8;--bpe-sky:#eaf4fc;--bpe-ink:#18334d;--bpe-line:#dce7f1}
+.app-header{background:linear-gradient(115deg,#0e3158 0%,#164f7c 58%,#2375a3 100%);box-shadow:0 8px 24px rgba(12,43,72,.18)}
+.panel{border-color:var(--bpe-line);box-shadow:0 8px 24px rgba(22,56,92,.065)}
+.panel--orders .panel-heading,.panel--permits .panel-heading{background:linear-gradient(105deg,#123c66,#1d6796)}
+.group-tab{background:#f2f7fb;color:#245272;border:1px solid #d7e5f0}
+.group-tab.is-active{background:linear-gradient(120deg,#14578d,#2380b5);color:#fff}
+.button--primary{background:linear-gradient(120deg,#1769a8,#2383b9);border:0}
+.panel--orders .create-from-order{background:linear-gradient(120deg,#13804d,#1ca765);border:0;box-shadow:0 4px 10px rgba(19,128,77,.16)}
+dialog{border:1px solid #dce7f1;box-shadow:0 24px 70px rgba(9,35,59,.28)}
+dialog form>label input,dialog form>label textarea,.form-row input{background:#fbfdff}
+.dialog-heading{padding-bottom:12px;border-bottom:1px solid #e9eff5}
+@media(max-width:760px){
+  .app-header{background:linear-gradient(135deg,#10365f,#1d6796)}
+  .panel{box-shadow:0 5px 18px rgba(22,56,92,.07)}
+  .panel--orders .create-from-order{min-height:48px;font-size:14px}
+  dialog{width:min(96vw,560px);max-width:96vw;border-radius:18px}
+  dialog form{gap:10px}
+  dialog input:not([type=checkbox]),dialog select{min-height:46px}
+}
