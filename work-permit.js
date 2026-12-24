@@ -1,6 +1,7 @@
 const BPE_WORK_API_URL = 'https://sztagqafqplarggxhvny.supabase.co/functions/v1/bpe-work-api';
 let cloudReady = false;
 let cloudSyncTimers = {};
+let cloudSyncInFlight = {};
 async function cloudApi(action, payload = {}) {
   const response = await fetch(BPE_WORK_API_URL, {
     method: 'POST',
@@ -24,13 +25,23 @@ function queueCloudSave(action, records) {
   clearTimeout(cloudSyncTimers[action]);
   cloudSyncTimers[action] = setTimeout(async () => {
     try {
-      await cloudApi(action, records);
+      const pending = cloudApi(action, records);
+      cloudSyncInFlight[action] = pending;
+      await pending;
       cloudSyncStatus('เชื่อมต่อฐานข้อมูลกลางแล้ว');
     } catch (error) {
       console.error('Cloud save failed:', error);
       cloudSyncStatus('บันทึกฐานข้อมูลไม่สำเร็จ', true);
+    } finally {
+      if (cloudSyncInFlight[action]) delete cloudSyncInFlight[action];
     }
   }, 450);
+}
+async function flushCloudSave(action) {
+  clearTimeout(cloudSyncTimers[action]);
+  if (cloudSyncInFlight[action]) {
+    try { await cloudSyncInFlight[action]; } catch (error) { console.warn('รอการบันทึกที่ค้างอยู่ไม่สำเร็จ', error); }
+  }
 }
 const PERMITS_STORAGE_KEY = 'bpe-work-permit-permits-v1';
 function loadPermits() {
@@ -357,10 +368,22 @@ function renderPermits() {
     const confirmed = window.confirm('ยืนยันลบ Permit รายการนี้หรือไม่?\\nWork Order: ' + target.workOrder + '\\nช่วงวันที่: ' + dateRange(target.startDate, target.endDate) + '\\n\\nการลบจะไม่สามารถย้อนกลับได้');
     if (!confirmed) return;
     const previousPermits = permits;
-    permits = permits.filter(p => p.id !== permitId);
-    if (!savePermits()) { permits = previousPermits; alert('ลบรายการไม่สำเร็จ กรุณาลองอีกครั้ง'); return; }
-    try { await cloudApi('delete_permit', { id: permitId }); renderAll(); }
-    catch (error) { permits = previousPermits; savePermits(); alert('ลบข้อมูลจากฐานข้อมูลกลางไม่สำเร็จ: ' + error.message); renderAll(); }
+    try {
+      // Wait for any earlier permit upsert to finish before deleting, otherwise
+      // a delayed upsert could recreate the record after the delete succeeds.
+      await flushCloudSave('upsert_permits');
+      if (cloudReady) await cloudApi('delete_permit', { id: permitId });
+      permits = permits.filter(p => p.id !== permitId);
+      localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+      clearTimeout(cloudSyncTimers.upsert_permits);
+      if (cloudReady && permits.length) queueCloudSave('upsert_permits', permits.map(p => ({ id: p.id, group: p.group, data: p })));
+      renderAll();
+    } catch (error) {
+      permits = previousPermits;
+      localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+      alert('ลบข้อมูลไม่สำเร็จ: ' + error.message);
+      renderAll();
+    }
   }));
   document.querySelectorAll('.request-no-input').forEach(input => input.addEventListener('input', () => {
     const p = permits.find(x => x.id === input.dataset.requestId); if (!p) return;
@@ -378,7 +401,7 @@ function renderPermits() {
   }));
 }
 function renderAll(){ renderOrders(); renderPermits(); renderRequestViews(); }
-document.querySelectorAll('.group-tab').forEach(tab => tab.addEventListener('click', () => { currentGroup = tab.dataset.group; const url = new URL(location.href); url.searchParams.set('group',currentGroup); history.replaceState({},'',url); document.querySelectorAll('.group-tab').forEach(x=>x.classList.toggle('is-active',x===tab)); renderAll(); }));
+document.querySelectorAll('.group-tab').forEach(tab => tab.addEventListener('click', () => { if (fixedGroup) return; currentGroup = tab.dataset.group; const url = new URL(location.href); url.searchParams.set('group',currentGroup); history.replaceState({},'',url); document.querySelectorAll('.group-tab').forEach(x=>x.classList.toggle('is-active',x===tab)); renderAll(); }));
 $('order-search').addEventListener('input',renderOrders); $('type-filter').addEventListener('change',renderOrders); $('permit-search').addEventListener('input',renderPermits); $('permit-month-filter').addEventListener('change',renderPermits);
 $('close-dialog').addEventListener('click',()=>dialog.close()); $('cancel-dialog').addEventListener('click',()=>dialog.close());
 $('excel-import').addEventListener('change', async event => {
@@ -405,7 +428,9 @@ $('excel-import').addEventListener('change', async event => {
         const workOrder = String(row[woKey] ?? '').trim();
         if (!workOrder) { skipped++; return; }
         const groupValue = groupKey ? String(row[groupKey]).trim().toUpperCase() : currentGroup;
-        const group = ['IBL', 'BLE'].includes(groupValue) ? groupValue : currentGroup;
+        // A dedicated IBL/BLE page is a hard boundary: imported rows always
+        // belong to that page, regardless of labels in the source workbook.
+        const group = fixedGroup || (['IBL', 'BLE'].includes(groupValue) ? groupValue : currentGroup);
         const record = {
           workOrder,
           description: String(row[descKey] ?? '').trim(),
