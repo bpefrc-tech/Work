@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#16385c">
+  <title>Work Permit BLE | BPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=split-ble-20261224-1">
+</head>
+<body class="app-body" data-work-group="BLE">
+<header class="app-header">
+  <a class="bpe-brand" href="index.html" aria-label="BPE หน้าหลัก"><span class="bpe-brand-mark">BPE</span><span class="bpe-brand-caption">Better Solution. Brighter Future.</span></a>
+  <div class="app-brand"><h1>Work Permit</h1><p>ระบบขออนุญาตทำงาน</p></div>
+</header>
+<nav class="work-page-nav" aria-label="เมนู Work Permit">
+  <a href="#orders" data-page="orders" class="is-active"><span class="menu-icon">⌂</span>รายการ Work Order</a>
+  <a href="#permits" data-page="permits"><span class="menu-icon">▣</span>Permit ที่บันทึกแล้ว</a>
+  <a href="#calendar" data-page="calendar"><span class="menu-icon">▦</span>ปฏิทินการทำงาน</a>
+  <a href="#more" data-page="more"><span class="menu-icon">⚙</span>เพิ่มเติม⌄</a>
+</nav>
+<main class="dashboard">
+  <section class="welcome-strip"><div><span class="welcome-kicker">BPE FIELD WORKSPACE</span><h2>จัดการงานและใบอนุญาต</h2><p>Work request · Review · Permit tracking</p></div><div class="welcome-mark">BPE<span>WORK</span></div></section>
+  <nav class="mobile-bottom-nav" aria-label="เมนูช่าง">
+    <button type="button" class="mobile-nav-item is-active" data-mobile-view="orders"><span class="nav-symbol">＋</span><span>ของาน</span></button>
+    <button type="button" class="mobile-nav-item" data-mobile-view="mine"><span class="nav-symbol">▤</span><span>คำขอของฉัน</span></button>
+    <button type="button" class="mobile-nav-item" data-mobile-view="calendar"><span class="nav-symbol">▦</span><span>ปฏิทิน</span></button>
+    <button type="button" class="mobile-nav-item" data-mobile-view="more"><span class="nav-symbol">•••</span><span>เพิ่มเติม</span></button>
+  </nav>
+  <section class="panel panel--orders" id="orders">
+    <div class="mobile-section-intro"><span class="section-chip">01 / REQUEST</span><h2>เลือกงานที่ต้องการขอ</h2><p>เลือกกลุ่มงานและค้นหา Work Order เพื่อส่งคำขอ</p></div>
+    <div class="panel-heading"><div><p class="eyebrow">WORK ORDER</p><h2>รายการ Work Order</h2></div><div class="panel-heading-actions"><label class="button button--import" for="excel-import"><span aria-hidden="true">⇧</span> นำเข้า Excel</label><input id="excel-import" type="file" accept=".xlsx,.xls,.csv" hidden><span class="count" id="order-count">0 รายการ</span></div></div>
+    <div class="group-switch" role="group" aria-label="เลือกกลุ่มงาน"><button type="button" class="group-tab is-active" data-group="IBL">IBL</button><button type="button" class="group-tab" data-group="BLE">BLE</button></div>
+    <div class="toolbar"><input id="order-search" type="search" placeholder="ค้นหาเลข WO หรือรายละเอียดงาน" aria-label="ค้นหา Work Order"><select id="type-filter" aria-label="กรองประเภท"><option value="ALL">ทุกประเภท</option><option value="CM">CM</option><option value="MS">MS</option></select></div>
+    <div id="orders-body" class="work-order-card-list" aria-live="polite"></div>
+    <p class="empty-note" id="orders-empty">ยังไม่มีข้อมูล Work Order — เลือกนำเข้าไฟล์ Excel เพื่อเพิ่มหรืออัปเดตข้อมูล</p><p class="import-feedback" id="import-feedback" role="status" aria-live="polite"></p>
+  </section>
+  <section class="panel panel--permits" id="permits">
+    <div class="mobile-section-intro"><span class="section-chip">02 / MY REQUESTS</span><h2>ติดตามคำขอของฉัน</h2><p>ตรวจสอบสถานะและหมายเหตุจากผู้ดูแล</p></div>
+    <div class="panel-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>Permit ที่บันทึกแล้ว</h2></div><span class="count" id="permit-count">0 รายการ</span></div>
+    <div class="toolbar"><input id="permit-search" type="search" placeholder="ค้นหาเลข WO หรือ WP Approval" aria-label="ค้นหา Permit"><select id="permit-month-filter" aria-label="เลือกดู Permit ตามเดือน"><option value="ALL">ทุกเดือน</option></select></div>
+    <div id="permits-month-groups"></div>
+    <p class="empty-note" id="permits-empty">ยังไม่มี Permit ที่บันทึกไว้</p>
+  </section>
+  <section class="panel mobile-my-requests" id="mobile-my-requests" hidden><div class="mobile-section-intro"><span class="section-chip">MY WORK</span><h2>คำขอของฉัน</h2><p>สถานะล่าสุดและการตอบกลับจากผู้ดูแล</p></div><div id="mobile-request-list"></div><p class="empty-note" id="mobile-request-empty">ยังไม่มีคำขอในอุปกรณ์นี้</p></section><section class="panel mobile-utility-panel" id="mobile-calendar-panel" hidden><div class="mobile-section-intro"><span class="section-chip">WORK CALENDAR</span><h2>ปฏิทินงาน</h2><p>กำหนดการคำขอจากอุปกรณ์นี้ เรียงตามวันที่เริ่มงาน</p></div><div id="mobile-calendar-list"></div><p class="empty-note" id="mobile-calendar-empty">ยังไม่มีงานในปฏิทิน</p></section><section class="panel mobile-utility-panel" id="mobile-more-panel" hidden><div class="mobile-section-intro"><span class="section-chip">MORE</span><h2>เพิ่มเติม</h2><p>เครื่องมือและข้อมูลสำหรับการใช้งาน</p></div><div class="more-actions"><button type="button" class="more-action" id="more-profile">แก้ไขชื่อผู้ขอและ PIC</button><button type="button" class="more-action" id="more-orders">กลับไปเลือก Work Order</button><button type="button" class="more-action" id="more-saved">ไปยัง Permit ที่บันทึกแล้ว</button><a class="more-action" href="index.html">กลับหน้าหลัก BPE</a></div></section>
+  <p class="notice"><strong>เริ่มใช้งาน:</strong> เลือกพื้นที่ IBL หรือ BLE จากปุ่มด้านบนรายการงาน แล้วค้นหา Work Order เพื่อสร้าง Permit</p>
+</main>
+<footer class="work-footer"><strong>BPE</strong><span>Safety First&nbsp; · &nbsp;Work Smart&nbsp; · &nbsp;Together</span></footer>
+<dialog id="permit-dialog">
+<form id="permit-form">
+  <div class="dialog-heading"><div><p class="eyebrow">NEW RECORD</p><h2>สร้าง Permit</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="ปิด">×</button></div>
+  <label>Work Order<input name="workOrder" required readonly placeholder="เลือกจากรายการ Work Order"></label>
+  <label>Description<input name="description" readonly placeholder="รายละเอียดงาน"></label>
+  <fieldset><legend>ประเภทงาน</legend><div class="checks"><label><input type="checkbox" name="workType" value="HI"> HI</label><label><input type="checkbox" name="workType" value="CE"> CE</label><label><input type="checkbox" name="workType" value="HT"> HT</label><label><input type="checkbox" name="workType" value="CF"> CF</label><label><input type="checkbox" name="workType" value="DE"> DE</label></div></fieldset>
+  <fieldset><legend>อุปกรณ์ที่ใช้</legend><div class="checks"><label><input type="checkbox" name="equipment" value="บันได"> บันได</label><label><input type="checkbox" name="equipment" value="รถกระเช้า"> รถกระเช้า</label><label><input type="checkbox" name="equipment" value="PL"> PL</label><label><input type="checkbox" name="equipment" value="รถ Lift"> รถ Lift</label></div></fieldset>
+  <div class="form-row"><label>ชื่อผู้ขอ / ช่าง<input name="requesterName" required autocomplete="name" placeholder="ชื่อ-นามสกุลผู้ขอ"></label><label>PIC BPE-<input name="pic" required autocomplete="off" placeholder="ระบุ PIC ต่อจาก BPE-"></label></div>
+  <div class="form-row"><label>วันที่เริ่มปฏิบัติงาน<input name="startDate" type="date" required></label><label>วันที่สิ้นสุดปฏิบัติงาน<input name="endDate" type="date" required></label></div>
+  <div class="form-row"><label>เวลาเริ่ม<input name="startTime" type="time" required></label><label>เวลาสิ้นสุด<input name="endTime" type="time" required></label></div>
+  <label>หมายเหตุ<textarea name="notes" rows="3" placeholder="หมายเหตุเพิ่มเติม (ถ้ามี)"></textarea></label>
+  <div class="dialog-actions"><button class="button button--quiet" type="button" id="cancel-dialog">ยกเลิก</button><button class="button button--primary" type="submit">บันทึก Permit</button></div>
+</form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="work-permit.js?v=split-ble-20261224-1"></script>
+</body></html>
