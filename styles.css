@@ -565,3 +565,39 @@ dialog form{padding:22px}
  .mobile-my-requests .request-detail-toggle{min-height:40px}
  .detail-grid{gap:9px}
 }
+
+
+/* Detailed request cards: clear PIC/requester hierarchy on desktop and mobile */
+.request-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.request-person{display:flex;align-items:center;gap:10px;min-width:0;padding:11px 12px;border:1px solid #dce8f1;border-radius:12px;background:#f5f9fc}
+.request-person--pic{background:#edf6fc;border-color:#cfe2f0}
+.person-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:10px;background:#e1edf6;color:#205b83;font:700 10px 'Prompt'}
+.request-person--pic .person-icon{background:#d8ebf7;color:#125987}
+.request-person div{display:grid;gap:3px;min-width:0}
+.request-person small,.detail-person small{font-size:10px;color:#71899d}
+.request-person strong{font-size:13px;color:#173f5e;overflow-wrap:anywhere}
+.request-extra-detail{display:grid;gap:12px;padding:14px;background:#f8fbfd}
+.detail-section{padding:12px;border:1px solid #e0eaf2;border-radius:11px;background:#fff}
+.detail-section h4{margin:0 0 10px;color:#1b5d87;font:700 12px 'Prompt'}
+.detail-people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.detail-person{display:grid;gap:5px;padding:11px;border-radius:9px;background:#f3f7fa;min-width:0}
+.detail-person--pic{background:#eaf4fb}
+.detail-person strong{font-size:13px;color:#193f5c;overflow-wrap:anywhere}
+.detail-section .detail-grid{gap:12px}
+@media(max-width:760px){
+ .request-people{grid-template-columns:1fr;gap:7px}
+ .request-person{padding:10px}
+ .request-person strong{font-size:14px}
+ .request-extra-detail{padding:9px;gap:9px}
+ .detail-section{padding:10px}
+ .detail-people-grid{grid-template-columns:1fr}
+ .detail-section .detail-grid{grid-template-columns:1fr 1fr}
+ .detail-section .detail-grid .detail-wide{grid-column:1/-1}
+ .request-detail-toggle{min-height:44px;font-size:13px}
+}
+@media(min-width:761px){
+ .request-card{padding:18px}
+ .request-people{gap:12px}
+ .request-person{padding:13px}
+ .request-person strong{font-size:14px}
+}
