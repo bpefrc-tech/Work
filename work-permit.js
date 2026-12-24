@@ -162,6 +162,16 @@ function saveWorkOrders() {
 }
 const $ = id => document.getElementById(id);
 const dialog = $('permit-dialog');
+// Remember technician name and PIC on this device (no account or password).
+try {
+  const profile = JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1') || 'null');
+  if (profile) {
+    const nameField = $('permit-form')?.elements?.requesterName;
+    const picField = $('permit-form')?.elements?.pic;
+    if (nameField) nameField.value = profile.requesterName || '';
+    if (picField) picField.value = profile.pic || '';
+  }
+} catch (error) { console.warn('ไม่สามารถอ่านข้อมูลผู้ขอที่บันทึกไว้ในอุปกรณ์นี้ได้', error); }
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const buddhistYear = year => year >= 2400 ? year : year + 543;
 const thaiDate = value => { if (!value) return ''; const [y,m,d] = value.split('-').map(Number); return `${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${buddhistYear(y)}`; };
@@ -198,11 +208,11 @@ function sameWorkOrder(a, b) {
     normalizeWorkOrder(a.workOrder) === normalizeWorkOrder(b.workOrder);
 }
 function activePermitForOrder(row) {
-  const today = localTodayISO();
+  // A Work Order stays unavailable on every device while a request is open.
+  // It becomes available again only after the request is cancelled or closed.
   return permits.find(p =>
     sameWorkOrder(p, row) &&
-    p.startDate && p.endDate &&
-    p.startDate <= today && p.endDate >= today
+    !['ยกเลิก', 'ปิดงาน'].includes(p.status)
   );
 }
 function overlappingPermits(row, startDate, endDate) {
@@ -413,7 +423,17 @@ $('permit-form').addEventListener('submit',event=>{
     alert('Work Order นี้มี Permit ที่กำลังใช้งานอยู่ กรุณารอจนพ้นวันสิ้นสุด หรือเลือกพิจารณาเปลี่ยนประเภทงาน/อุปกรณ์');
     dialog.close();renderOrders();return;
   }
-  permits.push({id:`permit-${Date.now()}-${permits.length}`,group,workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,pic:String(data.get('pic')||''),startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:''});
+  const requesterName=String(data.get('requesterName')||'').trim();
+  const pic=String(data.get('pic')||'').trim();
+  if(!requesterName || !pic){alert('กรุณากรอกชื่อผู้ขอและ PIC');return;}
+  const deviceKey='bpe-work-device-id-v1';
+  let deviceId=localStorage.getItem(deviceKey);
+  if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():`device-${Date.now()}-${Math.random().toString(36).slice(2)}`);localStorage.setItem(deviceKey,deviceId);}
+  localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({requesterName,pic}));
+  if(permits.some(p=>sameWorkOrder(p,{group,workOrder})&&!['ยกเลิก','ปิดงาน'].includes(p.status))){
+    alert('Work Order นี้มีคำขออยู่แล้วจากอุปกรณ์อื่น ไม่สามารถขอซ้ำได้');return;
+  }
+  permits.push({id:`permit-${Date.now()}-${permits.length}`,group,workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:'รออนุมัติ',createdAt:new Date().toISOString()});
   if (!savePermits()) {
     permits.pop();
     alert('ไม่สามารถบันทึก Permit ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของ Browser แล้วลองอีกครั้ง');
