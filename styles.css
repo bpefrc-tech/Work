@@ -946,3 +946,42 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
  .request-card-top strong{font-size:17px}
  .request-description{font-size:14px}
 }
+
+
+/* Saved Permit review panel: concise, single-display information hierarchy */
+.permit-request-detail-wrap{padding:18px;background:#edf3f8;border:2px solid #aebfd0;border-radius:14px}
+.permit-request-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 13px;margin:0 0 14px;border-bottom:2px solid #cad7e2}
+.permit-request-detail-heading strong{font-size:20px;color:#173f60}
+.permit-request-detail-heading span{font-size:14px;font-weight:600;color:#47647c}
+.request-card--review{display:grid;gap:13px;padding:18px;border:2px solid #bdcddb;border-radius:13px;background:#fff;box-shadow:0 3px 12px rgba(25,58,84,.07)}
+.request-card--review .request-card-top{margin:0;padding-bottom:10px;border-bottom:1px solid #dce5ed}
+.request-card--review .request-card-top>div{gap:8px}
+.review-section{padding:13px 15px;border:1px solid #d2dee8;border-radius:10px;background:#f8fafc}
+.review-section h4{margin:0 0 9px;font-size:15px;font-weight:700;color:#194c70}
+.review-section--work{background:#f1f7fc;border-color:#b9cddd}
+.request-card--review .request-description{margin:0;color:#263f55;font-size:15px;line-height:1.7}
+.review-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.review-facts>div{display:grid;gap:4px;min-width:0;padding:10px 12px;border:1px solid #d8e3ec;border-radius:8px;background:#fff}
+.review-facts small{font-size:12px;color:#61788c}
+.review-facts strong{font-size:14px;color:#1c3e58;overflow-wrap:anywhere}
+.request-card--review .request-people{margin:0;gap:10px}
+.request-card--review .request-person{background:#fff;border-color:#d1dee8}
+.request-card--review .request-person--pic{background:#f0f7fc}
+.request-card--review .request-person small{font-size:12px}
+.request-card--review .request-person strong{font-size:15px}
+.review-facts--schedule{margin-top:0}
+.review-note{background:#fff9e9;border-color:#e8d7a7}
+.review-note p{margin:0;font-size:14px;line-height:1.65;color:#604d25;overflow-wrap:anywhere}
+.review-note--admin{background:#eef6ff;border-color:#bfd4e8}
+.review-note--admin p{color:#234e70}
+@media(max-width:760px){
+ .permit-request-detail-wrap{padding:11px}
+ .permit-request-detail-heading{align-items:flex-start;flex-direction:column;gap:4px}
+ .permit-request-detail-heading strong{font-size:18px}
+ .request-card--review{padding:12px;gap:10px}
+ .review-section{padding:11px}
+ .review-facts{grid-template-columns:1fr}
+ .request-card--review .request-people{grid-template-columns:1fr}
+ .request-card--review .request-person{padding:10px}
+ .review-facts strong{font-size:14px}
+}
