@@ -5,7 +5,7 @@
   <title>Work Permit | BPE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=bpe-ui-refresh-20261224-2">
+  <link rel="stylesheet" href="styles.css?v=bpe-app-redesign-20261224-3">
 </head>
 <body class="app-body">
 <header class="app-header">
@@ -14,7 +14,15 @@
   <span class="env-label">ระบบ Work Permit</span>
 </header>
 <main class="dashboard">
+  <section class="welcome-strip"><div><span class="welcome-kicker">BPE FIELD WORKSPACE</span><h2>จัดการงานและใบอนุญาต</h2><p>Work request · Review · Permit tracking</p></div><div class="welcome-mark">BPE<span>WORK</span></div></section>
+  <nav class="mobile-bottom-nav" aria-label="เมนูช่าง">
+    <button type="button" class="mobile-nav-item is-active" data-mobile-view="orders"><span class="nav-symbol">＋</span><span>ของาน</span></button>
+    <button type="button" class="mobile-nav-item" data-mobile-view="mine"><span class="nav-symbol">▤</span><span>คำขอของฉัน</span></button>
+    <button type="button" class="mobile-nav-item" data-mobile-view="calendar"><span class="nav-symbol">▦</span><span>ปฏิทิน</span></button>
+    <button type="button" class="mobile-nav-item" data-mobile-view="more"><span class="nav-symbol">•••</span><span>เพิ่มเติม</span></button>
+  </nav>
   <section class="panel panel--orders">
+    <div class="mobile-section-intro"><span class="section-chip">01 / REQUEST</span><h2>เลือกงานที่ต้องการขอ</h2><p>เลือกกลุ่มงานและค้นหา Work Order เพื่อส่งคำขอ</p></div>
     <div class="panel-heading"><div><p class="eyebrow">WORK ORDER</p><h2>รายการ Work Order</h2></div><div class="panel-heading-actions"><label class="button button--import" for="excel-import"><span aria-hidden="true">⇧</span> นำเข้า Excel</label><input id="excel-import" type="file" accept=".xlsx,.xls,.csv" hidden><span class="count" id="order-count">0 รายการ</span></div></div>
     <div class="group-switch" role="group" aria-label="เลือกกลุ่มงาน"><button type="button" class="group-tab is-active" data-group="IBL">IBL</button><button type="button" class="group-tab" data-group="BLE">BLE</button></div>
     <div class="toolbar"><input id="order-search" type="search" placeholder="ค้นหาเลข WO หรือรายละเอียดงาน" aria-label="ค้นหา Work Order"><select id="type-filter" aria-label="กรองประเภท"><option value="ALL">ทุกประเภท</option><option value="CM">CM</option><option value="MS">MS</option></select></div>
@@ -22,11 +30,19 @@
     <p class="empty-note" id="orders-empty">ยังไม่มีข้อมูล Work Order — เลือกนำเข้าไฟล์ Excel เพื่อเพิ่มหรืออัปเดตข้อมูล</p><p class="import-feedback" id="import-feedback" role="status" aria-live="polite"></p>
   </section>
   <section class="panel panel--permits">
+    <div class="mobile-section-intro"><span class="section-chip">02 / MY REQUESTS</span><h2>ติดตามคำขอของฉัน</h2><p>ตรวจสอบสถานะและหมายเหตุจากผู้ดูแล</p></div>
     <div class="panel-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>Permit ที่บันทึกแล้ว</h2></div><span class="count" id="permit-count">0 รายการ</span></div>
     <div class="toolbar"><input id="permit-search" type="search" placeholder="ค้นหาเลข WO หรือ WP Approval" aria-label="ค้นหา Permit"><select id="permit-month-filter" aria-label="เลือกดู Permit ตามเดือน"><option value="ALL">ทุกเดือน</option></select></div>
     <div id="permits-month-groups"></div>
     <p class="empty-note" id="permits-empty">ยังไม่มี Permit ที่บันทึกไว้</p>
   </section>
+  <section class="panel admin-queue-panel" id="admin-queue-panel">
+    <div class="panel-heading"><div><p class="eyebrow">ADMIN WORKSPACE</p><h2>ศูนย์ตรวจสอบคำขอ</h2><p class="panel-subtitle">รายการคำขอจากทุกอุปกรณ์</p></div><span class="count" id="admin-queue-count">0 คำขอ</span></div>
+    <div class="admin-filter-row"><input id="admin-request-search" type="search" placeholder="ค้นหา WO / ชื่อช่าง / PIC"><select id="admin-status-filter"><option value="ALL">ทุกสถานะ</option><option>รออนุมัติ</option><option>อนุมัติ</option><option>ขอไม่ได้</option><option>รอแก้ไข</option><option>ปิดงาน</option><option>ยกเลิก</option></select></div>
+    <div id="admin-request-list" class="admin-request-list"></div>
+    <p class="empty-note" id="admin-queue-empty">ยังไม่มีคำขอเข้ามา</p>
+  </section>
+  <section class="panel mobile-my-requests" id="mobile-my-requests" hidden><div class="mobile-section-intro"><span class="section-chip">MY WORK</span><h2>คำขอของฉัน</h2><p>สถานะล่าสุดและการตอบกลับจากผู้ดูแล</p></div><div id="mobile-request-list"></div><p class="empty-note" id="mobile-request-empty">ยังไม่มีคำขอในอุปกรณ์นี้</p></section>
   <p class="notice"><strong>เริ่มใช้งาน:</strong> เลือกพื้นที่ IBL หรือ BLE จากปุ่มด้านบนรายการงาน แล้วค้นหา Work Order เพื่อสร้าง Permit</p>
 </main>
 <dialog id="permit-dialog">
@@ -43,5 +59,5 @@
   <div class="dialog-actions"><button class="button button--quiet" type="button" id="cancel-dialog">ยกเลิก</button><button class="button button--primary" type="submit">บันทึก Permit</button></div>
 </form>
 </dialog>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="work-permit.js?v=corporate-blue-20261224"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="work-permit.js?v=bpe-app-redesign-20261224-3"></script>
 </body></html>
