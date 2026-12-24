@@ -113,16 +113,22 @@ async function saveImportedDocument(file, group) {
 }
 const WORK_ORDERS_STORAGE_KEY = 'bpe-work-permit-work-orders-v1';
 const pageParams = new URLSearchParams(location.search);
-const viewMode = pageParams.get('view') === 'orders' ? 'orders' : pageParams.get('view') === 'all' ? 'all' : 'group';
+const viewMode = ['orders','permits','all'].includes(pageParams.get('view')) ? pageParams.get('view') : 'orders';
 const allGroupsView = viewMode === 'all';
 let currentGroup = pageParams.get('group') === 'BLE' ? 'BLE' : 'IBL';
 document.querySelectorAll('.group-tab').forEach(tab => tab.classList.toggle('is-active', tab.dataset.group === currentGroup));
-if (viewMode === 'orders') {
+if (viewMode === 'orders' || viewMode === 'permits') {
   const ordersPanel = document.querySelector('.panel--orders');
   const permitsPanel = document.querySelector('.panel--permits');
-  if (permitsPanel) permitsPanel.hidden = true;
+  if (ordersPanel) ordersPanel.hidden = viewMode !== 'orders';
+  if (permitsPanel) permitsPanel.hidden = viewMode !== 'permits';
   const heading = document.querySelector('.app-header h1');
-  if (heading) heading.textContent = 'รายการ Work Order';
+  if (heading) heading.textContent = viewMode === 'orders' ? 'รายการ Work Order' : 'Permit ที่บันทึกแล้ว';
+  document.querySelectorAll('.work-page-nav a').forEach(link => link.classList.toggle('is-active', link.dataset.page === viewMode));
+  const welcome = document.querySelector('.welcome-strip');
+  if (welcome) welcome.hidden = true;
+  const notice = document.querySelector('.notice');
+  if (notice) notice.hidden = true;
 } else if (viewMode === 'all') {
   document.querySelectorAll('.group-switch').forEach(el => el.hidden = true);
   const heading = document.querySelector('.app-header h1');
