@@ -56,3 +56,28 @@
   background:#157347;
   filter:none;
 }
+
+
+/* Work Order section: navy title bar, light-blue table headers, dark-blue labels, green action */
+.panel--orders .panel-heading{
+  margin:-20px -20px 16px;
+  padding:14px 20px;
+  background:#16385c;
+  border-radius:13px 13px 0 0;
+}
+.panel--orders .panel-heading h2{color:#fff}
+.panel--orders .panel-heading .eyebrow{color:#b8dcef}
+.panel--orders .panel-heading .count{background:#ffffff1a;color:#fff;border:1px solid #ffffff35}
+.panel--orders .table-wrap thead th{
+  background:#d9efff;
+  color:#123f68;
+  border-bottom:1px solid #b8dcef;
+  font-weight:700;
+}
+.panel--orders .create-from-order{
+  background:#198754;
+  color:#fff;
+  border:1px solid #157347;
+}
+.panel--orders .create-from-order:hover:not(:disabled){background:#157347;filter:none}
+@media(max-width:700px){.panel--orders .panel-heading{margin:-14px -14px 14px;padding:13px 14px}}
