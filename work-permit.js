@@ -127,9 +127,6 @@ if (pageParams.has('view') && (viewMode === 'orders' || viewMode === 'permits'))
   const heading = document.querySelector('.app-header h1');
   if (heading) heading.textContent = viewMode === 'orders' ? 'รายการ Work Order' : 'Permit ที่บันทึกแล้ว';
   document.querySelectorAll('.work-page-nav a').forEach(link => link.classList.toggle('is-active', link.dataset.page === viewMode));
-  if (viewMode === 'permits') {
-    document.querySelectorAll('.work-page-nav a').forEach(link => { link.hidden = link.dataset.page !== 'permits'; });
-  }
   const welcome = document.querySelector('.welcome-strip');
   if (welcome) welcome.hidden = true;
   const notice = document.querySelector('.notice');
@@ -139,6 +136,27 @@ if (pageParams.has('view') && (viewMode === 'orders' || viewMode === 'permits'))
   const heading = document.querySelector('.app-header h1');
   if (heading) heading.textContent = 'ข้อมูลทั้งหมด';
 }
+function setDesktopPage(page) {
+  const targets = {
+    orders: document.querySelector('.panel--orders'),
+    permits: document.querySelector('.panel--permits'),
+    calendar: $('mobile-calendar-panel'),
+    more: $('mobile-more-panel')
+  };
+  Object.entries(targets).forEach(([key, panel]) => { if (panel) panel.hidden = key !== page; });
+  document.querySelectorAll('.work-page-nav a').forEach(link => link.classList.toggle('is-active', link.dataset.page === page));
+  const heading = document.querySelector('.app-header h1');
+  if (heading) heading.textContent = ({orders:'รายการ Work Order', permits:'Permit ที่บันทึกแล้ว', calendar:'ปฏิทินการทำงาน', more:'เพิ่มเติม'})[page] || 'Work Permit';
+  const url = new URL(location.href);
+  if (page === 'orders' || page === 'permits') url.searchParams.set('view', page);
+  else { url.searchParams.delete('view'); url.hash = page; }
+  history.replaceState({}, '', url);
+}
+document.querySelectorAll('.work-page-nav a[data-page]').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  setDesktopPage(link.dataset.page);
+}));
+
 function loadWorkOrders() {
   try {
     const saved = localStorage.getItem(WORK_ORDERS_STORAGE_KEY);
