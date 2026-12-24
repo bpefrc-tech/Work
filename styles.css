@@ -685,3 +685,12 @@ dialog form{padding:22px}
  .admin-actions button{min-height:43px}
 }
 @media(prefers-reduced-motion:reduce){.request-card{transition:none}.request-card:hover{transform:none}}
+
+
+/* Separate Work Order and saved Permit pages */
+.work-page-nav{display:flex;gap:10px;max-width:1440px;margin:18px auto 0;padding:0 24px}
+.work-page-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid #d5e3ed;border-radius:12px;background:#fff;color:#41617a;text-decoration:none;font:600 13px 'IBM Plex Sans Thai';transition:all .18s ease}
+.work-page-nav a:hover{border-color:#8dbbd7;background:#f4f9fc;color:#145d8b}
+.work-page-nav a.is-active{border-color:#155f91;background:linear-gradient(110deg,#123f66,#176f9f);color:#fff;box-shadow:0 5px 14px #174c7022}
+.dashboard>.panel--orders[hidden],.dashboard>.panel--permits[hidden]{display:none!important}
+@media(max-width:760px){.work-page-nav{position:sticky;top:0;z-index:20;margin:0;padding:10px 12px;background:#f0f4f8;gap:8px}.work-page-nav a{flex:1;min-height:46px;padding:8px 9px;text-align:center;font-size:12px;border-radius:11px}.dashboard{padding-top:10px}}
