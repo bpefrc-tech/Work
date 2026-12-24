@@ -296,7 +296,7 @@ function renderOrders() {
       ? '<span class="permit-requested-badge">มี Permit แล้ว</span><button type="button" class="button button--quiet consider-change-from-order" data-index="'+i+'">พิจารณาเปลี่ยนประเภทงาน/อุปกรณ์</button>'
       : `<button type="button" class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
     return `<article class="work-order-card">
-      <div class="work-order-card-head"><div class="work-order-identity"><span class="request-group">${escapeHtml(row.group)}</span><strong>${escapeHtml(row.workOrder)}</strong></div><span class="work-order-type">${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span></div>
+      <div class="work-order-card-head"><div class="work-order-identity"><strong>${escapeHtml(row.workOrder)}</strong></div><span class="work-order-type">${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span></div>
       <div class="work-order-description"><span>DESCRIPTION</span><p>${escapeHtml(row.description || 'ไม่มีรายละเอียด')}</p></div>
       <div class="work-order-card-actions">${action}</div>
     </article>`;
@@ -369,6 +369,7 @@ function renderPermits() {
     if (!confirmed) return;
     const previousPermits = permits;
     try {
+      if (!cloudReady) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ กรุณารอให้ระบบเชื่อมต่อก่อนลบ Permit');
       // Wait for any earlier permit upsert to finish before deleting, otherwise
       // a delayed upsert could recreate the record after the delete succeeds.
       await flushCloudSave('upsert_permits');
@@ -596,9 +597,9 @@ async function initializeCloudAccess() {
       orderMap.set(`${row.group}|${normalizeWorkOrder(row.workOrder)}`, row);
     });
     workOrders = [...orderMap.values()];
-    const permitMap = new Map(permits.map(p => [p.id, p]));
-    (cloud.permits || []).forEach(record => permitMap.set(record.id, { ...(record.data || {}), id: record.id, group: record.group }));
-    permits = [...permitMap.values()];
+    // Once the central database is reachable, it is authoritative. Do not merge
+    // stale device-local Permit rows back into it: deleted records would return.
+    permits = (cloud.permits || []).map(record => ({ ...(record.data || {}), id: record.id, group: record.group }));
     localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
     localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
     cloudReady = true;
