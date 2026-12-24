@@ -468,6 +468,8 @@ function renderRequestViews(){
  const mine=permits.filter(p=>p.ownerDeviceId===currentDeviceId()).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
  const mineList=$('mobile-request-list');
  if(mineList){mineList.innerHTML=mine.map(p=>renderRequestCard(p,false)).join('');$('mobile-request-empty').hidden=mine.length>0;}
+ const calendar=$('mobile-calendar-list');
+ if(calendar){const scheduled=mine.filter(p=>!['ยกเลิก','ปิดงาน'].includes(p.status)).sort((a,b)=>a.startDate.localeCompare(b.startDate));calendar.innerHTML=scheduled.map(p=>'<article class="calendar-card"><div class="calendar-date"><b>'+escapeHtml(thaiDate(p.startDate))+'</b><span>'+escapeHtml(thaiTime(p.startTime)||'ไม่ระบุเวลา')+'</span></div><div class="calendar-detail"><strong>'+escapeHtml(p.workOrder)+'</strong><span>'+escapeHtml(p.group)+' · '+escapeHtml(p.status||'รออนุมัติ')+'</span><small>'+escapeHtml(p.description||'')+'</small></div></article>').join('');$('mobile-calendar-empty').hidden=scheduled.length>0;}
  const q=($('admin-request-search')?.value||'').trim().toLowerCase();
  const status=$('admin-status-filter')?.value||'ALL';
  const all=permits.filter(p=>(status==='ALL'||(p.status||'รออนุมัติ')===status)&&[p.workOrder,p.requesterName,p.pic,p.group,p.description].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
@@ -538,3 +540,14 @@ let lastRenderedLocalDate = localTodayISO();
 window.addEventListener('focus', () => { if (localTodayISO() !== lastRenderedLocalDate) { lastRenderedLocalDate = localTodayISO(); renderOrders(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && localTodayISO() !== lastRenderedLocalDate) { lastRenderedLocalDate = localTodayISO(); renderOrders(); } });
 setInterval(() => { const today = localTodayISO(); if (today !== lastRenderedLocalDate) { lastRenderedLocalDate = today; renderOrders(); } }, 60 * 1000);
+
+function setMobileView(view){
+ document.querySelectorAll('.mobile-nav-item').forEach(b=>b.classList.toggle('is-active',b.dataset.mobileView===view));
+ const panels={orders:'.panel--orders',mine:'#mobile-my-requests',calendar:'#mobile-calendar-panel',more:'#mobile-more-panel'};
+ Object.entries(panels).forEach(([key,selector])=>{const el=document.querySelector(selector);if(el)el.hidden=key!==view;});
+ if(view==='mine'||view==='calendar')renderRequestViews();
+}
+document.querySelectorAll('.mobile-nav-item').forEach(b=>b.onclick=()=>setMobileView(b.dataset.mobileView));
+$('more-profile')?.addEventListener('click',()=>{let profile={};try{profile=JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1')||'{}')}catch(e){}const name=prompt('ชื่อผู้ขอ / ช่าง',profile.requesterName||'');if(name===null)return;const pic=prompt('PIC BPE-',profile.pic||'');if(pic===null)return;localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({requesterName:name.trim(),pic:pic.trim()}));alert('บันทึกข้อมูลประจำอุปกรณ์แล้ว');});
+$('more-orders')?.addEventListener('click',()=>setMobileView('orders'));
+$('more-saved')?.addEventListener('click',()=>{document.querySelector('.panel--permits')?.scrollIntoView({behavior:'smooth'});});
