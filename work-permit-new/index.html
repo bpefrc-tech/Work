@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16385c">
+  <meta name="description" content="BPE Work Permit Portal">
+  <title>Work Permit | BPE</title>
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <main class="portal-shell">
+    <div class="portal-background" aria-hidden="true"></div>
+    <div class="portal-overlay" aria-hidden="true"></div>
+    <section class="portal-content" aria-labelledby="portal-title">
+      <header class="portal-heading">
+        <div class="portal-brand-mark" aria-label="BPE">BPE</div>
+        <div class="portal-heading-copy">
+          <h1 id="portal-title">Work Permit</h1>
+          <p class="portal-description">ระบบบริหารจัดการใบอนุญาตปฏิบัติงาน</p>
+        </div>
+      </header>
+      <nav class="service-grid" aria-label="เลือกกลุ่มระบบ Work Permit">
+        <a class="service-card service-card-ibl" href="work-permit.html?group=IBL"><span class="service-card-content"><span class="service-category">PERMIT MANAGEMENT</span><span class="service-title">IBL</span><span class="service-description">ระบบจัดการ Work Permit กลุ่ม IBL</span></span></a>
+        <a class="service-card service-card-ble" href="work-permit.html?group=BLE"><span class="service-card-content"><span class="service-category">PERMIT MANAGEMENT</span><span class="service-title">BLE</span><span class="service-description">ระบบจัดการ Work Permit กลุ่ม BLE</span></span></a>
+      </nav>
+      <p class="portal-status" id="portal-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="js/portal.js"></script>
+</body>
+</html>
