@@ -797,3 +797,84 @@ dialog form{padding:22px}
  .permit-row-actions{display:flex;flex-direction:column;align-items:stretch}
  .permit-row-actions .button{width:100%}
 }
+
+
+/* UX refresh — calm, readable BPE workspace */
+:root{font-family:'Anuphan','IBM Plex Sans Thai',sans-serif;color:#20364b;background:#f5f7fa}
+.app-body{font-family:'Anuphan','IBM Plex Sans Thai',sans-serif;background:#f4f7fb;color:#20364b}
+.app-header{min-height:104px;padding:17px clamp(18px,4vw,44px);background:linear-gradient(112deg,#123e66 0%,#17649a 68%,#1d75a7 100%)}
+.app-header:after{opacity:.22;inset:0 0 0 65%}
+.bpe-brand{min-width:164px;padding-right:22px;border-right:1px solid #ffffff55}
+.bpe-brand-mark{font:700 34px 'Anuphan',sans-serif;letter-spacing:-1px}
+.bpe-brand-caption{font-size:9px;letter-spacing:.2px}
+.app-header .app-brand h1{font:700 clamp(24px,2.5vw,32px) 'Anuphan',sans-serif;letter-spacing:0}
+.app-header .app-brand p{font:500 14px 'Anuphan',sans-serif;color:#dcecf8}
+.work-page-nav{margin:0 3.4%;min-height:54px;border-radius:0 0 15px 15px;background:#fff;box-shadow:0 3px 12px #183d5a0d;border:1px solid #e7edf3;border-top:0}
+.work-page-nav a{min-height:54px;font:600 14px 'Anuphan',sans-serif;color:#52677b;gap:8px}
+.work-page-nav a.is-active{background:#eaf3fb;color:#155b8c;box-shadow:inset 0 -3px #2678ad}
+.menu-icon{font-size:19px}
+.dashboard{padding:22px clamp(14px,3vw,38px);gap:16px}
+.panel{padding:20px 22px;border:1px solid #e5ebf1;border-radius:16px;background:#fff;box-shadow:0 2px 10px #1c3d5a08}
+.panel-heading{margin-bottom:14px}
+.panel h2{font:700 21px 'Anuphan',sans-serif;color:#203d57}
+.panel .eyebrow{font:600 10px 'Anuphan',sans-serif;letter-spacing:1px;color:#8194a6}
+.count{font:500 12px 'Anuphan',sans-serif;background:#f1f4f7;color:#63778a}
+.toolbar{gap:9px;margin-bottom:13px}
+.toolbar input,.toolbar select{min-height:43px;border:1px solid #dce4eb;border-radius:9px;padding:9px 12px;box-shadow:none;font:400 13px 'Anuphan',sans-serif;color:#29445b}
+.toolbar input:focus,.toolbar select:focus,.approval-input:focus,.request-no-input:focus{outline:3px solid #d9ebf8;border-color:#6da5cb}
+.group-tab{font:600 13px 'Anuphan',sans-serif;border-radius:9px}
+.work-order-card-list{gap:12px}
+.work-order-card{padding:15px;border:1px solid #e5ebf1;border-radius:13px;background:#fff;box-shadow:0 2px 8px #193d5a08}
+.work-order-identity strong{font:700 16px 'Anuphan',sans-serif}
+.work-order-description{font:400 13px 'Anuphan',sans-serif;line-height:1.65;background:#f8fafc;border:0;padding:10px}
+.work-order-card-actions .create-from-order{font:600 13px 'Anuphan',sans-serif;border-radius:9px;background:#17699f}
+.button{font:600 13px 'Anuphan',sans-serif;border-radius:9px}
+.button--primary{background:#17699f}
+.panel--permits{background:#fff;border-color:#e5ebf1;box-shadow:0 2px 10px #1c3d5a08}
+.panel--permits .toolbar{grid-template-columns:minmax(220px,1fr) 180px;margin:12px 0 14px}
+.permit-single-table{border:1px solid #e7edf2;border-radius:11px;box-shadow:none}
+.permit-single-table table{min-width:1080px;font:400 12px 'Anuphan',sans-serif}
+.permit-single-table thead th{position:sticky;top:0;background:#f4f7fa;color:#53697d;font:600 11px 'Anuphan',sans-serif;padding:11px 10px}
+.permit-single-table tbody tr:not(.permit-request-detail-row) td{padding:10px;color:#354d62}
+.permit-row-actions .button{font:600 11px 'Anuphan',sans-serif}
+.permit-row-actions .button--quiet{background:#edf4f9;color:#245b82}
+.permit-row-actions .button--delete{background:#fff1f1;color:#a34848}
+.approval-input,.request-no-input{font:500 11px 'Anuphan',sans-serif;border:1px solid #dce4eb;border-radius:7px;padding:7px}
+.status-select,.request-status{font:600 11px 'Anuphan',sans-serif}
+.permit-request-detail-row>td{background:#f7f9fb!important}
+.permit-request-detail-wrap{max-width:none;border:1px solid #e5ebf1;border-radius:12px;padding:13px;box-shadow:none}
+.permit-request-detail-heading{margin-bottom:9px}
+.permit-request-detail-heading strong{font:700 15px 'Anuphan',sans-serif}
+.request-card{font-family:'Anuphan',sans-serif;border:1px solid #e8edf2;border-radius:11px;box-shadow:none;padding:14px}
+.request-card-top strong{font:700 15px 'Anuphan',sans-serif}
+.request-description{font:400 13px 'Anuphan',sans-serif;line-height:1.65}
+.request-person strong,.detail-person strong{font:600 13px 'Anuphan',sans-serif}
+.request-meta span{font:400 11px 'Anuphan',sans-serif}
+.request-tags span{font:500 11px 'Anuphan',sans-serif}
+.detail-section{border:1px solid #edf1f4;border-radius:10px;background:#fff;padding:12px}
+.detail-section h4{font:700 13px 'Anuphan',sans-serif;color:#38566f}
+.detail-section small{font:400 11px 'Anuphan',sans-serif;color:#8191a0}
+.detail-section b,.detail-section p{font:500 12px 'Anuphan',sans-serif}
+.admin-actions button{font:600 12px 'Anuphan',sans-serif;border-radius:8px}
+.empty-note{font:400 13px 'Anuphan',sans-serif;color:#8795a2}
+.work-footer{font-family:'Anuphan',sans-serif;background:#123e66}
+.dialog-heading h2{font:700 21px 'Anuphan',sans-serif}
+dialog{border-radius:14px}
+dialog form>label,fieldset legend,.form-row label{font:500 13px 'Anuphan',sans-serif}
+dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px 'Anuphan',sans-serif;border-radius:9px}
+@media(max-width:760px){
+ .app-header{min-height:88px;padding:13px}
+ .bpe-brand{min-width:88px;padding-right:12px}
+ .bpe-brand-mark{font-size:27px}
+ .app-header .app-brand h1{font-size:22px}
+ .app-header .app-brand p{font-size:12px}
+ .work-page-nav{margin:0 8px;border-radius:0 0 12px 12px}
+ .work-page-nav a{min-width:118px;font:600 11px 'Anuphan',sans-serif}
+ .dashboard{padding:12px 9px 76px;gap:11px}
+ .panel{padding:14px;border-radius:13px}
+ .panel h2{font-size:18px}
+ .panel--permits .toolbar{grid-template-columns:1fr}
+ .work-order-card{padding:13px}
+ .permit-request-detail-wrap{padding:9px}
+ .request-card{padding:11px}
+}
