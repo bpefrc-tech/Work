@@ -421,7 +421,7 @@ async function initializeCloudAccess() {
       <p>กรอกรหัสเข้าใช้งานร่วมกัน เพื่อเชื่อมต่อฐานข้อมูลกลาง</p>
       <label for="cloud-access-code">รหัสเข้าใช้งาน</label>
       <input id="cloud-access-code" type="password" autocomplete="current-password" required>
-      <button type="submit">เข้าสู่ระบบ</button>
+      <button type="submit">เข้าใช้งาน</button>
       <p class="cloud-access-error" role="alert"></p>
       <small>ไม่ต้องสมัครสมาชิกหรือใช้บัญชีส่วนตัว</small>
     </form>`;
