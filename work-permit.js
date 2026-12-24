@@ -241,7 +241,7 @@ function renderOrders() {
     const action = activePermit
       ? '<div class="permit-order-actions"><span class="permit-requested-badge">มี Permit แล้ว</span><button class="button button--quiet consider-change-from-order" data-index="'+i+'">พิจารณาเปลี่ยนประเภทงาน/อุปกรณ์</button></div>'
       : `<button class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
-    return `<tr><td>${action}</td><td>${escapeHtml(row.workOrder)}</td><td>${escapeHtml(row.description)}</td></tr>`;
+    return `<tr class="order-row"><td>${action}</td><td><strong>${escapeHtml(row.workOrder)}</strong><button type="button" class="detail-toggle" data-order-detail="${i}" aria-expanded="false">ดูรายละเอียด <span>＋</span></button><div class="order-detail" id="order-detail-${i}" hidden><div class="detail-grid"><div><small>กลุ่มงาน</small><b>${escapeHtml(row.group)}</b></div><div><small>ประเภท</small><b>${escapeHtml(row.type||'-')}</b></div><div class="detail-wide"><small>Description</small><p>${escapeHtml(row.description||'ไม่มีรายละเอียด')}</p></div></div></div></td><td>${escapeHtml(row.description)}</td></tr>`;
   }).join('');
   const openPermitForm = (button, isChangeReview) => {
     const row = rows[Number(button.dataset.index)];
@@ -263,6 +263,7 @@ function renderOrders() {
   };
   document.querySelectorAll('.create-from-order').forEach(button => button.addEventListener('click', () => openPermitForm(button, false)));
   document.querySelectorAll('.consider-change-from-order').forEach(button => button.addEventListener('click', () => openPermitForm(button, true)));
+  document.querySelectorAll('[data-order-detail]').forEach(button=>button.addEventListener('click',()=>{const panel=$('order-detail-'+button.dataset.orderDetail);if(!panel)return;const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.innerHTML=opening?'ซ่อนรายละเอียด <span>−</span>':'ดูรายละเอียด <span>＋</span>';}));
 }
 function renderPermits() {
   const query = $('permit-search').value.trim().toLowerCase();
@@ -461,7 +462,9 @@ function renderRequestCard(p,admin=false){
   <div class="request-meta"><span>วันที่ <b>${thaiDate(p.startDate)} – ${thaiDate(p.endDate)}</b></span><span>เวลา <b>${escapeHtml(p.startTime||'-')} – ${escapeHtml(p.endTime||'-')}</b></span></div>
   <div class="request-tags">${(p.workTypes||[]).map(x=>'<span>'+escapeHtml(x)+'</span>').join('')}${(p.equipment||[]).map(x=>'<span>'+escapeHtml(x)+'</span>').join('')}</div>
   ${p.adminNote?`<div class="request-note"><b>หมายเหตุจากผู้ดูแล</b><p>${escapeHtml(p.adminNote)}</p></div>`:''}
-  ${admin?`<div class="admin-actions"><button data-request-action="approve" data-id="${escapeHtml(p.id)}">อนุมัติ</button><button data-request-action="reject" data-id="${escapeHtml(p.id)}">ขอไม่ได้</button><button data-request-action="revise" data-id="${escapeHtml(p.id)}">ขอข้อมูลเพิ่ม</button><button data-request-action="close" data-id="${escapeHtml(p.id)}">ปิดงาน</button></div>`:''}
+  ${admin?'<div class="admin-actions"><button data-request-action="approve" data-id="'+escapeHtml(p.id)+'">อนุมัติ</button><button data-request-action="reject" data-id="'+escapeHtml(p.id)+'">ขอไม่ได้</button><button data-request-action="revise" data-id="'+escapeHtml(p.id)+'">ขอข้อมูลเพิ่ม</button><button data-request-action="close" data-id="'+escapeHtml(p.id)+'">ปิดงาน</button></div>':''}
+  <button type="button" class="detail-toggle request-detail-toggle" data-request-detail="${escapeHtml(p.id)}" aria-expanded="false">ดูรายละเอียดเพิ่มเติม <span>＋</span></button>
+  <div class="request-extra-detail" id="request-detail-${escapeHtml(p.id)}" hidden><div class="detail-grid"><div><small>กลุ่มงาน</small><b>${escapeHtml(p.group)}</b></div><div><small>Work Order</small><b>${escapeHtml(p.workOrder)}</b></div><div><small>ผู้ขอ</small><b>${escapeHtml(p.requesterName||'-')}</b></div><div><small>PIC</small><b>${escapeHtml(p.pic||'-')}</b></div><div><small>วันที่เริ่ม</small><b>${escapeHtml(thaiDate(p.startDate))}</b></div><div><small>วันที่สิ้นสุด</small><b>${escapeHtml(thaiDate(p.endDate))}</b></div><div><small>เวลา</small><b>${escapeHtml(p.startTime||'-')} – ${escapeHtml(p.endTime||'-')}</b></div><div><small>ประเภทงาน</small><b>${escapeHtml((p.workTypes||[]).join(', ')||'-')}</b></div><div class="detail-wide"><small>อุปกรณ์</small><b>${escapeHtml((p.equipment||[]).join(', ')||'-')}</b></div><div class="detail-wide"><small>หมายเหตุผู้ขอ</small><p>${escapeHtml(p.notes||'-')}</p></div><div class="detail-wide"><small>Description</small><p>${escapeHtml(p.description||'-')}</p></div></div></div>
  </article>`;
 }
 function renderRequestViews(){
@@ -487,6 +490,7 @@ function setMobileView(view){
 document.querySelectorAll('.mobile-nav-item').forEach(b=>b.addEventListener('click',()=>setMobileView(b.dataset.mobileView)));
 $('admin-request-search')?.addEventListener('input',renderRequestViews);
 $('admin-status-filter')?.addEventListener('change',renderRequestViews);
+document.addEventListener('click',event=>{const btn=event.target.closest('[data-request-detail]');if(!btn)return;const panel=$('request-detail-'+btn.dataset.requestDetail);if(!panel)return;const opening=panel.hidden;panel.hidden=!opening;btn.setAttribute('aria-expanded',String(opening));btn.innerHTML=opening?'ซ่อนรายละเอียด <span>−</span>':'ดูรายละเอียดเพิ่มเติม <span>＋</span>';});
 $('admin-request-list')?.addEventListener('click',event=>{
  const button=event.target.closest('[data-request-action]');if(!button)return;
  const p=permits.find(x=>x.id===button.dataset.id);if(!p)return;
