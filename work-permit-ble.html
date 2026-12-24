@@ -28,7 +28,7 @@
     <button type="button" class="mobile-nav-item" data-mobile-view="more"><span class="nav-symbol">•••</span><span>เพิ่มเติม</span></button>
   </nav>
   <section class="panel panel--orders" id="orders">
-    <div class="mobile-section-intro"><span class="section-chip">01 / REQUEST</span><h2>เลือกงานที่ต้องการขอ</h2><p>ค้นหา Work Order ในกลุ่ม BLE เพื่อส่งคำขอ</p></div>
+    <div class="mobile-section-intro"><span class="section-chip">01 / REQUEST</span><h2>เลือกงานที่ต้องการขอ</h2><p>แสดงเฉพาะ Work Order กลุ่ม BLE เลือกงานเพื่อสร้าง Permit ได้ทันที</p></div>
     <div class="panel-heading"><div><p class="eyebrow">WORK ORDER</p><h2>รายการ Work Order</h2></div><div class="panel-heading-actions"><label class="button button--import" for="excel-import"><span aria-hidden="true">⇧</span> นำเข้า Excel</label><input id="excel-import" type="file" accept=".xlsx,.xls,.csv" hidden><span class="count" id="order-count">0 รายการ</span></div></div>
     <div class="toolbar"><input id="order-search" type="search" placeholder="ค้นหาเลข WO หรือรายละเอียดงาน" aria-label="ค้นหา Work Order"><select id="type-filter" aria-label="กรองประเภท"><option value="ALL">ทุกประเภท</option><option value="CM">CM</option><option value="MS">MS</option></select></div>
     <div id="orders-body" class="work-order-card-list" aria-live="polite"></div>
@@ -42,7 +42,7 @@
     <p class="empty-note" id="permits-empty">ยังไม่มี Permit ที่บันทึกไว้</p>
   </section>
   <section class="panel mobile-my-requests" id="mobile-my-requests" hidden><div class="mobile-section-intro"><span class="section-chip">MY WORK</span><h2>คำขอของฉัน</h2><p>สถานะล่าสุดและการตอบกลับจากผู้ดูแล</p></div><div id="mobile-request-list"></div><p class="empty-note" id="mobile-request-empty">ยังไม่มีคำขอในอุปกรณ์นี้</p></section><section class="panel mobile-utility-panel" id="mobile-calendar-panel" hidden><div class="mobile-section-intro"><span class="section-chip">WORK CALENDAR</span><h2>ปฏิทินงาน</h2><p>กำหนดการคำขอจากอุปกรณ์นี้ เรียงตามวันที่เริ่มงาน</p></div><div id="mobile-calendar-list"></div><p class="empty-note" id="mobile-calendar-empty">ยังไม่มีงานในปฏิทิน</p></section><section class="panel mobile-utility-panel" id="mobile-more-panel" hidden><div class="mobile-section-intro"><span class="section-chip">MORE</span><h2>เพิ่มเติม</h2><p>เครื่องมือและข้อมูลสำหรับการใช้งาน</p></div><div class="more-actions"><button type="button" class="more-action" id="more-profile">แก้ไขชื่อผู้ขอและ PIC</button><button type="button" class="more-action" id="more-orders">กลับไปเลือก Work Order</button><button type="button" class="more-action" id="more-saved">ไปยัง Permit ที่บันทึกแล้ว</button><a class="more-action" href="index.html">กลับหน้าหลัก BPE</a></div></section>
-  <p class="notice"><strong>เริ่มใช้งาน:</strong> ค้นหา Work Order ในกลุ่ม BLE แล้วกดสร้าง Permit เพื่อส่งคำขอ</p>
+  <p class="notice"><strong>เริ่มใช้งาน:</strong> หน้านี้แสดงเฉพาะงานกลุ่ม BLE เท่านั้น เลือก Work Order แล้วกดสร้าง Permit เพื่อส่งคำขอ</p>
 </main>
 <footer class="work-footer"><strong>BPE</strong><span>Safety First&nbsp; · &nbsp;Work Smart&nbsp; · &nbsp;Together</span></footer>
 <dialog id="permit-dialog">
@@ -59,5 +59,5 @@
   <div class="dialog-actions"><button class="button button--quiet" type="button" id="cancel-dialog">ยกเลิก</button><button class="button button--primary" type="submit">บันทึก Permit</button></div>
 </form>
 </dialog>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="work-permit.js?v=split-ble-20261224-1"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="work-permit.js?v=final-ble-20261224-2"></script>
 </body></html>
