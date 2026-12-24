@@ -35,3 +35,24 @@
 
 /* Keep the normal create action visible but disabled while a Permit is active. */
 .button:disabled,.button[aria-disabled="true"]{opacity:.48;cursor:not-allowed;filter:none}
+
+
+/* Work Order table: light-blue column headers and green Create Permit action */
+.panel--orders .table-wrap thead th{
+  background:#d9efff;
+  color:#174b72;
+  border-bottom:1px solid #b8dcef;
+  font-weight:700;
+}
+.panel--orders .table-wrap thead th:first-child{border-top-left-radius:8px}
+.panel--orders .table-wrap thead th:last-child{border-top-right-radius:8px}
+.panel--orders .create-from-order{
+  background:#198754;
+  color:#fff;
+  border:1px solid #157347;
+  box-shadow:0 2px 5px rgba(25,135,84,.18);
+}
+.panel--orders .create-from-order:hover:not(:disabled){
+  background:#157347;
+  filter:none;
+}
