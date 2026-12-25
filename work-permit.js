@@ -378,7 +378,11 @@ function selectionChanged(existing, workTypes, equipment) {
 }
 function renderOrders() {
   const query = $('order-search').value.trim().toLowerCase(), type = $('type-filter').value;
-  const rows = workOrders.filter(row => (allGroupsView || row.group === currentGroup) && (type === 'ALL' || row.type === type) && `${row.workOrder} ${row.description} ${row.type}`.toLowerCase().includes(query));
+  const rows = workOrders.filter(row => {
+    const importedStatus = String(row.status ?? '').trim().toUpperCase();
+    const isFinished = /FINISH|COMPLETE/.test(importedStatus);
+    return !isFinished && (allGroupsView || row.group === currentGroup) && (type === 'ALL' || row.type === type) && `${row.workOrder} ${row.description} ${row.type}`.toLowerCase().includes(query);
+  });
   $('order-count').textContent = `${rows.length} รายการ`;
   $('orders-empty').hidden = rows.length > 0;
   $('orders-body').innerHTML = rows.map((row,i) => {
