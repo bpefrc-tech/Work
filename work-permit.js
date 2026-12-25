@@ -659,11 +659,24 @@ $('excel-import').addEventListener('change', async event => {
     if (!cloudReady) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ กรุณารอให้ระบบเชื่อมต่อก่อนนำเข้า');
     if (!window.XLSX) throw new Error('ไม่สามารถโหลดตัวอ่าน Excel ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่');
 
+    // Refresh BOTH BL groups before validating an import. Dedicated BL pages
+    // normally load only their own group, which is insufficient for an early
+    // cross-group duplicate warning. The server RPC remains the final guard.
+    const latestCloud = await cloudApi('load', {});
+    const baseOrders = (latestCloud.workOrders || []).map(record => ({
+      ...(record.data || {}),
+      group: groupFromRecord(record),
+      workOrder: String(record.data?.workOrder ?? record.data?.['Work Order'] ?? record.data?.['WORK ORDER'] ?? record.data?.wo ?? record.work_order ?? '').trim(),
+      description: String(record.data?.description ?? record.data?.Description ?? record.data?.DESCRIPTION ?? '').trim(),
+      type: String(record.data?.type ?? record.data?.Type ?? record.data?.['Work Type'] ?? record.data?.['WORK TYPE'] ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
+      status: String(record.data?.status ?? record.data?.Status ?? record.data?.['Work Status'] ?? record.data?.['Job Status'] ?? record.data?.['สถานะงาน'] ?? record.status ?? record.Status ?? '').trim()
+    })).filter(row => row.group && normalizeWorkOrder(row.workOrder));
+
     const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
     const importedById = new Map();
     const importedWorkOrderKeys = new Map();
     const groupsToReplace = new Set();
-    const previousById = new Map(workOrders.map(row => [
+    const previousById = new Map(baseOrders.map(row => [
       row.group + ':' + normalizeWorkOrder(row.workOrder), row
     ]));
     let skipped = 0, duplicateRows = 0;
@@ -732,7 +745,7 @@ $('excel-import').addEventListener('change', async event => {
           const firstGroup = importedWorkOrderKeys.get(normalized);
           throw new Error(`ไฟล์นี้มี Work Order ซ้ำ: ${workOrder} (พบซ้ำใน ${groupDisplayLabel(firstGroup)} / ${groupDisplayLabel(group)}) กรุณาแก้ไขไฟล์ก่อนนำเข้า`);
         }
-        const existingOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalized);
+        const existingOrder = baseOrders.find(item => normalizeWorkOrder(item.workOrder) === normalized);
         if (existingOrder && existingOrder.group !== group) {
           throw new Error(`ไม่สามารถนำเข้า Work Order ${workOrder} ได้ เนื่องจากมีอยู่แล้วใน ${groupDisplayLabel(existingOrder.group)} ห้ามซ้ำข้ามกลุ่ม IBL / BLE`);
         }
@@ -773,7 +786,7 @@ $('excel-import').addEventListener('change', async event => {
     });
 
     // Replace only the group(s) represented in this file. Permit history is separate.
-    const nextOrders = workOrders
+    const nextOrders = baseOrders
       .filter(row => !groupsToReplace.has(row.group))
       .concat(incomingRecords.map(record => record.data));
 
