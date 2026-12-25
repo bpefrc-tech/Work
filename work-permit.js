@@ -42,6 +42,39 @@ function inferGroupFromValue(value) {
   if (/(^|[^A-Z0-9])(?:BLE|BL2)(?=$|[^A-Z0-9])/.test(text)) return 'BLE';
   return '';
 }
+// Prefer explicit Concession evidence over a stale or assumed group assignment.
+function explicitConcessionGroup(row) {
+  const data = row?.data || row || {};
+  return inferGroupFromValue(data?.concession) ||
+    inferGroupFromValue(data?.Concession) ||
+    inferGroupFromValue(data?.legacySource?.Concession) ||
+    inferGroupFromValue(data?.legacySource?.concession) ||
+    inferGroupFromValue(data?.bl) ||
+    inferGroupFromValue(data?.BL) ||
+    inferGroupFromValue(data?.legacyBL);
+}
+let ambiguousWorkOrderKeys = new Set();
+function canonicalizeWorkOrders(rows) {
+  const chosen = new Map();
+  const ambiguous = new Set();
+  for (const row of rows || []) {
+    const key = normalizeWorkOrder(row?.workOrder);
+    if (!key || !row?.group || ambiguous.has(key)) continue;
+    const previous = chosen.get(key);
+    if (!previous) { chosen.set(key, row); continue; }
+    const previousEvidence = explicitConcessionGroup(previous);
+    const nextEvidence = explicitConcessionGroup(row);
+    if (previousEvidence && nextEvidence && previousEvidence !== nextEvidence) {
+      chosen.delete(key); ambiguous.add(key);
+    } else if (nextEvidence && !previousEvidence) {
+      chosen.set(key, row);
+    } else if (!nextEvidence && !previousEvidence && previous.group !== row.group) {
+      chosen.delete(key); ambiguous.add(key);
+    }
+  }
+  ambiguousWorkOrderKeys = ambiguous;
+  return [...chosen.values()];
+}
 const locationForGroup = group => LOCATION_BY_GROUP[normalizeGroup(group)] || '';
 const groupDisplayLabel = group => {
   const normalized = normalizeGroup(group);
@@ -457,7 +490,7 @@ function renderOrders() {
           : '<span class="permit-requested-badge">กรอกเลข Permit แล้ว · แก้ไขไม่ได้</span>')
       : `<button type="button" class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
     return `<article class="work-order-card">
-      <div class="work-order-card-head"><div class="work-order-identity"><strong>${escapeHtml(row.workOrder)}</strong></div><div class="work-order-card-badges"><span class="work-order-type">ประเภท: ${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span><span class="work-order-status ${statusClassName}">สถานะงาน: ${escapeHtml(statusLabel)}</span></div></div>
+      <div class="work-order-card-head"><div class="work-order-identity"><strong>${escapeHtml(row.workOrder)}</strong></div><div class="work-order-card-badges"><span class="work-order-type">Concession: ${escapeHtml(locationForGroup(row.group))}</span><span class="work-order-type">ประเภท: ${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span><span class="work-order-status ${statusClassName}">สถานะงาน: ${escapeHtml(statusLabel)}</span></div></div>
       <div class="work-order-description"><span>DESCRIPTION</span><p>${escapeHtml(row.description || 'ไม่มีรายละเอียด')}</p></div>
       <div class="work-order-card-actions">${action}</div>
     </article>`;
@@ -685,7 +718,9 @@ $('excel-import').addEventListener('change', async event => {
           (!hasExplicitConcession ? inferGroupFromValue(groupValue) : '') ||
           (!hasExplicitConcession ? inferGroupFromValue(locationValue) : '') ||
           (!hasExplicitConcession ? inferGroupFromValue(workingAreaValue) : '');
-        const group = sourceGroup || (!hasExplicitConcession ? (normalizeGroup(fixedGroup) || currentGroup) : '');
+        // Only a dedicated BL page may supply a fallback. The shared page must not
+        // silently assign unclassified rows to whichever tab happens to be active.
+        const group = sourceGroup || (!hasExplicitConcession ? normalizeGroup(fixedGroup) : '');
         // A dedicated BL page must reject rows explicitly assigned to the other BL.
         if (!group || (fixedGroup && group !== normalizeGroup(fixedGroup))) { skipped++; return; }
         const normalized = normalizeWorkOrder(workOrder);
@@ -732,7 +767,7 @@ $('excel-import').addEventListener('change', async event => {
     await flushCloudSave('upsert_work_orders');
     await cloudApi('upsert_work_orders', incomingRecords);
 
-    workOrders = nextOrders;
+    workOrders = canonicalizeWorkOrders(nextOrders);
     localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
 
     let sourceFileMessage = '';
@@ -838,6 +873,11 @@ $('permit-form').addEventListener('submit',async event=>{
     dialog.close(); renderAll(); return;
   }
   const startDate=String(data.get('startDate')||''),endDate=String(data.get('endDate')||''),group=fixedGroup||form.dataset.group||currentGroup,workOrder=String(data.get('workOrder')||'');
+  const sourceOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalizeWorkOrder(workOrder));
+  if (!sourceOrder || sourceOrder.group !== group || ambiguousWorkOrderKeys.has(normalizeWorkOrder(workOrder))) {
+    alert('ไม่สามารถสร้าง Permit ได้ เนื่องจากไม่พบ Work Order ใน Concession ที่ตรงกัน หรือพบเลข WO ซ้ำข้าม BL กรุณาตรวจสอบ Concession BL1 / BL2 ก่อน');
+    return;
+  }
   if(!startDate || !endDate){alert('กรุณาระบุวันที่เริ่มและวันที่สิ้นสุด');return;}
   if(endDate<startDate){alert('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มปฏิบัติงาน');return;}
   const row={group,workOrder};
@@ -958,13 +998,13 @@ function queueWorkRealtimeReload() {
       await flushCloudSave('upsert_work_orders');
       await flushCloudSave('upsert_permits');
       const cloud = await cloudApi('load');
-      workOrders = (cloud.workOrders || []).map(record => ({
+      workOrders = canonicalizeWorkOrders((cloud.workOrders || []).map(record => ({
         ...(record.data || {}), group: groupFromRecord(record), bl: locationForGroup(groupFromRecord(record)),
         workOrder: record.data?.workOrder || '',
         description: record.data?.description || '',
         type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
         status: String(record.data?.status ?? record.data?.Status ?? record.data?.['Work Status'] ?? record.data?.['Job Status'] ?? record.data?.['สถานะงาน'] ?? record.status ?? record.Status ?? '').trim()
-      }));
+      })));
       permits = (cloud.permits || []).map(record => {
         const data = record.data || {};
         const group = groupFromRecord(record, data);
@@ -1005,7 +1045,7 @@ async function initializeCloudAccess() {
     const cloud = await cloudApi('load');
     // The central database is authoritative for Work Orders as well as Permits.
     // This prevents stale device-local imports from reappearing on another device.
-    workOrders = (cloud.workOrders || []).map(record => ({
+    workOrders = canonicalizeWorkOrders((cloud.workOrders || []).map(record => ({
       ...(record.data || {}),
       group: groupFromRecord(record),
       bl: locationForGroup(groupFromRecord(record)),
@@ -1013,7 +1053,7 @@ async function initializeCloudAccess() {
       description: record.data?.description || '',
       type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
       status: String(record.data?.status ?? record.data?.Status ?? record.data?.['Work Status'] ?? record.data?.['Job Status'] ?? record.data?.['สถานะงาน'] ?? record.status ?? record.Status ?? '').trim()
-    }));
+    })));
     // Once the central database is reachable, it is authoritative. Do not merge
     // stale device-local Permit rows back into it: deleted records would return.
     permits = (cloud.permits || []).map(record => {
