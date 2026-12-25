@@ -1393,3 +1393,5 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
   .app-body .permit-row-actions .button{flex:1}
   .app-body .more-action{width:100%}
 }
+
+.mobile-nav-link{text-decoration:none;color:inherit;}

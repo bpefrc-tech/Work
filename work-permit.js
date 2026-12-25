@@ -147,7 +147,7 @@ if (pageParams.has('view') && (viewMode === 'orders' || viewMode === 'permits'))
   if (permitsPanel) permitsPanel.hidden = viewMode !== 'permits';
   if (adminQueue) adminQueue.hidden = true;
   const heading = document.querySelector('.app-header h1');
-  if (heading) heading.textContent = viewMode === 'orders' ? 'รายการ Work Order' : 'Permit ที่บันทึกแล้ว';
+  if (heading) heading.textContent = viewMode === 'orders' ? 'รายการ Work Order' : 'Permit ที่ขอแล้ว';
   document.querySelectorAll('.work-page-nav a').forEach(link => link.classList.toggle('is-active', link.dataset.page === viewMode));
   const welcome = document.querySelector('.welcome-strip');
   if (welcome) welcome.hidden = true;
@@ -172,7 +172,7 @@ function setDesktopPage(page) {
   });
   document.querySelectorAll('.work-page-nav a').forEach(link => link.classList.toggle('is-active', link.dataset.page === page));
   const heading = document.querySelector('.app-header h1');
-  if (heading) heading.textContent = ({orders:'รายการ Work Order', permits:'Permit ที่บันทึกแล้ว', calendar:'ปฏิทินการทำงาน', more:'เพิ่มเติม'})[page] || 'Work Permit';
+  if (heading) heading.textContent = ({orders:'รายการ Work Order', permits:'Permit ที่ขอแล้ว', calendar:'ปฏิทินการทำงาน', more:'เพิ่มเติม'})[page] || 'Work Permit';
   const url = new URL(location.href);
   if (page === 'orders' || page === 'permits') url.searchParams.set('view', page);
   else { url.searchParams.delete('view'); url.hash = page; }
@@ -755,7 +755,7 @@ function setMobileView(view){
  if(mine)mine.hidden=view!=='mine';
  if(view==='calendar'||view==='more'){if(mine){mine.hidden=false;mine.querySelector('.mobile-section-intro h2').textContent=view==='calendar'?'ปฏิทินงาน':'เพิ่มเติม';mine.querySelector('.mobile-section-intro p').textContent=view==='calendar'?'ดูช่วงเวลาของคำขอและงานที่กำลังดำเนินการ':'ข้อมูลการใช้งาน Work Permit';$('mobile-request-list').innerHTML='<p class="empty-note">ส่วนนี้กำลังเตรียมข้อมูล</p>';$('mobile-request-empty').hidden=true;}}
 }
-document.querySelectorAll('.mobile-nav-item').forEach(b=>b.addEventListener('click',()=>setMobileView(b.dataset.mobileView)));
+document.querySelectorAll('.mobile-nav-item[data-mobile-view]').forEach(b=>b.addEventListener('click',()=>setMobileView(b.dataset.mobileView)));
 $('admin-request-search')?.addEventListener('input',renderRequestViews);
 $('admin-status-filter')?.addEventListener('change',renderRequestViews);
 document.addEventListener('click',event=>{const btn=event.target.closest('[data-request-detail]');if(!btn)return;const panel=$('request-detail-'+btn.dataset.requestDetail);if(!panel)return;const opening=panel.hidden;panel.hidden=!opening;btn.setAttribute('aria-expanded',String(opening));btn.innerHTML=opening?'ซ่อนรายละเอียด <span>−</span>':'ดูรายละเอียดเพิ่มเติม <span>＋</span>';});
@@ -771,30 +771,82 @@ document.addEventListener('click',event=>{
  savePermits();renderAll();renderRequestViews();
 });
 
+
+const BPE_SUPABASE_URL = 'https://sztagqafqplarggxhvny.supabase.co';
+const BPE_SUPABASE_PUBLIC_KEY = 'sb_publishable_52lRxkVugE1MWbhteXCG4A_vt7k7TUb';
+let workRealtimeClient = null;
+let workRealtimeReloadTimer = null;
+let workRealtimeReloading = false;
+let workRealtimeReloadQueued = false;
+function queueWorkRealtimeReload() {
+  clearTimeout(workRealtimeReloadTimer);
+  workRealtimeReloadTimer = setTimeout(async () => {
+    if (workRealtimeReloading) { workRealtimeReloadQueued = true; return; }
+    if (!cloudReady) return;
+    workRealtimeReloading = true;
+    try {
+      await flushCloudSave('upsert_work_orders');
+      await flushCloudSave('upsert_permits');
+      const cloud = await cloudApi('load');
+      workOrders = (cloud.workOrders || []).map(record => ({
+        ...(record.data || {}), group: record.group,
+        workOrder: record.data?.workOrder || '',
+        description: record.data?.description || '',
+        type: record.data?.type || ''
+      }));
+      permits = (cloud.permits || []).map(record => ({ ...(record.data || {}), id: record.id, group: record.group }));
+      localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
+      localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+      renderAll();
+      cloudSyncStatus('ซิงก์ข้อมูลล่าสุดแล้ว');
+    } catch (error) {
+      console.error('Real-time refresh failed:', error);
+      cloudSyncStatus('ซิงก์ข้อมูลล่าสุดไม่สำเร็จ', true);
+    } finally {
+      workRealtimeReloading = false;
+      if (workRealtimeReloadQueued) {
+        workRealtimeReloadQueued = false;
+        queueWorkRealtimeReload();
+      }
+    }
+  }, 450);
+}
+function startWorkRealtime() {
+  if (workRealtimeClient || !window.supabase?.createClient) return;
+  workRealtimeClient = window.supabase.createClient(BPE_SUPABASE_URL, BPE_SUPABASE_PUBLIC_KEY);
+  workRealtimeClient.channel('bpe-work-permit-live')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'wp_sync_events' }, queueWorkRealtimeReload)
+    .subscribe(status => {
+      if (status === 'SUBSCRIBED') cloudSyncStatus('เชื่อมต่อฐานข้อมูล · Real-time');
+      if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') cloudSyncStatus('Real-time ขัดข้อง กำลังพยายามเชื่อมต่อ', true);
+    });
+}
+
 async function initializeCloudAccess() {
   const dashboard = document.querySelector('.dashboard');
   if (dashboard) dashboard.hidden = true;
   try {
     cloudSyncStatus('กำลังเชื่อมต่อฐานข้อมูลกลาง...');
     const cloud = await cloudApi('load');
-    const orderMap = new Map();
-    workOrders.forEach(row => orderMap.set(`${row.group}|${normalizeWorkOrder(row.workOrder)}`, row));
-    (cloud.workOrders || []).forEach(record => {
-      const row = { ...(record.data || {}), group: record.group, workOrder: record.data?.workOrder || '', description: record.data?.description || '', type: record.data?.type || '' };
-      orderMap.set(`${row.group}|${normalizeWorkOrder(row.workOrder)}`, row);
-    });
-    workOrders = [...orderMap.values()];
+    // The central database is authoritative for Work Orders as well as Permits.
+    // This prevents stale device-local imports from reappearing on another device.
+    workOrders = (cloud.workOrders || []).map(record => ({
+      ...(record.data || {}),
+      group: record.group,
+      workOrder: record.data?.workOrder || '',
+      description: record.data?.description || '',
+      type: record.data?.type || ''
+    }));
     // Once the central database is reachable, it is authoritative. Do not merge
     // stale device-local Permit rows back into it: deleted records would return.
     permits = (cloud.permits || []).map(record => ({ ...(record.data || {}), id: record.id, group: record.group }));
     localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
     localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
     cloudReady = true;
-    saveWorkOrders();
-    savePermits();
     if (dashboard) dashboard.hidden = false;
     cloudSyncStatus('เชื่อมต่อฐานข้อมูลกลางแล้ว');
     renderAll();
+    startWorkRealtime();
     if (location.hash === '#import-data') setTimeout(() => $('excel-import').click(), 250);
   } catch (error) {
     console.error('Cloud initialization failed:', error);
@@ -815,11 +867,15 @@ setInterval(() => { const today = localTodayISO(); if (today !== lastRenderedLoc
 
 function setMobileView(view){
  document.querySelectorAll('.mobile-nav-item').forEach(b=>b.classList.toggle('is-active',b.dataset.mobileView===view));
- const panels={orders:'.panel--orders',mine:'#mobile-my-requests',calendar:'#mobile-calendar-panel',more:'#mobile-more-panel'};
+ const panels={orders:'.panel--orders',permits:'.panel--permits',mine:'#mobile-my-requests',calendar:'#mobile-calendar-panel',more:'#mobile-more-panel'};
  Object.entries(panels).forEach(([key,selector])=>{const el=document.querySelector(selector);if(el)el.hidden=key!==view;});
  if(view==='mine'||view==='calendar')renderRequestViews();
+ if(view==='orders'||view==='permits')renderAll();
 }
-document.querySelectorAll('.mobile-nav-item').forEach(b=>b.onclick=()=>setMobileView(b.dataset.mobileView));
+document.querySelectorAll('.mobile-nav-item[data-mobile-view]').forEach(b=>b.onclick=()=>setMobileView(b.dataset.mobileView));
 $('more-profile')?.addEventListener('click',()=>{let profile={};try{profile=JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1')||'{}')}catch(e){}const name=prompt('ชื่อผู้ขอ / ช่าง',profile.requesterName||'');if(name===null)return;const pic=prompt('PIC BPE-',profile.pic||'');if(pic===null)return;localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({requesterName:name.trim(),pic:pic.trim()}));alert('บันทึกข้อมูลประจำอุปกรณ์แล้ว');});
 $('more-orders')?.addEventListener('click',()=>setMobileView('orders'));
-$('more-saved')?.addEventListener('click',()=>{document.querySelector('.panel--permits')?.scrollIntoView({behavior:'smooth'});});
+$('more-saved')?.addEventListener('click',()=>{if(window.matchMedia('(max-width: 760px)').matches)setMobileView('permits');else setDesktopPage('permits');});
+$('more-calendar')?.addEventListener('click',()=>{if(window.matchMedia('(max-width: 760px)').matches)setMobileView('calendar');else setDesktopPage('calendar');});
+$('more-mine')?.addEventListener('click',()=>setMobileView('mine'));
+if(location.hash==='#more'){if(window.matchMedia('(max-width: 760px)').matches)setMobileView('more');else setDesktopPage('more');}

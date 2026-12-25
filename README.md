@@ -45,3 +45,14 @@
 - แบบฟอร์มสร้าง Permit เก็บเฉพาะ Work Order, Description, ประเภทงาน, อุปกรณ์, PIC BPE-, วันที่/เวลาเริ่ม–สิ้นสุด และหมายเหตุ
 
 ข้อจำกัด: เวอร์ชันนี้ยังเป็นตัวอย่างฝั่งเบราว์เซอร์ ข้อมูล Work Order และ Permit ยังไม่เชื่อมฐานข้อมูลและไม่ได้ส่งข้อมูลไป Production
+
+
+## WP Approval and live document attachments
+
+- The live application is deployed from the main branch to GitHub Pages.
+- The Work Permit API stores requests and work orders in the project's private schema; wp_sync_events broadcasts cross-device changes.
+- wp-approval.html reads the 463 APPR rows imported from workbook 1798163445374.xlsx (sheet List of Work Permit) and groups them by Target Start.
+- WP Approval documents are stored in a private Supabase Storage bucket. PDF, Word, and Excel files up to 25 MB are supported.
+- Multiple different filenames may be attached to one Permit Req. No.; uploading the same filename replaces that file's current version. Realtime metadata updates refresh the list on other devices.
+- Apply supabase/migrations/20261225090000_wp_approval_realtime.sql to a fresh copy of the existing BPE Work database before deploying the site. The migration assumes the existing private bpe_work_orders and bpe_work_permits tables.
+- The app intentionally has no user login. Therefore, desktop/mobile presentation is not a secure identity boundary; use only in a trusted internal environment until role-based authentication is approved.

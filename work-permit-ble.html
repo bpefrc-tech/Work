@@ -15,16 +15,16 @@
 </header>
 <nav class="work-page-nav" aria-label="เมนู Work Permit">
   <a href="#orders" data-page="orders" class="is-active"><span class="menu-icon">⌂</span>รายการ Work Order</a>
-  <a href="#permits" data-page="permits"><span class="menu-icon">▣</span>Permit ที่บันทึกแล้ว</a>
-  <a href="#calendar" data-page="calendar"><span class="menu-icon">▦</span>ปฏิทินการทำงาน</a>
+  <a href="#permits" data-page="permits"><span class="menu-icon">▣</span>Permit ที่ขอแล้ว</a>
+  <a href="wp-approval.html"><span class="menu-icon">▦</span>WP Approval</a>
   <a href="#more" data-page="more"><span class="menu-icon">⚙</span>เพิ่มเติม⌄</a>
 </nav>
 <main class="dashboard">
   <section class="welcome-strip"><div><span class="welcome-kicker">BPE FIELD WORKSPACE</span><h2>จัดการงานและใบอนุญาต</h2><p>Work request · Review · Permit tracking</p></div><div class="welcome-mark">BPE<span>WORK</span></div></section>
-  <nav class="mobile-bottom-nav" aria-label="เมนูช่าง">
-    <button type="button" class="mobile-nav-item is-active" data-mobile-view="orders"><span class="nav-symbol">＋</span><span>ของาน</span></button>
-    <button type="button" class="mobile-nav-item" data-mobile-view="mine"><span class="nav-symbol">▤</span><span>คำขอของฉัน</span></button>
-    <button type="button" class="mobile-nav-item" data-mobile-view="calendar"><span class="nav-symbol">▦</span><span>ปฏิทิน</span></button>
+  <nav class="mobile-bottom-nav" aria-label="เมนู Work Permit">
+    <button type="button" class="mobile-nav-item is-active" data-mobile-view="orders"><span class="nav-symbol">＋</span><span>รายการ Work Order</span></button>
+    <button type="button" class="mobile-nav-item" data-mobile-view="permits"><span class="nav-symbol">▤</span><span>Permit ที่ขอแล้ว</span></button>
+    <a class="mobile-nav-item mobile-nav-link" href="wp-approval.html"><span class="nav-symbol">✓</span><span>WP Approval</span></a>
     <button type="button" class="mobile-nav-item" data-mobile-view="more"><span class="nav-symbol">•••</span><span>เพิ่มเติม</span></button>
   </nav>
   <section class="panel panel--orders" id="orders">
@@ -36,12 +36,12 @@
   </section>
   <section class="panel panel--permits" id="permits">
     <div class="mobile-section-intro"><span class="section-chip">02 / MY REQUESTS</span><h2>ติดตามคำขอของฉัน</h2><p>ตรวจสอบสถานะและหมายเหตุจากผู้ดูแล</p></div>
-    <div class="panel-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>Permit ที่บันทึกแล้ว</h2></div><span class="count" id="permit-count">0 รายการ</span></div>
+    <div class="panel-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>Permit ที่ขอแล้ว</h2></div><span class="count" id="permit-count">0 รายการ</span></div>
     <div class="toolbar"><input id="permit-search" type="search" placeholder="ค้นหาเลข WO หรือ WP Approval" aria-label="ค้นหา Permit"><select id="permit-month-filter" aria-label="เลือกดู Permit ตามเดือน"><option value="ALL">ทุกเดือน</option></select></div>
     <div id="permits-month-groups"></div>
     <p class="empty-note" id="permits-empty">ยังไม่มี Permit ที่บันทึกไว้</p>
   </section>
-  <section class="panel mobile-my-requests" id="mobile-my-requests" hidden><div class="mobile-section-intro"><span class="section-chip">MY WORK</span><h2>คำขอของฉัน</h2><p>สถานะล่าสุดและการตอบกลับจากผู้ดูแล</p></div><div id="mobile-request-list"></div><p class="empty-note" id="mobile-request-empty">ยังไม่มีคำขอในอุปกรณ์นี้</p></section><section class="panel mobile-utility-panel" id="mobile-calendar-panel" hidden><div class="mobile-section-intro"><span class="section-chip">WORK CALENDAR</span><h2>ปฏิทินงาน</h2><p>กำหนดการคำขอจากอุปกรณ์นี้ เรียงตามวันที่เริ่มงาน</p></div><div id="mobile-calendar-list"></div><p class="empty-note" id="mobile-calendar-empty">ยังไม่มีงานในปฏิทิน</p></section><section class="panel mobile-utility-panel" id="mobile-more-panel" hidden><div class="mobile-section-intro"><span class="section-chip">MORE</span><h2>เพิ่มเติม</h2><p>เครื่องมือและข้อมูลสำหรับการใช้งาน</p></div><div class="more-actions"><button type="button" class="more-action" id="more-profile">แก้ไขชื่อผู้ขอและ PIC</button><button type="button" class="more-action" id="more-orders">กลับไปเลือก Work Order</button><button type="button" class="more-action" id="more-saved">ไปยัง Permit ที่บันทึกแล้ว</button><a class="more-action" href="index.html">กลับหน้าหลัก BPE</a></div></section>
+  <section class="panel mobile-my-requests" id="mobile-my-requests" hidden><div class="mobile-section-intro"><span class="section-chip">MY WORK</span><h2>คำขอของฉัน</h2><p>สถานะล่าสุดและการตอบกลับจากผู้ดูแล</p></div><div id="mobile-request-list"></div><p class="empty-note" id="mobile-request-empty">ยังไม่มีคำขอในอุปกรณ์นี้</p></section><section class="panel mobile-utility-panel" id="mobile-calendar-panel" hidden><div class="mobile-section-intro"><span class="section-chip">WORK CALENDAR</span><h2>ปฏิทินงาน</h2><p>กำหนดการคำขอจากอุปกรณ์นี้ เรียงตามวันที่เริ่มงาน</p></div><div id="mobile-calendar-list"></div><p class="empty-note" id="mobile-calendar-empty">ยังไม่มีงานในปฏิทิน</p></section><section class="panel mobile-utility-panel" id="mobile-more-panel" hidden><div class="mobile-section-intro"><span class="section-chip">MORE</span><h2>เพิ่มเติม</h2><p>เครื่องมือและข้อมูลสำหรับการใช้งาน</p></div><div class="more-actions"><button type="button" class="more-action" id="more-profile">แก้ไขชื่อผู้ขอและ PIC</button><button type="button" class="more-action" id="more-orders">กลับไปเลือก Work Order</button><button type="button" class="more-action" id="more-mine">คำขอของฉัน</button><button type="button" class="more-action" id="more-saved">ไปยัง Permit ที่ขอแล้ว</button><button type="button" class="more-action" id="more-calendar">ปฏิทินการทำงาน</button><a class="more-action" href="wp-approval.html">WP Approval</a><a class="more-action" href="index.html">กลับหน้าหลัก BPE</a></div></section>
   <p class="notice"><strong>เริ่มใช้งาน:</strong> หน้านี้แสดงเฉพาะงานกลุ่ม BLE เท่านั้น เลือก Work Order แล้วกดสร้าง Permit เพื่อส่งคำขอ</p>
 </main>
 <footer class="work-footer"><strong>BPE</strong><span>Safety First&nbsp; · &nbsp;Work Smart&nbsp; · &nbsp;Together</span></footer>
@@ -60,5 +60,5 @@
   <div class="dialog-actions"><button class="button button--quiet" type="button" id="cancel-dialog">ยกเลิก</button><button class="button button--primary" type="submit">บันทึก Permit</button></div>
 </form>
 </dialog>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="work-permit.js?v=permit-edit-all-active-20261225-2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="work-permit.js?v=realtime-20261225-1"></script>
 </body></html>
