@@ -6,7 +6,9 @@ const SHELL_ASSETS = [
   './index.html',
   './portal.css?v=permit-side-split-direct-20261225-3',
   './manifest.webmanifest?v=pwa-20261225-1',
-  './app.js?v=pwa-20261225-1',\n  './app-mode.css?v=app-layout-20261225-2',\n  './app-mode.js?v=app-layout-20261225-2',
+  './app.js?v=pwa-20261225-1',
+  './app-mode.css?v=app-layout-20261225-2',
+  './app-mode.js?v=app-layout-20261225-2',
   './assets/bpe-work-icon.svg'
 ];
 const SHELL_URLS = new Set(SHELL_ASSETS.map(path => new URL(path, self.location.href).href));
