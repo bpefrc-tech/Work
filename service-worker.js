@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'bpe-work-shell-v3-app-layout-20261225';
+const CACHE_VERSION = 'bpe-work-shell-v4-mockup-design-20261225';
 const SHELL_ASSETS = [
   './',
   './index.html',
