@@ -1,0 +1,53 @@
+/* App-only presentation. Applied only when launched as an installed PWA; browser pages keep their original styling. */
+html.app-mode,html.app-mode body{min-height:100%;overscroll-behavior-y:contain}
+html.app-mode body{padding-bottom:env(safe-area-inset-bottom)}
+html.app-mode .portal{min-height:100svh;padding:0 14px 12px;background:#eaf3ff}
+html.app-mode .portal-photo{background-position:58% center}
+html.app-mode .portal-shade{background:linear-gradient(180deg,rgba(2,34,91,.80) 0%,rgba(3,44,105,.42) 32%,rgba(237,246,255,.97) 54%,#eaf3ff 100%)}
+html.app-mode .header{min-height:66px;border:0}
+html.app-mode .brand-symbol{font-size:27px}
+html.app-mode .brand-name strong{font-size:13px}
+html.app-mode .brand-name small{font-size:8px}
+html.app-mode .header-actions .home-pill,html.app-mode .header-actions .date-pill,html.app-mode .header-actions .team-pill{display:none}
+html.app-mode .header-actions{margin-left:auto}
+html.app-mode .install-pill{min-height:34px;padding:0 12px;font-size:11px;border-radius:999px}
+html.app-mode .main-content{width:100%;padding:12px 0 18px}
+html.app-mode .hero{min-height:clamp(190px,30svh,270px);margin:0 -14px 16px;padding:18px 20px;align-items:flex-end;background:linear-gradient(90deg,rgba(2,24,70,.55),rgba(2,24,70,.05)),url('assets/mrt-maintenance.webp') center 44%/cover no-repeat;border-radius:0 0 26px 26px}
+html.app-mode .hero-copy{padding:0 0 12px;max-width:100%}
+html.app-mode .hero h1{font-size:clamp(2.2rem,10vw,3.1rem)}
+html.app-mode .hero-tagline{font-size:1.1rem}
+html.app-mode .hero-quote{margin:8px 0 0;text-align:left;width:auto;font-size:.82rem}
+html.app-mode .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+html.app-mode .menu-card{min-height:170px;border:1px solid #d7e7fb;border-radius:20px;background:#fff;box-shadow:0 7px 20px rgba(17,57,111,.12)}
+html.app-mode .menu-card .card-head{min-height:72px;padding:12px 13px}
+html.app-mode .menu-card .card-title{font-size:1.08rem}
+html.app-mode .menu-card .card-head small{font-size:.63rem}
+html.app-mode .menu-card .card-icon{width:36px;height:36px}
+html.app-mode .menu-card .card-body{padding:10px 11px 12px}
+html.app-mode .menu-card .card-description{font-size:.7rem}
+html.app-mode .menu-card .card-action{min-height:37px;border-radius:11px;font-size:.72rem}
+html.app-mode .menu-card.requests{--accent:#0b72d9}
+html.app-mode .menu-card.approval{--accent:#0a8d79}
+html.app-mode .footer{padding:12px 0 18px;color:#31537d;text-shadow:none;border-color:#cbdcf0}
+html.app-mode .work-page-nav{position:sticky;top:0;z-index:20;box-shadow:0 4px 16px rgba(9,42,85,.14)}
+html.app-mode .app-header{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}
+html.app-mode .dashboard{padding:14px 12px 24px;gap:14px}
+html.app-mode .welcome-strip{border-radius:18px}
+html.app-mode .panel{border-radius:18px;box-shadow:0 5px 18px rgba(17,57,111,.09)}
+html.app-mode .panel-heading h2{font-size:18px}
+html.app-mode .work-order-card-list{gap:10px}
+html.app-mode .work-order-card{border-radius:15px}
+html.app-mode .mobile-bottom-nav{padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+html.app-mode dialog{border-radius:22px;padding:20px 16px;max-height:calc(100svh - 28px)}
+html.app-mode .dialog-actions{position:sticky;bottom:-20px;padding:12px 0 calc(8px + env(safe-area-inset-bottom));background:#fff}
+html.app-mode .work-footer{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+@media(max-width:560px){
+ html.app-mode .portal{padding-left:12px;padding-right:12px}
+ html.app-mode .hero{margin-left:-12px;margin-right:-12px;padding-left:17px;padding-right:17px}
+ html.app-mode .menu-card{min-height:160px}
+ html.app-mode .menu-card .card-head{min-height:66px}
+ html.app-mode .menu-card .card-title{font-size:1rem}
+ html.app-mode .menu-card .card-icon{width:32px;height:32px}
+ html.app-mode .footer{font-size:.58rem}
+}
+@media(max-width:360px){html.app-mode .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html.app-mode .menu-card{min-height:150px}}
