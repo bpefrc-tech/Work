@@ -1275,3 +1275,121 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
   .app-body .edit-from-order{min-height:44px}
   .app-body .work-page-nav .menu-icon{width:24px;height:24px;margin-right:4px}
 }
+
+
+/* Complete Industrial Tool Icon system — all visible actions across IBL/BLE */
+.app-body button,
+.app-body a.button,
+.app-body .more-action,
+.app-body .work-page-nav a,
+.app-body .mobile-nav-item{
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+.app-body button:not(:disabled):active,
+.app-body .more-action:active,
+.app-body .work-page-nav a:active,
+.app-body .mobile-nav-item:active{
+  transform:translateY(1px);
+}
+.app-body .button--import{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid #9fb1bf;
+  box-shadow:inset 0 1px #ffffffb8,0 2px 5px #102b4618;
+}
+.app-body .button--import:before{
+  content:"⇧";display:inline-grid;place-items:center;
+  width:23px;height:23px;border-radius:6px;
+  background:linear-gradient(145deg,#fff,#cad6df);
+  border:1px solid #a7b8c5;color:#193f5b;
+  font:800 16px "Segoe UI Symbol",sans-serif;
+}
+.app-body .admin-actions{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.app-body .admin-actions button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:42px;padding:9px 13px;border:1px solid #93a8b8;
+  border-radius:8px;font:600 13px 'Anuphan','Noto Sans Thai',sans-serif;
+  box-shadow:inset 0 1px #ffffff55,0 2px 5px #102b4617;
+}
+.app-body .admin-actions [data-request-action="approve"]{
+  background:linear-gradient(145deg,#e9f4ed,#cfe3d6);color:#205b3d;border-color:#9bbba6;
+}
+.app-body .admin-actions [data-request-action="reject"]{
+  background:linear-gradient(145deg,#fff0ee,#f4d9d5);color:#873d37;border-color:#d9aaa4;
+}
+.app-body .admin-actions [data-request-action="revise"]{
+  background:linear-gradient(145deg,#f8f1e3,#e9dfc9);color:#705526;border-color:#cbbb97;
+}
+.app-body .admin-actions [data-request-action="close"]{
+  background:linear-gradient(145deg,#e4edf3,#cbd8e1);color:#193e58;border-color:#9fb2c0;
+}
+.app-body .admin-actions [data-request-action]::before{
+  display:inline-grid;place-items:center;width:22px;height:22px;
+  border-radius:6px;background:#ffffffa6;border:1px solid currentColor;
+  font:800 14px "Segoe UI Symbol",sans-serif;line-height:1;
+}
+.app-body .admin-actions [data-request-action="approve"]::before{content:"✓"}
+.app-body .admin-actions [data-request-action="reject"]::before{content:"×"}
+.app-body .admin-actions [data-request-action="revise"]::before{content:"⚒"}
+.app-body .admin-actions [data-request-action="close"]::before{content:"⚙"}
+.app-body .more-action{
+  display:flex;align-items:center;gap:9px;
+  min-height:44px;padding:10px 13px;
+}
+.app-body #more-profile::before{content:"♙";font:800 16px "Segoe UI Symbol",sans-serif}
+.app-body #more-orders::before{content:"⚒";font:800 16px "Segoe UI Symbol",sans-serif}
+.app-body #more-saved::before{content:"▤";font:800 16px "Segoe UI Symbol",sans-serif}
+.app-body a.more-action[href="index.html"]::before{content:"⌂";font:800 16px "Segoe UI Symbol",sans-serif}
+.app-body .work-page-nav .menu-icon{
+  font-size:0!important;line-height:0;
+}
+.app-body .work-page-nav .menu-icon::before{
+  display:block;font:800 15px "Segoe UI Symbol",sans-serif;line-height:1;
+}
+.app-body .work-page-nav a[data-page="orders"] .menu-icon::before{content:"⚒"}
+.app-body .work-page-nav a[data-page="permits"] .menu-icon::before{content:"▤"}
+.app-body .work-page-nav a[data-page="calendar"] .menu-icon::before{content:"▦"}
+.app-body .work-page-nav a[data-page="more"] .menu-icon::before{content:"⚙"}
+.app-body .mobile-nav-item .nav-symbol{
+  font-size:0!important;line-height:0;
+}
+.app-body .mobile-nav-item .nav-symbol::before{
+  display:block;font:800 18px "Segoe UI Symbol",sans-serif;line-height:1;
+}
+.app-body .mobile-nav-item[data-mobile-view="orders"] .nav-symbol::before{content:"⚒"}
+.app-body .mobile-nav-item[data-mobile-view="mine"] .nav-symbol::before{content:"▤"}
+.app-body .mobile-nav-item[data-mobile-view="calendar"] .nav-symbol::before{content:"▦"}
+.app-body .mobile-nav-item[data-mobile-view="more"] .nav-symbol::before{content:"⚙"}
+.app-body .icon-button{
+  display:inline-grid;place-items:center;width:40px;height:40px;min-height:40px;
+  border:1px solid #9fb2c0;border-radius:9px;
+  background:linear-gradient(145deg,#f7fafc,#cbd7e0);color:#173b56;
+  box-shadow:inset 0 1px #fff,0 2px 5px #102b4618;
+  font:700 23px 'Anuphan',sans-serif;
+}
+.app-body .icon-button:hover:not(:disabled){background:linear-gradient(145deg,#fff,#bdcbd6)}
+.app-body .dialog-actions .button--primary,
+.app-body .dialog-actions .button--quiet{
+  min-height:44px;padding:10px 15px;
+}
+.app-body .permit-row-actions{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+}
+.app-body .permit-row-actions .button{
+  min-height:39px;padding:8px 11px;
+}
+.app-body .button:focus-visible,
+.app-body .admin-actions button:focus-visible,
+.app-body .more-action:focus-visible,
+.app-body .mobile-nav-item:focus-visible,
+.app-body .work-page-nav a:focus-visible{
+  outline:3px solid #7394aa;outline-offset:2px;
+}
+@media(max-width:760px){
+  .app-body .admin-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .app-body .admin-actions button{width:100%;min-height:44px;padding:9px 8px;font-size:12px}
+  .app-body .permit-row-actions{width:100%}
+  .app-body .permit-row-actions .button{flex:1}
+  .app-body .more-action{width:100%}
+}
