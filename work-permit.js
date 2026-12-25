@@ -417,6 +417,8 @@ function renderOrders() {
       form.elements.startTime.value = existingPermit.startTime || '';
       form.elements.endTime.value = existingPermit.endTime || '';
       form.elements.notes.value = existingPermit.notes || '';
+      form.elements.requestNo.value = existingPermit.requestNo || '';
+      form.elements.approval.value = existingPermit.approval || '';
       form.querySelectorAll('input[name="workType"]').forEach(field => field.checked = (existingPermit.workTypes || []).includes(field.value));
       form.querySelectorAll('input[name="equipment"]').forEach(field => field.checked = (existingPermit.equipment || []).includes(field.value));
       if (heading) heading.textContent = 'อัปเดต Permit';
@@ -629,6 +631,10 @@ $('permit-form').addEventListener('submit',async event=>{
       startTime:String(data.get('startTime')||''),
       endTime:String(data.get('endTime')||''),
       notes:String(data.get('notes')||''),
+      requestNo:String(data.get('requestNo')||'').trim(),
+      approval:String(data.get('approval')||'').trim(),
+      requestNoLocked:false, approvalLocked:false,
+      status:String(data.get('approval')||'').trim().length===13?'อนุมัติ':String(data.get('requestNo')||'').trim().length===12?'รออนุมัติ':'',
       updatedAt:new Date().toISOString()
     });
     if(!savePermits()){Object.assign(target,previous);alert('บันทึกการแก้ไขไม่สำเร็จ');return;}
@@ -678,7 +684,10 @@ $('permit-form').addEventListener('submit',async event=>{
   if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():`device-${Date.now()}-${Math.random().toString(36).slice(2)}`);localStorage.setItem(deviceKey,deviceId);}
   localStorage.setItem(technicianNameStorageKey(group), requesterName);
   localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({pic}));
-  permits.push({id:`permit-${Date.now()}-${permits.length}`,group,workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:'',createdAt:new Date().toISOString()});
+  const requestNo=String(data.get('requestNo')||'').trim(), approval=String(data.get('approval')||'').trim();
+  if(requestNo && requestNo.length!==12){alert('Permit Req. No. ต้องมี 12 ตัวอักษร');return;}
+  if(approval && approval.length!==13){alert('WP Approval ต้องมี 13 ตัวอักษร');return;}
+  permits.push({id:`permit-${Date.now()}-${permits.length}`,group,workOrder,description:String(data.get('description')||''),requestNo,requestNoLocked:false,approval,approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:approval.length===13?'อนุมัติ':requestNo.length===12?'รออนุมัติ':'',createdAt:new Date().toISOString()});
   if (!savePermits()) {
     permits.pop();
     alert('ไม่สามารถบันทึก Permit ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของ Browser แล้วลองอีกครั้ง');
