@@ -31,16 +31,18 @@
       </a>
       <nav class="header-actions" aria-label="เมนูด้านบน">
         <a class="header-pill home-pill" href="index.html"><span aria-hidden="true">⌂</span> หน้าหลัก</a>
+        <a class="header-pill" href="#workspace-title"><span aria-hidden="true">ⓘ</span> เกี่ยวกับระบบ</a>
+        <a class="header-pill" href="#safety"><span aria-hidden="true">✓</span> ความปลอดภัย</a>
         <button class="header-pill install-pill" id="install-app" type="button" hidden>＋ ติดตั้งแอป</button>
       </nav>
     </header>
     <section class="main-content" aria-labelledby="page-title">
       <div class="hero">
         <div class="hero-copy">
-          <p class="hero-kicker">BPE FRC TECHNOLOGY</p>
-          <h1 id="page-title">WORK PERMIT</h1>
-          <p class="hero-tagline">SAFE WORK · SAFE JOURNEY</p>
-          <p class="hero-quote">ระบบบริหารจัดการใบอนุญาตปฏิบัติงาน<br>เพื่อความปลอดภัยในทุกขั้นตอน</p>
+          <p class="hero-kicker">BPE</p>
+          <h1 id="page-title">WORK <em>PERMIT</em></h1>
+          <p class="hero-tagline">ระบบบริหารจัดการใบอนุญาตปฏิบัติงาน</p>
+          <p class="hero-quote">“Safety First&nbsp; · &nbsp;Work Smart”</p>
         </div>
         <div class="hero-caption"><span></span> MRT ELECTRICAL MAINTENANCE</div>
       </div>
@@ -53,6 +55,7 @@
         <div class="workspace-grid">
           <a class="workspace-card ibl" href="work-permit-ibl.html" aria-label="เข้าสู่ระบบ Work Permit IBL">
             <span class="workspace-index">01</span>
+            <span class="workspace-symbol" aria-hidden="true">Ⓜ</span>
             <span class="workspace-mark">IBL</span>
             <span class="workspace-name">INTERNAL BUILDING LINE</span>
             <span class="workspace-desc">ระบบใบอนุญาตปฏิบัติงาน · IBL</span>
@@ -60,6 +63,7 @@
           </a>
           <a class="workspace-card ble" href="work-permit-ble.html" aria-label="เข้าสู่ระบบ Work Permit BLE">
             <span class="workspace-index">02</span>
+            <span class="workspace-symbol" aria-hidden="true">Ⓜ</span>
             <span class="workspace-mark">BLE</span>
             <span class="workspace-name">BUILDING &amp; LINE EQUIPMENT</span>
             <span class="workspace-desc">ระบบใบอนุญาตปฏิบัติงาน · BLE</span>
@@ -67,7 +71,9 @@
           </a>
         </div>
       </section>
-      <nav class="quick-links" aria-label="เมนูลัด Permit ที่บันทึกแล้ว">
+      <section class="saved-panel" aria-label="Permit ที่บันทึกแล้ว">
+        <div class="saved-heading"><span class="saved-heading-icon" aria-hidden="true">▤</span><strong>Permit ที่บันทึกแล้ว</strong><span class="saved-all">ดูทั้งหมด&nbsp; ›</span></div>
+        <nav class="quick-links" aria-label="เมนูลัด Permit ที่บันทึกแล้ว">
         <a class="quick-link" href="work-permit-ibl.html?view=permits">
           <span class="quick-icon" aria-hidden="true">▤</span>
           <span class="quick-copy"><strong>Permit ที่บันทึกแล้ว</strong><small>IBL · ตรวจสอบทะเบียน Permit</small></span>
@@ -78,11 +84,12 @@
           <span class="quick-copy"><strong>Permit ที่บันทึกแล้ว</strong><small>BLE · ตรวจสอบทะเบียน Permit</small></span>
           <span class="quick-arrow" aria-hidden="true">↗</span>
         </a>
-      </nav>
+        </nav>
+      </section>
     </section>
-    <footer class="footer">
-      <div class="footer-brand"><strong>BPE</strong><span>WORK PERMIT</span></div>
-      <span class="footer-motto">SAFETY FIRST · WORK SMART · EVERY JOURNEY MATTERS</span>
+    <footer class="footer" id="safety">
+      <div class="footer-brand"><strong>BPE</strong><span>Maintenance &amp; Engineering</span></div>
+      <span class="footer-motto">Safety First&nbsp; · &nbsp;Work Smart</span>
       <span class="footer-copy">BPE FRC TECHNOLOGY</span>
     </footer>
   </main>
