@@ -14,11 +14,13 @@
   };
   const $ = id => document.getElementById(id);
   const escapeHtml = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const noCacheFetch = (input, init = {}) => fetch(input, { ...init, cache: "no-store" });
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { global: { fetch: noCacheFetch } });
   let rows = [];
   let documents = [];
   let channel = null;
   let loading = false;
+  let refreshPending = false;
 
   async function api(action, payload) {
     const response = await fetch(API_URL, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:action,payload:payload || {}})});
@@ -201,7 +203,7 @@
   }
   async function loadRows() {
     const result = await client.from("wp_approval_register").select("permit_req_no,description,wp_approval,work_order,status,target_start,scheduled_start,updated_at")
-      .eq("status","APPR").order("target_start",{ascending:false}).order("permit_req_no",{ascending:true});
+      .eq("status","APPR").order("target_start",{ascending:false}).order("permit_req_no",{ascending:true}).range(0,9999);
     if (result.error) throw result.error;
     rows = result.data || [];
     render();
@@ -213,13 +215,20 @@
     render();
   }
   async function refreshAll() {
-    if (loading) return;
+    if (loading) { refreshPending = true; return; }
     loading = true;
     $("load-error").hidden = true;
     $("row-count").textContent = "กำลังโหลด...";
-    try { await Promise.all([loadRows(),loadDocuments()]); }
-    catch (error) { $("load-error").textContent = "โหลดข้อมูลไม่สำเร็จ: " + error.message; $("load-error").hidden = false; $("row-count").textContent = "ไม่สามารถโหลดข้อมูลได้"; }
-    finally { loading = false; }
+    try {
+      do {
+        refreshPending = false;
+        await Promise.all([loadRows(),loadDocuments()]);
+      } while (refreshPending);
+    } catch (error) {
+      $("load-error").textContent = "โหลดข้อมูลไม่สำเร็จ: " + error.message;
+      $("load-error").hidden = false;
+      $("row-count").textContent = "ไม่สามารถโหลดข้อมูลได้";
+    } finally { loading = false; }
   }
   function setFeedback(req,message,isError) {
     document.querySelectorAll('[data-upload-feedback="' + CSS.escape(req) + '"]').forEach(target => {
@@ -263,8 +272,8 @@
   }
   function startRealtime() {
     channel = client.channel("wp-approval-register-live")
-      .on("postgres_changes",{event:"*",schema:"public",table:"wp_approval_register"},() => loadRows().catch(err => console.error(err)))
-      .on("postgres_changes",{event:"*",schema:"public",table:"wp_approval_documents"},() => loadDocuments().catch(err => console.error(err)))
+      .on("postgres_changes",{event:"*",schema:"public",table:"wp_approval_register"},() => refreshAll())
+      .on("postgres_changes",{event:"*",schema:"public",table:"wp_approval_documents"},() => refreshAll())
       .subscribe(status => {
         const pill = $("realtime-status");
         if (status === "SUBSCRIBED") { pill.textContent = "ซิงก์ Real-time แล้ว"; pill.classList.remove("offline"); }
@@ -286,5 +295,8 @@
   });
   $("approval-groups").addEventListener("change",event => { const input = event.target.closest("[data-upload-for]"); if (input) uploadFiles(input); });
   document.addEventListener("visibilitychange",() => { if (!document.hidden) refreshAll(); });
+  window.addEventListener("online",refreshAll);
+  // Fallback sync: keeps every open device current even if a realtime event is missed.
+  window.setInterval(() => { if (!document.hidden) refreshAll(); },30000);
   refreshAll().then(startRealtime);
 })();
