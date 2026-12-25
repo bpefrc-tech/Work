@@ -66,7 +66,7 @@ function loadPermits() {
     return parsed.filter(p =>
       p && typeof p.id === 'string' &&
       typeof p.workOrder === 'string' &&
-      normalizeGroup(p.group || p.location) &&
+      (normalizeGroup(p.group) || normalizeGroup(p.location)) &&
       typeof p.startDate === 'string' &&
       typeof p.endDate === 'string'
     ).map(p => {
@@ -896,7 +896,7 @@ function queueWorkRealtimeReload() {
       await flushCloudSave('upsert_permits');
       const cloud = await cloudApi('load');
       workOrders = (cloud.workOrders || []).map(record => ({
-        ...(record.data || {}), group: normalizeGroup(record.group || record.data?.group || record.data?.location),
+        ...(record.data || {}), group: (normalizeGroup(record.group) || normalizeGroup(record.data?.group) || normalizeGroup(record.data?.location)),
         workOrder: record.data?.workOrder || '',
         description: record.data?.description || '',
         type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
@@ -904,7 +904,7 @@ function queueWorkRealtimeReload() {
       }));
       permits = (cloud.permits || []).map(record => {
         const data = record.data || {};
-        const group = normalizeGroup(record.group || data.group || data.location);
+        const group = (normalizeGroup(record.group) || normalizeGroup(data.group) || normalizeGroup(data.location));
         return { ...data, id: record.id, group, location: locationForGroup(group) };
       }).filter(record => record.group);
       localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
