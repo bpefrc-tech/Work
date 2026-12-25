@@ -537,12 +537,15 @@ $('excel-import').addEventListener('change', async event => {
   const file = event.target.files?.[0];
   if (!file) return;
   const feedback = $('import-feedback');
-  const previousOrders = workOrders;
   try {
+    if (!cloudReady) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ กรุณารอให้ระบบเชื่อมต่อก่อนนำเข้า');
     if (!window.XLSX) throw new Error('ไม่สามารถโหลดตัวอ่าน Excel ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่');
+
     const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
-    let added = 0, updated = 0, skipped = 0;
-    const nextOrders = workOrders.map(row => ({ ...row }));
+    const importedById = new Map();
+    const groupsToReplace = new Set();
+    let skipped = 0, duplicateRows = 0;
+
     for (const sheetName of workbook.SheetNames) {
       const raw = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: '' });
       if (!raw.length) continue;
@@ -553,46 +556,65 @@ $('excel-import').addEventListener('change', async event => {
       const typeKey = findKey(['Type', 'ประเภท', 'ประเภทงาน', 'Order Type']);
       const groupKey = findKey(['Group', 'กลุ่ม', 'กลุ่มงาน']);
       if (!woKey || !descKey) { skipped += raw.length; continue; }
+
       raw.forEach(row => {
         const workOrder = String(row[woKey] ?? '').trim();
         if (!workOrder) { skipped++; return; }
-        const groupValue = groupKey ? String(row[groupKey]).trim().toUpperCase() : currentGroup;
-        // A dedicated IBL/BLE page is a hard boundary: imported rows always
-        // belong to that page, regardless of labels in the source workbook.
+        const groupValue = groupKey ? String(row[groupKey] ?? '').trim().toUpperCase() : currentGroup;
         const group = fixedGroup || (['IBL', 'BLE'].includes(groupValue) ? groupValue : currentGroup);
+        const normalized = normalizeWorkOrder(workOrder);
+        const id = \`\${group}:\${normalized}\`;
         const record = {
           workOrder,
           description: String(row[descKey] ?? '').trim(),
           type: typeKey ? String(row[typeKey] ?? '').trim().toUpperCase() : '',
           group
         };
-        const index = nextOrders.findIndex(x => x.group === group && x.workOrder.toLowerCase() === workOrder.toLowerCase());
-        if (index >= 0) { nextOrders[index] = record; updated++; }
-        else { nextOrders.push(record); added++; }
+        groupsToReplace.add(group);
+        if (importedById.has(id)) duplicateRows++;
+        importedById.set(id, { id, group, data: record });
       });
     }
-    if (added + updated === 0) throw new Error('ไม่พบรายการ Work Order ที่นำเข้าได้ กรุณาตรวจสอบหัวคอลัมน์ Work Order และ Description');
-    // Save Work Orders, then overwrite the single retained original-file record.
-    // If the file write fails, restore the previous Work Order list.
+
+    const incomingRecords = [...importedById.values()];
+    if (!incomingRecords.length) {
+      throw new Error('ไม่พบรายการ Work Order ที่นำเข้าได้ กรุณาตรวจสอบหัวคอลัมน์ Work Order และ Description');
+    }
+
+    const previousById = new Map(workOrders.map(row => [
+      \`\${row.group}:\${normalizeWorkOrder(row.workOrder)}\`, row
+    ]));
+    let added = 0, updated = 0;
+    incomingRecords.forEach(record => {
+      if (previousById.has(record.id)) updated++;
+      else added++;
+    });
+
+    // Replace only the group(s) represented in this file. Permit history is separate.
+    const nextOrders = workOrders
+      .filter(row => !groupsToReplace.has(row.group))
+      .concat(incomingRecords.map(record => record.data));
+
+    await flushCloudSave('upsert_work_orders');
+    await cloudApi('upsert_work_orders', incomingRecords);
+
     workOrders = nextOrders;
-    if (!saveWorkOrders()) {
-      workOrders = previousOrders;
-      throw new Error('บันทึกข้อมูลรายการ Work Order ไม่สำเร็จ จึงยกเลิกการนำเข้า กรุณาตรวจสอบพื้นที่จัดเก็บ Browser');
-    }
+    localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
+
+    let sourceFileMessage = '';
     try {
-      await saveImportedDocument(file, currentGroup);
+      await saveImportedDocument(file, [...groupsToReplace].join(','));
+      sourceFileMessage = \` และเก็บไฟล์ต้นฉบับ \${file.name} แล้ว\`;
     } catch (documentError) {
-      workOrders = previousOrders;
-      if (!saveWorkOrders()) {
-        console.error('ไม่สามารถย้อนคืนข้อมูล Work Order หลังบันทึกไฟล์ Excel ไม่สำเร็จ', documentError);
-      }
-      throw new Error('บันทึกไฟล์ Excel ต้นฉบับไม่สำเร็จ ระบบได้พยายามย้อนคืนข้อมูล Work Order แล้ว: ' + documentError.message);
+      console.warn('บันทึกไฟล์ Excel ต้นฉบับไม่สำเร็จ แต่ข้อมูลปัจจุบันซิงก์เข้าฐานข้อมูลกลางแล้ว', documentError);
+      sourceFileMessage = ' (ข้อมูลซิงก์แล้ว แต่เก็บไฟล์ต้นฉบับในอุปกรณ์นี้ไม่สำเร็จ)';
     }
+
     renderAll();
-    feedback.textContent = `นำเข้าและบันทึกไฟล์ต้นฉบับ ${file.name} แล้ว: เพิ่ม ${added}, อัปเดต ${updated}, ข้าม ${skipped} รายการ จาก ${workbook.SheetNames.length} ชีต`;
+    feedback.textContent = \`อัปเดตข้อมูลปัจจุบันสำเร็จ: เพิ่ม \${added}, อัปเดต \${updated}, ตัดรายการเก่าที่ไม่มีในไฟล์ออก, ข้าม \${skipped}, พบเลขซ้ำในไฟล์ \${duplicateRows} รายการ\${sourceFileMessage}\`;
     feedback.style.color = '#247447';
   } catch (error) {
-    feedback.textContent = `นำเข้าไม่สำเร็จ: ${error.message}`;
+    feedback.textContent = \`นำเข้าไม่สำเร็จ: \${error.message}\`;
     feedback.style.color = '#a33333';
   } finally {
     event.target.value = '';
