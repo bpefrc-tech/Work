@@ -755,7 +755,7 @@ function setMobileView(view){
  if(mine)mine.hidden=view!=='mine';
  if(view==='calendar'||view==='more'){if(mine){mine.hidden=false;mine.querySelector('.mobile-section-intro h2').textContent=view==='calendar'?'ปฏิทินงาน':'เพิ่มเติม';mine.querySelector('.mobile-section-intro p').textContent=view==='calendar'?'ดูช่วงเวลาของคำขอและงานที่กำลังดำเนินการ':'ข้อมูลการใช้งาน Work Permit';$('mobile-request-list').innerHTML='<p class="empty-note">ส่วนนี้กำลังเตรียมข้อมูล</p>';$('mobile-request-empty').hidden=true;}}
 }
-document.querySelectorAll('.mobile-nav-item').forEach(b=>b.addEventListener('click',()=>setMobileView(b.dataset.mobileView)));
+document.querySelectorAll('.mobile-nav-item[data-mobile-view]').forEach(b=>b.addEventListener('click',()=>setMobileView(b.dataset.mobileView)));
 $('admin-request-search')?.addEventListener('input',renderRequestViews);
 $('admin-status-filter')?.addEventListener('change',renderRequestViews);
 document.addEventListener('click',event=>{const btn=event.target.closest('[data-request-detail]');if(!btn)return;const panel=$('request-detail-'+btn.dataset.requestDetail);if(!panel)return;const opening=panel.hidden;panel.hidden=!opening;btn.setAttribute('aria-expanded',String(opening));btn.innerHTML=opening?'ซ่อนรายละเอียด <span>−</span>':'ดูรายละเอียดเพิ่มเติม <span>＋</span>';});
@@ -865,12 +865,15 @@ setInterval(() => { const today = localTodayISO(); if (today !== lastRenderedLoc
 
 function setMobileView(view){
  document.querySelectorAll('.mobile-nav-item').forEach(b=>b.classList.toggle('is-active',b.dataset.mobileView===view));
- const panels={orders:'.panel--orders',mine:'#mobile-my-requests',calendar:'#mobile-calendar-panel',more:'#mobile-more-panel'};
+ const panels={orders:'.panel--orders',permits:'.panel--permits',mine:'#mobile-my-requests',calendar:'#mobile-calendar-panel',more:'#mobile-more-panel'};
  Object.entries(panels).forEach(([key,selector])=>{const el=document.querySelector(selector);if(el)el.hidden=key!==view;});
  if(view==='mine'||view==='calendar')renderRequestViews();
+ if(view==='orders'||view==='permits')renderAll();
 }
-document.querySelectorAll('.mobile-nav-item').forEach(b=>b.onclick=()=>setMobileView(b.dataset.mobileView));
+document.querySelectorAll('.mobile-nav-item[data-mobile-view]').forEach(b=>b.onclick=()=>setMobileView(b.dataset.mobileView));
 $('more-profile')?.addEventListener('click',()=>{let profile={};try{profile=JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1')||'{}')}catch(e){}const name=prompt('ชื่อผู้ขอ / ช่าง',profile.requesterName||'');if(name===null)return;const pic=prompt('PIC BPE-',profile.pic||'');if(pic===null)return;localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({requesterName:name.trim(),pic:pic.trim()}));alert('บันทึกข้อมูลประจำอุปกรณ์แล้ว');});
 $('more-orders')?.addEventListener('click',()=>setMobileView('orders'));
-$('more-saved')?.addEventListener('click',()=>{document.querySelector('.panel--permits')?.scrollIntoView({behavior:'smooth'});});
-$('more-calendar')?.addEventListener('click',()=>setDesktopPage('calendar'));
+$('more-saved')?.addEventListener('click',()=>{if(window.matchMedia('(max-width: 760px)').matches)setMobileView('permits');else setDesktopPage('permits');});
+$('more-calendar')?.addEventListener('click',()=>{if(window.matchMedia('(max-width: 760px)').matches)setMobileView('calendar');else setDesktopPage('calendar');});
+$('more-mine')?.addEventListener('click',()=>setMobileView('mine'));
+if(location.hash==='#more'){if(window.matchMedia('(max-width: 760px)').matches)setMobileView('more');else setDesktopPage('more');}
