@@ -1,14 +1,14 @@
 'use strict';
 
-const CACHE_VERSION = 'bpe-work-shell-v7-primary-permit-tabs-20261225';
+const CACHE_VERSION = 'bpe-work-shell-v8-panel-switch-20261225';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './portal.css?v=permit-side-split-direct-20261225-3',
   './manifest.webmanifest?v=pwa-20261225-1',
   './app.js?v=pwa-20261225-1',
-  './app-mode.css?v=app-layout-20261225-4',
-  './app-mode.js?v=app-layout-20261225-4',
+  './app-mode.css?v=app-layout-20261225-5',
+  './app-mode.js?v=app-layout-20261225-5',
   './assets/bpe-work-icon.svg'
 ];
 const SHELL_URLS = new Set(SHELL_ASSETS.map(path => new URL(path, self.location.href).href));
