@@ -32,23 +32,9 @@
       </div>
       <div class="intro-side">
         <span id="realtime-status" class="connection-pill">กำลังเชื่อมต่อ...</span><span id="import-feedback" class="import-feedback" role="status" aria-live="polite"></span>
-        <button id="excel-import-button" class="excel-import-button" type="button">แนบไฟล์</button><input id="excel-import-input" type="file" accept=".xlsx,.xls" hidden><button id="top-upload-toggle" class="top-upload-button" type="button" aria-expanded="false" aria-controls="top-upload-panel">＋ แนบไฟล์ / อัปเดต</button>
+        <button id="excel-import-button" class="excel-import-button" type="button">แนบไฟล์</button><input id="excel-import-input" type="file" accept=".xlsx,.xls" hidden>
         <button id="refresh-button" class="refresh-button" type="button">รีเฟรชข้อมูล</button>
       </div>
-    </section>
-    <section id="top-upload-panel" class="top-upload-panel" hidden aria-label="แนบหรืออัปเดตเอกสาร">
-      <div class="top-upload-heading">
-        <strong>แนบไฟล์ / อัปเดตเอกสาร WP Approval</strong>
-        <span>เลือก Permit Req. No. ก่อนเลือกไฟล์</span>
-      </div>
-      <div class="top-upload-controls">
-        <label for="top-upload-permit">Permit Req. No.</label>
-        <select id="top-upload-permit"><option value="">เลือกเลข Permit Req. No.</option></select>
-        <label for="top-upload-input">ไฟล์เอกสาร</label>
-        <input id="top-upload-input" type="file" multiple disabled accept=".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
-      </div>
-      <p class="top-upload-help">เลือกได้หลายไฟล์ · PDF / Word / Excel · ไม่เกิน 25 MB ต่อไฟล์ · ชื่อไฟล์เดิมจะแทนที่เวอร์ชันปัจจุบัน</p>
-      <p class="upload-feedback" data-upload-feedback="__top__" aria-live="polite"></p>
     </section>
     <section class="filters" aria-label="ตัวกรองข้อมูล">
       <label class="search-field"><span>ค้นหา</span><input id="search-input" type="search" placeholder="Work Order, Description, WP Approval หรือ Permit Req. No."></label>
