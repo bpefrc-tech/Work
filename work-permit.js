@@ -1004,7 +1004,7 @@ function queueWorkRealtimeReload() {
     try {
       await flushCloudSave('upsert_work_orders');
       await flushCloudSave('upsert_permits');
-      const cloud = await cloudApi('load');
+      const cloud = await cloudApi('load', fixedGroup ? { group: normalizeGroup(fixedGroup) } : {});
       workOrders = canonicalizeWorkOrders((cloud.workOrders || []).map(record => ({
         ...(record.data || {}), group: groupFromRecord(record), bl: locationForGroup(groupFromRecord(record)),
         workOrder: String(record.data?.workOrder ?? record.data?.['Work Order'] ?? record.data?.['WORK ORDER'] ?? record.data?.wo ?? record.work_order ?? '').trim(),
@@ -1051,7 +1051,7 @@ async function initializeCloudAccess() {
   if (dashboard) dashboard.hidden = true;
   try {
     cloudSyncStatus('กำลังเชื่อมต่อฐานข้อมูลกลาง...');
-    const cloud = await cloudApi('load');
+    const cloud = await cloudApi('load', fixedGroup ? { group: normalizeGroup(fixedGroup) } : {});
     // The central database is authoritative for Work Orders as well as Permits.
     // This prevents stale device-local imports from reappearing on another device.
     workOrders = canonicalizeWorkOrders((cloud.workOrders || []).map(record => ({
