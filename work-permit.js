@@ -1007,9 +1007,9 @@ function queueWorkRealtimeReload() {
       const cloud = await cloudApi('load');
       workOrders = canonicalizeWorkOrders((cloud.workOrders || []).map(record => ({
         ...(record.data || {}), group: groupFromRecord(record), bl: locationForGroup(groupFromRecord(record)),
-        workOrder: record.data?.workOrder || '',
-        description: record.data?.description || '',
-        type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
+        workOrder: String(record.data?.workOrder ?? record.data?.['Work Order'] ?? record.data?.['WORK ORDER'] ?? record.data?.wo ?? record.work_order ?? '').trim(),
+        description: String(record.data?.description ?? record.data?.Description ?? record.data?.DESCRIPTION ?? '').trim(),
+        type: String(record.data?.type ?? record.data?.Type ?? record.data?.['Work Type'] ?? record.data?.['WORK TYPE'] ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
         status: String(record.data?.status ?? record.data?.Status ?? record.data?.['Work Status'] ?? record.data?.['Job Status'] ?? record.data?.['สถานะงาน'] ?? record.status ?? record.Status ?? '').trim()
       })));
       permits = (cloud.permits || []).map(record => {
@@ -1058,9 +1058,9 @@ async function initializeCloudAccess() {
       ...(record.data || {}),
       group: groupFromRecord(record),
       bl: locationForGroup(groupFromRecord(record)),
-      workOrder: record.data?.workOrder || '',
-      description: record.data?.description || '',
-      type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
+      workOrder: String(record.data?.workOrder ?? record.data?.['Work Order'] ?? record.data?.['WORK ORDER'] ?? record.data?.wo ?? record.work_order ?? '').trim(),
+      description: String(record.data?.description ?? record.data?.Description ?? record.data?.DESCRIPTION ?? '').trim(),
+      type: String(record.data?.type ?? record.data?.Type ?? record.data?.['Work Type'] ?? record.data?.['WORK TYPE'] ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
       status: String(record.data?.status ?? record.data?.Status ?? record.data?.['Work Status'] ?? record.data?.['Job Status'] ?? record.data?.['สถานะงาน'] ?? record.status ?? record.Status ?? '').trim()
     })));
     // Once the central database is reachable, it is authoritative. Do not merge
