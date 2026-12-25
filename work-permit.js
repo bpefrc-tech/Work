@@ -217,14 +217,59 @@ function saveWorkOrders() {
 }
 const $ = id => document.getElementById(id);
 const dialog = $('permit-dialog');
-// Remember technician name and PIC on this device (no account or password).
+// Technician directory is separated by work group. Add BLE names when supplied.
+const TECHNICIAN_NAMES = {
+  IBL: [
+    'นายเชษฐา สุวรรณวงค์',
+    'นางสาวอันธิกา เครือวัลย์',
+    'นางสาวกฤษณา จิรนาถโภคิน',
+    'นายประเสริฐ ธรรมนาม',
+    'นายสุขสันต์ บรรจงแก้ว',
+    'นายภาคิณ ผึ้งแสวงผล',
+    'นายชัยสิทธิ์ เสมอเหมือน',
+    'นายณัฐพล ทำทอง',
+    'นายอลงกรณ์ วงค์ขุนทอง',
+    'นายอำนาจ แสงสว่าง',
+    'นายจักรินทร์ แก้วอุดม',
+    'นายดิศรณ์ เพชรพร้อมนาค',
+    'ว่าที่ ร.ต. อภิทธิ์ ไก่แก้ว',
+    'นายนันทปรีชา ทองมั่นวิบูลศรี',
+    'นายมุคลิส เด็งมาตู',
+    'นายอานนท์ ไทยเจริญ',
+    'นายภาธร รอดนาโพธิ์',
+    'นายฉันทัต เอี่ยมสวรรค์',
+    'นายณภัทร พันธ์ยิ้ม',
+    'นายพัฒนพงษ์ แป้นจันทร์',
+    'นายพนมกร รีอินทร์',
+    'นายจุฑาพัฒณ์ รักณรงค์'
+  ],
+  BLE: []
+};
+function technicianNameStorageKey(group) {
+  return `bpe-work-technician-name-${group}-v1`;
+}
+function populateTechnicianNames(group) {
+  const field = $('permit-form')?.elements?.requesterName;
+  if (!field) return;
+  const names = TECHNICIAN_NAMES[group] || [];
+  const savedName = localStorage.getItem(technicianNameStorageKey(group)) || '';
+  field.innerHTML = '<option value="">เลือกชื่อผู้ขอ / ช่าง</option>' +
+    names.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+  field.value = names.includes(savedName) ? savedName : '';
+}
+// Remember the selected technician separately on this device for IBL and BLE;
+// keep the PIC value in its existing device-local profile.
 try {
   const profile = JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1') || 'null');
-  if (profile) {
-    const nameField = $('permit-form')?.elements?.requesterName;
-    const picField = $('permit-form')?.elements?.pic;
-    if (nameField) nameField.value = profile.requesterName || '';
-    if (picField) picField.value = profile.pic || '';
+  const picField = $('permit-form')?.elements?.pic;
+  if (picField && profile) picField.value = profile.pic || '';
+  populateTechnicianNames(currentGroup);
+  const nameField = $('permit-form')?.elements?.requesterName;
+  const legacyName = profile?.requesterName || '';
+  if (nameField && legacyName && !localStorage.getItem(technicianNameStorageKey(currentGroup)) &&
+      (TECHNICIAN_NAMES[currentGroup] || []).includes(legacyName)) {
+    localStorage.setItem(technicianNameStorageKey(currentGroup), legacyName);
+    nameField.value = legacyName;
   }
 } catch (error) { console.warn('ไม่สามารถอ่านข้อมูลผู้ขอที่บันทึกไว้ในอุปกรณ์นี้ได้', error); }
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -310,10 +355,8 @@ function renderOrders() {
     form.reset();
     try {
       const profile = JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1') || 'null');
-      if (profile) {
-        form.elements.requesterName.value = profile.requesterName || '';
-        form.elements.pic.value = profile.pic || '';
-      }
+      populateTechnicianNames(row.group);
+      if (profile) form.elements.pic.value = profile.pic || '';
     } catch (error) { console.warn('อ่านข้อมูลผู้ขอไม่สำเร็จ', error); }
     form.elements.workOrder.value = row.workOrder;
     form.elements.description.value = row.description;
@@ -505,7 +548,8 @@ $('permit-form').addEventListener('submit',event=>{
   const deviceKey='bpe-work-device-id-v1';
   let deviceId=localStorage.getItem(deviceKey);
   if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():`device-${Date.now()}-${Math.random().toString(36).slice(2)}`);localStorage.setItem(deviceKey,deviceId);}
-  localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({requesterName,pic}));
+  localStorage.setItem(technicianNameStorageKey(group), requesterName);
+  localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({pic}));
   if(permits.some(p=>sameWorkOrder(p,{group,workOrder})&&!['ยกเลิก','ปิดงาน'].includes(p.status))){
     alert('Work Order นี้มีคำขออยู่แล้วจากอุปกรณ์อื่น ไม่สามารถขอซ้ำได้');return;
   }
