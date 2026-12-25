@@ -828,13 +828,15 @@ async function initializeCloudAccess() {
   try {
     cloudSyncStatus('กำลังเชื่อมต่อฐานข้อมูลกลาง...');
     const cloud = await cloudApi('load');
-    const orderMap = new Map();
-    workOrders.forEach(row => orderMap.set(`${row.group}|${normalizeWorkOrder(row.workOrder)}`, row));
-    (cloud.workOrders || []).forEach(record => {
-      const row = { ...(record.data || {}), group: record.group, workOrder: record.data?.workOrder || '', description: record.data?.description || '', type: record.data?.type || '' };
-      orderMap.set(`${row.group}|${normalizeWorkOrder(row.workOrder)}`, row);
-    });
-    workOrders = [...orderMap.values()];
+    // The central database is authoritative for Work Orders as well as Permits.
+    // This prevents stale device-local imports from reappearing on another device.
+    workOrders = (cloud.workOrders || []).map(record => ({
+      ...(record.data || {}),
+      group: record.group,
+      workOrder: record.data?.workOrder || '',
+      description: record.data?.description || '',
+      type: record.data?.type || ''
+    }));
     // Once the central database is reachable, it is authoritative. Do not merge
     // stale device-local Permit rows back into it: deleted records would return.
     permits = (cloud.permits || []).map(record => ({ ...(record.data || {}), id: record.id, group: record.group }));
