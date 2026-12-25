@@ -1014,7 +1014,9 @@ function queueWorkRealtimeReload() {
       })));
       permits = (cloud.permits || []).map(record => {
         const data = record.data || {};
-        const group = groupFromRecord(record, data);
+        const storedGroup = groupFromRecord(record, data);
+        const linkedOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalizeWorkOrder(data.workOrder || data.wo || ''));
+        const group = linkedOrder?.group || storedGroup;
         return { ...data, id: record.id, group, location: locationForGroup(group) };
       }).filter(record => record.group);
       localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
