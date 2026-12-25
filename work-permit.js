@@ -576,8 +576,17 @@ $('excel-import').addEventListener('change', async event => {
 
     const normalizeColumn = value => String(value ?? '').trim().toLowerCase().replace(/[\\s_.-]+/g, '').replace(/\\//g, '');
     const findKey = (keys, names) => {
-      const aliases = new Set(names.map(normalizeColumn));
-      return keys.find(key => aliases.has(normalizeColumn(key)));
+      const normalizedKeys = keys.map(key => [key, normalizeColumn(key)]);
+      const aliases = names.map(normalizeColumn);
+      const exact = normalizedKeys.find(([, normalized]) => aliases.includes(normalized));
+      if (exact) return exact[0];
+      // Accept common Excel variants such as "Order Type Description", "WO Status",
+      // and localized headers that include the field name.
+      const fuzzyAliases = aliases.filter(alias => alias.length >= 4);
+      const fuzzy = normalizedKeys.find(([, normalized]) =>
+        fuzzyAliases.some(alias => normalized.includes(alias) || alias.includes(normalized))
+      );
+      return fuzzy?.[0] || '';
     };
     const optionalFields = [
       ['location', ['Location', 'สถานที่', 'สถานที่ปฏิบัติงาน', 'พื้นที่']],
@@ -866,7 +875,8 @@ function queueWorkRealtimeReload() {
         ...(record.data || {}), group: record.group,
         workOrder: record.data?.workOrder || '',
         description: record.data?.description || '',
-        type: record.data?.type || ''
+        type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
+        status: String(record.data?.status ?? record.data?.Status ?? record.data?.['Work Status'] ?? record.data?.['Job Status'] ?? record.data?.['สถานะงาน'] ?? record.status ?? record.Status ?? '').trim()
       }));
       permits = (cloud.permits || []).map(record => ({ ...(record.data || {}), id: record.id, group: record.group }));
       localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
@@ -909,7 +919,8 @@ async function initializeCloudAccess() {
       group: record.group,
       workOrder: record.data?.workOrder || '',
       description: record.data?.description || '',
-      type: record.data?.type || ''
+      type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
+      status: String(record.data?.status ?? record.data?.Status ?? record.data?.['Work Status'] ?? record.data?.['Job Status'] ?? record.data?.['สถานะงาน'] ?? record.status ?? record.Status ?? '').trim()
     }));
     // Once the central database is reachable, it is authoritative. Do not merge
     // stale device-local Permit rows back into it: deleted records would return.
