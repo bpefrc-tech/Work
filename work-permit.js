@@ -8,6 +8,10 @@ function normalizeGroup(value, fallback = '') {
   return fallback;
 }
 const locationForGroup = group => LOCATION_BY_GROUP[normalizeGroup(group)] || '';
+const groupDisplayLabel = group => {
+  const normalized = normalizeGroup(group);
+  return normalized ? `${locationForGroup(normalized)} (${normalized})` : '';
+};
 let cloudReady = false;
 let cloudSyncTimers = {};
 let cloudSyncInFlight = {};
@@ -147,10 +151,10 @@ if (fixedGroup) {
   // the DOM (CSS display rules can otherwise override the browser [hidden] style).
   document.querySelectorAll('.group-switch').forEach(el => el.remove());
   const heading = document.querySelector('.app-header h1');
-  if (heading) heading.textContent = `Work Permit – ${fixedGroup}`;
+  if (heading) heading.textContent = `Work Permit – ${groupDisplayLabel(fixedGroup)}`;
   const intro = document.querySelector('.welcome-strip h2');
-  if (intro) intro.textContent = `จัดการงานและใบอนุญาต ${fixedGroup}`;
-  document.title = `Work Permit ${fixedGroup} | BPE`;
+  if (intro) intro.textContent = `จัดการงานและใบอนุญาต ${groupDisplayLabel(fixedGroup)}`;
+  document.title = `Work Permit ${groupDisplayLabel(fixedGroup)} | BPE`;
 }
 document.querySelectorAll('.group-tab').forEach(tab => tab.classList.toggle('is-active', tab.dataset.group === currentGroup));
 if (pageParams.has('view') && (viewMode === 'orders' || viewMode === 'permits')) {
@@ -203,10 +207,12 @@ function loadWorkOrders() {
     if (!saved) return [];
     const parsed = JSON.parse(saved);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(row =>
+    return parsed.map(row => {
+      const group = normalizeGroup(row?.group || row?.location);
+      return group ? { ...row, group } : null;
+    }).filter(row =>
       row && typeof row.workOrder === 'string' &&
-      typeof row.description === 'string' &&
-      ['IBL', 'BLE'].includes(row.group)
+      typeof row.description === 'string'
     );
   } catch (error) {
     console.warn('ไม่สามารถอ่านข้อมูล Work Order จาก Browser Storage ได้', error);
@@ -458,10 +464,10 @@ function renderOrders() {
       form.elements.notes.value = existingPermit.notes || '';
       form.querySelectorAll('input[name="workType"]').forEach(field => field.checked = (existingPermit.workTypes || []).includes(field.value));
       form.querySelectorAll('input[name="equipment"]').forEach(field => field.checked = (existingPermit.equipment || []).includes(field.value));
-      if (heading) heading.textContent = `อัปเดต Permit – ${form.dataset.group}`;
+      if (heading) heading.textContent = `อัปเดต Permit – ${groupDisplayLabel(form.dataset.group)}`;
       if (submit) submit.textContent = 'บันทึกการอัปเดต';
     } else {
-      if (heading) heading.textContent = `สร้าง Permit – ${form.dataset.group}`;
+      if (heading) heading.textContent = `สร้าง Permit – ${groupDisplayLabel(form.dataset.group)}`;
       if (submit) submit.textContent = 'บันทึก Permit';
     }
     dialog.showModal();
@@ -566,7 +572,7 @@ dialog.addEventListener('close',()=>{
   const form=$('permit-form');
   form.querySelectorAll('input,select,textarea').forEach(field=>field.disabled=false);
   delete form.dataset.editPermitId;
-  const heading=form.querySelector('.dialog-heading h2'); if(heading) heading.textContent=fixedGroup ? `สร้าง Permit – ${fixedGroup}` : 'สร้าง Permit';
+  const heading=form.querySelector('.dialog-heading h2'); if(heading) heading.textContent=fixedGroup ? `สร้าง Permit – ${groupDisplayLabel(fixedGroup)}` : 'สร้าง Permit';
   const submit=form.querySelector('button[type="submit"]'); if(submit) submit.textContent='บันทึก Permit';
 });
 $('excel-import').addEventListener('change', async event => {
@@ -814,7 +820,7 @@ function renderRequestCard(p,admin=false){
  const types=(p.workTypes||[]).join(', ')||'ไม่ระบุ';
  const equipment=(p.equipment||[]).join(', ')||'ไม่ระบุ';
  return `<article class="request-card request-card--review">
-  <div class="request-card-top"><div><span class="request-group">${escapeHtml(p.group||'-')}</span></div><span class="request-status ${statusClass(status)}">${escapeHtml(status)}</span></div>
+  <div class="request-card-top"><div><span class="request-group">${escapeHtml(groupDisplayLabel(p.group)||'-')}</span></div><span class="request-status ${statusClass(status)}">${escapeHtml(status)}</span></div>
   <section class="review-section review-section--work">
    <h4>รายละเอียดงาน</h4>
    <p class="request-description">${escapeHtml(p.description||'ไม่มีรายละเอียดงาน')}</p>
