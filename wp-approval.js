@@ -45,10 +45,13 @@
 
   function normalizeHeader(value) { return String(value ?? "").trim().toLowerCase().replace(/[\s._#?]+/g,"").replace(/[^a-z0-9ก-๙]/g,""); }
   const IMPORT_HEADERS = {
-    "permitreqno":"permit_req_no","description":"description","system":"system","status":"status",
-    "owner":"owner","isimpactjob":"is_impact_job","wpapproval":"wp_approval","site":"site",
-    "workorder":"work_order","targetstart":"target_start","scheduledstart":"scheduled_start",
-    "picno":"pic_no","history":"history"
+    "permitreqno":"permit_req_no","permitrequestno":"permit_req_no",
+    "description":"description","system":"system","status":"status",
+    "owner":"owner","isimpactjob":"is_impact_job","impactjob":"is_impact_job",
+    "wpapproval":"wp_approval","wpapprovalno":"wp_approval","wpapprovalnumber":"wp_approval",
+    "site":"site","workorder":"work_order","targetstart":"target_start","targetstartdate":"target_start",
+    "scheduledstart":"scheduled_start","scheduledstartdate":"scheduled_start",
+    "picno":"pic_no","picnumber":"pic_no","history":"history"
   };
   function excelDate(value, isDateOnly) {
     if (value === "" || value == null) return null;
@@ -88,19 +91,23 @@
             const key = IMPORT_HEADERS[normalizeHeader(cell)];
             if (key) headerMap[key] = index;
           });
-          const required = ["permit_req_no","description","system","status","owner","is_impact_job","wp_approval","site","work_order","target_start","scheduled_start","pic_no","history"];
+          const required = ["permit_req_no","status"];
           const missing = required.filter(key => headerMap[key] == null);
-          if (missing.length) throw new Error("ไฟล์ขาดคอลัมน์: " + missing.join(", "));
+          if (missing.length) throw new Error("ไฟล์ต้องมีคอลัมน์ Permit Req. No. และ Status");
+          const providedFields = Object.keys(headerMap);
           const records = [];
+          let skippedNonAppr = 0;
           for (const cells of matrix.slice(headerIndex+1)) {
-            const get = key => cells[headerMap[key]] ?? "";
+            const get = key => headerMap[key] == null ? "" : (cells[headerMap[key]] ?? "");
             const permit = String(get("permit_req_no")).trim();
             if (!permit) continue;
+            const status = String(get("status")).trim().toUpperCase();
+            if (status !== "APPR") { skippedNonAppr++; continue; }
             records.push({
               permit_req_no:permit,
               description:String(get("description")).trim(),
               system:String(get("system")).trim(),
-              status:String(get("status")).trim().toUpperCase(),
+              status,
               owner:String(get("owner")).trim(),
               is_impact_job:String(get("is_impact_job")).trim().toUpperCase(),
               wp_approval:String(get("wp_approval")).trim(),
@@ -121,7 +128,7 @@
             if (row.status !== "APPR") throw new Error("รายการ "+row.permit_req_no+" มี Status ไม่ใช่ APPR");
             if (row.is_impact_job && !["Y","N"].includes(row.is_impact_job)) throw new Error("Is Impact Job? ต้องเป็น Y หรือ N ("+row.permit_req_no+")");
           }
-          resolve({sheetName,records});
+          resolve({sheetName,records,providedFields,skippedNonAppr});
         } catch (error) { reject(error); }
       };
       reader.readAsArrayBuffer(file);
@@ -135,10 +142,30 @@
     feedback.classList.remove("error");
     try {
       const parsed = await parseImportWorkbook(file);
-      feedback.textContent = "กำลังอัปเดตข้อมูล " + parsed.records.length + " รายการ...";
-      const result = await api("import_wp_approval",{records:parsed.records});
+      if (!parsed.records.length) throw new Error("ไม่พบรายการ Status = APPR ในไฟล์ Excel");
+      feedback.textContent = "กำลังตรวจสอบข้อมูลเดิมและอัปเดต " + parsed.records.length + " รายการ...";
+      const preservedFields = ["description","system","owner","is_impact_job","wp_approval","site","work_order","target_start","scheduled_start","pic_no","history"];
+      const existingByNo = new Map();
+      for (let offset = 0; offset < parsed.records.length; offset += 500) {
+        const batch = parsed.records.slice(offset,offset+500).map(row => row.permit_req_no);
+        const {data,error} = await client.from("wp_approval_register")
+          .select("permit_req_no,description,system,owner,is_impact_job,wp_approval,site,work_order,target_start,scheduled_start,pic_no,history")
+          .in("permit_req_no",batch);
+        if (error) throw new Error("อ่านข้อมูลเดิมก่อนอัปเดตไม่สำเร็จ: " + error.message);
+        (data || []).forEach(row => existingByNo.set(row.permit_req_no,row));
+      }
+      const records = parsed.records.map(row => {
+        const previous = existingByNo.get(row.permit_req_no);
+        const merged = {...row};
+        preservedFields.forEach(field => {
+          if (!parsed.providedFields.includes(field)) merged[field] = previous ? previous[field] : (field === "target_start" || field === "scheduled_start" ? null : "");
+        });
+        return merged;
+      });
+      const result = await api("import_wp_approval",{records});
       await refreshAll();
-      feedback.textContent = "อัปเดตอัตโนมัติสำเร็จ " + result.imported + " รายการ จากชีต " + parsed.sheetName;
+      const skipped = parsed.skippedNonAppr ? " · ข้าม " + parsed.skippedNonAppr + " รายการที่ไม่ใช่ APPR" : "";
+      feedback.textContent = "อัปเดตสำเร็จ " + result.imported + " รายการ จากชีต " + parsed.sheetName + skipped;
     } catch (error) {
       feedback.textContent = "นำเข้าไม่สำเร็จ: " + error.message;
       feedback.classList.add("error");
