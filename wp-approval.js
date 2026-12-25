@@ -131,7 +131,8 @@
       $("excel-import-input").value = "";
     }
   }
-\n  function monthKey(date) { return date ? String(date).slice(0,7) : "ไม่ระบุเดือน"; }
+
+  function monthKey(date) { return date ? String(date).slice(0,7) : "ไม่ระบุเดือน"; }
   function monthLabel(key) {
     if (key === "ไม่ระบุเดือน") return key;
     const parts = key.split("-").map(Number);
