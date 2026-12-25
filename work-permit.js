@@ -305,13 +305,6 @@ try {
   const picField = $('permit-form')?.elements?.pic;
   if (picField && profile) picField.value = profile.pic || '';
   populateTechnicianNames(currentGroup);
-  const nameField = $('permit-form')?.elements?.requesterName;
-  const legacyName = profile?.requesterName || '';
-  if (nameField && legacyName && !localStorage.getItem(technicianNameStorageKey(currentGroup)) &&
-      (TECHNICIAN_NAMES[currentGroup] || []).includes(legacyName)) {
-    localStorage.setItem(technicianNameStorageKey(currentGroup), legacyName);
-    nameField.value = legacyName;
-  }
 } catch (error) { console.warn('ไม่สามารถอ่านข้อมูลผู้ขอที่บันทึกไว้ในอุปกรณ์นี้ได้', error); }
 $('permit-form')?.elements?.requesterName?.addEventListener('change', event => {
   const group = $('permit-form')?.dataset.group || currentGroup;
@@ -436,13 +429,11 @@ function renderOrders() {
     if (existingPermit) {
       form.dataset.editPermitId = existingPermit.id;
       const requesterField = form.elements.requesterName;
-      if (existingPermit.requesterName && !Array.from(requesterField.options).some(option => option.value === existingPermit.requesterName)) {
-        const option = document.createElement('option');
-        option.value = existingPermit.requesterName;
-        option.textContent = existingPermit.requesterName;
-        requesterField.appendChild(option);
-      }
-      requesterField.value = existingPermit.requesterName || '';
+      // Only names belonging to this Permit's group are selectable during edit.
+      // Historical names from the same group are already included by populateTechnicianNames().
+      requesterField.value = Array.from(requesterField.options).some(option => option.value === existingPermit.requesterName)
+        ? existingPermit.requesterName
+        : '';
       form.elements.pic.value = existingPermit.pic || '';
       form.elements.startDate.value = existingPermit.startDate || '';
       form.elements.endDate.value = existingPermit.endDate || '';
