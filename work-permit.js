@@ -36,7 +36,7 @@ function inferGroupFromValue(value) {
 const locationForGroup = group => LOCATION_BY_GROUP[normalizeGroup(group)] || '';
 const groupDisplayLabel = group => {
   const normalized = normalizeGroup(group);
-  return normalized ? `${locationForGroup(normalized)} (${normalized})` : '';
+  return normalized ? locationForGroup(normalized) : '';
 };
 let cloudReady = false;
 let cloudSyncTimers = {};
@@ -663,8 +663,8 @@ $('excel-import').addEventListener('change', async event => {
         // Prefer an explicit area in the Excel row. Only use the dedicated page
         // or current tab as a fallback when the source row has no BL identifier.
         const group = inferGroupFromValue(groupValue) ||
-          normalizeGroup(fixedGroup) ||
           inferGroupFromValue(locationValue) ||
+          normalizeGroup(fixedGroup) ||
           inferGroupFromValue(workingAreaValue) ||
           currentGroup;
         const normalized = normalizeWorkOrder(workOrder);
@@ -675,7 +675,8 @@ $('excel-import').addEventListener('change', async event => {
           workOrder,
           description: String(row[descKey] ?? '').trim(),
           type: typeKey ? String(row[typeKey] ?? '').trim() : '',
-          group
+          group,
+          bl: locationForGroup(group)
         };
         record.status = statusKey ? String(row[statusKey] ?? '').trim() : '';
         for (const [field, key] of Object.entries(fieldKeys)) {
@@ -932,7 +933,7 @@ function queueWorkRealtimeReload() {
       await flushCloudSave('upsert_permits');
       const cloud = await cloudApi('load');
       workOrders = (cloud.workOrders || []).map(record => ({
-        ...(record.data || {}), group: groupFromRecord(record),
+        ...(record.data || {}), group: groupFromRecord(record), bl: locationForGroup(groupFromRecord(record)),
         workOrder: record.data?.workOrder || '',
         description: record.data?.description || '',
         type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
@@ -981,6 +982,7 @@ async function initializeCloudAccess() {
     workOrders = (cloud.workOrders || []).map(record => ({
       ...(record.data || {}),
       group: groupFromRecord(record),
+      bl: locationForGroup(groupFromRecord(record)),
       workOrder: record.data?.workOrder || '',
       description: record.data?.description || '',
       type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
