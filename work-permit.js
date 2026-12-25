@@ -505,6 +505,13 @@ function renderAll(){ renderOrders(); renderPermits(); renderRequestViews(); }
 document.querySelectorAll('.group-tab').forEach(tab => tab.addEventListener('click', () => { if (fixedGroup) return; currentGroup = tab.dataset.group; const url = new URL(location.href); url.searchParams.set('group',currentGroup); history.replaceState({},'',url); document.querySelectorAll('.group-tab').forEach(x=>x.classList.toggle('is-active',x===tab)); renderAll(); }));
 $('order-search').addEventListener('input',renderOrders); $('type-filter').addEventListener('change',renderOrders); $('permit-search').addEventListener('input',renderPermits); $('permit-month-filter').addEventListener('change',renderPermits);
 $('close-dialog').addEventListener('click',()=>dialog.close()); $('cancel-dialog').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{
+  const form=$('permit-form');
+  form.querySelectorAll('input,select,textarea').forEach(field=>field.disabled=false);
+  delete form.dataset.editPermitId;
+  const heading=form.querySelector('.dialog-heading h2'); if(heading) heading.textContent='สร้าง Permit';
+  const submit=form.querySelector('button[type="submit"]'); if(submit) submit.textContent='บันทึก Permit';
+});
 $('excel-import').addEventListener('change', async event => {
   const file = event.target.files?.[0];
   if (!file) return;
