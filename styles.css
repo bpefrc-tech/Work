@@ -524,7 +524,7 @@ dialog form{padding:22px}
  .group-switch{margin:0 0 12px}
  .toolbar{display:grid;grid-template-columns:minmax(0,1fr) 100px}
  .toolbar input,.toolbar select{width:100%;min-height:45px}
- .panel--permits,.admin-queue-panel,.notice{display:none!important}
+ .admin-queue-panel,.notice{display:none!important}
  .mobile-my-requests{display:block!important;width:100%;padding:16px;border-radius:17px;border-top:4px solid #1b9462}
  .mobile-my-requests .mobile-section-intro{display:block}
  .mobile-my-requests .request-card{margin-bottom:11px;padding:14px}
