@@ -273,8 +273,12 @@ function technicianNameStorageKey(group) {
 function populateTechnicianNames(group) {
   const field = $('permit-form')?.elements?.requesterName;
   if (!field) return;
-  const names = TECHNICIAN_NAMES[group] || [];
-  const savedName = localStorage.getItem(technicianNameStorageKey(group)) || '';
+  let profile = {};
+  try { profile = JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1') || '{}') || {}; } catch (error) {}
+  const storageKey = technicianNameStorageKey(group);
+  const savedName = localStorage.getItem(storageKey) || profile.requesterName || '';
+  const historicalNames = permits.filter(permit => permit.group === group && String(permit.requesterName || '').trim()).map(permit => String(permit.requesterName).trim());
+  const names = [...new Set([...(TECHNICIAN_NAMES[group] || []), ...historicalNames, savedName].filter(Boolean))];
   field.replaceChildren();
   const placeholder = document.createElement('option');
   placeholder.value = '';
@@ -286,7 +290,10 @@ function populateTechnicianNames(group) {
     option.textContent = name;
     field.appendChild(option);
   });
-  field.value = names.includes(savedName) ? savedName : '';
+  if (savedName) {
+    field.value = savedName;
+    if (!localStorage.getItem(storageKey)) localStorage.setItem(storageKey, savedName);
+  } else field.value = '';
 }
 // Remember the selected technician separately on this device for IBL and BLE;
 // keep the PIC value in its existing device-local profile.
@@ -303,6 +310,10 @@ try {
     nameField.value = legacyName;
   }
 } catch (error) { console.warn('ไม่สามารถอ่านข้อมูลผู้ขอที่บันทึกไว้ในอุปกรณ์นี้ได้', error); }
+$('permit-form')?.elements?.requesterName?.addEventListener('change', event => {
+  const group = $('permit-form')?.dataset.group || currentGroup;
+  localStorage.setItem(technicianNameStorageKey(group), event.target.value);
+});
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const buddhistYear = year => year >= 2400 ? year : year + 543;
 const thaiDate = value => { if (!value) return ''; const [y,m,d] = value.split('-').map(Number); return `${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${buddhistYear(y)}`; };
@@ -372,7 +383,7 @@ function renderOrders() {
   $('orders-empty').hidden = rows.length > 0;
   $('orders-body').innerHTML = rows.map((row,i) => {
     const activePermit = activePermitForOrder(row);
-    const workStatus = String(row.workStatus ?? row.jobStatus ?? row.assignmentStatus ?? row.assignStatus ?? row.status ?? row.Status ?? row.STATUS ?? row['สถานะงาน'] ?? row['สถานะ'] ?? '').trim();
+    const workStatus = String([row.workStatus, row.jobStatus, row.assignmentStatus, row.assignStatus, row.status, row.Status, row.STATUS, row['สถานะงาน'], row['สถานะ']].find(value => String(value ?? '').trim()) ?? '').trim();
     const statusLabel = workStatus || 'ไม่ระบุสถานะงาน';
     const statusClassName = /assign/i.test(workStatus) ? 'work-order-status--assigned' : /complete|closed|เสร็จ|ปิดงาน/i.test(workStatus) ? 'work-order-status--complete' : /cancel|ยกเลิก/i.test(workStatus) ? 'work-order-status--cancelled' : 'work-order-status--default';
     const canEditPermit = activePermit && !String(activePermit.requestNo || '').trim() && !String(activePermit.approval || '').trim();
@@ -523,7 +534,7 @@ function renderPermits() {
   }));
 }
 function renderAll(){ renderOrders(); renderPermits(); renderRequestViews(); }
-document.querySelectorAll('.group-tab').forEach(tab => tab.addEventListener('click', () => { if (fixedGroup) return; currentGroup = tab.dataset.group; const url = new URL(location.href); url.searchParams.set('group',currentGroup); history.replaceState({},'',url); document.querySelectorAll('.group-tab').forEach(x=>x.classList.toggle('is-active',x===tab)); renderAll(); }));
+document.querySelectorAll('.group-tab').forEach(tab => tab.addEventListener('click', () => { if (fixedGroup) return; currentGroup = tab.dataset.group; const url = new URL(location.href); url.searchParams.set('group',currentGroup); history.replaceState({},'',url); document.querySelectorAll('.group-tab').forEach(x=>x.classList.toggle('is-active',x===tab)); populateTechnicianNames(currentGroup); renderAll(); }));
 $('order-search').addEventListener('input',renderOrders); $('type-filter').addEventListener('change',renderOrders); $('permit-search').addEventListener('input',renderPermits); $('permit-month-filter').addEventListener('change',renderPermits);
 $('close-dialog').addEventListener('click',()=>dialog.close()); $('cancel-dialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{
@@ -544,17 +555,35 @@ $('excel-import').addEventListener('change', async event => {
     const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
     const importedById = new Map();
     const groupsToReplace = new Set();
+    const previousById = new Map(workOrders.map(row => [
+      row.group + ':' + normalizeWorkOrder(row.workOrder), row
+    ]));
     let skipped = 0, duplicateRows = 0;
+
+    const normalizeColumn = value => String(value ?? '').trim().toLowerCase().replace(/[\\s_.-]+/g, '').replace(/\\//g, '');
+    const findKey = (keys, names) => {
+      const aliases = new Set(names.map(normalizeColumn));
+      return keys.find(key => aliases.has(normalizeColumn(key)));
+    };
+    const optionalFields = [
+      ['location', ['Location', 'สถานที่', 'สถานที่ปฏิบัติงาน', 'พื้นที่']],
+      ['workingArea', ['Working Area', 'WorkingArea', 'Work Area', 'พื้นที่ทำงาน']],
+      ['picNo', ['PIC No', 'PIC No.', 'PIC', 'ผู้รับผิดชอบ']],
+      ['targetStart', ['Target Start', 'TargetStart', 'วันที่เริ่มตามแผน']],
+      ['targetFinish', ['Target Finish', 'TargetFinish', 'วันที่สิ้นสุดตามแผน']],
+      ['concession', ['Concession', 'เลข Concession']]
+    ];
 
     for (const sheetName of workbook.SheetNames) {
       const raw = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: '' });
       if (!raw.length) continue;
       const keys = Object.keys(raw[0]);
-      const findKey = names => keys.find(k => names.some(n => String(k).trim().toLowerCase() === n.toLowerCase()));
-      const woKey = findKey(['Work Order', 'WorkOrder', 'WO', 'เลขที่ Work Order']);
-      const descKey = findKey(['Description', 'รายละเอียด', 'รายละเอียดงาน']);
-      const typeKey = findKey(['Type', 'ประเภท', 'ประเภทงาน', 'Order Type']);
-      const groupKey = findKey(['Group', 'กลุ่ม', 'กลุ่มงาน']);
+      const woKey = findKey(keys, ['Work Order', 'WorkOrder', 'WO', 'เลขที่ Work Order', 'เลข WO', 'หมายเลข Work Order']);
+      const descKey = findKey(keys, ['Description', 'รายละเอียด', 'รายละเอียดงาน', 'คำอธิบาย']);
+      const typeKey = findKey(keys, ['Type', 'ประเภท', 'ประเภทงาน', 'Order Type', 'OrderType', 'Work Type', 'WorkType', 'WO Type', 'ประเภทใบสั่งงาน']);
+      const statusKey = findKey(keys, ['Work Status', 'WorkStatus', 'Job Status', 'JobStatus', 'Assignment Status', 'Assign Status', 'Status', 'System Status', 'User Status', 'สถานะงาน', 'สถานะ', 'สถานะใบสั่งงาน', 'สถานะ Work Order']);
+      const groupKey = findKey(keys, ['Group', 'กลุ่ม', 'กลุ่มงาน']);
+      const fieldKeys = Object.fromEntries(optionalFields.map(([field, aliases]) => [field, findKey(keys, aliases)]));
       if (!woKey || !descKey) { skipped += raw.length; continue; }
 
       raw.forEach(row => {
@@ -563,13 +592,19 @@ $('excel-import').addEventListener('change', async event => {
         const groupValue = groupKey ? String(row[groupKey] ?? '').trim().toUpperCase() : currentGroup;
         const group = fixedGroup || (['IBL', 'BLE'].includes(groupValue) ? groupValue : currentGroup);
         const normalized = normalizeWorkOrder(workOrder);
-        const id = \`\${group}:\${normalized}\`;
+        const id = group + ':' + normalized;
+        const previous = previousById.get(id) || {};
         const record = {
+          ...previous,
           workOrder,
           description: String(row[descKey] ?? '').trim(),
-          type: typeKey ? String(row[typeKey] ?? '').trim().toUpperCase() : '',
+          type: typeKey ? String(row[typeKey] ?? '').trim().toUpperCase() : String(previous.type || '').trim(),
           group
         };
+        if (statusKey) record.status = String(row[statusKey] ?? '').trim();
+        for (const [field, key] of Object.entries(fieldKeys)) {
+          if (key) record[field] = String(row[key] ?? '').trim();
+        }
         groupsToReplace.add(group);
         if (importedById.has(id)) duplicateRows++;
         importedById.set(id, { id, group, data: record });
@@ -580,10 +615,6 @@ $('excel-import').addEventListener('change', async event => {
     if (!incomingRecords.length) {
       throw new Error('ไม่พบรายการ Work Order ที่นำเข้าได้ กรุณาตรวจสอบหัวคอลัมน์ Work Order และ Description');
     }
-
-    const previousById = new Map(workOrders.map(row => [
-      \`\${row.group}:\${normalizeWorkOrder(row.workOrder)}\`, row
-    ]));
     let added = 0, updated = 0;
     incomingRecords.forEach(record => {
       if (previousById.has(record.id)) updated++;
@@ -604,17 +635,17 @@ $('excel-import').addEventListener('change', async event => {
     let sourceFileMessage = '';
     try {
       await saveImportedDocument(file, [...groupsToReplace].join(','));
-      sourceFileMessage = \` และเก็บไฟล์ต้นฉบับ \${file.name} แล้ว\`;
+      sourceFileMessage = ` และเก็บไฟล์ต้นฉบับ ${file.name} แล้ว`;
     } catch (documentError) {
       console.warn('บันทึกไฟล์ Excel ต้นฉบับไม่สำเร็จ แต่ข้อมูลปัจจุบันซิงก์เข้าฐานข้อมูลกลางแล้ว', documentError);
       sourceFileMessage = ' (ข้อมูลซิงก์แล้ว แต่เก็บไฟล์ต้นฉบับในอุปกรณ์นี้ไม่สำเร็จ)';
     }
 
     renderAll();
-    feedback.textContent = \`อัปเดตข้อมูลปัจจุบันสำเร็จ: เพิ่ม \${added}, อัปเดต \${updated}, ตัดรายการเก่าที่ไม่มีในไฟล์ออก, ข้าม \${skipped}, พบเลขซ้ำในไฟล์ \${duplicateRows} รายการ\${sourceFileMessage}\`;
+    feedback.textContent = `อัปเดตข้อมูลปัจจุบันสำเร็จ: เพิ่ม ${added}, อัปเดต ${updated}, ตัดรายการเก่าที่ไม่มีในไฟล์ออก, ข้าม ${skipped}, พบเลขซ้ำในไฟล์ ${duplicateRows} รายการ${sourceFileMessage}`;
     feedback.style.color = '#247447';
   } catch (error) {
-    feedback.textContent = \`นำเข้าไม่สำเร็จ: \${error.message}\`;
+    feedback.textContent = `นำเข้าไม่สำเร็จ: ${error.message}`;
     feedback.style.color = '#a33333';
   } finally {
     event.target.value = '';
@@ -895,7 +926,7 @@ function setMobileView(view){
  if(view==='orders'||view==='permits')renderAll();
 }
 document.querySelectorAll('.mobile-nav-item[data-mobile-view]').forEach(b=>b.onclick=()=>setMobileView(b.dataset.mobileView));
-$('more-profile')?.addEventListener('click',()=>{let profile={};try{profile=JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1')||'{}')}catch(e){}const name=prompt('ชื่อผู้ขอ / ช่าง',profile.requesterName||'');if(name===null)return;const pic=prompt('PIC BPE-',profile.pic||'');if(pic===null)return;localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({requesterName:name.trim(),pic:pic.trim()}));alert('บันทึกข้อมูลประจำอุปกรณ์แล้ว');});
+$('more-profile')?.addEventListener('click',()=>{let profile={};try{profile=JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1')||'{}')}catch(e){}const name=prompt('ชื่อผู้ขอ / ช่าง',localStorage.getItem(technicianNameStorageKey(currentGroup))||profile.requesterName||'');if(name===null)return;const pic=prompt('PIC BPE-',profile.pic||'');if(pic===null)return;localStorage.setItem(technicianNameStorageKey(currentGroup),name.trim());localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({pic:pic.trim()}));populateTechnicianNames(currentGroup);alert('บันทึกข้อมูลประจำอุปกรณ์แล้ว');});
 $('more-orders')?.addEventListener('click',()=>setMobileView('orders'));
 $('more-saved')?.addEventListener('click',()=>{if(window.matchMedia('(max-width: 760px)').matches)setMobileView('permits');else setDesktopPage('permits');});
 $('more-calendar')?.addEventListener('click',()=>{if(window.matchMedia('(max-width: 760px)').matches)setMobileView('calendar');else setDesktopPage('calendar');});
