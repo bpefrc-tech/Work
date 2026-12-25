@@ -661,6 +661,7 @@ $('excel-import').addEventListener('change', async event => {
 
     const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
     const importedById = new Map();
+    const importedWorkOrderKeys = new Map();
     const groupsToReplace = new Set();
     const previousById = new Map(workOrders.map(row => [
       row.group + ':' + normalizeWorkOrder(row.workOrder), row
@@ -726,6 +727,16 @@ $('excel-import').addEventListener('change', async event => {
         // A dedicated BL page must reject rows explicitly assigned to the other BL.
         if (!group || (fixedGroup && group !== normalizeGroup(fixedGroup))) { skipped++; return; }
         const normalized = normalizeWorkOrder(workOrder);
+        if (importedWorkOrderKeys.has(normalized)) {
+          duplicateRows++;
+          const firstGroup = importedWorkOrderKeys.get(normalized);
+          throw new Error(`ไฟล์นี้มี Work Order ซ้ำ: ${workOrder} (พบซ้ำใน ${groupDisplayLabel(firstGroup)} / ${groupDisplayLabel(group)}) กรุณาแก้ไขไฟล์ก่อนนำเข้า`);
+        }
+        const existingOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalized);
+        if (existingOrder && existingOrder.group !== group) {
+          throw new Error(`ไม่สามารถนำเข้า Work Order ${workOrder} ได้ เนื่องจากมีอยู่แล้วใน ${groupDisplayLabel(existingOrder.group)} ห้ามซ้ำข้ามกลุ่ม IBL / BLE`);
+        }
+        importedWorkOrderKeys.set(normalized, group);
         const id = group + ':' + normalized;
         const previous = previousById.get(id) || {};
         const record = {
@@ -782,7 +793,7 @@ $('excel-import').addEventListener('change', async event => {
     }
 
     renderAll();
-    feedback.textContent = `อัปเดตข้อมูลปัจจุบันสำเร็จ: เพิ่ม ${added}, อัปเดต ${updated}, ตัดรายการเก่าที่ไม่มีในไฟล์ออก, ข้าม ${skipped}, พบเลขซ้ำในไฟล์ ${duplicateRows} รายการ${sourceFileMessage}`;
+    feedback.textContent = `อัปเดตข้อมูลสำเร็จ: เพิ่ม ${added}, อัปเดต ${updated}, ข้าม ${skipped} รายการ (ระบบปฏิเสธ Work Order ซ้ำทั้งในไฟล์และข้ามกลุ่ม)${sourceFileMessage}`;
     feedback.style.color = '#247447';
   } catch (error) {
     feedback.textContent = `นำเข้าไม่สำเร็จ: ${error.message}`;
