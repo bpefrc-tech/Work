@@ -339,17 +339,21 @@ function sameWorkOrder(a, b) {
     normalizeWorkOrder(a.workOrder) === normalizeWorkOrder(b.workOrder);
 }
 function activePermitForOrder(row) {
-  // A Work Order stays unavailable on every device while a request is open.
-  // It becomes available again only after the request is cancelled or closed.
+  // Keep the Work Order locked while its Permit has not reached its end date.
+  // The lock expires automatically on the day after the Permit end date.
+  const today = localTodayISO();
   return permits.find(p =>
     sameWorkOrder(p, row) &&
-    !['ยกเลิก', 'ปิดงาน'].includes(p.status)
+    !['ยกเลิก', 'ปิดงาน'].includes(p.status) &&
+    p.startDate && p.endDate && p.endDate >= today
   );
 }
 function overlappingPermits(row, startDate, endDate) {
-  // Inclusive overlap: any shared calendar date is a duplicate/conflict.
+  // Inclusive overlap: any shared calendar date is a conflict. Cancelled or
+  // closed Permits no longer reserve dates and must not block a new request.
   return permits.filter(p =>
     sameWorkOrder(p, row) &&
+    !['ยกเลิก', 'ปิดงาน'].includes(p.status) &&
     p.startDate && p.endDate &&
     p.startDate <= endDate &&
     p.endDate >= startDate
@@ -569,9 +573,6 @@ $('permit-form').addEventListener('submit',event=>{
         : 'ช่วงวันที่ที่เลือกทับซ้อนกับ Permit ที่บันทึกไว้ กรุณาตรวจสอบวันที่อีกครั้ง หรือเลือกพิจารณาเปลี่ยนประเภทงาน/อุปกรณ์');
       return;
     }
-  } else if(activePermitForOrder(row) && !changeReview){
-    alert('Work Order นี้มี Permit ที่กำลังใช้งานอยู่ กรุณารอจนพ้นวันสิ้นสุด หรือเลือกพิจารณาเปลี่ยนประเภทงาน/อุปกรณ์');
-    dialog.close();renderOrders();return;
   }
   const requesterName=String(data.get('requesterName')||'').trim();
   const pic=String(data.get('pic')||'').trim();
