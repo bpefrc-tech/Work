@@ -32,7 +32,12 @@
   }
 
   async function api(action, payload) {
-    const response = await fetch(API_URL, {method:"POST",cache:"no-store",headers:{"Content-Type":"application/json","Cache-Control":"no-cache"},body:JSON.stringify({action:action,payload:payload || {}})});
+    const response = await fetch(API_URL, {
+      method:"POST",
+      cache:"no-store",
+      headers:{"Content-Type":"application/json","Cache-Control":"no-cache","apikey":SUPABASE_KEY},
+      body:JSON.stringify({action:action,payload:payload || {}})
+    });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || result.message || "ไม่สามารถทำรายการกับระบบเอกสารได้");
     return result;
@@ -270,6 +275,10 @@
       setFeedback(req,"อัปโหลดและบันทึกไฟล์ล่าสุดแล้ว",false);
     } catch (error) {
       setFeedback(req,"อัปโหลดไม่สำเร็จ: " + error.message,true);
+    } finally {
+      // Re-enable the picker after success or failure so the same record can accept more files.
+      input.disabled = false;
+      input.value = "";
     }
   }
   async function downloadDocument(id) {
