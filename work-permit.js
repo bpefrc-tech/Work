@@ -12,12 +12,12 @@ function normalizeGroup(value, fallback = '') {
 function groupFromRecord(record, data = record?.data || record || {}) {
   // Canonical database group fields are authoritative. Location / Working Area
   // may contain detailed building codes, so they are only fallbacks.
-  return inferGroupFromValue(record?.group) ||
-    inferGroupFromValue(record?.group_key) ||
+  return inferGroupFromValue(record?.group_key) ||
     inferGroupFromValue(record?.groupKey) ||
-    inferGroupFromValue(data?.group) ||
     inferGroupFromValue(data?.group_key) ||
     inferGroupFromValue(data?.groupKey) ||
+    inferGroupFromValue(record?.group) ||
+    inferGroupFromValue(data?.group) ||
     inferGroupFromValue(data?.legacyBL) ||
     inferGroupFromValue(data?.bl) ||
     inferGroupFromValue(data?.legacySource?.bl) ||
