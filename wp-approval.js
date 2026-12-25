@@ -21,9 +21,18 @@
   let channel = null;
   let loading = false;
   let refreshPending = false;
+  let lastSuccessfulSync = null;
+
+  function updateSyncTime(message) {
+    const target = $("last-sync-time");
+    if (!target) return;
+    if (message) { target.textContent = message; return; }
+    if (!lastSuccessfulSync) { target.textContent = "ยังไม่มีข้อมูลที่ซิงก์สำเร็จ"; return; }
+    target.textContent = "ข้อมูลจากฐานข้อมูลล่าสุด " + new Intl.DateTimeFormat("th-TH",{dateStyle:"short",timeStyle:"medium"}).format(lastSuccessfulSync);
+  }
 
   async function api(action, payload) {
-    const response = await fetch(API_URL, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:action,payload:payload || {}})});
+    const response = await fetch(API_URL, {method:"POST",cache:"no-store",headers:{"Content-Type":"application/json","Cache-Control":"no-cache"},body:JSON.stringify({action:action,payload:payload || {}})});
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || result.message || "ไม่สามารถทำรายการกับระบบเอกสารได้");
     return result;
@@ -224,7 +233,10 @@
         refreshPending = false;
         await Promise.all([loadRows(),loadDocuments()]);
       } while (refreshPending);
+      lastSuccessfulSync = new Date();
+      updateSyncTime();
     } catch (error) {
+      updateSyncTime("ซิงก์ไม่สำเร็จ — แสดงข้อมูลครั้งล่าสุด");
       $("load-error").textContent = "โหลดข้อมูลไม่สำเร็จ: " + error.message;
       $("load-error").hidden = false;
       $("row-count").textContent = "ไม่สามารถโหลดข้อมูลได้";
