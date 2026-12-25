@@ -10,11 +10,14 @@ function normalizeGroup(value, fallback = '') {
 // BL / Location is the canonical area. Prefer it over legacy group metadata
 // when the two disagree (for example group=BLE but location=BL1).
 function groupFromRecord(record, data = record?.data || record || {}) {
-  // The central database RPC returns group_key as record.group. Treat that
-  // persisted IBL/BLE value as authoritative; Location/Working Area are
-  // detailed building codes (e.g. BL18, DBL07), not BL1/BL2 group labels.
-  return normalizeGroup(record?.group) ||
-    normalizeGroup(data?.group) ||
+  // Canonical database group fields are authoritative. Location / Working Area
+  // may contain detailed building codes, so they are only fallbacks.
+  return inferGroupFromValue(record?.group) ||
+    inferGroupFromValue(record?.group_key) ||
+    inferGroupFromValue(record?.groupKey) ||
+    inferGroupFromValue(data?.group) ||
+    inferGroupFromValue(data?.group_key) ||
+    inferGroupFromValue(data?.groupKey) ||
     inferGroupFromValue(data?.legacyBL) ||
     inferGroupFromValue(data?.bl) ||
     inferGroupFromValue(data?.legacySource?.bl) ||
@@ -114,7 +117,9 @@ let permits = loadPermits();
 function savePermits() {
   try {
     localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
-    queueCloudSave('upsert_permits', permits.map(p => ({ id: p.id, group: p.group, data: p })));
+    // A selected / dedicated BL page only writes its own Permit records.
+    const saveGroup = fixedGroup || currentGroup;
+    queueCloudSave('upsert_permits', permits.filter(p => p.group === saveGroup).map(p => ({ id: p.id, group: p.group, data: p })));
     return true;
   } catch (error) {
     console.error('ไม่สามารถบันทึกข้อมูล Permit ลง Browser Storage ได้', error);
@@ -170,7 +175,8 @@ const WORK_ORDERS_STORAGE_KEY = 'bpe-work-permit-work-orders-v1';
 const pageParams = new URLSearchParams(location.search);
 const viewMode = ['orders','permits','all'].includes(pageParams.get('view')) ? pageParams.get('view') : 'all';
 const fixedGroup = document.body.dataset.workGroup;
-const allGroupsView = viewMode === 'all' && !fixedGroup;
+// Keep BL1 / BL2 strictly separate; dedicated pages are additionally hard-scoped.
+const allGroupsView = false;
 let currentGroup = fixedGroup ? normalizeGroup(fixedGroup) : normalizeGroup(pageParams.get('group'), 'IBL');
 if (fixedGroup) {
   // Dedicated IBL/BLE pages must never show a group selector. Remove it from
@@ -198,9 +204,9 @@ if (pageParams.has('view') && (viewMode === 'orders' || viewMode === 'permits'))
   const notice = document.querySelector('.notice');
   if (notice) notice.hidden = true;
 } else if (viewMode === 'all') {
-  document.querySelectorAll('.group-switch').forEach(el => el.hidden = true);
+  // Keep the BL1 / BL2 selector visible on the main Work Permit page.
   const heading = document.querySelector('.app-header h1');
-  if (heading) heading.textContent = 'ข้อมูลทั้งหมด';
+  if (heading) heading.textContent = `Work Permit – ${groupDisplayLabel(currentGroup)}`;
 }
 function setDesktopPage(page) {
   const targets = {
@@ -526,7 +532,7 @@ function renderPermits() {
   const availableMonths = [...new Set(permits.filter(p => (allGroupsView || p.group === currentGroup) && p.startDate).map(p => monthInfo(p.startDate).key))].sort().reverse();
   monthSelect.innerHTML = '<option value="ALL">ทุกเดือน</option>' + availableMonths.map(key => { const [year,month] = key.split('-').map(Number); return `<option value="${key}">${new Intl.DateTimeFormat('th-TH',{month:'long'}).format(new Date(year,month-1,1))} ${year+543}</option>`; }).join('');
   monthSelect.value = availableMonths.includes(selectedMonth) ? selectedMonth : 'ALL';
-  const visible = permits.filter(p => (allGroupsView || p.group === currentGroup) && (monthSelect.value === 'ALL' || monthInfo(p.startDate).key === monthSelect.value) && [p.workOrder,p.description,p.sap,p.approval,p.requestNo,p.pic].join(' ').toLowerCase().includes(query)).sort((a,b) => (b.startDate || '').localeCompare(a.startDate || ''));
+  const visible = permits.filter(p => p.group === (fixedGroup || currentGroup) && (monthSelect.value === 'ALL' || monthInfo(p.startDate).key === monthSelect.value) && [p.workOrder,p.description,p.sap,p.approval,p.requestNo,p.pic].join(' ').toLowerCase().includes(query)).sort((a,b) => (b.startDate || '').localeCompare(a.startDate || ''));
   $('permit-count').textContent = `${visible.length} รายการ`;
   $('permits-empty').hidden = visible.length > 0;
   const rows = visible.map(p => `<tr>
@@ -557,6 +563,7 @@ function renderPermits() {
     const confirmed = window.confirm('ยืนยันลบ Permit รายการนี้หรือไม่?\\nWork Order: ' + target.workOrder + '\\nช่วงวันที่: ' + dateRange(target.startDate, target.endDate) + '\\n\\nการลบจะไม่สามารถย้อนกลับได้');
     if (!confirmed) return;
     const previousPermits = permits;
+    const deletedGroup = target.group;
     try {
       if (!cloudReady) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ กรุณารอให้ระบบเชื่อมต่อก่อนลบ Permit');
       // Wait for any earlier permit upsert to finish before deleting, otherwise
@@ -566,7 +573,8 @@ function renderPermits() {
       permits = permits.filter(p => p.id !== permitId);
       localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
       clearTimeout(cloudSyncTimers.upsert_permits);
-      if (cloudReady && permits.length) queueCloudSave('upsert_permits', permits.map(p => ({ id: p.id, group: p.group, data: p })));
+      const remainingInGroup = permits.filter(p => p.group === deletedGroup);
+      if (cloudReady && remainingInGroup.length) queueCloudSave('upsert_permits', remainingInGroup.map(p => ({ id: p.id, group: p.group, data: p })));
       renderAll();
     } catch (error) {
       permits = previousPermits;
@@ -591,7 +599,7 @@ function renderPermits() {
   }));
 }
 function renderAll(){ renderOrders(); renderPermits(); renderRequestViews(); }
-document.querySelectorAll('.group-tab').forEach(tab => tab.addEventListener('click', () => { if (fixedGroup) return; currentGroup = tab.dataset.group; const url = new URL(location.href); url.searchParams.set('group',currentGroup); history.replaceState({},'',url); document.querySelectorAll('.group-tab').forEach(x=>x.classList.toggle('is-active',x===tab)); populateTechnicianNames(currentGroup); renderAll(); }));
+document.querySelectorAll('.group-tab').forEach(tab => tab.addEventListener('click', () => { if (fixedGroup) return; currentGroup = normalizeGroup(tab.dataset.group, 'IBL'); const url = new URL(location.href); url.searchParams.set('group',currentGroup); history.replaceState({},'',url); document.querySelectorAll('.group-tab').forEach(x=>x.classList.toggle('is-active',x===tab)); const heading=document.querySelector('.app-header h1'); if(heading) heading.textContent=`Work Permit – ${groupDisplayLabel(currentGroup)}`; populateTechnicianNames(currentGroup); renderAll(); }));
 $('order-search').addEventListener('input',renderOrders); $('type-filter').addEventListener('change',renderOrders); $('permit-search').addEventListener('input',renderPermits); $('permit-month-filter').addEventListener('change',renderPermits);
 $('close-dialog').addEventListener('click',()=>dialog.close()); $('cancel-dialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{
@@ -888,7 +896,7 @@ function renderRequestViews(){
  if(calendar){const scheduled=mine.filter(p=>!['ยกเลิก','ปิดงาน'].includes(p.status)).sort((a,b)=>a.startDate.localeCompare(b.startDate));calendar.innerHTML=scheduled.map(p=>'<article class="calendar-card"><div class="calendar-date"><b>'+escapeHtml(thaiDate(p.startDate))+'</b><span>'+escapeHtml(thaiTime(p.startTime)||'ไม่ระบุเวลา')+'</span></div><div class="calendar-detail"><strong>'+escapeHtml(p.workOrder)+'</strong><span>'+escapeHtml(groupDisplayLabel(p.group))+' · '+escapeHtml(p.status||'รออนุมัติ')+'</span><small>'+escapeHtml(p.description||'')+'</small></div></article>').join('');$('mobile-calendar-empty').hidden=scheduled.length>0;}
  const q=($('admin-request-search')?.value||'').trim().toLowerCase();
  const status=$('admin-status-filter')?.value||'ALL';
- const all=permits.filter(p=>(status==='ALL'||(p.status||'รออนุมัติ')===status)&&[p.workOrder,p.requesterName,p.pic,p.group,p.description].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+ const all=permits.filter(p=>p.group===(fixedGroup||currentGroup)&&(status==='ALL'||(p.status||'รออนุมัติ')===status)&&[p.workOrder,p.requesterName,p.pic,p.group,p.description].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
  const list=$('admin-request-list');
  if(list){list.innerHTML=all.map(p=>renderRequestCard(p,true)).join('');$('admin-queue-count').textContent=all.length+' คำขอ';$('admin-queue-empty').hidden=all.length>0;}
 }
