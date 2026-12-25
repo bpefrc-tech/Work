@@ -10,20 +10,20 @@ function normalizeGroup(value, fallback = '') {
 // BL / Location is the canonical area. Prefer it over legacy group metadata
 // when the two disagree (for example group=BLE but location=BL1).
 function groupFromRecord(record, data = record?.data || record || {}) {
-  // Canonical database group fields are authoritative. Location / Working Area
-  // may contain detailed building codes, so they are only fallbacks.
-  return inferGroupFromValue(record?.group_key) ||
+  // Resolve the physical BL location first. Internal group fields are fallbacks
+  // only, so stale metadata can never move a BL1 record into BL2 (or vice versa).
+  return inferGroupFromValue(data?.location) ||
+    inferGroupFromValue(record?.location) ||
+    inferGroupFromValue(data?.workingArea) ||
+    inferGroupFromValue(data?.legacyBL) ||
+    inferGroupFromValue(data?.bl) ||
+    inferGroupFromValue(data?.legacySource?.bl) ||
+    inferGroupFromValue(record?.group_key) ||
     inferGroupFromValue(record?.groupKey) ||
     inferGroupFromValue(data?.group_key) ||
     inferGroupFromValue(data?.groupKey) ||
     inferGroupFromValue(record?.group) ||
-    inferGroupFromValue(data?.group) ||
-    inferGroupFromValue(data?.legacyBL) ||
-    inferGroupFromValue(data?.bl) ||
-    inferGroupFromValue(data?.legacySource?.bl) ||
-    inferGroupFromValue(data?.location) ||
-    inferGroupFromValue(record?.location) ||
-    inferGroupFromValue(data?.workingArea);
+    inferGroupFromValue(data?.group);
 }
 // Excel may label the same two areas as IBL/BLE or BL1/BL2, sometimes
 // embedded in a longer Location / Working Area description.
