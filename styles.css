@@ -1074,3 +1074,125 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
 .work-order-status--cancelled{background:#fdeaea;border-color:#efb5b5;color:#a12d2d}
 .work-order-status--default{background:#f2f5f8;border-color:#d7e2ec;color:#526579}
 
+
+
+/* Trial theme 5: Industrial Navy & Steel — presentation only; no layout, data or behavior changes */
+.app-body{
+  --steel-navy:#102b46;
+  --steel-deep:#091d32;
+  --steel-blue:#174b73;
+  --steel-mid:#2c6288;
+  --steel-line:#b9c9d6;
+  --steel-surface:#f2f6f9;
+  --steel-text:#18334b;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.95),transparent 38%),
+    linear-gradient(145deg,#dce5ec 0%,#f4f7f9 48%,#d9e2e9 100%);
+  color:var(--steel-text);
+}
+.app-body .app-header{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(112deg,#071a2d 0%,#102f4e 48%,#285675 100%);
+  border-bottom:4px solid #8fa8ba;
+  box-shadow:0 7px 22px rgba(5,24,42,.22);
+}
+.app-body .app-header:after{
+  content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:38%;
+  background:linear-gradient(132deg,transparent 0 27%,rgba(202,218,229,.14) 27.2% 29%,transparent 29.2% 42%,rgba(255,255,255,.08) 42.2% 44%,transparent 44.2%);
+  pointer-events:none;
+}
+.app-body .app-header h1{color:#fff;text-shadow:0 2px 8px #06182a88}
+.app-body .app-header .app-brand p{color:#d2e0e9}
+.app-body .bpe-brand-mark{color:#fff;border-color:#9fb4c4}
+.app-body .bpe-brand-caption{color:#d3e0e9}
+.app-body .back-link,.app-body .app-header .button--quiet{background:#dbe5ec;color:#173a56;border:1px solid #a9bdcc}
+.app-body .env-label{background:#ffffff16;border-color:#a9c0d0;color:#f1f6f9}
+.app-body .work-page-nav{
+  background:linear-gradient(180deg,#e8eef3,#d7e1e8);
+  border:1px solid #aebfcb;box-shadow:0 4px 12px #102b4618;
+}
+.app-body .work-page-nav a{color:#29475f;border-color:#c1ced8}
+.app-body .work-page-nav a.is-active{
+  color:#fff;background:linear-gradient(180deg,#285b7e,#102f4d);
+  box-shadow:inset 0 -3px #a9bdcb;
+}
+.app-body .welcome-strip{
+  background:linear-gradient(115deg,#102b46,#1d4c6b 62%,#607f94);
+  border:1px solid #7893a7;color:#fff;box-shadow:0 7px 20px #102b4626;
+}
+.app-body .welcome-strip h2,.app-body .welcome-strip p,.app-body .welcome-kicker{color:#fff}
+.app-body .welcome-mark{border-color:#c0cfda;color:#fff}
+.app-body .panel{
+  background:linear-gradient(180deg,#fff 0%,#f5f8fa 100%);
+  border:1px solid #aebfcb;border-radius:13px;
+  box-shadow:0 5px 17px rgba(12,37,58,.10);
+}
+.app-body .panel--orders,.app-body .panel--permits{
+  background:linear-gradient(180deg,#f7fafc,#eaf0f4);
+  border:1px solid #9fb3c2;
+}
+.app-body .panel--orders>.panel-heading{
+  background:linear-gradient(105deg,#0b2138 0%,#173f5d 58%,#315f7b 100%);
+  border-bottom:2px solid #a9bdcb;
+}
+.app-body .panel--orders>.panel-heading h2,
+.app-body .panel--orders>.panel-heading .eyebrow{color:#fff}
+.app-body .panel--orders .panel-heading .count{
+  background:#e4edf3;color:#193c57;border:1px solid #b8c8d3;
+}
+.app-body .panel--permits>.panel-heading{
+  border-bottom:2px solid #b6c5d0;
+}
+.app-body .panel h2{color:#173a56}
+.app-body .panel .eyebrow{color:#59758a}
+.app-body .count{background:#e4ebf0;border:1px solid #bdcbd5;color:#294a63}
+.app-body .toolbar input,.app-body .toolbar select{
+  background:#fff;border:1px solid #aebfcb;color:#18364f;
+  box-shadow:inset 0 1px 2px #102b4609;
+}
+.app-body .toolbar input:focus,.app-body .toolbar select:focus,
+.app-body input:focus,.app-body select:focus,.app-body textarea:focus{
+  outline:3px solid #8ba9bf55;border-color:#426e8b;
+}
+.app-body .group-tab{background:#e4ebf0;border-color:#aebfcb;color:#294b65}
+.app-body .group-tab.is-active{background:#173e5c;border-color:#173e5c;color:#fff}
+.app-body .work-order-card{
+  background:linear-gradient(145deg,#fff,#f3f7f9);
+  border-color:#b5c5d0;border-left-color:#52758e;
+  box-shadow:0 3px 10px #102b4612;
+}
+.app-body .work-order-identity strong{color:#173b57}
+.app-body .work-order-identity .request-group,
+.app-body .work-order-type{background:#e5edf2;border-color:#c1ced7;color:#294b63}
+.app-body .work-order-description{background:#edf2f5;border-color:#d0dbe2}
+.app-body .work-order-description>span{color:#58758a}
+.app-body .work-order-description p{color:#203c53}
+.app-body .work-order-card-actions .create-from-order,
+.app-body .button--primary{background:#1b5278;border-color:#143f60;color:#fff}
+.app-body .work-order-card-actions .create-from-order:hover:not(:disabled),
+.app-body .button--primary:hover{background:#123d5e}
+.app-body .permit-single-table{border-color:#aebfcb}
+.app-body .permit-single-table thead th{background:#dce5eb;color:#173a55;border-color:#b3c3ce}
+.app-body .permit-single-table tbody tr:not(.permit-request-detail-row) td{color:#203b51}
+.app-body .permit-single-table tbody tr:not(.permit-request-detail-row):nth-child(even) td{background:#f0f4f7}
+.app-body .permit-single-table tbody tr:not(.permit-request-detail-row):hover td{background:#e5edf2}
+.app-body .permit-request-detail-wrap{background:#e9eff3;border-color:#aebfcb}
+.app-body .permit-request-detail-heading strong{color:#173b57}
+.app-body .review-section{background:#f7f9fa;border-color:#d0dbe2}
+.app-body .review-section--work{background:#edf3f6;border-color:#bdcbd5}
+.app-body .review-section h4{color:#214d6b}
+.app-body .review-facts>div,.app-body .request-card--review .request-person{border-color:#d0dbe2}
+.app-body .request-card--review{border-color:#b4c4cf;box-shadow:0 3px 12px #102b4610}
+.app-body .detail-section{background:#f2f6f8;border-color:#c4d1da}
+.app-body .work-footer{
+  background:linear-gradient(105deg,#091d32,#153e5d 65%,#315d78);
+  border-top:3px solid #9aafbf;color:#f4f7f9;
+}
+.app-body dialog{border:1px solid #aebfcb;box-shadow:0 22px 70px #071a2d55}
+.app-body fieldset{border-color:#bdcbd5}
+.app-body .dialog-heading h2{color:#173b57}
+.app-body .dialog-actions .button--quiet{background:#e5ebf0;color:#29475f}
+@media(max-width:760px){
+  .app-body .app-header:after{width:28%;opacity:.6}
+  .app-body .panel--orders>.panel-heading{border-bottom-width:2px}
+}
