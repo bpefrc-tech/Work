@@ -938,7 +938,7 @@ async function initializeCloudAccess() {
     // This prevents stale device-local imports from reappearing on another device.
     workOrders = (cloud.workOrders || []).map(record => ({
       ...(record.data || {}),
-      group: record.group,
+      group: normalizeGroup(record.group || record.data?.group || record.data?.location),
       workOrder: record.data?.workOrder || '',
       description: record.data?.description || '',
       type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
