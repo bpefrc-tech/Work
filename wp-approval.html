@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="wp-approval.css?v=20261225-top-upload">
+  <link rel="stylesheet" href="wp-approval.css?v=20261225-auto-import">
 </head>
 <body>
   <header class="wp-header">
@@ -31,8 +31,8 @@
         <p>แสดงเฉพาะ Status = APPR จัดกลุ่มตามเดือนและปีจาก Target Start พร้อมแนบเอกสารแยกตามเลข Permit Req. No.</p>
       </div>
       <div class="intro-side">
-        <span id="realtime-status" class="connection-pill">กำลังเชื่อมต่อ...</span>
-        <button id="top-upload-toggle" class="top-upload-button" type="button" aria-expanded="false" aria-controls="top-upload-panel">＋ แนบไฟล์ / อัปเดต</button>
+        <span id="realtime-status" class="connection-pill">กำลังเชื่อมต่อ...</span><span id="import-feedback" class="import-feedback" role="status" aria-live="polite"></span>
+        <button id="excel-import-button" class="excel-import-button" type="button">⇧ นำเข้า Excel / อัปเดตข้อมูล</button><input id="excel-import-input" type="file" accept=".xlsx,.xls" hidden><button id="top-upload-toggle" class="top-upload-button" type="button" aria-expanded="false" aria-controls="top-upload-panel">＋ แนบไฟล์ / อัปเดต</button>
         <button id="refresh-button" class="refresh-button" type="button">รีเฟรชข้อมูล</button>
       </div>
     </section>
@@ -61,7 +61,8 @@
     <p class="page-note">เอกสารรองรับ PDF, Word และ Excel ขนาดไม่เกิน 25 MB ต่อไฟล์ หากอัปโหลดไฟล์ชื่อเดิมในรายการเดิม ระบบจะแทนที่ไฟล์เวอร์ชันปัจจุบัน ส่วนไฟล์ชื่ออื่นสามารถแนบเพิ่มได้</p>
   </main>
   <footer class="page-footer"><strong>BPE FRC</strong><span>Safety First · Work Smart · Together</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="wp-approval.js?v=20261225-top-upload"></script>
+  <script src="wp-approval.js?v=20261225-auto-import"></script>
 </body>
 </html>
