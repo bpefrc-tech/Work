@@ -7,6 +7,14 @@ function normalizeGroup(value, fallback = '') {
   if (key === 'BLE' || key === 'BL2') return 'BLE';
   return fallback;
 }
+// BL / Location is the canonical area. Prefer it over legacy group metadata
+// when the two disagree (for example group=BLE but location=BL1).
+function groupFromRecord(record, data = record?.data || record || {}) {
+  return normalizeGroup(data?.location) ||
+    normalizeGroup(record?.location) ||
+    normalizeGroup(data?.group) ||
+    normalizeGroup(record?.group);
+}
 const locationForGroup = group => LOCATION_BY_GROUP[normalizeGroup(group)] || '';
 const groupDisplayLabel = group => {
   const normalized = normalizeGroup(group);
@@ -70,7 +78,7 @@ function loadPermits() {
       typeof p.startDate === 'string' &&
       typeof p.endDate === 'string'
     ).map(p => {
-      const group = normalizeGroup(p.group || p.location);
+      const group = normalizeGroup(p.location) || normalizeGroup(p.group);
       return {
         ...p,
         group,
@@ -208,7 +216,7 @@ function loadWorkOrders() {
     const parsed = JSON.parse(saved);
     if (!Array.isArray(parsed)) return [];
     return parsed.map(row => {
-      const group = normalizeGroup(row?.group || row?.location);
+      const group = normalizeGroup(row?.location) || normalizeGroup(row?.group);
       return group ? { ...row, group } : null;
     }).filter(row =>
       row && typeof row.workOrder === 'string' &&
@@ -896,7 +904,7 @@ function queueWorkRealtimeReload() {
       await flushCloudSave('upsert_permits');
       const cloud = await cloudApi('load');
       workOrders = (cloud.workOrders || []).map(record => ({
-        ...(record.data || {}), group: (normalizeGroup(record.group) || normalizeGroup(record.data?.group) || normalizeGroup(record.data?.location)),
+        ...(record.data || {}), group: groupFromRecord(record),
         workOrder: record.data?.workOrder || '',
         description: record.data?.description || '',
         type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
@@ -904,7 +912,7 @@ function queueWorkRealtimeReload() {
       }));
       permits = (cloud.permits || []).map(record => {
         const data = record.data || {};
-        const group = (normalizeGroup(record.group) || normalizeGroup(data.group) || normalizeGroup(data.location));
+        const group = groupFromRecord(record, data);
         return { ...data, id: record.id, group, location: locationForGroup(group) };
       }).filter(record => record.group);
       localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
@@ -944,7 +952,7 @@ async function initializeCloudAccess() {
     // This prevents stale device-local imports from reappearing on another device.
     workOrders = (cloud.workOrders || []).map(record => ({
       ...(record.data || {}),
-      group: normalizeGroup(record.group || record.data?.group || record.data?.location),
+      group: groupFromRecord(record),
       workOrder: record.data?.workOrder || '',
       description: record.data?.description || '',
       type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
@@ -954,7 +962,7 @@ async function initializeCloudAccess() {
     // stale device-local Permit rows back into it: deleted records would return.
     permits = (cloud.permits || []).map(record => {
       const data = record.data || {};
-      const group = normalizeGroup(record.group || data.group || data.location);
+      const group = groupFromRecord(record, data);
       return { ...data, id: record.id, group, location: locationForGroup(group) };
     }).filter(record => record.group);
     localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
