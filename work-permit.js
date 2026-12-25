@@ -890,7 +890,7 @@ function queueWorkRealtimeReload() {
       await flushCloudSave('upsert_permits');
       const cloud = await cloudApi('load');
       workOrders = (cloud.workOrders || []).map(record => ({
-        ...(record.data || {}), group: record.group,
+        ...(record.data || {}), group: normalizeGroup(record.group || record.data?.group || record.data?.location),
         workOrder: record.data?.workOrder || '',
         description: record.data?.description || '',
         type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
