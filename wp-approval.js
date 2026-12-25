@@ -104,6 +104,7 @@
             const status = String(get("status")).trim().toUpperCase();
             if (status !== "APPR") { skippedNonAppr++; continue; }
             records.push({
+              id:crypto.randomUUID(),
               permit_req_no:permit,
               description:String(get("description")).trim(),
               system:String(get("system")).trim(),
@@ -121,10 +122,7 @@
           }
           if (!records.length) throw new Error("ไม่พบแถวข้อมูลที่มี Permit Req. No.");
           if (records.length > 5000) throw new Error("นำเข้าได้ไม่เกิน 5,000 รายการต่อครั้ง");
-          const seen = new Set();
           for (const row of records) {
-            if (seen.has(row.permit_req_no)) throw new Error("พบ Permit Req. No. ซ้ำในไฟล์: "+row.permit_req_no);
-            seen.add(row.permit_req_no);
             if (row.status !== "APPR") throw new Error("รายการ "+row.permit_req_no+" มี Status ไม่ใช่ APPR");
             if (row.is_impact_job && !["Y","N"].includes(row.is_impact_job)) throw new Error("Is Impact Job? ต้องเป็น Y หรือ N ("+row.permit_req_no+")");
           }
@@ -143,29 +141,11 @@
     try {
       const parsed = await parseImportWorkbook(file);
       if (!parsed.records.length) throw new Error("ไม่พบรายการ Status = APPR ในไฟล์ Excel");
-      feedback.textContent = "กำลังตรวจสอบข้อมูลเดิมและอัปเดต " + parsed.records.length + " รายการ...";
-      const preservedFields = ["description","system","owner","is_impact_job","wp_approval","site","work_order","target_start","scheduled_start","pic_no","history"];
-      const existingByNo = new Map();
-      for (let offset = 0; offset < parsed.records.length; offset += 500) {
-        const batch = parsed.records.slice(offset,offset+500).map(row => row.permit_req_no);
-        const {data,error} = await client.from("wp_approval_register")
-          .select("permit_req_no,description,system,owner,is_impact_job,wp_approval,site,work_order,target_start,scheduled_start,pic_no,history")
-          .in("permit_req_no",batch);
-        if (error) throw new Error("อ่านข้อมูลเดิมก่อนอัปเดตไม่สำเร็จ: " + error.message);
-        (data || []).forEach(row => existingByNo.set(row.permit_req_no,row));
-      }
-      const records = parsed.records.map(row => {
-        const previous = existingByNo.get(row.permit_req_no);
-        const merged = {...row};
-        preservedFields.forEach(field => {
-          if (!parsed.providedFields.includes(field)) merged[field] = previous ? previous[field] : (field === "target_start" || field === "scheduled_start" ? null : "");
-        });
-        return merged;
-      });
-      const result = await api("import_wp_approval",{records});
+      feedback.textContent = "กำลังเพิ่มข้อมูลอิสระ " + parsed.records.length + " รายการ...";
+      const result = await api("import_wp_approval",{records:parsed.records});
       await refreshAll();
       const skipped = parsed.skippedNonAppr ? " · ข้าม " + parsed.skippedNonAppr + " รายการที่ไม่ใช่ APPR" : "";
-      feedback.textContent = "อัปเดตสำเร็จ " + result.imported + " รายการ จากชีต " + parsed.sheetName + skipped;
+      feedback.textContent = "นำเข้าสำเร็จ เพิ่มใหม่ " + result.imported + " รายการ จากชีต " + parsed.sheetName + skipped;
     } catch (error) {
       feedback.textContent = "นำเข้าไม่สำเร็จ: " + error.message;
       feedback.classList.add("error");
@@ -187,10 +167,11 @@
     if (Number.isNaN(date.getTime())) return String(value);
     return new Intl.DateTimeFormat("th-TH",{dateStyle:"short",timeStyle:"short"}).format(date);
   }
-  function docsFor(req) { return documents.filter(doc => doc.permit_req_no === req).sort((a,b) => String(b.updated_at).localeCompare(String(a.updated_at))); }
+  function docsFor(registerId) { return documents.filter(doc => doc.register_id === registerId).sort((a,b) => String(b.updated_at).localeCompare(String(a.updated_at))); }
   function attachmentPanel(row) {
     const req = row.permit_req_no;
-    const docs = docsFor(req);
+    const registerId = row.id;
+    const docs = docsFor(registerId);
     let list = "";
     if (!docs.length) list = '<li class="no-docs">ยังไม่มีเอกสารแนบสำหรับ Permit รายการนี้</li>';
     else list = docs.map(doc =>
@@ -201,7 +182,7 @@
       '<button type="button" class="delete-doc" data-delete-doc="' + escapeHtml(doc.id) + '">ลบไฟล์</button></div></li>'
     ).join("");
     return '<div class="attachment-panel"><div class="attachment-top"><strong>เอกสารแนบ · ' + escapeHtml(req) + '</strong>' +
-      '<label class="file-picker">＋ เพิ่ม / อัปเดตไฟล์<input type="file" multiple data-upload-for="' + escapeHtml(req) + '" accept=".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label></div>' +
+      '<label class="file-picker">＋ เพิ่ม / อัปเดตไฟล์<input type="file" multiple data-upload-for="' + escapeHtml(registerId) + '" data-permit-req="' + escapeHtml(req) + '"' accept=".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label></div>' +
       '<p class="attachment-help">เลือกได้หลายไฟล์ · PDF / Word / Excel · ไม่เกิน 25 MB ต่อไฟล์ · อัปโหลดชื่อเดิมเพื่อแทนที่ไฟล์ปัจจุบัน</p>' +
       '<ul class="doc-list">' + list + '</ul><p class="upload-feedback" data-upload-feedback="' + escapeHtml(req) + '" aria-live="polite"></p></div>';
   }
@@ -228,14 +209,15 @@
         '<table class="approval-table"><thead><tr><th>Work Order</th><th>Description</th><th>WP Approval</th><th>Permit Req. No.</th><th>Status</th><th>เอกสารแนบ</th></tr></thead><tbody>';
       groupRows.forEach(row => {
         const req = escapeHtml(row.permit_req_no);
-        const count = docsFor(row.permit_req_no).length;
+        const rowId = escapeHtml(row.id);
+        const count = docsFor(row.id).length;
         html += '<tr><td><span class="wo-value">' + escapeHtml(row.work_order || "—") + '</span></td>' +
           '<td class="description-cell">' + escapeHtml(row.description || "—") + '</td>' +
           '<td><span class="code-value">' + escapeHtml(row.wp_approval || "—") + '</span></td>' +
           '<td><span class="req-value">' + req + '</span></td>' +
           '<td><span class="appr-badge">APPR</span></td>' +
-          '<td><button class="docs-toggle" type="button" data-toggle-docs="' + req + '">📎 เอกสาร (' + count + ')</button></td></tr>' +
-          '<tr class="docs-row" data-docs-row="' + req + '"' + (openRows.has(row.permit_req_no) ? "" : " hidden") + '><td colspan="6">' + attachmentPanel(row) + '</td></tr>';
+          '<td><button class="docs-toggle" type="button" data-toggle-docs="' + rowId + '"'>📎 เอกสาร (' + count + ')</button></td></tr>' +
+          '<tr class="docs-row" data-docs-row="' + rowId + '"'' + (openRows.has(row.id) ? "" : " hidden") + '><td colspan="6">' + attachmentPanel(row) + '</td></tr>';
       });
       html += "</tbody></table></div></section>";
     });
@@ -243,14 +225,14 @@
     $("empty-state").hidden = filtered.length > 0;
   }
   async function loadRows() {
-    const result = await client.from("wp_approval_register").select("permit_req_no,description,wp_approval,work_order,status,target_start,scheduled_start,updated_at")
-      .eq("status","APPR").order("target_start",{ascending:false}).order("permit_req_no",{ascending:true}).range(0,9999);
+    const result = await client.from("wp_approval_register").select("id,permit_req_no,description,wp_approval,work_order,status,target_start,scheduled_start,updated_at")
+      .eq("status","APPR").order("target_start",{ascending:false}).order("permit_req_no",{ascending:true}).order("id",{ascending:true}).range(0,9999);
     if (result.error) throw result.error;
     rows = result.data || [];
     render();
   }
   async function loadDocuments() {
-    const result = await client.from("wp_approval_documents").select("id,permit_req_no,file_name,storage_path,content_type,file_size,updated_at").order("updated_at",{ascending:false});
+    const result = await client.from("wp_approval_documents").select("id,register_id,permit_req_no,file_name,storage_path,content_type,file_size,updated_at").order("updated_at",{ascending:false});
     if (result.error) throw result.error;
     documents = result.data || [];
     render();
@@ -282,10 +264,11 @@
   }
   function fileMime(file) { const ext = String(file.name).split(".").pop().toLowerCase(); return MIME_BY_EXT[ext] || ""; }
   async function uploadFiles(input) {
-    const req = input.getAttribute("data-upload-for");
+    const registerId = input.getAttribute("data-upload-for");
+    const req = input.getAttribute("data-permit-req") || "";
     const files = Array.from(input.files || []);
     if (!files.length) return;
-    if (!req || req === "__top__") { setFeedback("__top__","กรุณาเลือก Permit Req. No. ก่อนอัปโหลด",true); return; }
+    if (!registerId) return;
     input.disabled = true;
     try {
       for (let i=0;i<files.length;i++) {
@@ -293,10 +276,10 @@
         if (!mime) throw new Error("ไฟล์ " + file.name + " ไม่ใช่ PDF, Word หรือ Excel");
         if (file.size > MAX_FILE_SIZE) throw new Error("ไฟล์ " + file.name + " มีขนาดเกิน 25 MB");
         setFeedback(req,"กำลังอัปโหลด " + (i+1) + "/" + files.length + ": " + file.name,false);
-        const ticket = await api("create_document_upload",{permitReqNo:req,fileName:file.name,contentType:mime,fileSize:file.size});
+        const ticket = await api("create_document_upload",{registerId,permitReqNo:req,fileName:file.name,contentType:mime,fileSize:file.size});
         const upload = await client.storage.from(BUCKET).uploadToSignedUrl(ticket.path,ticket.token,file,{contentType:mime});
         if (upload.error) throw upload.error;
-        await api("complete_document_upload",{permitReqNo:req,fileName:file.name,path:ticket.path,contentType:mime,fileSize:file.size});
+        await api("complete_document_upload",{registerId,permitReqNo:req,fileName:file.name,path:ticket.path,contentType:mime,fileSize:file.size});
       }
       await loadDocuments();
       setFeedback(req,"อัปโหลดและบันทึกไฟล์ล่าสุดแล้ว",false);
