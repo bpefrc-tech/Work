@@ -657,9 +657,9 @@ $('permit-form').addEventListener('submit',event=>{
   localStorage.setItem(technicianNameStorageKey(group), requesterName);
   localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({pic}));
   if(permits.some(p=>sameWorkOrder(p,{group,workOrder})&&!['ยกเลิก','ปิดงาน'].includes(p.status))){
-    alert('Work Order นี้มีคำขออยู่แล้วจากอุปกรณ์อื่น ไม่สามารถขอซ้ำได้');return;
+    alert('Work Order นี้มีคำขออยู่แล้วจากอุปกรณ์อื่น ไม่สามารถสร้าง Permit ซ้ำได้ กรุณาไปที่ “Permit ที่บันทึกแล้ว” เพื่อแก้ไขคำขอเดิม หากยังไม่เข้าสถานะรออนุมัติหรืออนุมัติแล้ว');return;
   }
-  permits.push({id:`permit-${Date.now()}-${permits.length}`,group,workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:'รออนุมัติ',createdAt:new Date().toISOString()});
+  permits.push({id:`permit-${Date.now()}-${permits.length}`,group,workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:'',createdAt:new Date().toISOString()});
   if (!savePermits()) {
     permits.pop();
     alert('ไม่สามารถบันทึก Permit ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของ Browser แล้วลองอีกครั้ง');
