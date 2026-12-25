@@ -276,7 +276,10 @@ function populateTechnicianNames(group) {
   let profile = {};
   try { profile = JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1') || '{}') || {}; } catch (error) {}
   const storageKey = technicianNameStorageKey(group);
-  const savedName = localStorage.getItem(storageKey) || profile.requesterName || '';
+  // Requester selection is strictly scoped to the active work group.
+  // Never fall back to the legacy shared requesterName profile, which could leak
+  // an IBL selection into BLE (or vice versa).
+  const savedName = localStorage.getItem(storageKey) || '';
   const historicalNames = permits.filter(permit => permit.group === group && String(permit.requesterName || '').trim()).map(permit => String(permit.requesterName).trim());
   const names = [...new Set([...(TECHNICIAN_NAMES[group] || []), ...historicalNames, savedName].filter(Boolean))];
   field.replaceChildren();
@@ -418,14 +421,15 @@ function renderOrders() {
     const form = $('permit-form');
     form.reset();
     delete form.dataset.editPermitId;
+    // Bind the form to the Work Order's group before loading its name list.
+    form.dataset.group = existingPermit?.group || row.group;
     try {
       const profile = JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1') || 'null');
-      populateTechnicianNames(row.group);
+      populateTechnicianNames(form.dataset.group);
       if (profile) form.elements.pic.value = profile.pic || '';
     } catch (error) { console.warn('อ่านข้อมูลผู้ขอไม่สำเร็จ', error); }
     form.elements.workOrder.value = row.workOrder;
     form.elements.description.value = row.description;
-    form.dataset.group = row.group;
     form.dataset.changeReview = '0';
     const heading = form.querySelector('.dialog-heading h2');
     const submit = form.querySelector('button[type="submit"]');
