@@ -16,7 +16,9 @@ function groupFromRecord(record, data = record?.data || record || {}) {
   // Physical Location / Working Area values such as BL35 or DBR03 are not
   // concession identifiers and must never override BL1 / BL2 classification.
   return inferGroupFromValue(data?.concession) ||
+    inferGroupFromValue(data?.Concession) ||
     inferGroupFromValue(data?.bl) ||
+    inferGroupFromValue(data?.BL) ||
     inferGroupFromValue(data?.legacyBL) ||
     inferGroupFromValue(data?.legacySource?.Concession) ||
     inferGroupFromValue(data?.legacySource?.concession) ||
@@ -827,6 +829,11 @@ $('permit-form').addEventListener('submit',async event=>{
   if(editPermitId){
     const target=permits.find(p=>p.id===editPermitId);
     if(!target){alert('ไม่พบ Permit ที่ต้องการอัปเดต');return;}
+    const linkedOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalizeWorkOrder(target.workOrder));
+    if (linkedOrder && linkedOrder.group !== target.group) {
+      alert('ไม่สามารถแก้ไข Permit ได้ เนื่องจาก Concession ของ Permit ไม่ตรงกับ Work Order ต้นทาง');
+      return;
+    }
     if(lockedGroup && target.group !== lockedGroup){alert(`ไม่สามารถแก้ไข Permit ข้ามกลุ่มได้ หน้านี้รองรับเฉพาะ ${lockedGroup}`);return;}
     if(String(target.requestNo || '').trim() || String(target.approval || '').trim()){
       alert('Permit นี้กรอก Permit Req. No. หรือ WP Approval แล้ว จึงไม่สามารถแก้ไขได้');
@@ -1058,7 +1065,9 @@ async function initializeCloudAccess() {
     // stale device-local Permit rows back into it: deleted records would return.
     permits = (cloud.permits || []).map(record => {
       const data = record.data || {};
-      const group = groupFromRecord(record, data);
+      const storedGroup = groupFromRecord(record, data);
+      const linkedOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalizeWorkOrder(data.workOrder || data.wo || ''));
+      const group = linkedOrder?.group || storedGroup;
       return { ...data, id: record.id, group, location: locationForGroup(group) };
     }).filter(record => record.group);
     localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
