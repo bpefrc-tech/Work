@@ -3,55 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16385c">
-  <meta name="description" content="BPE Work Permit Portal - IBL and BLE">
-  <title>Work Permit | BPE</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="portal.css?v=two-work-permit-20261224">
+  <meta name="theme-color" content="#0b2745">
+  <meta name="description" content="BPE Work Permit Portal - ระบบบริหารจัดการใบอนุญาตปฏิบัติงาน">
+  <title>Work Permit Portal | BPE FRC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css?v=portal-redesign-20261225">
 </head>
 <body>
   <main class="portal-shell">
     <div class="portal-background" aria-hidden="true"></div>
     <div class="portal-overlay" aria-hidden="true"></div>
 
-    <section class="portal-content" aria-labelledby="portal-title">
-      <header class="portal-heading">
-        <div class="portal-brand-mark" aria-label="BPE">BPE</div>
-        <div class="portal-heading-copy">
-          <p class="portal-kicker">BANGPAKONG POWER EXPRESS</p>
-          <h1 id="portal-title">Work Permit Portal</h1>
-          <p class="portal-description">ระบบบริหารจัดการใบอนุญาตปฏิบัติงาน</p>
-          <p class="portal-tagline">ปลอดภัย · ถูกต้อง · ตรวจสอบได้</p>
-        </div>
-      </header>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="BPE Work Permit Portal">
+        <span class="brand-mark">BPE</span>
+        <span class="brand-copy">
+          <strong>BANGPAKONG POWER EXPRESS</strong>
+          <small>FRC · WORK MANAGEMENT</small>
+        </span>
+      </a>
+      <span class="topbar-label"><span class="live-dot"></span> WORK PERMIT SYSTEM</span>
+    </header>
 
-      <nav class="service-grid service-grid-two" aria-label="เลือกพื้นที่ Work Permit">
+    <section class="portal-content" aria-labelledby="portal-title">
+      <div class="intro">
+        <p class="eyebrow">WELCOME TO BPE FRC</p>
+        <h1 id="portal-title">Work Permit <span>Portal</span></h1>
+        <p class="portal-description">ระบบบริหารจัดการใบอนุญาตปฏิบัติงาน</p>
+        <p class="portal-tagline">ปลอดภัย · ถูกต้อง · ตรวจสอบได้</p>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">SELECT WORK AREA</p>
+          <h2>เลือกพื้นที่ปฏิบัติงาน</h2>
+        </div>
+        <span class="section-count">02 <i>AREAS</i></span>
+      </div>
+
+      <nav class="service-grid" aria-label="เลือกพื้นที่ Work Permit">
         <a class="service-card service-card-ibl" href="work-permit-ibl.html">
-          <span class="service-card-content">
-            <span class="service-icon service-icon-blue" aria-hidden="true">▤</span>
-            <span class="service-title">Work Permit – IBL</span>
-            <span class="service-category">พื้นที่ BL1</span>
-            <span class="service-description">เข้าสู่ระบบสร้างและจัดการใบอนุญาตปฏิบัติงาน IBL</span>
+          <span class="card-topline"><span class="area-chip">BL1</span><span class="card-index">01</span></span>
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M10 38V13.5L24 6l14 7.5V38M17 38V25h14v13M17 17h.01M24 17h.01M31 17h.01M24 25v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
-          <span class="service-arrow" aria-hidden="true">›</span>
+          <span class="service-title">Work Permit <b>IBL</b></span>
+          <span class="service-description">สร้างและจัดการใบอนุญาตปฏิบัติงาน<br>สำหรับพื้นที่ IBL</span>
+          <span class="card-action">เข้าสู่ระบบ <span aria-hidden="true">↗</span></span>
         </a>
+
         <a class="service-card service-card-ble" href="work-permit-ble.html">
-          <span class="service-card-content">
-            <span class="service-icon service-icon-green" aria-hidden="true">▤</span>
-            <span class="service-title">Work Permit – BLE</span>
-            <span class="service-category">พื้นที่ BL2</span>
-            <span class="service-description">เข้าสู่ระบบสร้างและจัดการใบอนุญาตปฏิบัติงาน BLE</span>
+          <span class="card-topline"><span class="area-chip">BL2</span><span class="card-index">02</span></span>
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M8 38h32M12 38V17l12-8 12 8v21M18 38V26h12v12M18 19h.01M24 19h.01M30 19h.01M24 26v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
-          <span class="service-arrow" aria-hidden="true">›</span>
+          <span class="service-title">Work Permit <b>BLE</b></span>
+          <span class="service-description">สร้างและจัดการใบอนุญาตปฏิบัติงาน<br>สำหรับพื้นที่ BLE</span>
+          <span class="card-action">เข้าสู่ระบบ <span aria-hidden="true">↗</span></span>
         </a>
       </nav>
+
       <footer class="portal-footer">
-        <span>✓ ใช้งานได้ทั้งคอมพิวเตอร์ โทรศัพท์ และแท็บเล็ต</span>
-        <span>✓ ข้อมูลร่วมกันผ่านฐานข้อมูลกลาง</span>
-        <span class="portal-footer-brand">BPE FRC</span>
+        <div class="footer-feature"><span class="footer-icon">✓</span><span>รองรับคอมพิวเตอร์และมือถือ</span></div>
+        <div class="footer-feature"><span class="footer-icon">⌁</span><span>ข้อมูลเชื่อมต่อฐานข้อมูลกลาง</span></div>
+        <span class="footer-brand">BPE <i>FRC</i></span>
       </footer>
       <p class="portal-status" id="portal-status" role="status" aria-live="polite"></p>
     </section>
+    <div class="bottom-glow" aria-hidden="true"></div>
   </main>
   <script src="portal.js"></script>
 </body>
