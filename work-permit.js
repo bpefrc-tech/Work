@@ -374,11 +374,14 @@ function renderOrders() {
   $('orders-empty').hidden = rows.length > 0;
   $('orders-body').innerHTML = rows.map((row,i) => {
     const activePermit = activePermitForOrder(row);
+    const workStatus = String(row.workStatus ?? row.jobStatus ?? row.assignmentStatus ?? row.assignStatus ?? row.status ?? row.Status ?? row.STATUS ?? row['สถานะงาน'] ?? row['สถานะ'] ?? '').trim();
+    const statusLabel = workStatus || 'ไม่ระบุสถานะงาน';
+    const statusClassName = /assign/i.test(workStatus) ? 'work-order-status--assigned' : /complete|closed|เสร็จ|ปิดงาน/i.test(workStatus) ? 'work-order-status--complete' : /cancel|ยกเลิก/i.test(workStatus) ? 'work-order-status--cancelled' : 'work-order-status--default';
     const action = activePermit
       ? '<span class="permit-requested-badge">มี Permit แล้ว</span><button type="button" class="button button--quiet consider-change-from-order" data-index="'+i+'">พิจารณาเปลี่ยนประเภทงาน/อุปกรณ์</button>'
       : `<button type="button" class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
     return `<article class="work-order-card">
-      <div class="work-order-card-head"><div class="work-order-identity"><strong>${escapeHtml(row.workOrder)}</strong></div><span class="work-order-type">${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span></div>
+      <div class="work-order-card-head"><div class="work-order-identity"><strong>${escapeHtml(row.workOrder)}</strong></div><div class="work-order-card-badges"><span class="work-order-type">${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span><span class="work-order-status ${statusClassName}">${escapeHtml(statusLabel)}</span></div></div>
       <div class="work-order-description"><span>DESCRIPTION</span><p>${escapeHtml(row.description || 'ไม่มีรายละเอียด')}</p></div>
       <div class="work-order-card-actions">${action}</div>
     </article>`;
