@@ -51,3 +51,93 @@ html.app-mode .work-footer{padding-bottom:calc(12px + env(safe-area-inset-bottom
  html.app-mode .footer{font-size:.58rem}
 }
 @media(max-width:360px){html.app-mode .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html.app-mode .menu-card{min-height:150px}}
+
+/* Design reference: approved BPE Work mobile app mockup. Standalone mode only. */
+html.app-mode{background:#edf4ff;color:#112d57}
+html.app-mode body{background:#edf4ff;color:#112d57}
+html.app-mode .portal{background:#edf4ff;color:#112d57;padding:0 12px 14px;overflow:visible}
+html.app-mode .portal-photo{inset:0 0 auto;height:48svh;min-height:300px;background-position:center 48%;border-radius:0 0 30px 30px}
+html.app-mode .portal-shade{inset:0 0 auto;height:48svh;min-height:300px;background:linear-gradient(180deg,rgba(0,40,116,.92) 0%,rgba(0,61,150,.48) 46%,rgba(237,244,255,.12) 100%);border-radius:0 0 30px 30px}
+html.app-mode .header{width:100%;min-height:84px;border:0;padding:calc(10px + env(safe-area-inset-top)) 8px 8px;align-items:center}
+html.app-mode .brand{gap:10px}
+html.app-mode .brand-symbol{font-size:30px;color:#fff}
+html.app-mode .brand-divider{height:38px;background:rgba(255,255,255,.5)}
+html.app-mode .brand-name strong{font-size:17px;color:#fff}
+html.app-mode .brand-name small{font-size:9px;color:#e0edff}
+html.app-mode .header-actions{gap:0}
+html.app-mode .install-pill{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;font-size:0;position:relative}
+html.app-mode .install-pill:after{content:"↓";font-size:21px}
+html.app-mode .main-content{width:100%;padding:0 0 18px}
+html.app-mode .hero{min-height:clamp(220px,34svh,300px);margin:0 -12px 16px;padding:0 18px 18px;align-items:flex-end;position:relative;background:linear-gradient(0deg,rgba(0,43,116,.95),rgba(0,43,116,0) 55%);border-radius:0 0 30px 30px}
+html.app-mode .hero-copy{padding:0 0 5px;max-width:100%;width:100%}
+html.app-mode .hero h1{font-size:clamp(2rem,9vw,2.8rem);font-style:normal;letter-spacing:-.7px}
+html.app-mode .hero-tagline{margin:3px 0 0;font-size:1rem;color:#fff}
+html.app-mode .hero-quote{margin:5px 0 0;text-align:left;width:auto;font-size:.78rem}
+html.app-mode .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:stretch}
+html.app-mode .menu-card{min-height:164px;border:1px solid #c8dcfa;border-radius:18px;background:#fff;color:#0c2d62;box-shadow:0 5px 16px rgba(12,58,128,.13)}
+html.app-mode .menu-card.ibl{--accent:#0755c8}
+html.app-mode .menu-card.ble{--accent:#1689e5}
+html.app-mode .menu-card.requests{--accent:#0755c8}
+html.app-mode .menu-card.approval{--accent:#0b8d78}
+html.app-mode .menu-card .card-head{min-height:72px;padding:11px 12px;background:linear-gradient(135deg,#0755c8,#1689e5)}
+html.app-mode .menu-card.ble .card-head{background:linear-gradient(135deg,#0870cb,#22a0ec)}
+html.app-mode .menu-card.requests .card-head{background:linear-gradient(135deg,#0755c8,#1689e5)}
+html.app-mode .menu-card.approval .card-head{background:linear-gradient(135deg,#087c78,#12a48e)}
+html.app-mode .menu-card .card-title{font-size:1rem;color:#fff}
+html.app-mode .menu-card .card-head small{font-size:.62rem;color:#eaf3ff}
+html.app-mode .menu-card .card-icon{width:34px;height:34px}
+html.app-mode .menu-card .card-body{padding:10px 11px 11px;background:#fff;gap:8px}
+html.app-mode .menu-card .area-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+html.app-mode .menu-card .area-list span{min-height:25px;background:#edf4ff;color:#16427e;border-radius:8px}
+html.app-mode .menu-card .card-description{font-size:.68rem;color:#345276;text-align:left;justify-content:flex-start}
+html.app-mode .menu-card .card-action{min-height:36px;border:0;border-radius:10px;background:#0755c8;color:#fff;font-size:.7rem}
+html.app-mode .menu-card.approval .card-action{background:#087c78}
+html.app-mode .menu-card:hover{transform:none}
+html.app-mode .footer{color:#476487;text-shadow:none;border-color:#d2e1f5;padding:14px 0 calc(14px + env(safe-area-inset-bottom))}
+html.app-mode .app-header{background:linear-gradient(135deg,#0647a6,#0879d9);padding:calc(14px + env(safe-area-inset-top)) 16px 15px;gap:12px}
+html.app-mode .bpe-brand-mark{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 10px}
+html.app-mode .app-brand h1{font-size:20px;color:#fff}
+html.app-mode .app-brand p{margin:2px 0 0;color:#dceaff;font-size:11px}
+html.app-mode .work-page-nav{display:none}
+html.app-mode .dashboard{padding:13px 11px calc(86px + env(safe-area-inset-bottom));gap:13px;max-width:none}
+html.app-mode .welcome-strip{border:0;border-radius:17px;padding:16px;background:linear-gradient(135deg,#0755c8,#1689e5);color:#fff;box-shadow:0 5px 16px rgba(12,58,128,.15)}
+html.app-mode .welcome-strip h2{color:#fff;font-size:18px}
+html.app-mode .welcome-strip p,html.app-mode .welcome-kicker{color:#e3efff}
+html.app-mode .welcome-mark{color:#fff}
+html.app-mode .panel{border:1px solid #d5e4fa;border-radius:18px;padding:14px;background:#fff;box-shadow:0 5px 16px rgba(12,58,128,.08)}
+html.app-mode .panel-heading{align-items:center;gap:8px}
+html.app-mode .panel-heading h2{font-size:17px;color:#112f62}
+html.app-mode .panel .eyebrow{color:#3971b9}
+html.app-mode .count{background:#eaf2ff;color:#1554a2}
+html.app-mode .mobile-section-intro h2{font-size:18px;color:#112f62}
+html.app-mode .mobile-section-intro p{font-size:11px;color:#627895}
+html.app-mode .section-chip{color:#2464b2}
+html.app-mode .group-switch{display:flex;gap:7px}
+html.app-mode .group-tab{flex:1;border:1px solid #cbdcf5;background:#edf4ff;color:#1c4d8b;border-radius:11px;padding:10px;font-weight:700}
+html.app-mode .group-tab.is-active{background:#0755c8;border-color:#0755c8;color:#fff}
+html.app-mode .toolbar{gap:8px}
+html.app-mode .toolbar input,html.app-mode .toolbar select{border:1px solid #cbdcf5;border-radius:11px;background:#fff;color:#1a355d;min-height:42px;padding:10px 12px;font-size:12px}
+html.app-mode .work-order-card{border:1px solid #d7e5fa;border-radius:14px;background:#fff;box-shadow:0 3px 10px rgba(13,63,132,.07)}
+html.app-mode .work-order-card-list{gap:9px}
+html.app-mode .permit-month-group,html.app-mode .month-group{margin-bottom:15px}
+html.app-mode .month-heading{border-radius:10px;background:#edf4ff;color:#16427e}
+html.app-mode .table-wrap{border:1px solid #d7e5fa;border-radius:12px}
+html.app-mode .permit-table{font-size:11px}
+html.app-mode .status{border-radius:999px;font-weight:700}
+html.app-mode .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;gap:2px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(135deg,#063d92,#075fc4);border-top:1px solid rgba(255,255,255,.18);box-shadow:0 -5px 20px rgba(8,42,100,.2)}
+html.app-mode .mobile-nav-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#dceaff;font-size:9px;text-align:center}
+html.app-mode .mobile-nav-item.is-active{color:#fff;font-weight:700}
+html.app-mode .mobile-nav-item .nav-symbol{font-size:19px;line-height:1.2}
+html.app-mode .mobile-nav-item.is-active .nav-symbol{color:#fff}
+html.app-mode .work-footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+html.app-mode dialog{border:1px solid #d5e4fa;border-radius:20px;padding:18px 14px;max-height:calc(100svh - 24px)}
+html.app-mode dialog input,html.app-mode dialog select,html.app-mode dialog textarea{border:1px solid #cbdcf5;border-radius:10px}
+html.app-mode .button--primary{background:#0755c8;border-radius:11px}
+html.app-mode .dialog-actions{bottom:-18px;background:#fff}
+@media(max-width:560px){
+ html.app-mode .menu-card{min-height:158px}
+ html.app-mode .menu-card .card-head{min-height:65px}
+ html.app-mode .menu-card .card-title{font-size:.94rem}
+ html.app-mode .hero{min-height:clamp(215px,32svh,270px)}
+ html.app-mode .panel-heading h2{font-size:16px}
+}
