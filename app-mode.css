@@ -147,3 +147,16 @@ html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="orders"] spa
 html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="orders"] span:last-child::after{content:"สร้าง Permit";font-size:9px}
 html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="permits"] span:last-child{font-size:0}
 html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="permits"] span:last-child::after{content:"รายการ Permit";font-size:9px}
+
+
+/* Installed-app primary tabs: real Create Permit / Permit register window switcher. */
+html.app-mode .app-primary-tabs{position:sticky;top:0;z-index:45;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px;background:#edf4ff;border-bottom:1px solid #d5e4fa}
+html.app-mode .app-primary-tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 10px;border:1px solid #c9daf3;border-radius:13px;background:#fff;color:#17477f;font:700 13px inherit;box-shadow:0 2px 7px rgba(12,58,128,.06)}
+html.app-mode .app-primary-tab.is-active{border-color:#0755c8;background:linear-gradient(135deg,#0755c8,#1689e5);color:#fff;box-shadow:0 4px 12px rgba(7,85,200,.2)}
+html.app-mode .app-tab-icon{font-size:18px;line-height:1}
+html.app-mode .dashboard{padding-top:12px}
+html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="orders"] span:last-child{font-size:0}
+html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="orders"] span:last-child::after{content:"สร้าง Permit";font-size:9px}
+html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="permits"] span:last-child{font-size:0}
+html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="permits"] span:last-child::after{content:"รายการ Permit";font-size:9px}
+@media(max-width:560px){html.app-mode .app-primary-tabs{padding:9px 10px}html.app-mode .app-primary-tab{min-height:44px;font-size:12px}}
