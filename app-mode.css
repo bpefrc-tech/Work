@@ -141,3 +141,9 @@ html.app-mode .dialog-actions{bottom:-18px;background:#fff}
  html.app-mode .hero{min-height:clamp(215px,32svh,270px)}
  html.app-mode .panel-heading h2{font-size:16px}
 }
+
+/* App-only navigation wording and order: create first, saved Permit list second. */
+html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="orders"] span:last-child{font-size:0}
+html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="orders"] span:last-child::after{content:"สร้าง Permit";font-size:9px}
+html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="permits"] span:last-child{font-size:0}
+html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="permits"] span:last-child::after{content:"รายการ Permit";font-size:9px}
