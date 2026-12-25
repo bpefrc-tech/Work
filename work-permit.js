@@ -429,13 +429,13 @@ function renderPermits() {
     <td>${escapeHtml(p.workTypes.join(', '))}</td><td>${escapeHtml(p.equipment.join(', '))}</td>
     <td>${dateRange(p.startDate,p.endDate)}</td><td>${escapeHtml(thaiTime(p.startTime))}-${escapeHtml(thaiTime(p.endTime))}</td>
     <td><span class="status-select ${p.status==='อนุมัติ'?'status--approved':p.status==='รออนุมัติ'?'status--pending':p.status==='ขอไม่ได้'?'status--rejected':p.status==='รอแก้ไข'?'status--revision':'status--empty'}">${p.status || 'รอกรอกเลข Permit Req. No.'}</span></td>
-    <td class="permit-row-actions">${!['ยกเลิก','ปิดงาน'].includes(p.status) ? '<button type="button" class="button button--quiet" data-edit-permit="'+escapeHtml(p.id)+'">แก้ไข Permit</button>' : ''}<button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
+    <td class="permit-row-actions">${!['รออนุมัติ','อนุมัติ','อนุมัติแล้ว','ยกเลิก','ปิดงาน'].includes(p.status) ? '<button type="button" class="button button--quiet" data-edit-permit="'+escapeHtml(p.id)+'">แก้ไข Permit</button>' : ''}<button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
   </tr>
   <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}" hidden><td colspan="11"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>ศูนย์ตรวจสอบคำขอ</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
   $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table"><table class="permit-table"><thead><tr><th>เดือน / วันที่เริ่ม</th><th>กลุ่ม</th><th>Work Order</th><th>WP Approval</th><th>Permit Req. No.</th><th>ประเภทงาน</th><th>อุปกรณ์ที่ใช้</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   document.querySelectorAll('[data-edit-permit]').forEach(button => button.addEventListener('click', () => {
     const p = permits.find(item => item.id === button.dataset.editPermit);
-    if (!p || ['ยกเลิก','ปิดงาน'].includes(p.status)) return;
+    if (!p || ['รออนุมัติ','อนุมัติ','อนุมัติแล้ว','ยกเลิก','ปิดงาน'].includes(p.status)) return;
     const form = $('permit-form');
     form.reset();
     form.dataset.group = p.group;
@@ -599,7 +599,7 @@ $('permit-form').addEventListener('submit',event=>{
   if(!equipment.length){alert('กรุณาเลือกอุปกรณ์ที่ใช้อย่างน้อย 1 รายการ');return;}
   if(editPermitId){
     const target=permits.find(p=>p.id===editPermitId);
-    if(!target || ['ยกเลิก','ปิดงาน'].includes(target.status)){alert('ไม่สามารถแก้ไข Permit ที่ยกเลิกหรือปิดงานแล้วได้');return;}
+    if(!target || ['รออนุมัติ','อนุมัติ','อนุมัติแล้ว','ยกเลิก','ปิดงาน'].includes(target.status)){alert('Permit สถานะรออนุมัติหรืออนุมัติแล้ว ไม่สามารถแก้ไขได้');return;}
     const startDate=String(data.get('startDate')||''),endDate=String(data.get('endDate')||'');
     const requesterName=String(data.get('requesterName')||'').trim();
     const pic=String(data.get('pic')||'').trim();
