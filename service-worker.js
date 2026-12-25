@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'bpe-work-shell-v11-app-interactions-20261225';
+const CACHE_VERSION = 'bpe-work-shell-v12-split-groups-20261225';
 const SHELL_ASSETS = [
   './',
   './index.html',
