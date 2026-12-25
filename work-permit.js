@@ -670,12 +670,12 @@ $('excel-import').addEventListener('change', async event => {
         const workingAreaValue = fieldKeys.workingArea ? row[fieldKeys.workingArea] : '';
         // Prefer an explicit area in the Excel row. Only use the dedicated page
         // or current tab as a fallback when the source row has no BL identifier.
-        const group = inferGroupFromValue(groupValue) ||
+        const sourceGroup = inferGroupFromValue(groupValue) ||
           inferGroupFromValue(locationValue) ||
-          normalizeGroup(fixedGroup) ||
-          inferGroupFromValue(workingAreaValue) ||
-          (allGroupsView ? '' : currentGroup);
-        if (!group) { skipped++; return; }
+          inferGroupFromValue(workingAreaValue);
+        const group = sourceGroup || normalizeGroup(fixedGroup) || currentGroup;
+        // A dedicated BL page must reject rows explicitly assigned to the other BL.
+        if (!group || (fixedGroup && group !== normalizeGroup(fixedGroup))) { skipped++; return; }
         const normalized = normalizeWorkOrder(workOrder);
         const id = group + ':' + normalized;
         const previous = previousById.get(id) || {};
