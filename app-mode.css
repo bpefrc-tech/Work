@@ -257,3 +257,38 @@ html.app-mode .panel--permits .permit-month-heading{font-size:12px;color:#174d91
  html.app-mode .panel--orders .toolbar,html.app-mode .panel--permits .toolbar{grid-template-columns:1fr}
  html.app-mode .panel--orders .toolbar select{max-width:none}
 }
+
+
+/* App interaction layer: thumb-friendly controls and live feedback. */
+html.app-mode .app-primary-tabs{display:grid!important;grid-template-columns:1fr 1fr;gap:9px;padding:10px 12px;position:sticky;top:0;z-index:50;background:rgba(241,246,255,.96);backdrop-filter:blur(14px)}
+html.app-mode .app-primary-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:15px;font-family:inherit;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+html.app-mode .app-primary-tab:active{transform:scale(.97)}
+html.app-mode .app-primary-tab.is-active{box-shadow:0 6px 16px rgba(7,85,200,.23)}
+html.app-mode .app-tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 5px;border-radius:20px;background:rgba(20,75,140,.1);font-size:10px;font-weight:800}
+html.app-mode .app-primary-tab.is-active .app-tab-count{background:rgba(255,255,255,.2);color:#fff}
+html.app-mode .app-filter-chips{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:1px 0 10px;margin:0 0 2px;scrollbar-width:none}
+html.app-mode .app-filter-chips::-webkit-scrollbar{display:none}
+html.app-mode .app-filter-chips>span{flex:0 0 auto;font-size:10px;font-weight:700;color:#647b9b;margin-right:2px}
+html.app-mode .app-filter-chips button{flex:0 0 auto;min-width:48px;min-height:33px;padding:6px 13px;border:1px solid #d2e1f5;border-radius:20px;background:#fff;color:#31577f;font-family:inherit;font-size:11px;font-weight:700;transition:all .16s ease}
+html.app-mode .app-filter-chips button.is-active{background:#e4efff;border-color:#397bd0;color:#0755c8;box-shadow:inset 0 0 0 1px #397bd0}
+html.app-mode .toolbar{position:relative}
+html.app-mode .toolbar .app-search-clear{position:absolute;z-index:2;right:116px;top:50%;transform:translateY(-50%);min-height:28px;padding:4px 8px;border:0;border-radius:8px;background:#edf4ff;color:#1758a8;font-family:inherit;font-size:10px;font-weight:700}
+html.app-mode .panel--permits .toolbar .app-search-clear{right:9px}
+html.app-mode .toolbar .app-search-clear[hidden]{display:none}
+html.app-mode .app-back-top{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(145deg,#0755c8,#1689e5);color:#fff;box-shadow:0 7px 20px rgba(7,65,150,.28);font-size:23px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+html.app-mode .app-back-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+html.app-mode .app-back-top:active{transform:scale(.94)}
+html.app-mode .app-menu-search{display:flex;align-items:center;gap:9px;min-height:46px;margin:0 0 13px;padding:0 14px;border:1px solid #d2e1f5;border-radius:14px;background:#fff;color:#3973bb;box-shadow:0 3px 12px rgba(10,54,119,.07)}
+html.app-mode .app-menu-search>span{font-size:24px;line-height:1}
+html.app-mode .app-menu-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#163b70;font-family:inherit;font-size:12px}
+html.app-mode .menu-card[hidden]{display:none!important}
+html.app-mode .menu-card{transition:transform .16s ease,box-shadow .16s ease}
+html.app-mode .menu-card:active{transform:scale(.985);box-shadow:0 2px 7px rgba(10,54,119,.12)}
+html.app-mode .work-order-card{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+html.app-mode .work-order-card:active{transform:scale(.995);border-color:#8bb6ec}
+html.app-mode .panel--orders .toolbar input,html.app-mode .panel--permits .toolbar input{padding-right:54px}
+html.app-mode .panel--orders .toolbar select{padding-right:20px}
+html.app-mode .app-primary-tab:focus-visible,html.app-mode .app-filter-chips button:focus-visible,html.app-mode .app-back-top:focus-visible{outline:3px solid #83b8f5;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+ html.app-mode *,html.app-mode *::before,html.app-mode *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
