@@ -7,12 +7,9 @@
 
   // Work Permit app navigation: make the two primary windows explicit,
   // with Create Permit first and the saved Permit register second.
-  const group = document.body?.dataset?.workGroup;
-  if (!group) return;
-
   const header = document.querySelector('.app-header');
   const dashboard = document.querySelector('.dashboard');
-  if (!header || !dashboard || document.querySelector('.app-primary-tabs')) return;
+  if (!header || !dashboard || !document.querySelector('.panel--orders') || !document.querySelector('.panel--permits') || document.querySelector('.app-primary-tabs')) return;
 
   const tabs = document.createElement('nav');
   tabs.className = 'app-primary-tabs';
