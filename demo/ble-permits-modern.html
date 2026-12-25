@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLE Permit — Modern Dashboard Demo</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#10264d;background:#eaf4ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(180deg,rgba(224,242,255,.76),rgba(244,249,255,.96)),radial-gradient(ellipse at 78% 5%,#83c9f5 0,transparent 38%),linear-gradient(135deg,#d9edff,#f8fbff 55%,#dcecff)}
+.hero{position:relative;overflow:hidden;padding:26px clamp(18px,4vw,54px) 30px;background:linear-gradient(110deg,#dff3ffed,#c8e7ffb8 54%,#b5dafa99);border-bottom:1px solid #c3def7}
+.hero:after{content:"";position:absolute;right:2%;bottom:-8px;width:45%;height:145px;opacity:.2;background:linear-gradient(90deg,transparent 0 5%,#316b9d 5% 7%,transparent 7% 12%,#316b9d 12% 15%,transparent 15% 20%,#316b9d 20% 23%,transparent 23%),linear-gradient(0deg,#316b9d 0 38%,transparent 38%);clip-path:polygon(0 100%,0 55%,8% 55%,8% 25%,12% 25%,12% 55%,20% 55%,20% 10%,24% 10%,24% 55%,35% 55%,35% 35%,40% 35%,40% 55%,50% 55%,50% 0,54% 0,54% 55%,66% 55%,66% 30%,70% 30%,70% 55%,82% 55%,82% 18%,87% 18%,87% 55%,100% 55%,100% 100%)}
+.brand{display:flex;align-items:center;gap:14px;position:relative;z-index:1}.brand-mark{font-weight:900;font-size:26px;font-style:italic;color:#0759a7;letter-spacing:-1px}.brand-line{height:48px;width:3px;background:#1976c9;border-radius:4px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.7px;color:#2671ae}.hero h1{font-size:clamp(25px,4vw,42px);margin:12px 0 3px;color:#09285a}.hero p{margin:0;color:#416589;font-size:14px}.demo-tag{display:inline-flex;margin-top:14px;padding:7px 12px;border-radius:99px;background:#fff;color:#0759a7;font-size:11px;font-weight:900;letter-spacing:1px;border:1px solid #b8dcfa}
+main{max-width:1450px;margin:auto;padding:24px clamp(14px,3vw,40px) 42px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}.stats{display:flex;gap:9px;flex-wrap:wrap}.stat{background:#fff;border:1px solid #d9e9f8;border-radius:16px;padding:10px 15px;box-shadow:0 5px 16px #174d7810;font-size:13px;font-weight:750}.stat b{font-size:19px;margin-left:7px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select{border:1px solid #c9dff3;border-radius:13px;padding:11px 13px;background:#fff;color:#19395e;font:inherit;min-width:190px;outline:none}.filters input:focus,.filters select:focus{border-color:#2788df;box-shadow:0 0 0 3px #2788df22}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{--accent:#0879dc;--soft:#e7f3ff;background:#fff;border:1px solid color-mix(in srgb,var(--accent),white 55%);border-radius:22px;overflow:hidden;box-shadow:0 12px 28px #174d7817;transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);box-shadow:0 18px 34px #174d7825}.card.approved{--accent:#0caa72;--soft:#e4f9f0}.card.pending{--accent:#ed970c;--soft:#fff4dc}.card.cancelled{--accent:#e44354;--soft:#fff0f1}.card.info{--accent:#6854df;--soft:#f0edff}.card-head{padding:13px 17px;background:linear-gradient(110deg,var(--accent),color-mix(in srgb,var(--accent),#52c5ff 38%));color:white;display:flex;justify-content:space-between;align-items:center;gap:8px}.card-head strong{font-size:13px;letter-spacing:.5px}.status{border-radius:99px;padding:6px 11px;background:#ffffffed;color:var(--accent);font-size:12px;font-weight:850;white-space:nowrap}.card-body{padding:17px}.wo{font-size:clamp(20px,2.5vw,27px);font-weight:900;letter-spacing:-.5px;margin:0 0 4px;color:#102b5d}.desc{font-size:14px;color:#607895;margin:0 0 15px}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.detail{background:var(--soft);border-radius:13px;padding:10px 12px;min-width:0}.detail small{display:block;color:#627b98;font-size:11px;margin-bottom:3px}.detail b{font-size:14px;color:#17345d;overflow-wrap:anywhere}.card-foot{border-top:1px solid #edf2f8;padding:12px 17px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#5b7390}.card-foot b{color:#23456d}.demo-note{margin-top:22px;padding:14px 16px;background:#ffffffc9;border:1px dashed #a8c9e8;border-radius:15px;color:#58728f;font-size:12px;text-align:center}
+.empty{display:none;text-align:center;padding:35px;color:#64809e;background:#fff;border-radius:18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:20px}.hero:after{width:65%;opacity:.12}.toolbar{align-items:stretch}.stats{display:grid;grid-template-columns:repeat(2,1fr)}.stat{display:flex;justify-content:space-between}.filters{width:100%}.filters input,.filters select{flex:1;min-width:0;width:100%}.card{border-radius:18px}.card-body{padding:14px}.details{gap:7px}.detail{padding:9px}.card-foot{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="brand"><div class="brand-mark">BPE</div><div class="brand-line"></div><div><div class="eyebrow">BETTER PERFORMANCE · EXCEED EXPECTATIONS</div><h1>Permit ที่ขอแล้ว – BLE</h1><p>Modern Dashboard · ตัวอย่างหน้าต่างสีสันและพื้นหลัง</p></div></div>
+ <span class="demo-tag">DEMO ONLY · ข้อมูลจำลอง ไม่เชื่อมต่อฐานข้อมูลจริง</span>
+</header>
+<main>
+ <section class="toolbar">
+  <div class="stats"><div class="stat">ทั้งหมด <b>4</b></div><div class="stat">อนุมัติ <b>1</b></div><div class="stat">รออนุมัติ <b>1</b></div><div class="stat">ยกเลิก <b>1</b></div></div>
+  <div class="filters"><input id="search" type="search" placeholder="ค้นหา WO, WP Approval, SAP..."><select id="status"><option value="">ทุกสถานะ</option><option value="อนุมัติ">อนุมัติ</option><option value="รออนุมัติ">รออนุมัติ</option><option value="Cancel">Cancel</option></select></div>
+ </section>
+ <section class="grid" id="cards">
+  <article class="card approved" data-search="wo-2026-001 wp-001 12345678 bl1 ตรวจสอบซ่อมบำรุงอุปกรณ์ อนุมัติ">
+   <div class="card-head"><strong>✓　BLE WORK PERMIT</strong><span class="status">● อนุมัติ</span></div><div class="card-body"><h2 class="wo">WO-2026-001</h2><p class="desc">ตรวจสอบและซ่อมบำรุงอุปกรณ์</p><div class="details"><div class="detail"><small>WP Approval</small><b>WP-001</b></div><div class="detail"><small>BL / Location</small><b>BL1</b></div><div class="detail"><small>วันที่ปฏิบัติงาน</small><b>25/12/2026</b></div><div class="detail"><small>เวลาที่ขอ</small><b>08:00–17:00</b></div></div></div><div class="card-foot"><span>SAP: <b>12345678</b></span><b>สถานะอนุมัติ</b></div>
+  </article>
+  <article class="card pending" data-search="wo-2026-002 wp-002 987654 bl2 บำรุงรักษาระบบท่อ รออนุมัติ">
+   <div class="card-head"><strong>◷　BLE WORK PERMIT</strong><span class="status">◷ รออนุมัติ</span></div><div class="card-body"><h2 class="wo">WO-2026-002</h2><p class="desc">งานบำรุงรักษาระบบท่อ</p><div class="details"><div class="detail"><small>WP Approval</small><b>WP-002</b></div><div class="detail"><small>BL / Location</small><b>BL2</b></div><div class="detail"><small>วันที่ปฏิบัติงาน</small><b>26/12/2026</b></div><div class="detail"><small>เวลาที่ขอ</small><b>09:00–16:00</b></div></div></div><div class="card-foot"><span>SAP: <b>987654</b></span><b>กำลังรอการอนุมัติ</b></div>
+  </article>
+  <article class="card cancelled" data-search="wo-2026-003 wp-003 456789 bl1 ตรวจสอบพื้นที่ปฏิบัติงาน cancel">
+   <div class="card-head"><strong>×　BLE WORK PERMIT</strong><span class="status">× Cancel</span></div><div class="card-body"><h2 class="wo">WO-2026-003</h2><p class="desc">งานตรวจสอบพื้นที่ปฏิบัติงาน</p><div class="details"><div class="detail"><small>WP Approval</small><b>WP-003</b></div><div class="detail"><small>BL / Location</small><b>BL1</b></div><div class="detail"><small>วันที่ปฏิบัติงาน</small><b>27/12/2026</b></div><div class="detail"><small>เวลาที่ขอ</small><b>08:00–17:00</b></div></div></div><div class="card-foot"><span>SAP: <b>456789</b></span><b>สถานะยกเลิก</b></div>
+  </article>
+  <article class="card info" data-search="wo-2026-004 wp-004 789123 bl2 ติดตั้งตรวจสอบเครื่องจักร อนุมัติ">
+   <div class="card-head"><strong>ⓘ　BLE WORK PERMIT</strong><span class="status">ดูรายละเอียด</span></div><div class="card-body"><h2 class="wo">WO-2026-004</h2><p class="desc">ติดตั้งและตรวจสอบเครื่องจักร</p><div class="details"><div class="detail"><small>WP Approval</small><b>WP-004</b></div><div class="detail"><small>BL / Location</small><b>BL2</b></div><div class="detail"><small>วันที่ปฏิบัติงาน</small><b>28/12/2026</b></div><div class="detail"><small>เวลาที่ขอ</small><b>08:00–17:00</b></div></div></div><div class="card-foot"><span>SAP: <b>789123</b></span><b>ตัวอย่างการ์ดเพิ่มเติม</b></div>
+  </article>
+ </section>
+ <div class="empty" id="empty">ไม่พบรายการที่ตรงกับการค้นหา</div>
+ <div class="demo-note">หน้านี้เป็นหน้าทดลองแยกต่างหาก ใช้ข้อมูลสมมติและการค้นหาในหน้าเท่านั้น · ไม่มีการอ่าน/เขียน/แก้ไขข้อมูล Permit จริง</div>
+</main>
+<script>
+const search=document.getElementById('search'),status=document.getElementById('status'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
+function filterCards(){const q=search.value.trim().toLowerCase(),s=status.value;let shown=0;cards.forEach(c=>{const ok=c.dataset.search.includes(q)&&(!s||c.dataset.search.includes(s.toLowerCase()));c.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}
+search.addEventListener('input',filterCards);status.addEventListener('change',filterCards);
+</script>
+</body></html>
