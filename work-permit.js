@@ -375,8 +375,11 @@ function renderOrders() {
     const workStatus = String(row.workStatus ?? row.jobStatus ?? row.assignmentStatus ?? row.assignStatus ?? row.status ?? row.Status ?? row.STATUS ?? row['สถานะงาน'] ?? row['สถานะ'] ?? '').trim();
     const statusLabel = workStatus || 'ไม่ระบุสถานะงาน';
     const statusClassName = /assign/i.test(workStatus) ? 'work-order-status--assigned' : /complete|closed|เสร็จ|ปิดงาน/i.test(workStatus) ? 'work-order-status--complete' : /cancel|ยกเลิก/i.test(workStatus) ? 'work-order-status--cancelled' : 'work-order-status--default';
+    const canEditPermit = activePermit && !String(activePermit.requestNo || '').trim() && !String(activePermit.approval || '').trim();
     const action = activePermit
-      ? '<span class="permit-requested-badge">มี Permit แล้ว</span><button type="button" class="button button--quiet edit-from-order" data-index="'+i+'">แก้ไขคำขอ</button>'
+      ? '<span class="permit-requested-badge">มี Permit แล้ว</span>' + (canEditPermit
+          ? '<button type="button" class="button button--quiet edit-from-order" data-index="'+i+'">แก้ไขคำขอ</button>'
+          : '<span class="permit-requested-badge">กรอกเลข Permit แล้ว · แก้ไขไม่ได้</span>')
       : `<button type="button" class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
     return `<article class="work-order-card">
       <div class="work-order-card-head"><div class="work-order-identity"><strong>${escapeHtml(row.workOrder)}</strong></div><div class="work-order-card-badges"><span class="work-order-type">${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span><span class="work-order-status ${statusClassName}">${escapeHtml(statusLabel)}</span></div></div>
@@ -434,6 +437,11 @@ function renderOrders() {
     const row = rows[Number(button.dataset.index)];
     const existing = row && activePermitForOrder(row);
     if (!existing) { renderOrders(); return; }
+    if (String(existing.requestNo || '').trim() || String(existing.approval || '').trim()) {
+      alert('Permit นี้กรอก Permit Req. No. หรือ WP Approval แล้ว จึงไม่สามารถแก้ไขจากหน้า Work Order ได้');
+      renderOrders();
+      return;
+    }
     openPermitForm(button, existing);
   }));
   document.querySelectorAll('[data-order-detail]').forEach(button => button.addEventListener('click', () => {
@@ -606,6 +614,10 @@ $('permit-form').addEventListener('submit',async event=>{
     const formWorkOrder=String(data.get('workOrder')||'');
     const existing=permits.find(p=>sameWorkOrder(p,{group:formGroup,workOrder:formWorkOrder})&&!['ยกเลิก','ปิดงาน'].includes(p.status));
     if(existing){
+      if(String(existing.requestNo || '').trim() || String(existing.approval || '').trim()){
+        alert('Work Order นี้มี Permit เดิมที่กรอก Permit Req. No. หรือ WP Approval แล้ว ไม่สามารถแก้ไขหรือสร้าง Permit ซ้ำได้');
+        return;
+      }
       editPermitId=existing.id;
       form.dataset.editPermitId=existing.id;
     }
@@ -613,6 +625,10 @@ $('permit-form').addEventListener('submit',async event=>{
   if(editPermitId){
     const target=permits.find(p=>p.id===editPermitId);
     if(!target){alert('ไม่พบ Permit ที่ต้องการอัปเดต');return;}
+    if(String(target.requestNo || '').trim() || String(target.approval || '').trim()){
+      alert('Permit นี้กรอก Permit Req. No. หรือ WP Approval แล้ว จึงไม่สามารถแก้ไขได้');
+      return;
+    }
     const startDate=String(data.get('startDate')||''),endDate=String(data.get('endDate')||'');
     const requesterName=String(data.get('requesterName')||'').trim();
     const pic=String(data.get('pic')||'').trim();
