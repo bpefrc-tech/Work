@@ -441,7 +441,7 @@ function sameWorkOrder(a, b) {
 function isFinishedWorkOrder(row) {
   // These Work Order statuses must never be offered for Permit creation.
   const status = String(row?.status ?? '').trim().toUpperCase().replace(/\s+/g, '');
-  return ['COMPLETE', 'FINISH', 'WDVMMNGAPPR', 'W'].includes(status);
+  return ['COMPLETE', 'FINISH', 'W'].includes(status);
 }
 function activePermitForOrder(row) {
   // A Work Order can have only one active Permit across devices.
@@ -501,7 +501,7 @@ function renderOrders() {
     const row = rows[Number(button.dataset.index)];
     if (!row) return;
     if (isFinishedWorkOrder(row)) {
-      alert('Work Order นี้มีสถานะ COMPLETE, FINISH หรือ WDVMMNGAPPR จึงไม่สามารถสร้าง Permit ได้');
+      alert('Work Order นี้มีสถานะ COMPLETE, FINISH หรือ W จึงไม่สามารถสร้าง Permit ได้');
       renderOrders();
       return;
     }
