@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16385c">
+  <meta name="description" content="BPE WP Approval register and document attachments">
+  <title>WP Approval | BPE Work Permit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="wp-approval.css?v=20261225-1">
+</head>
+<body>
+  <header class="wp-header">
+    <a class="brand" href="index.html"><span class="brand-mark">BPE</span><span><b>Work Permit</b><small>FIELD WORKSPACE</small></span></a>
+    <div class="header-title"><span>DOCUMENT CONTROL</span><h1>WP Approval</h1></div>
+    <a class="back-link" href="work-permit.html">กลับ Work Permit</a>
+  </header>
+  <nav class="main-nav" aria-label="เมนู Work Permit">
+    <a href="work-permit.html?view=orders">รายการ Work Order</a>
+    <a href="work-permit.html?view=permits">Permit ที่ขอแล้ว</a>
+    <a class="active" href="wp-approval.html" aria-current="page">WP Approval</a>
+    <a href="work-permit.html#more">เพิ่มเติม</a>
+  </nav>
+  <main class="page-shell">
+    <section class="intro-card">
+      <div>
+        <p class="eyebrow">APPROVED PERMIT REGISTER</p>
+        <h2>ทะเบียนใบอนุญาตที่อนุมัติแล้ว</h2>
+        <p>แสดงเฉพาะ Status = APPR จัดกลุ่มตามเดือนและปีจาก Target Start พร้อมแนบเอกสารแยกตามเลข Permit Req. No.</p>
+      </div>
+      <div class="intro-side">
+        <span id="realtime-status" class="connection-pill">กำลังเชื่อมต่อ...</span>
+        <button id="refresh-button" class="refresh-button" type="button">รีเฟรชข้อมูล</button>
+      </div>
+    </section>
+    <section class="filters" aria-label="ตัวกรองข้อมูล">
+      <label class="search-field"><span>ค้นหา</span><input id="search-input" type="search" placeholder="Work Order, Description, WP Approval หรือ Permit Req. No."></label>
+      <label class="month-field"><span>เดือน / ปี</span><select id="month-filter"><option value="ALL">ทุกเดือน</option></select></label>
+      <div class="row-count" id="row-count">กำลังโหลด...</div>
+    </section>
+    <div id="load-error" class="error-message" role="alert" hidden></div>
+    <div id="approval-groups" class="approval-groups" aria-live="polite"></div>
+    <p id="empty-state" class="empty-state" hidden>ไม่พบรายการ WP Approval ที่ตรงกับเงื่อนไข</p>
+    <p class="page-note">เอกสารรองรับ PDF, Word และ Excel ขนาดไม่เกิน 25 MB ต่อไฟล์ หากอัปโหลดไฟล์ชื่อเดิมในรายการเดิม ระบบจะแทนที่ไฟล์เวอร์ชันปัจจุบัน ส่วนไฟล์ชื่ออื่นสามารถแนบเพิ่มได้</p>
+  </main>
+  <footer class="page-footer"><strong>BPE FRC</strong><span>Safety First · Work Smart · Together</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="wp-approval.js?v=20261225-1"></script>
+</body>
+</html>
