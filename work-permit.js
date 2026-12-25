@@ -393,7 +393,7 @@ function renderOrders() {
           : '<span class="permit-requested-badge">กรอกเลข Permit แล้ว · แก้ไขไม่ได้</span>')
       : `<button type="button" class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
     return `<article class="work-order-card">
-      <div class="work-order-card-head"><div class="work-order-identity"><strong>${escapeHtml(row.workOrder)}</strong></div><div class="work-order-card-badges"><span class="work-order-type">${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span><span class="work-order-status ${statusClassName}">${escapeHtml(statusLabel)}</span></div></div>
+      <div class="work-order-card-head"><div class="work-order-identity"><strong>${escapeHtml(row.workOrder)}</strong></div><div class="work-order-card-badges"><span class="work-order-type">ประเภท: ${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span><span class="work-order-status ${statusClassName}">สถานะงาน: ${escapeHtml(statusLabel)}</span></div></div>
       <div class="work-order-description"><span>DESCRIPTION</span><p>${escapeHtml(row.description || 'ไม่มีรายละเอียด')}</p></div>
       <div class="work-order-card-actions">${action}</div>
     </article>`;
