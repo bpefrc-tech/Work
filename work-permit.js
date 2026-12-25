@@ -253,8 +253,17 @@ function populateTechnicianNames(group) {
   if (!field) return;
   const names = TECHNICIAN_NAMES[group] || [];
   const savedName = localStorage.getItem(technicianNameStorageKey(group)) || '';
-  field.innerHTML = '<option value="">เลือกชื่อผู้ขอ / ช่าง</option>' +
-    names.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+  field.replaceChildren();
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = 'เลือกชื่อผู้ขอ / ช่าง';
+  field.appendChild(placeholder);
+  names.forEach(name => {
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = name;
+    field.appendChild(option);
+  });
   field.value = names.includes(savedName) ? savedName : '';
 }
 // Remember the selected technician separately on this device for IBL and BLE;
