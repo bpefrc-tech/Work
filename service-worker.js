@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'bpe-work-shell-v1-20261225';
+const CACHE_VERSION = 'bpe-work-shell-v2-20261225';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,9 @@ const SHELL_ASSETS = [
   './app.js?v=pwa-20261225-1',
   './assets/bpe-work-icon.svg'
 ];
+const SHELL_URLS = new Set(SHELL_ASSETS.map(path => new URL(path, self.location.href).href));
+const HOME_PATH = new URL('./index.html', self.location.href).pathname;
+const ROOT_PATH = new URL('./', self.location.href).pathname;
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -26,54 +29,33 @@ self.addEventListener('activate', event => {
   );
 });
 
-const isSensitiveOrDynamic = url => {
-  const path = url.pathname.toLowerCase();
-  return path.includes('/rest/v1/')
-    || path.includes('/auth/')
-    || path.includes('/storage/')
-    || path.includes('/functions/')
-    || path.includes('/realtime/')
-    || path.includes('/graphql')
-    || path.includes('/wp-approval');
-};
-
-const isStaticAsset = url => /\.(?:css|js|mjs|svg|png|webp|jpg|jpeg|woff2?|ttf|ico|webmanifest)$/i.test(url.pathname);
-
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || isSensitiveOrDynamic(url)) return;
+  if (url.origin !== self.location.origin) return;
 
+  // Only the Portal home page is available offline. Work Permit pages,
+  // attachments, authentication, database APIs and all other routes stay network-only.
   if (request.mode === 'navigate') {
+    if (url.pathname !== HOME_PATH && url.pathname !== ROOT_PATH) return;
     event.respondWith(
       fetch(request).then(response => {
         if (response && response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_VERSION).then(cache => cache.put(request, copy));
+          caches.open(CACHE_VERSION).then(cache => cache.put('./index.html', copy));
         }
         return response;
       }).catch(async () => {
-        const cached = await caches.match(request);
-        return cached || caches.match('./index.html');
+        return (await caches.match('./index.html')) || Response.error();
       })
     );
     return;
   }
 
-  if (!isStaticAsset(url)) return;
-
+  if (!SHELL_URLS.has(request.url)) return;
   event.respondWith(
-    caches.match(request).then(cached => {
-      const network = fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_VERSION).then(cache => cache.put(request, copy));
-        }
-        return response;
-      }).catch(() => cached);
-      return cached || network;
-    })
+    caches.match(request).then(cached => cached || fetch(request))
   );
 });
