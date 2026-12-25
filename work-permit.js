@@ -666,7 +666,8 @@ $('excel-import').addEventListener('change', async event => {
           inferGroupFromValue(locationValue) ||
           normalizeGroup(fixedGroup) ||
           inferGroupFromValue(workingAreaValue) ||
-          currentGroup;
+          (allGroupsView ? '' : currentGroup);
+        if (!group) { skipped++; return; }
         const normalized = normalizeWorkOrder(workOrder);
         const id = group + ':' + normalized;
         const previous = previousById.get(id) || {};
