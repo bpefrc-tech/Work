@@ -307,7 +307,7 @@ try {
   populateTechnicianNames(currentGroup);
 } catch (error) { console.warn('ไม่สามารถอ่านข้อมูลผู้ขอที่บันทึกไว้ในอุปกรณ์นี้ได้', error); }
 $('permit-form')?.elements?.requesterName?.addEventListener('change', event => {
-  const group = $('permit-form')?.dataset.group || currentGroup;
+  const group = fixedGroup || $('permit-form')?.dataset.group || currentGroup;
   localStorage.setItem(technicianNameStorageKey(group), event.target.value);
 });
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -415,7 +415,7 @@ function renderOrders() {
     form.reset();
     delete form.dataset.editPermitId;
     // Bind the form to the Work Order's group before loading its name list.
-    form.dataset.group = existingPermit?.group || row.group;
+    form.dataset.group = fixedGroup || existingPermit?.group || row.group || currentGroup;
     try {
       const profile = JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1') || 'null');
       populateTechnicianNames(form.dataset.group);
@@ -442,10 +442,10 @@ function renderOrders() {
       form.elements.notes.value = existingPermit.notes || '';
       form.querySelectorAll('input[name="workType"]').forEach(field => field.checked = (existingPermit.workTypes || []).includes(field.value));
       form.querySelectorAll('input[name="equipment"]').forEach(field => field.checked = (existingPermit.equipment || []).includes(field.value));
-      if (heading) heading.textContent = 'อัปเดต Permit';
+      if (heading) heading.textContent = `อัปเดต Permit – ${form.dataset.group}`;
       if (submit) submit.textContent = 'บันทึกการอัปเดต';
     } else {
-      if (heading) heading.textContent = 'สร้าง Permit';
+      if (heading) heading.textContent = `สร้าง Permit – ${form.dataset.group}`;
       if (submit) submit.textContent = 'บันทึก Permit';
     }
     dialog.showModal();
@@ -679,7 +679,7 @@ $('permit-form').addEventListener('submit',async event=>{
   // If another device created this Work Order's Permit after this page loaded,
   // convert this submission into an update of that same record, never an insert.
   if(!editPermitId){
-    const formGroup=form.dataset.group||currentGroup;
+    const formGroup=fixedGroup||form.dataset.group||currentGroup;
     const formWorkOrder=String(data.get('workOrder')||'');
     const sourceOrder=workOrders.find(row=>sameWorkOrder(row,{group:formGroup,workOrder:formWorkOrder}));
     if(sourceOrder && isFinishedWorkOrder(sourceOrder)){
@@ -745,7 +745,7 @@ $('permit-form').addEventListener('submit',async event=>{
     form.reset(); form.dataset.changeReview='0';
     dialog.close(); renderAll(); return;
   }
-  const startDate=String(data.get('startDate')||''),endDate=String(data.get('endDate')||''),group=form.dataset.group||currentGroup,workOrder=String(data.get('workOrder')||'');
+  const startDate=String(data.get('startDate')||''),endDate=String(data.get('endDate')||''),group=fixedGroup||form.dataset.group||currentGroup,workOrder=String(data.get('workOrder')||'');
   if(!startDate || !endDate){alert('กรุณาระบุวันที่เริ่มและวันที่สิ้นสุด');return;}
   if(endDate<startDate){alert('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มปฏิบัติงาน');return;}
   const row={group,workOrder};
