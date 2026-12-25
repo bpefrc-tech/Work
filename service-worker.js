@@ -1,14 +1,14 @@
 'use strict';
 
-const CACHE_VERSION = 'bpe-work-shell-v9-approved-app-layout-20261225';
+const CACHE_VERSION = 'bpe-work-shell-v10-final-mobile-layout-20261225';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './portal.css?v=permit-side-split-direct-20261225-3',
   './manifest.webmanifest?v=pwa-20261225-1',
   './app.js?v=pwa-20261225-1',
-  './app-mode.css?v=app-layout-20261225-6',
-  './app-mode.js?v=app-layout-20261225-6',
+  './app-mode.css?v=app-layout-20261225-7',
+  './app-mode.js?v=app-layout-20261225-7',
   './assets/bpe-work-icon.svg'
 ];
 const SHELL_URLS = new Set(SHELL_ASSETS.map(path => new URL(path, self.location.href).href));
