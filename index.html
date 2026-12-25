@@ -4,6 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082d70">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BPE Work">
+  <link rel="manifest" href="manifest.webmanifest?v=pwa-20261225-1">
+  <link rel="icon" type="image/svg+xml" href="assets/bpe-work-icon.svg">
+  <link rel="apple-touch-icon" href="assets/bpe-work-icon.svg">
   <meta name="description" content="BPE FRC Work Permit System">
   <title>Work Permit System | BPE FRC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +31,7 @@
       </a>
       <nav class="header-actions" aria-label="ข้อมูลหน้า Portal">
         <a class="header-pill home-pill" href="index.html"><span aria-hidden="true">⌂</span> หน้าหลัก</a>
+        <button class="header-pill install-pill" id="install-app" type="button" hidden>＋ ติดตั้งแอป</button>
         <span class="header-pill date-pill"><span aria-hidden="true">▦</span> 25 ธ.ค. 2569</span>
         <span class="header-pill team-pill"><span aria-hidden="true">♙</span> BPE Team <span aria-hidden="true">⌄</span></span>
       </nav>
@@ -102,5 +110,6 @@
       <span>BPE FRC · WORK PERMIT SYSTEM</span>
     </footer>
   </main>
+  <script src="app.js?v=pwa-20261225-1" defer></script>
 </body>
 </html>
