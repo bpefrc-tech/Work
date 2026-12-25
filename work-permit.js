@@ -843,11 +843,11 @@ function renderRequestCard(p,admin=false){
  </article>`;
 }
 function renderRequestViews(){
- const mine=permits.filter(p=>p.ownerDeviceId===currentDeviceId()).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+ const mine=permits.filter(p=>p.ownerDeviceId===currentDeviceId() && p.group===currentGroup).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
  const mineList=$('mobile-request-list');
  if(mineList){mineList.innerHTML=mine.map(p=>renderRequestCard(p,false)).join('');$('mobile-request-empty').hidden=mine.length>0;}
  const calendar=$('mobile-calendar-list');
- if(calendar){const scheduled=mine.filter(p=>!['ยกเลิก','ปิดงาน'].includes(p.status)).sort((a,b)=>a.startDate.localeCompare(b.startDate));calendar.innerHTML=scheduled.map(p=>'<article class="calendar-card"><div class="calendar-date"><b>'+escapeHtml(thaiDate(p.startDate))+'</b><span>'+escapeHtml(thaiTime(p.startTime)||'ไม่ระบุเวลา')+'</span></div><div class="calendar-detail"><strong>'+escapeHtml(p.workOrder)+'</strong><span>'+escapeHtml(p.group)+' · '+escapeHtml(p.status||'รออนุมัติ')+'</span><small>'+escapeHtml(p.description||'')+'</small></div></article>').join('');$('mobile-calendar-empty').hidden=scheduled.length>0;}
+ if(calendar){const scheduled=mine.filter(p=>!['ยกเลิก','ปิดงาน'].includes(p.status)).sort((a,b)=>a.startDate.localeCompare(b.startDate));calendar.innerHTML=scheduled.map(p=>'<article class="calendar-card"><div class="calendar-date"><b>'+escapeHtml(thaiDate(p.startDate))+'</b><span>'+escapeHtml(thaiTime(p.startTime)||'ไม่ระบุเวลา')+'</span></div><div class="calendar-detail"><strong>'+escapeHtml(p.workOrder)+'</strong><span>'+escapeHtml(groupDisplayLabel(p.group))+' · '+escapeHtml(p.status||'รออนุมัติ')+'</span><small>'+escapeHtml(p.description||'')+'</small></div></article>').join('');$('mobile-calendar-empty').hidden=scheduled.length>0;}
  const q=($('admin-request-search')?.value||'').trim().toLowerCase();
  const status=$('admin-status-filter')?.value||'ALL';
  const all=permits.filter(p=>(status==='ALL'||(p.status||'รออนุมัติ')===status)&&[p.workOrder,p.requesterName,p.pic,p.group,p.description].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
