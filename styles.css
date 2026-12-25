@@ -1196,3 +1196,82 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
   .app-body .app-header:after{width:28%;opacity:.6}
   .app-body .panel--orders>.panel-heading{border-bottom-width:2px}
 }
+
+
+/* Industrial tool-button treatment: icon accents only; labels and actions stay unchanged */
+.app-body .button,
+.app-body .work-page-nav a,
+.app-body .mobile-nav-item,
+.app-body .more-action{
+  border-radius:9px;
+}
+.app-body .work-order-card-actions .create-from-order,
+.app-body .edit-from-order,
+.app-body .permit-row-actions button,
+.app-body .admin-actions button,
+.app-body .dialog-actions button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:inset 0 1px rgba(255,255,255,.24),0 2px 5px rgba(8,28,45,.13);
+  border:1px solid #7893a6;
+  position:relative;
+}
+.app-body .work-order-card-actions .create-from-order:before{
+  content:"⚒";font-family:"Segoe UI Symbol",sans-serif;font-size:17px;line-height:1;
+  color:#e4edf3;text-shadow:0 1px 2px #071a2d55;
+}
+.app-body .edit-from-order:before{
+  content:"🔧";font-size:14px;line-height:1;
+}
+.app-body .permit-row-actions [data-permit-more]:before{
+  content:"⚙";font-family:"Segoe UI Symbol",sans-serif;font-size:15px;line-height:1;
+}
+.app-body .permit-row-actions [data-delete-permit]:before{
+  content:"▣";font-family:"Segoe UI Symbol",sans-serif;font-size:14px;line-height:1;
+}
+.app-body .dialog-actions .button--primary:before{
+  content:"⚒";font-family:"Segoe UI Symbol",sans-serif;font-size:16px;line-height:1;
+}
+.app-body .dialog-actions .button--quiet:before{
+  content:"×";font-size:17px;font-weight:800;line-height:1;
+}
+.app-body .admin-actions [data-request-action="approve"]:before{content:"✓";font-weight:900}
+.app-body .admin-actions [data-request-action="reject"]:before{content:"!";font-weight:900}
+.app-body .admin-actions [data-request-action="revise"]:before{content:"🔧";font-size:13px}
+.app-body .admin-actions [data-request-action="close"]:before{content:"⚙";font-family:"Segoe UI Symbol",sans-serif}
+.app-body .work-page-nav .menu-icon{
+  display:inline-grid;place-items:center;width:27px;height:27px;margin-right:7px;
+  border:1px solid #8da4b5;border-radius:7px;
+  background:linear-gradient(145deg,#f6f9fb,#cbd7e0);
+  color:#193d58;font:700 15px "Segoe UI Symbol",sans-serif;
+  box-shadow:inset 0 1px #fff,0 1px 2px #071a2d18;
+}
+.app-body .work-page-nav a.is-active .menu-icon{
+  background:linear-gradient(145deg,#dfe9ef,#8fa8ba);border-color:#c4d2dc;color:#102e47;
+}
+.app-body .mobile-nav-item .nav-symbol{
+  display:grid;place-items:center;width:34px;height:30px;margin:0 auto 4px;
+  border:1px solid #90a7b8;border-radius:8px;
+  background:linear-gradient(145deg,#f7fafc,#cbd7e0);
+  color:#193d58;font:700 17px "Segoe UI Symbol",sans-serif;
+  box-shadow:inset 0 1px #fff,0 2px 4px #071a2d18;
+}
+.app-body .mobile-nav-item.is-active .nav-symbol{
+  background:linear-gradient(145deg,#dbe6ed,#a6bac9);border-color:#e5edf2;color:#0e2a42;
+}
+.app-body .more-action{
+  border:1px solid #b4c3cd;background:linear-gradient(145deg,#fff,#eaf0f4);
+  color:#183b55;box-shadow:0 2px 6px #102b4612;
+}
+.app-body .more-action:before{
+  content:"⚙";font-family:"Segoe UI Symbol",sans-serif;margin-right:9px;color:#426781;
+}
+.app-body .button--delete:before{content:"▣";font-family:"Segoe UI Symbol",sans-serif}
+.app-body .button:focus-visible,.app-body .work-page-nav a:focus-visible,
+.app-body .mobile-nav-item:focus-visible,.app-body .more-action:focus-visible{
+  outline:3px solid #6f94ae;outline-offset:2px;
+}
+@media(max-width:760px){
+  .app-body .work-order-card-actions .create-from-order,
+  .app-body .edit-from-order{min-height:44px}
+  .app-body .work-page-nav .menu-icon{width:24px;height:24px;margin-right:4px}
+}
