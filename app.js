@@ -32,7 +32,7 @@
     if (installButton) installButton.hidden = true;
   });
 
-  if (isIos() && !isStandalone()) showInstallButton();
+  if (!isStandalone()) showInstallButton();
 
   if (installButton) {
     installButton.addEventListener('click', async () => {
