@@ -349,6 +349,10 @@ function sameWorkOrder(a, b) {
     normalizeWorkOrder(a.workOrder) !== '' &&
     normalizeWorkOrder(a.workOrder) === normalizeWorkOrder(b.workOrder);
 }
+function isFinishedWorkOrder(row) {
+  // Use the imported Excel status; retain the source row and Permit history.
+  return /FINISH|COMPLETE/i.test(String(row?.status ?? ''));
+}
 function activePermitForOrder(row) {
   // A Work Order can have only one active Permit across devices.
   // Reuse its existing draft/revision instead of creating a second record.
@@ -378,11 +382,12 @@ function selectionChanged(existing, workTypes, equipment) {
 }
 function renderOrders() {
   const query = $('order-search').value.trim().toLowerCase(), type = $('type-filter').value;
-  const rows = workOrders.filter(row => {
-    const importedStatus = String(row.status ?? '').trim().toUpperCase();
-    const isFinished = /FINISH|COMPLETE/.test(importedStatus);
-    return !isFinished && (allGroupsView || row.group === currentGroup) && (type === 'ALL' || row.type === type) && `${row.workOrder} ${row.description} ${row.type}`.toLowerCase().includes(query);
-  });
+  const rows = workOrders.filter(row =>
+    !isFinishedWorkOrder(row) &&
+    (allGroupsView || row.group === currentGroup) &&
+    (type === 'ALL' || row.type === type) &&
+    `${row.workOrder} ${row.description} ${row.type}`.toLowerCase().includes(query)
+  );
   $('order-count').textContent = `${rows.length} รายการ`;
   $('orders-empty').hidden = rows.length > 0;
   $('orders-body').innerHTML = rows.map((row,i) => {
@@ -405,6 +410,11 @@ function renderOrders() {
   const openPermitForm = (button, existingPermit = null) => {
     const row = rows[Number(button.dataset.index)];
     if (!row) return;
+    if (isFinishedWorkOrder(row)) {
+      alert('Work Order นี้มีสถานะ FINISH หรือ COMPLETE จึงไม่สามารถสร้าง Permit ได้');
+      renderOrders();
+      return;
+    }
     const form = $('permit-form');
     form.reset();
     delete form.dataset.editPermitId;
@@ -667,6 +677,13 @@ $('permit-form').addEventListener('submit',async event=>{
   if(!editPermitId){
     const formGroup=form.dataset.group||currentGroup;
     const formWorkOrder=String(data.get('workOrder')||'');
+    const sourceOrder=workOrders.find(row=>sameWorkOrder(row,{group:formGroup,workOrder:formWorkOrder}));
+    if(sourceOrder && isFinishedWorkOrder(sourceOrder)){
+      alert('Work Order นี้มีสถานะ FINISH หรือ COMPLETE จึงไม่สามารถสร้าง Permit ได้');
+      dialog.close();
+      renderOrders();
+      return;
+    }
     const existing=permits.find(p=>sameWorkOrder(p,{group:formGroup,workOrder:formWorkOrder})&&!['ยกเลิก','ปิดงาน'].includes(p.status));
     if(existing){
       if(String(existing.requestNo || '').trim() || String(existing.approval || '').trim()){
