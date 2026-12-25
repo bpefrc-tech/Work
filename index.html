@@ -3,76 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071a2b">
+  <meta name="theme-color" content="#06265c">
   <meta name="description" content="BPE FRC Work Permit Portal — ศูนย์รวมระบบขออนุญาตทำงานและทะเบียนเอกสาร">
-  <title>Work Permit Portal | BPE FRC</title>
+  <title>Work Permit System | BPE FRC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="portal.css?v=portal-redesign-20261225-2">
+  <link rel="stylesheet" href="portal.css?v=mrt-color-cards-20261225">
 </head>
 <body>
   <main class="portal">
     <div class="portal-photo" aria-hidden="true"></div>
     <div class="portal-shade" aria-hidden="true"></div>
+
     <header class="header">
-      <a class="brand" href="index.html" aria-label="BPE FRC Work Permit Portal">
+      <a class="brand" href="index.html" aria-label="BPE Work Permit System">
         <span class="brand-symbol">BPE</span>
-        <span class="brand-name"><strong>BANGPAKONG POWER EXPRESS</strong><small>FRC · ENGINEERING & MAINTENANCE</small></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name"><strong>Work Permit System</strong><small>BPE FRC Technology</small></span>
       </a>
-      <div class="header-right"><span class="system-mark"></span><span>WORK PERMIT PORTAL</span></div>
+      <div class="header-right"><span class="header-dot"></span><span>WORK PERMIT · BPE FRC</span></div>
     </header>
+
     <section class="main-content" aria-labelledby="page-title">
       <div class="hero">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> BPE FRC · FIELD WORKSPACE</p>
-          <h1 id="page-title">Work Permit<br><em>Portal</em></h1>
-          <p class="hero-description">ศูนย์รวมระบบขออนุญาตปฏิบัติงาน<br>และติดตามเอกสารสำหรับงานบำรุงรักษา</p>
-          <div class="hero-rule"><span></span><small>SAFETY FIRST · WORK SMART · TOGETHER</small></div>
+          <p class="eyebrow">BPE FRC · ENGINEERING &amp; MAINTENANCE</p>
+          <h1 id="page-title">Work Permit</h1>
+          <p class="hero-tagline">Safe Work · Safe Journey</p>
+          <p class="hero-quote">“ทำงานอย่างปลอดภัย<br>เพื่อการเดินทางที่ดีกว่า”</p>
         </div>
-        <aside class="hero-note" aria-label="รายละเอียดระบบ">
-          <span class="note-kicker">ENGINEERING OPERATIONS</span>
-          <strong>ทำงานอย่างปลอดภัย<br>ทุกขั้นตอนตรวจสอบได้</strong>
-          <span class="note-line"></span>
-          <small>ระบบสำหรับทีมปฏิบัติงานและผู้ดูแล</small>
-        </aside>
+        <div class="hero-caption">
+          <span>METRO MAINTENANCE</span>
+          <strong>Safety starts<br>with every task.</strong>
+        </div>
       </div>
-      <div class="menu-heading">
-        <div><p class="eyebrow">WORKSPACE MENU</p><h2>เลือกเมนูเพื่อเริ่มใช้งาน</h2></div>
-        <span class="menu-count">04 <small>MODULES</small></span>
-      </div>
+
       <nav class="menu-grid" aria-label="เมนูหลัก Work Permit">
         <a class="menu-card ibl" href="work-permit-ibl.html">
-          <span class="card-meta"><span class="area-tag">BL1</span><span class="card-number">01</span></span>
-          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
-          <span class="card-title">Work Permit <b>IBL</b></span>
-          <span class="card-description">สร้างคำขอและจัดการใบอนุญาต<br>ปฏิบัติงานในพื้นที่ IBL</span>
-          <span class="card-link">เข้าสู่ระบบ <i>↗</i></span>
+          <span class="card-head">
+            <span><strong class="card-title">IBL</strong><small>Work Permit – IBL</small></span>
+            <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="34" rx="7"/><path d="M15 13h18v12H15zM15 32h.1M33 32h.1M7 43l5-5m29 5-5-5"/></svg>
+          </span>
+          <span class="card-body">
+            <span class="card-description">สร้างคำขอและจัดการใบอนุญาต<br>ปฏิบัติงานในพื้นที่ IBL</span>
+            <span class="card-action"><span class="action-play">▶</span> เข้าสู่ระบบ</span>
+          </span>
         </a>
+
         <a class="menu-card ble" href="work-permit-ble.html">
-          <span class="card-meta"><span class="area-tag">BL2</span><span class="card-number">02</span></span>
-          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9m6 12V9"/></svg></span>
-          <span class="card-title">Work Permit <b>BLE</b></span>
-          <span class="card-description">สร้างคำขอและจัดการใบอนุญาต<br>ปฏิบัติงานในพื้นที่ BLE</span>
-          <span class="card-link">เข้าสู่ระบบ <i>↗</i></span>
+          <span class="card-head">
+            <span><strong class="card-title">BLE</strong><small>Work Permit – BLE</small></span>
+            <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="34" rx="7"/><path d="M15 13h18v12H15zM15 32h.1M33 32h.1M7 43l5-5m29 5-5-5"/></svg>
+          </span>
+          <span class="card-body">
+            <span class="card-description">สร้างคำขอและจัดการใบอนุญาต<br>ปฏิบัติงานในพื้นที่ BLE</span>
+            <span class="card-action"><span class="action-play">▶</span> เข้าสู่ระบบ</span>
+          </span>
         </a>
+
         <a class="menu-card requests" href="permit-requests.html">
-          <span class="card-meta"><span class="area-tag">IBL / BLE</span><span class="card-number">03</span></span>
-          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M15 3v5h5M9 12h6M9 16h6"/></svg></span>
-          <span class="card-title">Permit ที่ขอแล้ว</span>
-          <span class="card-description">ค้นหาและตรวจสอบรายการ Permit<br>ที่บันทึกไว้แยกตามพื้นที่</span>
-          <span class="card-link">ดูรายการ Permit <i>↗</i></span>
+          <span class="card-head">
+            <span><strong class="card-title">Permit ที่ขอแล้ว</strong><small>Permit Request History</small></span>
+            <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h18l9 9v29H11zM29 5v10h9M17 23h15M17 29h15"/><circle cx="31" cy="34" r="6"/><path d="m35.5 38.5 5 5"/></svg>
+          </span>
+          <span class="card-body">
+            <span class="card-description">ตรวจสอบข้อมูล<br>และสถานะคำขอของคุณ</span>
+            <span class="card-action"><span class="action-play">▶</span> ตรวจสอบข้อมูล</span>
+          </span>
         </a>
+
         <a class="menu-card approval" href="wp-approval.html">
-          <span class="card-meta"><span class="area-tag">DOCUMENT</span><span class="card-number">04</span></span>
-          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg></span>
-          <span class="card-title">WP Approval</span>
-          <span class="card-description">ทะเบียน WP Approval<br>และจัดการเอกสารแนบ</span>
-          <span class="card-link">เปิดทะเบียน <i>↗</i></span>
+          <span class="card-head">
+            <span><strong class="card-title">WP Approval</strong><small>Approval &amp; Documents</small></span>
+            <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 11v12c0 11-7 18-16 22C15 41 8 34 8 23V11z"/><path d="m16 24 6 6 11-12"/></svg>
+          </span>
+          <span class="card-body">
+            <span class="card-description">สำหรับผู้อนุมัติ<br>ตรวจสอบและยืนยันคำขอ</span>
+            <span class="card-action"><span class="action-play">▶</span> เข้าสู่ระบบ</span>
+          </span>
         </a>
       </nav>
     </section>
-    <footer class="footer"><span>รองรับการใช้งานบนคอมพิวเตอร์และโทรศัพท์มือถือ</span><span class="footer-separator"></span><span>BPE FRC <b>·</b> WORK MANAGEMENT</span></footer>
+
+    <footer class="footer">
+      <span>ทำงานอย่างปลอดภัย · ตรวจสอบได้ทุกขั้นตอน</span>
+      <span class="footer-separator" aria-hidden="true"></span>
+      <span>BPE FRC · WORK PERMIT SYSTEM</span>
+    </footer>
   </main>
 </body>
 </html>
