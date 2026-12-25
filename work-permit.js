@@ -469,43 +469,10 @@ function renderPermits() {
     <td>${escapeHtml(p.workTypes.join(', '))}</td><td>${escapeHtml(p.equipment.join(', '))}</td>
     <td>${dateRange(p.startDate,p.endDate)}</td><td>${escapeHtml(thaiTime(p.startTime))}-${escapeHtml(thaiTime(p.endTime))}</td>
     <td><span class="status-select ${p.status==='อนุมัติ'?'status--approved':p.status==='รออนุมัติ'?'status--pending':p.status==='ขอไม่ได้'?'status--rejected':p.status==='รอแก้ไข'?'status--revision':'status--empty'}">${p.status || 'รอกรอกเลข Permit Req. No.'}</span></td>
-    <td class="permit-row-actions">${!['รออนุมัติ','อนุมัติ','อนุมัติแล้ว','ยกเลิก','ปิดงาน'].includes(p.status) ? '<button type="button" class="button button--quiet" data-edit-permit="'+escapeHtml(p.id)+'">แก้ไข Permit</button>' : ''}<button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
+    <td class="permit-row-actions"><button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
   </tr>
   <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}" hidden><td colspan="11"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>ศูนย์ตรวจสอบคำขอ</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
   $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table"><table class="permit-table"><thead><tr><th>เดือน / วันที่เริ่ม</th><th>กลุ่ม</th><th>Work Order</th><th>WP Approval</th><th>Permit Req. No.</th><th>ประเภทงาน</th><th>อุปกรณ์ที่ใช้</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  document.querySelectorAll('[data-edit-permit]').forEach(button => button.addEventListener('click', () => {
-    const p = permits.find(item => item.id === button.dataset.editPermit);
-    if (!p || ['รออนุมัติ','อนุมัติ','อนุมัติแล้ว','ยกเลิก','ปิดงาน'].includes(p.status)) return;
-    const form = $('permit-form');
-    form.reset();
-    form.dataset.group = p.group;
-    form.dataset.changeReview = '0';
-    form.dataset.editPermitId = p.id;
-    populateTechnicianNames(p.group);
-    const requesterField = form.elements.requesterName;
-    if (p.requesterName && !Array.from(requesterField.options).some(option => option.value === p.requesterName)) {
-      const option = document.createElement('option');
-      option.value = p.requesterName;
-      option.textContent = p.requesterName;
-      requesterField.appendChild(option);
-    }
-    form.elements.workOrder.value = p.workOrder || '';
-    form.elements.description.value = p.description || '';
-    requesterField.value = p.requesterName || '';
-    form.elements.pic.value = p.pic || '';
-    form.elements.startDate.value = p.startDate || '';
-    form.elements.endDate.value = p.endDate || '';
-    form.elements.startTime.value = p.startTime || '';
-    form.elements.endTime.value = p.endTime || '';
-    form.elements.notes.value = p.notes || '';
-    form.querySelectorAll('input[name="workType"]').forEach(field => field.checked = (p.workTypes || []).includes(field.value));
-    form.querySelectorAll('input[name="equipment"]').forEach(field => field.checked = (p.equipment || []).includes(field.value));
-    const heading = form.querySelector('.dialog-heading h2');
-    if (heading) heading.textContent = 'แก้ไข Permit';
-    const submit = form.querySelector('button[type="submit"]');
-    if (submit) submit.textContent = 'บันทึกการแก้ไข';
-    dialog.showModal();
-  }));
   document.querySelectorAll('[data-permit-more]').forEach(button => button.addEventListener('click', () => {
     const panel = $('permit-request-detail-' + button.dataset.permitMore);
     if (!panel) return;
