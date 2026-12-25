@@ -383,7 +383,7 @@ function renderOrders() {
   $('orders-empty').hidden = rows.length > 0;
   $('orders-body').innerHTML = rows.map((row,i) => {
     const activePermit = activePermitForOrder(row);
-    const workStatus = String([row.workStatus, row.jobStatus, row.assignmentStatus, row.assignStatus, row.status, row.Status, row.STATUS, row['สถานะงาน'], row['สถานะ']].find(value => String(value ?? '').trim()) ?? '').trim();
+    const workStatus = String(row.status ?? '').trim();
     const statusLabel = workStatus || 'ไม่ระบุสถานะงาน';
     const statusClassName = /assign/i.test(workStatus) ? 'work-order-status--assigned' : /complete|closed|เสร็จ|ปิดงาน/i.test(workStatus) ? 'work-order-status--complete' : /cancel|ยกเลิก/i.test(workStatus) ? 'work-order-status--cancelled' : 'work-order-status--default';
     const canEditPermit = activePermit && !String(activePermit.requestNo || '').trim() && !String(activePermit.approval || '').trim();
@@ -598,10 +598,10 @@ $('excel-import').addEventListener('change', async event => {
           ...previous,
           workOrder,
           description: String(row[descKey] ?? '').trim(),
-          type: typeKey ? String(row[typeKey] ?? '').trim().toUpperCase() : String(previous.type || '').trim(),
+          type: typeKey ? String(row[typeKey] ?? '').trim() : '',
           group
         };
-        if (statusKey) record.status = String(row[statusKey] ?? '').trim();
+        record.status = statusKey ? String(row[statusKey] ?? '').trim() : '';
         for (const [field, key] of Object.entries(fieldKeys)) {
           if (key) record[field] = String(row[key] ?? '').trim();
         }
