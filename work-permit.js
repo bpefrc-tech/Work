@@ -413,6 +413,8 @@ function renderOrders() {
     }
     const form = $('permit-form');
     form.reset();
+    // Dedicated IBL/BLE routes are authoritative; never inherit another group's form state.
+    form.dataset.group = fixedGroup || row.group || currentGroup;
     delete form.dataset.editPermitId;
     // Bind the form to the Work Order's group before loading its name list.
     form.dataset.group = fixedGroup || existingPermit?.group || row.group || currentGroup;
@@ -550,7 +552,7 @@ dialog.addEventListener('close',()=>{
   const form=$('permit-form');
   form.querySelectorAll('input,select,textarea').forEach(field=>field.disabled=false);
   delete form.dataset.editPermitId;
-  const heading=form.querySelector('.dialog-heading h2'); if(heading) heading.textContent='สร้าง Permit';
+  const heading=form.querySelector('.dialog-heading h2'); if(heading) heading.textContent=fixedGroup ? `สร้าง Permit – ${fixedGroup}` : 'สร้าง Permit';
   const submit=form.querySelector('button[type="submit"]'); if(submit) submit.textContent='บันทึก Permit';
 });
 $('excel-import').addEventListener('change', async event => {
@@ -672,6 +674,12 @@ $('excel-import').addEventListener('change', async event => {
 $('permit-form').addEventListener('submit',async event=>{
   event.preventDefault();
   const form=event.currentTarget,data=new FormData(form);
+  const lockedGroup=fixedGroup || '';
+  if (lockedGroup && form.dataset.group !== lockedGroup) {
+    alert(`หน้านี้เป็นพื้นที่ ${lockedGroup} เท่านั้น กรุณาสร้าง Permit จาก Work Order ฝั่ง ${lockedGroup}`);
+    form.dataset.group=lockedGroup;
+    return;
+  }
   let editPermitId=form.dataset.editPermitId;
   const workTypes=data.getAll('workType'), equipment=data.getAll('equipment');
   if(!workTypes.length){alert('กรุณาเลือกประเภทงานอย่างน้อย 1 รายการ');return;}
@@ -701,6 +709,7 @@ $('permit-form').addEventListener('submit',async event=>{
   if(editPermitId){
     const target=permits.find(p=>p.id===editPermitId);
     if(!target){alert('ไม่พบ Permit ที่ต้องการอัปเดต');return;}
+    if(lockedGroup && target.group !== lockedGroup){alert(`ไม่สามารถแก้ไข Permit ข้ามกลุ่มได้ หน้านี้รองรับเฉพาะ ${lockedGroup}`);return;}
     if(String(target.requestNo || '').trim() || String(target.approval || '').trim()){
       alert('Permit นี้กรอก Permit Req. No. หรือ WP Approval แล้ว จึงไม่สามารถแก้ไขได้');
       return;
