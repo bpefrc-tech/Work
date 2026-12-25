@@ -282,7 +282,7 @@ function populateTechnicianNames(group) {
   field.replaceChildren();
   const placeholder = document.createElement('option');
   placeholder.value = '';
-  placeholder.textContent = 'เลือกชื่อผู้ขอ / ช่าง';
+  placeholder.textContent = 'เลือก';
   field.appendChild(placeholder);
   names.forEach(name => {
     const option = document.createElement('option');
