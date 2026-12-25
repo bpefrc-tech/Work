@@ -937,7 +937,7 @@ async function initializeCloudAccess() {
 }
 
 initializeCloudAccess();
-if(window.matchMedia('(max-width: 760px)').matches){setMobileView('orders');}else{const mineNav=document.querySelector('.mobile-bottom-nav');if(mineNav)mineNav.hidden=true;}
+if(window.matchMedia('(max-width: 760px)').matches){setMobileView(viewMode==='permits'?'permits':'orders');}else{const mineNav=document.querySelector('.mobile-bottom-nav');if(mineNav)mineNav.hidden=true;}
 document.querySelectorAll('.group-tab').forEach(tab=>tab.classList.toggle('is-active',tab.dataset.group===currentGroup));renderAll();
 // Re-evaluate active Permit locks after midnight or when returning to this tab.
 let lastRenderedLocalDate = localTodayISO();
