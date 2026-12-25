@@ -145,6 +145,7 @@
         if (!mime) throw new Error("ไฟล์ " + file.name + " ไม่ใช่ PDF, Word หรือ Excel");
         if (file.size > MAX_FILE_SIZE) throw new Error("ไฟล์ " + file.name + " มีขนาดเกิน 25 MB");
         setFeedback(req,"กำลังอัปโหลด " + (i+1) + "/" + files.length + ": " + file.name,false);
+        if (input.id === "top-upload-input") setFeedback("__top__","กำลังอัปโหลด " + (i+1) + "/" + files.length + ": " + file.name,false);
         const ticket = await api("create_document_upload",{permitReqNo:req,fileName:file.name,contentType:mime,fileSize:file.size});
         const upload = await client.storage.from(BUCKET).uploadToSignedUrl(ticket.path,ticket.token,file,{contentType:mime});
         if (upload.error) throw upload.error;
@@ -152,7 +153,11 @@
       }
       await loadDocuments();
       setFeedback(req,"อัปโหลดและบันทึกไฟล์ล่าสุดแล้ว",false);
-    } catch (error) { setFeedback(req,"อัปโหลดไม่สำเร็จ: " + error.message,true); }
+      if (input.id === "top-upload-input") setFeedback("__top__","อัปโหลดและบันทึกไฟล์ล่าสุดแล้ว",false);
+    } catch (error) {
+      setFeedback(req,"อัปโหลดไม่สำเร็จ: " + error.message,true);
+      if (input.id === "top-upload-input") setFeedback("__top__","อัปโหลดไม่สำเร็จ: " + error.message,true);
+    }
     finally { input.disabled = !($("top-upload-permit").value) && input.id === "top-upload-input"; input.value = ""; }
   }
   async function downloadDocument(id) {
