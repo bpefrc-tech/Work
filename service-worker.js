@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'bpe-work-shell-v6-primary-permit-tabs-20261225';
+const CACHE_VERSION = 'bpe-work-shell-v7-primary-permit-tabs-20261225';
 const SHELL_ASSETS = [
   './',
   './index.html',
