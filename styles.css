@@ -1062,3 +1062,5 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
  .work-order-card-actions{justify-content:stretch}
  .work-order-card-actions .create-from-order,.work-order-card-actions .consider-change-from-order{width:100%;min-width:0}
 }
+/* Active Permit lock: clearly mark the Work Order as unavailable until its end date. */
+.work-order-card-actions .permit-requested-badge{background:#c62828!important;color:#fff!important;border:1px solid #a91f1f!important;box-shadow:0 2px 6px rgba(198,40,40,.18)}
