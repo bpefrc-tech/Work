@@ -1073,3 +1073,23 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
 .work-order-status--complete{background:#e5f6ed;border-color:#a9dfc0;color:#176b3c}
 .work-order-status--cancelled{background:#fdeaea;border-color:#efb5b5;color:#a12d2d}
 .work-order-status--default{background:#f2f5f8;border-color:#d7e2ec;color:#526579}
+
+
+/* Mobile: keep the complete browser dashboard visible instead of the reduced technician view. */
+@media(max-width:760px){
+  .app-body{padding-bottom:16px!important}
+  .mobile-bottom-nav,.mobile-my-requests,.mobile-utility-panel{display:none!important}
+  .panel--orders,.panel--permits,.admin-queue-panel,.notice{display:block!important}
+  .dashboard{display:flex!important;flex-direction:column!important;gap:14px!important}
+  .panel--orders .table-wrap{overflow-x:auto!important}
+  .panel--orders table{display:table!important;width:max-content!important;min-width:100%!important}
+  .panel--orders thead{display:table-header-group!important}
+  .panel--orders tbody{display:table-row-group!important}
+  .panel--orders tr{display:table-row!important}
+  .panel--orders td,.panel--orders th{display:table-cell!important;width:auto!important;white-space:normal}
+  .panel--orders tbody tr{padding:0!important;border:0!important;box-shadow:none!important}
+  .panel--orders tbody tr.order-row td:nth-child(3){display:table-cell!important}
+  .permit-single-table{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  .permit-single-table table{display:table!important;min-width:1120px!important}
+  .work-page-nav{overflow-x:auto!important}
+}
