@@ -160,3 +160,80 @@ html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="orders"] spa
 html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="permits"] span:last-child{font-size:0}
 html.app-mode .mobile-bottom-nav .mobile-nav-item[data-mobile-view="permits"] span:last-child::after{content:"รายการ Permit";font-size:9px}
 @media(max-width:560px){html.app-mode .app-primary-tabs{padding:9px 10px}html.app-mode .app-primary-tab{min-height:44px;font-size:12px}}
+
+
+/* === Approved phone-app layout: visual pass based on the selected BPE mockup === */
+html.app-mode .portal{background:#edf4ff;min-height:100svh;padding:0 12px calc(14px + env(safe-area-inset-bottom))}
+html.app-mode .header{min-height:60px;padding:0 4px;border-bottom:1px solid rgba(255,255,255,.18)}
+html.app-mode .brand-symbol{font-size:25px}
+html.app-mode .brand-name strong{font-size:12px}
+html.app-mode .brand-name small{font-size:8px}
+html.app-mode .main-content{padding:0 0 14px}
+html.app-mode .hero{min-height:245px;margin:0 -12px 16px;padding:18px 18px 20px;align-items:flex-end;background:linear-gradient(0deg,rgba(0,35,95,.94),rgba(0,35,95,.05) 72%),url('assets/mrt-maintenance.webp') center 48%/cover no-repeat;border-radius:0 0 24px 24px}
+html.app-mode .hero-copy{padding:0;width:100%}
+html.app-mode .hero h1{font-size:clamp(2.15rem,10vw,2.8rem);line-height:1}
+html.app-mode .hero-tagline{font-size:1rem;margin:7px 0 0}
+html.app-mode .hero-quote{font-size:.78rem;line-height:1.45;margin:6px 0 0}
+html.app-mode .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.app-mode .menu-card{min-height:158px;border:1px solid #d5e4f8;border-radius:17px;box-shadow:0 4px 14px rgba(10,54,119,.10)}
+html.app-mode .menu-card .card-head{min-height:64px;padding:10px 11px}
+html.app-mode .menu-card .card-title{font-size:.98rem}
+html.app-mode .menu-card .card-head small{font-size:.58rem}
+html.app-mode .menu-card .card-icon{width:32px;height:32px}
+html.app-mode .menu-card .card-body{padding:9px 10px 10px}
+html.app-mode .menu-card .area-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.app-mode .menu-card .card-description{font-size:.65rem}
+html.app-mode .menu-card .card-action{min-height:34px;font-size:.66rem}
+html.app-mode .footer{font-size:.58rem;gap:6px}
+html.app-mode .app-header{background:linear-gradient(135deg,#063d91,#0878d7);padding:calc(10px + env(safe-area-inset-top)) 13px 12px;gap:9px}
+html.app-mode .app-header .button--quiet{min-height:34px;padding:7px 9px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11px}
+html.app-mode .bpe-brand-mark{font-size:13px;padding:7px 8px}
+html.app-mode .bpe-brand-caption{font-size:7px}
+html.app-mode .app-brand h1{font-size:17px;line-height:1.2}
+html.app-mode .app-brand p{font-size:9px}
+html.app-mode .work-page-nav,html.app-mode .welcome-strip,html.app-mode .mobile-bottom-nav,html.app-mode .dashboard>.notice,html.app-mode .work-footer{display:none!important}
+html.app-mode .app-primary-tabs{position:sticky;top:0;z-index:45;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px;background:#f1f6ff;border-bottom:1px solid #dce8f8;box-shadow:0 3px 10px rgba(10,54,119,.07)}
+html.app-mode .app-primary-tab{min-height:47px;border-radius:13px;border:1px solid #cadcf5;background:#fff;color:#194a86;font-size:13px;font-weight:700}
+html.app-mode .app-primary-tab.is-active{background:linear-gradient(135deg,#0755c8,#1689e5);border-color:#0755c8;color:#fff;box-shadow:0 4px 12px rgba(7,85,200,.2)}
+html.app-mode .dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 10px calc(18px + env(safe-area-inset-bottom));max-width:100%;margin:0}
+html.app-mode .panel{padding:13px 12px;border:1px solid #d6e4f7;border-radius:17px;background:#fff;box-shadow:0 4px 15px rgba(15,60,125,.07)}
+html.app-mode .panel-heading{margin-bottom:12px;align-items:center}
+html.app-mode .panel-heading h2{font-size:16px;font-weight:700;color:#12376d}
+html.app-mode .panel .eyebrow{font-size:9px;letter-spacing:1px;color:#3973bb}
+html.app-mode .mobile-section-intro{margin:0 0 13px;padding:2px 1px 10px;border-bottom:1px solid #e9f0fa}
+html.app-mode .mobile-section-intro .section-chip{font-size:9px;font-weight:700;letter-spacing:1px;color:#3973bb}
+html.app-mode .mobile-section-intro h2{font-size:17px;margin:3px 0;color:#12376d}
+html.app-mode .mobile-section-intro p{font-size:10px;line-height:1.5;margin:0;color:#71839b}
+html.app-mode .count{font-size:10px;padding:5px 8px;background:#eaf2ff;color:#1554a2}
+html.app-mode .group-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 12px}
+html.app-mode .group-tab{min-height:39px;border:1px solid #cbdcf5;border-radius:10px;background:#edf4ff;color:#1c4d8b;font-size:12px;font-weight:700}
+html.app-mode .group-tab.is-active{background:#0755c8;border-color:#0755c8;color:#fff}
+html.app-mode .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin:0 0 12px}
+html.app-mode .toolbar input,html.app-mode .toolbar select{width:100%;min-width:0;min-height:41px;border:1px solid #cbdcf5;border-radius:10px;padding:8px 10px;background:#fff;color:#1a355d;font-family:inherit;font-size:11px}
+html.app-mode .toolbar select{max-width:116px}
+html.app-mode .work-order-card-list{grid-template-columns:1fr;gap:9px}
+html.app-mode .work-order-card{padding:12px;border:1px solid #d7e5fa;border-radius:14px;box-shadow:0 2px 9px rgba(13,63,132,.06);gap:9px}
+html.app-mode .work-order-identity strong{font-size:14px}
+html.app-mode .work-order-type{font-size:9px;padding:4px 7px}
+html.app-mode .work-order-description{min-height:0;padding:9px 10px;border-radius:9px;background:#f2f7ff}
+html.app-mode .work-order-description>span{font-size:8px}
+html.app-mode .work-order-description p{font-size:11px;line-height:1.5}
+html.app-mode .work-order-card-actions .create-from-order{min-height:38px;padding:8px 13px;border-radius:10px;background:#0755c8;font-size:11px}
+html.app-mode .work-order-card .order-card-detail-toggle{font-size:10px}
+html.app-mode .panel--permits .toolbar{grid-template-columns:1fr}
+html.app-mode .panel--permits .toolbar select{max-width:none}
+html.app-mode .table-wrap{max-width:100%;overflow-x:auto;border:1px solid #d7e5fa;border-radius:10px}
+html.app-mode .permit-table{min-width:760px;font-size:10px}
+html.app-mode .permit-table th,html.app-mode .permit-table td{padding:8px 9px;font-size:10px}
+html.app-mode .empty-note{font-size:11px;padding:18px 8px}
+html.app-mode dialog{width:min(520px,calc(100% - 20px));padding:17px 13px;border-radius:19px}
+html.app-mode dialog label{font-size:11px}
+html.app-mode dialog input,html.app-mode dialog select,html.app-mode dialog textarea{min-height:40px;padding:9px 10px;font-size:12px}
+html.app-mode .dialog-heading h2{font-size:19px}
+@media(max-width:380px){
+ html.app-mode .menu-grid{gap:8px}
+ html.app-mode .menu-card{min-height:150px}
+ html.app-mode .menu-card .card-title{font-size:.9rem}
+ html.app-mode .toolbar{grid-template-columns:1fr}
+ html.app-mode .toolbar select{max-width:none}
+}
