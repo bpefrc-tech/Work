@@ -237,3 +237,23 @@ html.app-mode .dialog-heading h2{font-size:19px}
  html.app-mode .toolbar{grid-template-columns:1fr}
  html.app-mode .toolbar select{max-width:none}
 }
+
+
+/* Final layout corrections: ensure the app tabs render and hidden views never leak through. */
+html.app-mode .app-primary-tabs{display:grid!important}
+html.app-mode .app-primary-tab{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;cursor:pointer}
+html.app-mode .app-primary-tab .app-tab-icon{font-size:17px;line-height:1}
+html.app-mode .panel[hidden],html.app-mode .mobile-utility-panel[hidden],html.app-mode #mobile-my-requests[hidden]{display:none!important}
+html.app-mode .dashboard>.panel{min-width:0;width:100%}
+html.app-mode .panel--orders .panel-heading-actions{gap:6px;flex-wrap:wrap}
+html.app-mode .panel--orders .panel-heading-actions .button{min-height:36px;padding:7px 9px;font-size:10px}
+html.app-mode .panel--orders .toolbar{grid-template-columns:minmax(0,1fr) 104px}
+html.app-mode .panel--orders .toolbar select{max-width:104px}
+html.app-mode .panel--permits .toolbar{grid-template-columns:minmax(0,1fr) 1fr}
+html.app-mode .panel--permits .toolbar select{max-width:none}
+html.app-mode .panel--permits .permit-month-group{border:1px solid #dce8f8;border-radius:12px;margin:9px 0;padding:10px;background:#f9fbff}
+html.app-mode .panel--permits .permit-month-heading{font-size:12px;color:#174d91}
+@media(max-width:380px){
+ html.app-mode .panel--orders .toolbar,html.app-mode .panel--permits .toolbar{grid-template-columns:1fr}
+ html.app-mode .panel--orders .toolbar select{max-width:none}
+}
