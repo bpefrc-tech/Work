@@ -184,7 +184,7 @@
     return '<div class="attachment-panel"><div class="attachment-top"><strong>เอกสารแนบ · ' + escapeHtml(req) + '</strong>' +
       '<label class="file-picker">＋ เพิ่ม / อัปเดตไฟล์<input type="file" multiple data-upload-for="' + escapeHtml(registerId) + '" data-permit-req="' + escapeHtml(req) + '"' accept=".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label></div>' +
       '<p class="attachment-help">เลือกได้หลายไฟล์ · PDF / Word / Excel · ไม่เกิน 25 MB ต่อไฟล์ · อัปโหลดชื่อเดิมเพื่อแทนที่ไฟล์ปัจจุบัน</p>' +
-      '<ul class="doc-list">' + list + '</ul><p class="upload-feedback" data-upload-feedback="' + escapeHtml(req) + '" aria-live="polite"></p></div>';
+      '<ul class="doc-list">' + list + '</ul><p class="upload-feedback" data-upload-feedback="' + escapeHtml(registerId) + '" aria-live="polite"></p></div>';
   }
   function render() {
     const query = ($("search-input").value || "").trim().toLowerCase();
@@ -216,8 +216,8 @@
           '<td><span class="code-value">' + escapeHtml(row.wp_approval || "—") + '</span></td>' +
           '<td><span class="req-value">' + req + '</span></td>' +
           '<td><span class="appr-badge">APPR</span></td>' +
-          '<td><button class="docs-toggle" type="button" data-toggle-docs="' + rowId + '"'>📎 เอกสาร (' + count + ')</button></td></tr>' +
-          '<tr class="docs-row" data-docs-row="' + rowId + '"'' + (openRows.has(row.id) ? "" : " hidden") + '><td colspan="6">' + attachmentPanel(row) + '</td></tr>';
+          '<td><button class="docs-toggle" type="button" data-toggle-docs="' + rowId + '">📎 เอกสาร (' + count + ')</button></td></tr>' +
+          '<tr class="docs-row" data-docs-row="' + rowId + '"' + (openRows.has(row.id) ? "" : " hidden") + '><td colspan="6">' + attachmentPanel(row) + '</td></tr>';
       });
       html += "</tbody></table></div></section>";
     });
@@ -256,7 +256,7 @@
       $("row-count").textContent = "ไม่สามารถโหลดข้อมูลได้";
     } finally { loading = false; }
   }
-  function setFeedback(req,message,isError) {
+  function setFeedback(registerId,message,isError) {
     document.querySelectorAll('[data-upload-feedback="' + CSS.escape(req) + '"]').forEach(target => {
       target.textContent = message;
       target.style.color = isError ? "#a33b3b" : "#2d6d50";
@@ -275,16 +275,16 @@
         const file = files[i], mime = fileMime(file);
         if (!mime) throw new Error("ไฟล์ " + file.name + " ไม่ใช่ PDF, Word หรือ Excel");
         if (file.size > MAX_FILE_SIZE) throw new Error("ไฟล์ " + file.name + " มีขนาดเกิน 25 MB");
-        setFeedback(req,"กำลังอัปโหลด " + (i+1) + "/" + files.length + ": " + file.name,false);
+        setFeedback(registerId,"กำลังอัปโหลด " + (i+1) + "/" + files.length + ": " + file.name,false);
         const ticket = await api("create_document_upload",{registerId,permitReqNo:req,fileName:file.name,contentType:mime,fileSize:file.size});
         const upload = await client.storage.from(BUCKET).uploadToSignedUrl(ticket.path,ticket.token,file,{contentType:mime});
         if (upload.error) throw upload.error;
         await api("complete_document_upload",{registerId,permitReqNo:req,fileName:file.name,path:ticket.path,contentType:mime,fileSize:file.size});
       }
       await loadDocuments();
-      setFeedback(req,"อัปโหลดและบันทึกไฟล์ล่าสุดแล้ว",false);
+      setFeedback(registerId,"อัปโหลดและบันทึกไฟล์ล่าสุดแล้ว",false);
     } catch (error) {
-      setFeedback(req,"อัปโหลดไม่สำเร็จ: " + error.message,true);
+      setFeedback(registerId,"อัปโหลดไม่สำเร็จ: " + error.message,true);
     } finally {
       // Re-enable the picker after success or failure so the same record can accept more files.
       input.disabled = false;
