@@ -441,7 +441,7 @@ function sameWorkOrder(a, b) {
 function isFinishedWorkOrder(row) {
   // These Work Order statuses must never be offered for Permit creation.
   const status = String(row?.status ?? '').trim().toUpperCase().replace(/\\s+/g, '');
-  return ['COMPLETE', 'FINISH', 'WDVMMNGAPPR'].includes(status);
+  return ['COMPLETE', 'FINISH', 'WDVMMNGAPPR', 'W'].includes(status);
 }
 function activePermitForOrder(row) {
   // A Work Order can have only one active Permit across devices.
