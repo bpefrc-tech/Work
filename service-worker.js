@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'bpe-work-shell-v13-ibl-bl1-ble-bl2-20261225';
+const CACHE_VERSION = 'bpe-work-shell-v14-bl1-ibl-bl2-ble-20261225';
 const SHELL_ASSETS = [
   './',
   './index.html',
