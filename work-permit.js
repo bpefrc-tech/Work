@@ -10,28 +10,9 @@ function normalizeGroup(value, fallback = '') {
 // BL / Location is the canonical area. Prefer it over legacy group metadata
 // when the two disagree (for example group=BLE but location=BL1).
 function groupFromRecord(record, data = record?.data || record || {}) {
-  // Resolve the physical BL location first. Internal group fields are fallbacks
-  // only, so stale metadata can never move a BL1 record into BL2 (or vice versa).
-  // Concession / BL and the central table's group_key are authoritative.
-  // Physical Location / Working Area values such as BL35 or DBR03 are not
-  // concession identifiers and must never override BL1 / BL2 classification.
-  return inferGroupFromValue(data?.concession) ||
-    inferGroupFromValue(data?.Concession) ||
-    inferGroupFromValue(data?.bl) ||
-    inferGroupFromValue(data?.BL) ||
-    inferGroupFromValue(data?.legacyBL) ||
-    inferGroupFromValue(data?.legacySource?.Concession) ||
-    inferGroupFromValue(data?.legacySource?.concession) ||
-    inferGroupFromValue(data?.legacySource?.bl) ||
-    inferGroupFromValue(record?.group_key) ||
-    inferGroupFromValue(record?.groupKey) ||
-    inferGroupFromValue(data?.group_key) ||
-    inferGroupFromValue(data?.groupKey) ||
-    inferGroupFromValue(record?.group) ||
-    inferGroupFromValue(data?.group) ||
-    inferGroupFromValue(data?.location) ||
-    inferGroupFromValue(record?.location) ||
-    inferGroupFromValue(data?.workingArea);
+  // Fail closed: group_key/group/location metadata alone cannot prove the
+  // physical area. Only explicit Concession / BL evidence may classify a row.
+  return explicitConcessionGroup({ data }) || '';
 }
 // Excel may label the same two areas as IBL/BLE or BL1/BL2, sometimes
 // embedded in a longer Location / Working Area description.
@@ -51,9 +32,22 @@ function explicitConcessionGroup(row) {
     inferGroupFromValue(data?.Concession) ||
     inferGroupFromValue(data?.legacySource?.Concession) ||
     inferGroupFromValue(data?.legacySource?.concession) ||
+    inferGroupFromValue(data?.legacySource?.bl) ||
+    inferGroupFromValue(data?.legacySource?.BL) ||
     inferGroupFromValue(data?.bl) ||
     inferGroupFromValue(data?.BL) ||
     inferGroupFromValue(data?.legacyBL);
+}
+function showUnverifiedWorkOrderWarning(records) {
+  const count = (records || []).filter(record => !groupFromRecord(record)).length;
+  const feedback = $('import-feedback');
+  if (!feedback) return;
+  if (count) {
+    feedback.textContent = `ซ่อน Work Order ${count.toLocaleString('en-US')} รายการชั่วคราว เนื่องจากไม่มี Concession / BL1 / BL2 ยืนยันพื้นที่ กรุณานำเข้า Excel ที่มีคอลัมน์ Concession เพื่อจัดกลุ่มให้ถูกต้อง`;
+    feedback.style.color = '#a15c00';
+  } else {
+    feedback.textContent = '';
+  }
 }
 let ambiguousWorkOrderKeys = new Set();
 function canonicalizeWorkOrders(rows) {
@@ -728,16 +722,12 @@ $('excel-import').addEventListener('change', async event => {
         // Concession is the primary source of truth. If a row explicitly has a
         // Concession value but it is not BL1 / BL2, reject it rather than silently
         // assigning it to the currently selected tab.
-        const hasExplicitConcession = String(concessionValue ?? '').trim() !== '';
-        const concessionGroup = inferGroupFromValue(concessionValue);
-        const sourceGroup = concessionGroup ||
-          (!hasExplicitConcession ? inferGroupFromValue(groupValue) : '') ||
-          (!hasExplicitConcession ? inferGroupFromValue(locationValue) : '') ||
-          (!hasExplicitConcession ? inferGroupFromValue(workingAreaValue) : '');
-        // Only a dedicated BL page may supply a fallback. The shared page must not
-        // silently assign unclassified rows to whichever tab happens to be active.
-        const group = sourceGroup || (!hasExplicitConcession ? normalizeGroup(fixedGroup) : '');
-        // A dedicated BL page must reject rows explicitly assigned to the other BL.
+        const normalizedConcession = String(concessionValue ?? '').trim().toUpperCase();
+        const concessionGroup = normalizedConcession === 'BL1' ? 'IBL' :
+          normalizedConcession === 'BL2' ? 'BLE' : '';
+        // Concession is mandatory evidence. Never infer a BL from Work Order,
+        // Location, Working Area, the active tab, or stale group metadata.
+        const group = concessionGroup;
         if (!group || (fixedGroup && group !== normalizeGroup(fixedGroup))) { skipped++; return; }
         const normalized = normalizeWorkOrder(workOrder);
         if (importedWorkOrderKeys.has(normalized)) {
@@ -1036,6 +1026,7 @@ function queueWorkRealtimeReload() {
         type: String(record.data?.type ?? record.data?.Type ?? record.data?.['Work Type'] ?? record.data?.['WORK TYPE'] ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
         status: String(record.data?.status ?? record.data?.Status ?? record.data?.['Work Status'] ?? record.data?.['Job Status'] ?? record.data?.['สถานะงาน'] ?? record.status ?? record.Status ?? '').trim()
       })));
+      showUnverifiedWorkOrderWarning(cloud.workOrders || []);
       permits = (cloud.permits || []).map(record => {
         const data = record.data || {};
         const storedGroup = groupFromRecord(record, data);
@@ -1087,6 +1078,7 @@ async function initializeCloudAccess() {
       type: String(record.data?.type ?? record.data?.Type ?? record.data?.['Work Type'] ?? record.data?.['WORK TYPE'] ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
       status: String(record.data?.status ?? record.data?.Status ?? record.data?.['Work Status'] ?? record.data?.['Job Status'] ?? record.data?.['สถานะงาน'] ?? record.status ?? record.Status ?? '').trim()
     })));
+    showUnverifiedWorkOrderWarning(cloud.workOrders || []);
     // Once the central database is reachable, it is authoritative. Do not merge
     // stale device-local Permit rows back into it: deleted records would return.
     permits = (cloud.permits || []).map(record => {
