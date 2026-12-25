@@ -10,11 +10,17 @@ function normalizeGroup(value, fallback = '') {
 // BL / Location is the canonical area. Prefer it over legacy group metadata
 // when the two disagree (for example group=BLE but location=BL1).
 function groupFromRecord(record, data = record?.data || record || {}) {
-  return inferGroupFromValue(data?.location) ||
+  // The central database RPC returns group_key as record.group. Treat that
+  // persisted IBL/BLE value as authoritative; Location/Working Area are
+  // detailed building codes (e.g. BL18, DBL07), not BL1/BL2 group labels.
+  return normalizeGroup(record?.group) ||
+    normalizeGroup(data?.group) ||
+    inferGroupFromValue(data?.legacyBL) ||
+    inferGroupFromValue(data?.bl) ||
+    inferGroupFromValue(data?.legacySource?.bl) ||
+    inferGroupFromValue(data?.location) ||
     inferGroupFromValue(record?.location) ||
-    inferGroupFromValue(data?.workingArea) ||
-    inferGroupFromValue(data?.group) ||
-    inferGroupFromValue(record?.group);
+    inferGroupFromValue(data?.workingArea);
 }
 // Excel may label the same two areas as IBL/BLE or BL1/BL2, sometimes
 // embedded in a longer Location / Working Area description.
@@ -642,7 +648,9 @@ $('excel-import').addEventListener('change', async event => {
       const descKey = findKey(keys, ['Description', 'รายละเอียด', 'รายละเอียดงาน', 'คำอธิบาย']);
       const typeKey = findKey(keys, ['Type', 'ประเภท', 'ประเภทงาน', 'Order Type', 'OrderType', 'Work Type', 'WorkType', 'WO Type', 'ประเภทใบสั่งงาน']);
       const statusKey = findKey(keys, ['Work Status', 'WorkStatus', 'Job Status', 'JobStatus', 'Assignment Status', 'Assign Status', 'Status', 'System Status', 'User Status', 'สถานะงาน', 'สถานะ', 'สถานะใบสั่งงาน', 'สถานะ Work Order']);
-      const groupKey = findKey(keys, ['Group', 'กลุ่ม', 'กลุ่มงาน', 'BL', 'BL Location', 'BL / Location', 'Location', 'Working Area', 'Work Area', 'พื้นที่ทำงาน']);
+      // Read the explicit BL/group field only. Location and Working Area
+      // often contain building codes such as BL18 or DBL07, not BL1/BL2.
+      const groupKey = findKey(keys, ['Group', 'กลุ่ม', 'กลุ่มงาน', 'BL', 'BL Location', 'BL / Location']);
       const fieldKeys = Object.fromEntries(optionalFields.map(([field, aliases]) => [field, findKey(keys, aliases)]));
       if (!woKey || !descKey) { skipped += raw.length; continue; }
 
@@ -655,9 +663,9 @@ $('excel-import').addEventListener('change', async event => {
         // Prefer an explicit area in the Excel row. Only use the dedicated page
         // or current tab as a fallback when the source row has no BL identifier.
         const group = inferGroupFromValue(groupValue) ||
+          normalizeGroup(fixedGroup) ||
           inferGroupFromValue(locationValue) ||
           inferGroupFromValue(workingAreaValue) ||
-          normalizeGroup(fixedGroup) ||
           currentGroup;
         const normalized = normalizeWorkOrder(workOrder);
         const id = group + ':' + normalized;
