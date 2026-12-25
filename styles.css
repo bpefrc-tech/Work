@@ -1064,3 +1064,12 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
 }
 /* Active Permit lock: clearly mark the Work Order as unavailable until its end date. */
 .work-order-card-actions .permit-requested-badge{background:#c62828!important;color:#fff!important;border:1px solid #a91f1f!important;box-shadow:0 2px 6px rgba(198,40,40,.18)}
+
+
+/* Work Order status badge */
+.work-order-card-badges{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.work-order-status{display:inline-flex;align-items:center;padding:5px 10px;border-radius:8px;border:1px solid #d7e2ec;background:#f2f5f8;color:#526579;font-size:12px;font-weight:800;white-space:nowrap}
+.work-order-status--assigned{background:#fff3d6;border-color:#f2d18a;color:#8a5a00}
+.work-order-status--complete{background:#e5f6ed;border-color:#a9dfc0;color:#176b3c}
+.work-order-status--cancelled{background:#fdeaea;border-color:#efb5b5;color:#a12d2d}
+.work-order-status--default{background:#f2f5f8;border-color:#d7e2ec;color:#526579}
