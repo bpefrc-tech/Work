@@ -24,6 +24,10 @@
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-selected', String(active));
     });
+    const orders = document.querySelector('.panel--orders');
+    const permits = document.querySelector('.panel--permits');
+    if (orders) orders.hidden = view !== 'orders';
+    if (permits) permits.hidden = view !== 'permits';
   };
   tabs.addEventListener('click', event => {
     const button = event.target.closest('[data-app-view]');
@@ -42,5 +46,6 @@
   // Match the initial view selected by the existing ?view=permits route.
   const initialView = new URLSearchParams(window.location.search).get('view') === 'permits'
     ? 'permits' : 'orders';
+  if (typeof window.setMobileView === 'function') window.setMobileView(initialView);
   syncTabs(initialView);
 })();
