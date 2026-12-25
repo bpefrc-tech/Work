@@ -257,7 +257,7 @@
     } finally { loading = false; }
   }
   function setFeedback(registerId,message,isError) {
-    document.querySelectorAll('[data-upload-feedback="' + CSS.escape(req) + '"]').forEach(target => {
+    document.querySelectorAll('[data-upload-feedback="' + CSS.escape(registerId) + '"]').forEach(target => {
       target.textContent = message;
       target.style.color = isError ? "#a33b3b" : "#2d6d50";
     });
