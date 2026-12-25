@@ -27,7 +27,7 @@
     return result;
   }
 
-  function normalizeHeader(value) { return String(value ?? "").trim().toLowerCase().replace(/[\\s._#?]+/g,"").replace(/[^a-z0-9ก-๙]/g,""); }
+  function normalizeHeader(value) { return String(value ?? "").trim().toLowerCase().replace(/[\s._#?]+/g,"").replace(/[^a-z0-9ก-๙]/g,""); }
   const IMPORT_HEADERS = {
     "permitreqno":"permit_req_no","description":"description","system":"system","status":"status",
     "owner":"owner","isimpactjob":"is_impact_job","wpapproval":"wp_approval","site":"site",
@@ -45,7 +45,7 @@
     } else {
       const raw = String(value).trim();
       if (!raw) return null;
-      if (/^\\d{4}-\\d{2}-\\d{2}/.test(raw)) return isDateOnly ? raw.slice(0,10) : raw.replace(" ","T").slice(0,19);
+      if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return isDateOnly ? raw.slice(0,10) : raw.replace(" ","T").slice(0,19);
       date = new Date(raw);
     }
     if (Number.isNaN(date.getTime())) throw new Error("รูปแบบวันที่ไม่ถูกต้อง: " + value);
@@ -285,7 +285,9 @@
         else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") { pill.textContent = "Real-time ขัดข้อง"; pill.classList.add("offline"); }
       });
   }
-  $("excel-import-button").addEventListener("click",() => $("excel-import-input").click());\n  $("excel-import-input").addEventListener("change",event => { const file=event.target.files && event.target.files[0]; if(file) importExcelAutomatically(file); });\n  $("search-input").addEventListener("input",render);
+  $("excel-import-button").addEventListener("click",() => $("excel-import-input").click());
+  $("excel-import-input").addEventListener("change",event => { const file=event.target.files && event.target.files[0]; if(file) importExcelAutomatically(file); });
+  $("search-input").addEventListener("input",render);
   $("month-filter").addEventListener("change",render);
   $("refresh-button").addEventListener("click",refreshAll);
   $("top-upload-toggle").addEventListener("click",() => {
