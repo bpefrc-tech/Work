@@ -1,4 +1,13 @@
 const BPE_WORK_API_URL = 'https://sztagqafqplarggxhvny.supabase.co/functions/v1/bpe-work-api';
+// Canonical internal groups and the exact BL / Location shown to users.
+const LOCATION_BY_GROUP = Object.freeze({ IBL: 'BL1', BLE: 'BL2' });
+function normalizeGroup(value, fallback = '') {
+  const key = String(value ?? '').trim().toUpperCase();
+  if (key === 'IBL' || key === 'BL1') return 'IBL';
+  if (key === 'BLE' || key === 'BL2') return 'BLE';
+  return fallback;
+}
+const locationForGroup = group => LOCATION_BY_GROUP[normalizeGroup(group)] || '';
 let cloudReady = false;
 let cloudSyncTimers = {};
 let cloudSyncInFlight = {};
@@ -53,14 +62,19 @@ function loadPermits() {
     return parsed.filter(p =>
       p && typeof p.id === 'string' &&
       typeof p.workOrder === 'string' &&
-      ['IBL', 'BLE'].includes(p.group) &&
+      normalizeGroup(p.group || p.location) &&
       typeof p.startDate === 'string' &&
       typeof p.endDate === 'string'
-    ).map(p => ({
-      ...p,
-      workTypes: Array.isArray(p.workTypes) ? p.workTypes : [],
-      equipment: Array.isArray(p.equipment) ? p.equipment : []
-    }));
+    ).map(p => {
+      const group = normalizeGroup(p.group || p.location);
+      return {
+        ...p,
+        group,
+        location: locationForGroup(group),
+        workTypes: Array.isArray(p.workTypes) ? p.workTypes : [],
+        equipment: Array.isArray(p.equipment) ? p.equipment : []
+      };
+    });
   } catch (error) {
     console.warn('ไม่สามารถอ่านข้อมูล Permit จาก Browser Storage ได้', error);
     return [];
@@ -127,9 +141,7 @@ const pageParams = new URLSearchParams(location.search);
 const viewMode = ['orders','permits','all'].includes(pageParams.get('view')) ? pageParams.get('view') : 'all';
 const fixedGroup = document.body.dataset.workGroup;
 const allGroupsView = viewMode === 'all' && !fixedGroup;
-let currentGroup = fixedGroup || (pageParams.get('group') === 'BLE' ? 'BLE' : 'IBL');
-const LOCATION_BY_GROUP = Object.freeze({ IBL: 'BL1', BLE: 'BL2' });
-const locationForGroup = group => LOCATION_BY_GROUP[group] || '';
+let currentGroup = fixedGroup ? normalizeGroup(fixedGroup) : normalizeGroup(pageParams.get('group'), 'IBL');
 if (fixedGroup) {
   // Dedicated IBL/BLE pages must never show a group selector. Remove it from
   // the DOM (CSS display rules can otherwise override the browser [hidden] style).
@@ -487,7 +499,7 @@ function renderPermits() {
   $('permits-empty').hidden = visible.length > 0;
   const rows = visible.map(p => `<tr>
     <td><span class="permit-date-month">${escapeHtml(monthHeading([p],monthInfo(p.startDate)))}</span></td>
-    <td>${escapeHtml(p.location || locationForGroup(p.group) || '-')}</td>
+    <td>${escapeHtml(locationForGroup(p.group) || '-')}</td>
     <td>${escapeHtml(p.workOrder)}</td>
     <td>${p.approvalLocked ? `<span class="approval-locked">${escapeHtml(p.approval)}</span>` : `<input class="approval-input" data-approval-id="${escapeHtml(p.id)}" type="text" minlength="13" maxlength="13" autocomplete="off" value="${escapeHtml(p.approval)}" placeholder="13 ตัวอักษร" aria-label="WP Approval กรอก 13 ตัวอักษร" ${p.requestNoLocked ? '' : 'disabled'}>`}</td>
     <td>${p.requestNoLocked ? `<span class="request-no-locked">${escapeHtml(p.requestNo)}</span>` : `<input class="request-no-input" data-request-id="${escapeHtml(p.id)}" type="text" minlength="12" maxlength="12" autocomplete="off" value="${escapeHtml(p.requestNo)}" placeholder="12 ตัวอักษร" aria-label="Permit Req. No. กรอก 12 ตัวอักษร">`}</td>
@@ -612,7 +624,7 @@ $('excel-import').addEventListener('change', async event => {
         const workOrder = String(row[woKey] ?? '').trim();
         if (!workOrder) { skipped++; return; }
         const groupValue = groupKey ? String(row[groupKey] ?? '').trim().toUpperCase() : currentGroup;
-        const group = fixedGroup || (['IBL', 'BLE'].includes(groupValue) ? groupValue : currentGroup);
+        const group = normalizeGroup(fixedGroup || groupValue, currentGroup);
         const normalized = normalizeWorkOrder(workOrder);
         const id = group + ':' + normalized;
         const previous = previousById.get(id) || {};
@@ -884,7 +896,11 @@ function queueWorkRealtimeReload() {
         type: String(record.data?.type ?? record.data?.Type ?? record.data?.ประเภท ?? record.type ?? record.Type ?? '').trim(),
         status: String(record.data?.status ?? record.data?.Status ?? record.data?.['Work Status'] ?? record.data?.['Job Status'] ?? record.data?.['สถานะงาน'] ?? record.status ?? record.Status ?? '').trim()
       }));
-      permits = (cloud.permits || []).map(record => ({ ...(record.data || {}), id: record.id, group: record.group }));
+      permits = (cloud.permits || []).map(record => {
+        const data = record.data || {};
+        const group = normalizeGroup(record.group || data.group || data.location);
+        return { ...data, id: record.id, group, location: locationForGroup(group) };
+      }).filter(record => record.group);
       localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
       localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
       renderAll();
@@ -930,7 +946,11 @@ async function initializeCloudAccess() {
     }));
     // Once the central database is reachable, it is authoritative. Do not merge
     // stale device-local Permit rows back into it: deleted records would return.
-    permits = (cloud.permits || []).map(record => ({ ...(record.data || {}), id: record.id, group: record.group }));
+    permits = (cloud.permits || []).map(record => {
+      const data = record.data || {};
+      const group = normalizeGroup(record.group || data.group || data.location);
+      return { ...data, id: record.id, group, location: locationForGroup(group) };
+    }).filter(record => record.group);
     localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
     localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
     cloudReady = true;
