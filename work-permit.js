@@ -593,7 +593,7 @@ $('excel-import').addEventListener('change', async event => {
     event.target.value = '';
   }
 });
-$('permit-form').addEventListener('submit',event=>{
+$('permit-form').addEventListener('submit',async event=>{
   event.preventDefault();
   const form=event.currentTarget,data=new FormData(form);
   const editPermitId=form.dataset.editPermitId;
@@ -624,6 +624,20 @@ $('permit-form').addEventListener('submit',event=>{
       updatedAt:new Date().toISOString()
     });
     if(!savePermits()){Object.assign(target,previous);alert('บันทึกการแก้ไขไม่สำเร็จ');return;}
+    try {
+      if (!cloudReady) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ กรุณารอให้ระบบเชื่อมต่อแล้วลองบันทึกอีกครั้ง');
+      // Replace the existing Permit record in the shared database before closing.
+      // Cancel the debounced save scheduled by savePermits and wait for older writes.
+      await flushCloudSave('upsert_permits');
+      await cloudApi('upsert_permits', permits.map(p => ({ id: p.id, group: p.group, data: p })));
+      cloudSyncStatus('บันทึกข้อมูล Permit ล่าสุดแล้ว');
+    } catch (error) {
+      Object.assign(target,previous);
+      localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+      alert('อัปเดต Permit ในฐานข้อมูลกลางไม่สำเร็จ: ' + error.message + '\\nข้อมูลเดิมยังคงอยู่ กรุณาลองบันทึกอีกครั้ง');
+      renderAll();
+      return;
+    }
     localStorage.setItem(technicianNameStorageKey(target.group),requesterName);
     localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({pic}));
     form.reset(); form.dataset.changeReview='0';
