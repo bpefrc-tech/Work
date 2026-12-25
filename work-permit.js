@@ -404,8 +404,9 @@ function sameWorkOrder(a, b) {
     normalizeWorkOrder(a.workOrder) === normalizeWorkOrder(b.workOrder);
 }
 function isFinishedWorkOrder(row) {
-  // Use the imported Excel status; retain the source row and Permit history.
-  return /FINISH|COMPLETE/i.test(String(row?.status ?? ''));
+  // Exclude only these exact terminal/status codes. All other statuses remain selectable.
+  const status = String(row?.status ?? '').trim().toUpperCase();
+  return ['COMPLETE', 'FINISH', 'W'].includes(status);
 }
 function activePermitForOrder(row) {
   // A Work Order can have only one active Permit across devices.
