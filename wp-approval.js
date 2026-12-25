@@ -145,16 +145,6 @@
     return new Intl.DateTimeFormat("th-TH",{dateStyle:"short",timeStyle:"short"}).format(date);
   }
   function docsFor(req) { return documents.filter(doc => doc.permit_req_no === req).sort((a,b) => String(b.updated_at).localeCompare(String(a.updated_at))); }
-  function updateTopUploadOptions() {
-    const select = $("top-upload-permit");
-    if (!select) return;
-    const current = select.value;
-    const permits = Array.from(new Set(rows.map(row => row.permit_req_no).filter(Boolean)));
-    select.innerHTML = '<option value="">เลือกเลข Permit Req. No.</option>' + permits.map(req => '<option value="' + escapeHtml(req) + '">' + escapeHtml(req) + '</option>').join("");
-    select.value = permits.includes(current) ? current : "";
-    $("top-upload-input").disabled = !select.value;
-    $("top-upload-input").setAttribute("data-upload-for",select.value || "__top__");
-  }
   function attachmentPanel(row) {
     const req = row.permit_req_no;
     const docs = docsFor(req);
@@ -208,7 +198,6 @@
     });
     $("approval-groups").innerHTML = html;
     $("empty-state").hidden = filtered.length > 0;
-    updateTopUploadOptions();
   }
   async function loadRows() {
     const result = await client.from("wp_approval_register").select("permit_req_no,description,wp_approval,work_order,status,target_start,scheduled_start,updated_at")
@@ -251,7 +240,6 @@
         if (!mime) throw new Error("ไฟล์ " + file.name + " ไม่ใช่ PDF, Word หรือ Excel");
         if (file.size > MAX_FILE_SIZE) throw new Error("ไฟล์ " + file.name + " มีขนาดเกิน 25 MB");
         setFeedback(req,"กำลังอัปโหลด " + (i+1) + "/" + files.length + ": " + file.name,false);
-        if (input.id === "top-upload-input") setFeedback("__top__","กำลังอัปโหลด " + (i+1) + "/" + files.length + ": " + file.name,false);
         const ticket = await api("create_document_upload",{permitReqNo:req,fileName:file.name,contentType:mime,fileSize:file.size});
         const upload = await client.storage.from(BUCKET).uploadToSignedUrl(ticket.path,ticket.token,file,{contentType:mime});
         if (upload.error) throw upload.error;
@@ -259,12 +247,9 @@
       }
       await loadDocuments();
       setFeedback(req,"อัปโหลดและบันทึกไฟล์ล่าสุดแล้ว",false);
-      if (input.id === "top-upload-input") setFeedback("__top__","อัปโหลดและบันทึกไฟล์ล่าสุดแล้ว",false);
     } catch (error) {
       setFeedback(req,"อัปโหลดไม่สำเร็จ: " + error.message,true);
-      if (input.id === "top-upload-input") setFeedback("__top__","อัปโหลดไม่สำเร็จ: " + error.message,true);
     }
-    finally { input.disabled = !($("top-upload-permit").value) && input.id === "top-upload-input"; input.value = ""; }
   }
   async function downloadDocument(id) {
     const popup = window.open("about:blank","_blank");
@@ -291,21 +276,6 @@
   $("search-input").addEventListener("input",render);
   $("month-filter").addEventListener("change",render);
   $("refresh-button").addEventListener("click",refreshAll);
-  $("top-upload-toggle").addEventListener("click",() => {
-    const panel = $("top-upload-panel"), opening = panel.hidden;
-    panel.hidden = !opening;
-    $("top-upload-toggle").setAttribute("aria-expanded",String(opening));
-    if (opening) panel.scrollIntoView({behavior:"smooth",block:"nearest"});
-  });
-  $("top-upload-permit").addEventListener("change",event => {
-    const input = $("top-upload-input");
-    input.setAttribute("data-upload-for",event.target.value || "__top__");
-    input.disabled = !event.target.value;
-    input.value = "";
-    if (!event.target.value) setFeedback("__top__","กรุณาเลือก Permit Req. No. ก่อนเลือกไฟล์",true);
-    else setFeedback("__top__","พร้อมแนบไฟล์ให้ " + event.target.value,false);
-  });
-  $("top-upload-input").addEventListener("change",event => uploadFiles(event.target));
   $("approval-groups").addEventListener("click",event => {
     const toggle = event.target.closest("[data-toggle-docs]");
     if (toggle) { const row = document.querySelector('[data-docs-row="' + CSS.escape(toggle.getAttribute("data-toggle-docs")) + '"]'); if (row) row.hidden = !row.hidden; return; }
@@ -314,7 +284,7 @@
     const remove = event.target.closest("[data-delete-doc]");
     if (remove) deleteDocument(remove.getAttribute("data-delete-doc"));
   });
-  $("approval-groups").addEventListener("change",event => { const input = event.target.closest("[data-upload-for]"); if (input && input.id !== "top-upload-input") uploadFiles(input); });
+  $("approval-groups").addEventListener("change",event => { const input = event.target.closest("[data-upload-for]"); if (input) uploadFiles(input); });
   document.addEventListener("visibilitychange",() => { if (!document.hidden) refreshAll(); });
   refreshAll().then(startRealtime);
 })();
