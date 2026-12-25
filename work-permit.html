@@ -30,7 +30,7 @@
   <section class="panel panel--orders" id="orders">
     <div class="mobile-section-intro"><span class="section-chip">01 / REQUEST</span><h2>เลือกงานที่ต้องการขอ</h2><p>เลือกกลุ่มงานและค้นหา Work Order เพื่อส่งคำขอ</p></div>
     <div class="panel-heading"><div><p class="eyebrow">WORK ORDER</p><h2>รายการ Work Order</h2></div><div class="panel-heading-actions"><label class="button button--import" for="excel-import"><span aria-hidden="true">⇧</span> นำเข้า Excel</label><input id="excel-import" type="file" accept=".xlsx,.xls,.csv" hidden><span class="count" id="order-count">0 รายการ</span></div></div>
-    <div class="group-switch" role="group" aria-label="เลือกกลุ่มงาน"><button type="button" class="group-tab is-active" data-group="IBL">IBL</button><button type="button" class="group-tab" data-group="BLE">BLE</button></div>
+    <div class="group-switch" role="group" aria-label="เลือกกลุ่มงาน"><button type="button" class="group-tab is-active" data-group="IBL">BL1</button><button type="button" class="group-tab" data-group="BLE">BL2</button></div>
     <div class="toolbar"><input id="order-search" type="search" placeholder="ค้นหาเลข WO หรือรายละเอียดงาน" aria-label="ค้นหา Work Order"><select id="type-filter" aria-label="กรองประเภท"><option value="ALL">ทุกประเภท</option><option value="CM">CM</option><option value="MS">MS</option></select></div>
     <div id="orders-body" class="work-order-card-list" aria-live="polite"></div>
     <p class="empty-note" id="orders-empty">ยังไม่มีข้อมูล Work Order — เลือกนำเข้าไฟล์ Excel เพื่อเพิ่มหรืออัปเดตข้อมูล</p><p class="import-feedback" id="import-feedback" role="status" aria-live="polite"></p>
@@ -60,6 +60,6 @@
   <div class="dialog-actions"><button class="button button--quiet" type="button" id="cancel-dialog">ยกเลิก</button><button class="button button--primary" type="submit">บันทึก Permit</button></div>
 </form>
 </dialog>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="work-permit.js?v=central-group-key-priority-20261225-2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="work-permit.js?v=location-split-bl1-bl2-20261225-1"></script>
 <script src="app-mode.js?v=app-interactions-20261225-1"></script>
 </body></html>
