@@ -1394,4 +1394,8 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
   .app-body .more-action{width:100%}
 }
 
+/* Keep collapsed Permit detail rows hidden on narrow screens; the mobile grid rule must not override the hidden attribute. */
+.app-body .permit-table tbody tr[hidden],
+.app-body .permit-request-detail-row[hidden]{display:none!important;}
+
 .mobile-nav-link{text-decoration:none;color:inherit;}
