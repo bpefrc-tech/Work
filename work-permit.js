@@ -339,13 +339,11 @@ function sameWorkOrder(a, b) {
     normalizeWorkOrder(a.workOrder) === normalizeWorkOrder(b.workOrder);
 }
 function activePermitForOrder(row) {
-  // Keep the Work Order locked while its Permit has not reached its end date.
-  // The lock expires automatically on the day after the Permit end date.
-  const today = localTodayISO();
+  // A Work Order can have only one active Permit across devices.
+  // Reuse its existing draft/revision instead of creating a second record.
   return permits.find(p =>
     sameWorkOrder(p, row) &&
-    !['ยกเลิก', 'ปิดงาน'].includes(p.status) &&
-    p.startDate && p.endDate && p.endDate >= today
+    !['ยกเลิก', 'ปิดงาน'].includes(p.status)
   );
 }
 function overlappingPermits(row, startDate, endDate) {
@@ -377,8 +375,11 @@ function renderOrders() {
     const workStatus = String(row.workStatus ?? row.jobStatus ?? row.assignmentStatus ?? row.assignStatus ?? row.status ?? row.Status ?? row.STATUS ?? row['สถานะงาน'] ?? row['สถานะ'] ?? '').trim();
     const statusLabel = workStatus || 'ไม่ระบุสถานะงาน';
     const statusClassName = /assign/i.test(workStatus) ? 'work-order-status--assigned' : /complete|closed|เสร็จ|ปิดงาน/i.test(workStatus) ? 'work-order-status--complete' : /cancel|ยกเลิก/i.test(workStatus) ? 'work-order-status--cancelled' : 'work-order-status--default';
+    const permitLocked = activePermit && ['รออนุมัติ','อนุมัติ','อนุมัติแล้ว'].includes(activePermit.status);
     const action = activePermit
-      ? '<span class="permit-requested-badge">มี Permit แล้ว</span><button type="button" class="button button--quiet consider-change-from-order" data-index="'+i+'">พิจารณาเปลี่ยนประเภทงาน/อุปกรณ์</button>'
+      ? '<span class="permit-requested-badge">มี Permit แล้ว</span>' + (permitLocked
+          ? '<span class="permit-requested-badge">สถานะล็อกการแก้ไข</span>'
+          : '<button type="button" class="button button--quiet edit-from-order" data-index="'+i+'">แก้ไขคำขอ</button>')
       : `<button type="button" class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
     return `<article class="work-order-card">
       <div class="work-order-card-head"><div class="work-order-identity"><strong>${escapeHtml(row.workOrder)}</strong></div><div class="work-order-card-badges"><span class="work-order-type">${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span><span class="work-order-status ${statusClassName}">${escapeHtml(statusLabel)}</span></div></div>
@@ -386,11 +387,12 @@ function renderOrders() {
       <div class="work-order-card-actions">${action}</div>
     </article>`;
   }).join('');
-  const openPermitForm = (button, isChangeReview) => {
+  const openPermitForm = (button, existingPermit = null) => {
     const row = rows[Number(button.dataset.index)];
-    if (!row || (!isChangeReview && activePermitForOrder(row))) { renderOrders(); return; }
+    if (!row) return;
     const form = $('permit-form');
     form.reset();
+    delete form.dataset.editPermitId;
     try {
       const profile = JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1') || 'null');
       populateTechnicianNames(row.group);
@@ -399,11 +401,46 @@ function renderOrders() {
     form.elements.workOrder.value = row.workOrder;
     form.elements.description.value = row.description;
     form.dataset.group = row.group;
-    form.dataset.changeReview = isChangeReview ? '1' : '0';
+    form.dataset.changeReview = '0';
+    const heading = form.querySelector('.dialog-heading h2');
+    const submit = form.querySelector('button[type="submit"]');
+    if (existingPermit) {
+      if (['รออนุมัติ','อนุมัติ','อนุมัติแล้ว'].includes(existingPermit.status)) {
+        alert('Permit นี้เข้าสถานะรออนุมัติหรืออนุมัติแล้ว จึงไม่สามารถแก้ไขได้');
+        return;
+      }
+      form.dataset.editPermitId = existingPermit.id;
+      const requesterField = form.elements.requesterName;
+      if (existingPermit.requesterName && !Array.from(requesterField.options).some(option => option.value === existingPermit.requesterName)) {
+        const option = document.createElement('option');
+        option.value = existingPermit.requesterName;
+        option.textContent = existingPermit.requesterName;
+        requesterField.appendChild(option);
+      }
+      requesterField.value = existingPermit.requesterName || '';
+      form.elements.pic.value = existingPermit.pic || '';
+      form.elements.startDate.value = existingPermit.startDate || '';
+      form.elements.endDate.value = existingPermit.endDate || '';
+      form.elements.startTime.value = existingPermit.startTime || '';
+      form.elements.endTime.value = existingPermit.endTime || '';
+      form.elements.notes.value = existingPermit.notes || '';
+      form.querySelectorAll('input[name="workType"]').forEach(field => field.checked = (existingPermit.workTypes || []).includes(field.value));
+      form.querySelectorAll('input[name="equipment"]').forEach(field => field.checked = (existingPermit.equipment || []).includes(field.value));
+      if (heading) heading.textContent = 'อัปเดต Permit';
+      if (submit) submit.textContent = 'บันทึกการอัปเดต';
+    } else {
+      if (heading) heading.textContent = 'สร้าง Permit';
+      if (submit) submit.textContent = 'บันทึก Permit';
+    }
     dialog.showModal();
   };
-  document.querySelectorAll('.create-from-order').forEach(button => button.addEventListener('click', () => openPermitForm(button, false)));
-  document.querySelectorAll('.consider-change-from-order').forEach(button => button.addEventListener('click', () => openPermitForm(button, true)));
+  document.querySelectorAll('.create-from-order').forEach(button => button.addEventListener('click', () => openPermitForm(button)));
+  document.querySelectorAll('.edit-from-order').forEach(button => button.addEventListener('click', () => {
+    const row = rows[Number(button.dataset.index)];
+    const existing = row && activePermitForOrder(row);
+    if (!existing) { renderOrders(); return; }
+    openPermitForm(button, existing);
+  }));
   document.querySelectorAll('[data-order-detail]').forEach(button => button.addEventListener('click', () => {
     const panel = $('order-detail-' + button.dataset.orderDetail);
     if (!panel) return;
@@ -596,10 +633,25 @@ $('excel-import').addEventListener('change', async event => {
 $('permit-form').addEventListener('submit',async event=>{
   event.preventDefault();
   const form=event.currentTarget,data=new FormData(form);
-  const editPermitId=form.dataset.editPermitId;
+  let editPermitId=form.dataset.editPermitId;
   const workTypes=data.getAll('workType'), equipment=data.getAll('equipment');
   if(!workTypes.length){alert('กรุณาเลือกประเภทงานอย่างน้อย 1 รายการ');return;}
   if(!equipment.length){alert('กรุณาเลือกอุปกรณ์ที่ใช้อย่างน้อย 1 รายการ');return;}
+  // If another device created this Work Order's Permit after this page loaded,
+  // convert this submission into an update of that same record, never an insert.
+  if(!editPermitId){
+    const formGroup=form.dataset.group||currentGroup;
+    const formWorkOrder=String(data.get('workOrder')||'');
+    const existing=permits.find(p=>sameWorkOrder(p,{group:formGroup,workOrder:formWorkOrder})&&!['ยกเลิก','ปิดงาน'].includes(p.status));
+    if(existing){
+      if(['รออนุมัติ','อนุมัติ','อนุมัติแล้ว'].includes(existing.status)){
+        alert('Work Order นี้มี Permit ที่เข้าสถานะรออนุมัติหรืออนุมัติแล้ว จึงไม่สามารถแก้ไขหรือสร้างซ้ำได้');
+        return;
+      }
+      editPermitId=existing.id;
+      form.dataset.editPermitId=existing.id;
+    }
+  }
   if(editPermitId){
     const target=permits.find(p=>p.id===editPermitId);
     if(!target || ['รออนุมัติ','อนุมัติ','อนุมัติแล้ว','ยกเลิก','ปิดงาน'].includes(target.status)){alert('Permit สถานะรออนุมัติหรืออนุมัติแล้ว ไม่สามารถแก้ไขได้');return;}
@@ -670,9 +722,6 @@ $('permit-form').addEventListener('submit',async event=>{
   if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():`device-${Date.now()}-${Math.random().toString(36).slice(2)}`);localStorage.setItem(deviceKey,deviceId);}
   localStorage.setItem(technicianNameStorageKey(group), requesterName);
   localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({pic}));
-  if(permits.some(p=>sameWorkOrder(p,{group,workOrder})&&!['ยกเลิก','ปิดงาน'].includes(p.status))){
-    alert('Work Order นี้มีคำขออยู่แล้วจากอุปกรณ์อื่น ไม่สามารถสร้าง Permit ซ้ำได้ กรุณาไปที่ “Permit ที่บันทึกแล้ว” เพื่อแก้ไขคำขอเดิม หากยังไม่เข้าสถานะรออนุมัติหรืออนุมัติแล้ว');return;
-  }
   permits.push({id:`permit-${Date.now()}-${permits.length}`,group,workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:'',createdAt:new Date().toISOString()});
   if (!savePermits()) {
     permits.pop();
