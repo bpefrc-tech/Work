@@ -10,10 +10,22 @@ function normalizeGroup(value, fallback = '') {
 // BL / Location is the canonical area. Prefer it over legacy group metadata
 // when the two disagree (for example group=BLE but location=BL1).
 function groupFromRecord(record, data = record?.data || record || {}) {
-  return normalizeGroup(data?.location) ||
-    normalizeGroup(record?.location) ||
-    normalizeGroup(data?.group) ||
-    normalizeGroup(record?.group);
+  return inferGroupFromValue(data?.location) ||
+    inferGroupFromValue(record?.location) ||
+    inferGroupFromValue(data?.workingArea) ||
+    inferGroupFromValue(data?.group) ||
+    inferGroupFromValue(record?.group);
+}
+// Excel may label the same two areas as IBL/BLE or BL1/BL2, sometimes
+// embedded in a longer Location / Working Area description.
+function inferGroupFromValue(value) {
+  const text = String(value ?? '').trim().toUpperCase();
+  if (!text) return '';
+  const exact = normalizeGroup(text);
+  if (exact) return exact;
+  if (/(^|[^A-Z0-9])(?:IBL|BL1)(?=$|[^A-Z0-9])/.test(text)) return 'IBL';
+  if (/(^|[^A-Z0-9])(?:BLE|BL2)(?=$|[^A-Z0-9])/.test(text)) return 'BLE';
+  return '';
 }
 const locationForGroup = group => LOCATION_BY_GROUP[normalizeGroup(group)] || '';
 const groupDisplayLabel = group => {
@@ -630,15 +642,23 @@ $('excel-import').addEventListener('change', async event => {
       const descKey = findKey(keys, ['Description', 'รายละเอียด', 'รายละเอียดงาน', 'คำอธิบาย']);
       const typeKey = findKey(keys, ['Type', 'ประเภท', 'ประเภทงาน', 'Order Type', 'OrderType', 'Work Type', 'WorkType', 'WO Type', 'ประเภทใบสั่งงาน']);
       const statusKey = findKey(keys, ['Work Status', 'WorkStatus', 'Job Status', 'JobStatus', 'Assignment Status', 'Assign Status', 'Status', 'System Status', 'User Status', 'สถานะงาน', 'สถานะ', 'สถานะใบสั่งงาน', 'สถานะ Work Order']);
-      const groupKey = findKey(keys, ['Group', 'กลุ่ม', 'กลุ่มงาน']);
+      const groupKey = findKey(keys, ['Group', 'กลุ่ม', 'กลุ่มงาน', 'BL', 'BL Location', 'BL / Location', 'Location', 'Working Area', 'Work Area', 'พื้นที่ทำงาน']);
       const fieldKeys = Object.fromEntries(optionalFields.map(([field, aliases]) => [field, findKey(keys, aliases)]));
       if (!woKey || !descKey) { skipped += raw.length; continue; }
 
       raw.forEach(row => {
         const workOrder = String(row[woKey] ?? '').trim();
         if (!workOrder) { skipped++; return; }
-        const groupValue = groupKey ? String(row[groupKey] ?? '').trim().toUpperCase() : currentGroup;
-        const group = normalizeGroup(fixedGroup || groupValue, currentGroup);
+        const groupValue = groupKey ? row[groupKey] : '';
+        const locationValue = fieldKeys.location ? row[fieldKeys.location] : '';
+        const workingAreaValue = fieldKeys.workingArea ? row[fieldKeys.workingArea] : '';
+        // Prefer an explicit area in the Excel row. Only use the dedicated page
+        // or current tab as a fallback when the source row has no BL identifier.
+        const group = inferGroupFromValue(groupValue) ||
+          inferGroupFromValue(locationValue) ||
+          inferGroupFromValue(workingAreaValue) ||
+          normalizeGroup(fixedGroup) ||
+          currentGroup;
         const normalized = normalizeWorkOrder(workOrder);
         const id = group + ':' + normalized;
         const previous = previousById.get(id) || {};
