@@ -91,3 +91,8 @@ button,input,select{font:inherit}
 .top-upload-help{margin:9px 0 0}
 .top-upload-panel .upload-feedback{margin-bottom:0}
 @media(max-width:760px){.intro-side{justify-content:flex-start}.top-upload-button{font-size:11px;padding:8px 10px}.top-upload-panel{padding:13px}.top-upload-controls{grid-template-columns:1fr;gap:5px}.top-upload-controls label:not(:first-child){margin-top:7px}}
+
+.excel-import-button{border:1px solid #20724f;background:#20724f;color:#fff;padding:9px 13px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 3px 8px #173a5b18}
+.excel-import-button:hover{background:#185d40}.excel-import-button:disabled{opacity:.6;cursor:wait}
+.import-feedback{flex-basis:100%;font-size:11px;color:#286b4c;min-height:0}.import-feedback.error{color:#a33b3b}
+@media(max-width:760px){.excel-import-button{font-size:11px;padding:8px 10px}}

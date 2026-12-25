@@ -26,7 +26,112 @@
     if (!response.ok) throw new Error(result.error || result.message || "ไม่สามารถทำรายการกับระบบเอกสารได้");
     return result;
   }
-  function monthKey(date) { return date ? String(date).slice(0,7) : "ไม่ระบุเดือน"; }
+
+  function normalizeHeader(value) { return String(value ?? "").trim().toLowerCase().replace(/[\s._#?]+/g,"").replace(/[^a-z0-9ก-๙]/g,""); }
+  const IMPORT_HEADERS = {
+    "permitreqno":"permit_req_no","description":"description","system":"system","status":"status",
+    "owner":"owner","isimpactjob":"is_impact_job","wpapproval":"wp_approval","site":"site",
+    "workorder":"work_order","targetstart":"target_start","scheduledstart":"scheduled_start",
+    "picno":"pic_no","history":"history"
+  };
+  function excelDate(value, isDateOnly) {
+    if (value === "" || value == null) return null;
+    let date;
+    if (value instanceof Date) date = value;
+    else if (typeof value === "number") {
+      const parsed = XLSX.SSF.parse_date_code(value);
+      if (!parsed) throw new Error("พบวันที่ Excel ที่อ่านไม่ได้");
+      date = new Date(parsed.y,parsed.m-1,parsed.d,parsed.H || 0,parsed.M || 0,Math.floor(parsed.S || 0));
+    } else {
+      const raw = String(value).trim();
+      if (!raw) return null;
+      if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return isDateOnly ? raw.slice(0,10) : raw.replace(" ","T").slice(0,19);
+      date = new Date(raw);
+    }
+    if (Number.isNaN(date.getTime())) throw new Error("รูปแบบวันที่ไม่ถูกต้อง: " + value);
+    const pad = n => String(n).padStart(2,"0");
+    const day = date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate());
+    return isDateOnly ? day : day+"T"+pad(date.getHours())+":"+pad(date.getMinutes())+":"+pad(date.getSeconds());
+  }
+  function parseImportWorkbook(file) {
+    return new Promise((resolve,reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("อ่านไฟล์ Excel ไม่สำเร็จ"));
+      reader.onload = event => {
+        try {
+          const workbook = XLSX.read(event.target.result,{type:"array",cellDates:true});
+          const sheetName = workbook.SheetNames.find(name => normalizeHeader(name) === "listofworkpermit") || workbook.SheetNames[0];
+          if (!sheetName) throw new Error("ไม่พบชีตข้อมูลในไฟล์");
+          const sheet = workbook.Sheets[sheetName];
+          const matrix = XLSX.utils.sheet_to_json(sheet,{header:1,defval:"",raw:true});
+          if (!matrix.length) throw new Error("ไม่พบข้อมูลในชีต");
+          const headerIndex = matrix.findIndex(row => row.some(cell => normalizeHeader(cell) === "permitreqno"));
+          if (headerIndex < 0) throw new Error("ไม่พบคอลัมน์ Permit Req. No.");
+          const headerMap = {};
+          matrix[headerIndex].forEach((cell,index) => {
+            const key = IMPORT_HEADERS[normalizeHeader(cell)];
+            if (key) headerMap[key] = index;
+          });
+          const required = ["permit_req_no","description","system","status","owner","is_impact_job","wp_approval","site","work_order","target_start","scheduled_start","pic_no","history"];
+          const missing = required.filter(key => headerMap[key] == null);
+          if (missing.length) throw new Error("ไฟล์ขาดคอลัมน์: " + missing.join(", "));
+          const records = [];
+          for (const cells of matrix.slice(headerIndex+1)) {
+            const get = key => cells[headerMap[key]] ?? "";
+            const permit = String(get("permit_req_no")).trim();
+            if (!permit) continue;
+            records.push({
+              permit_req_no:permit,
+              description:String(get("description")).trim(),
+              system:String(get("system")).trim(),
+              status:String(get("status")).trim().toUpperCase(),
+              owner:String(get("owner")).trim(),
+              is_impact_job:String(get("is_impact_job")).trim().toUpperCase(),
+              wp_approval:String(get("wp_approval")).trim(),
+              site:String(get("site")).trim(),
+              work_order:String(get("work_order")).trim(),
+              target_start:excelDate(get("target_start"),true),
+              scheduled_start:excelDate(get("scheduled_start"),false),
+              pic_no:String(get("pic_no")).trim(),
+              history:String(get("history")).trim()
+            });
+          }
+          if (!records.length) throw new Error("ไม่พบแถวข้อมูลที่มี Permit Req. No.");
+          if (records.length > 5000) throw new Error("นำเข้าได้ไม่เกิน 5,000 รายการต่อครั้ง");
+          const seen = new Set();
+          for (const row of records) {
+            if (seen.has(row.permit_req_no)) throw new Error("พบ Permit Req. No. ซ้ำในไฟล์: "+row.permit_req_no);
+            seen.add(row.permit_req_no);
+            if (row.status !== "APPR") throw new Error("รายการ "+row.permit_req_no+" มี Status ไม่ใช่ APPR");
+            if (row.is_impact_job && !["Y","N"].includes(row.is_impact_job)) throw new Error("Is Impact Job? ต้องเป็น Y หรือ N ("+row.permit_req_no+")");
+          }
+          resolve({sheetName,records});
+        } catch (error) { reject(error); }
+      };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+  async function importExcelAutomatically(file) {
+    const feedback = $("import-feedback");
+    const button = $("excel-import-button");
+    button.disabled = true;
+    feedback.textContent = "กำลังอ่านไฟล์ " + file.name + "...";
+    feedback.classList.remove("error");
+    try {
+      const parsed = await parseImportWorkbook(file);
+      feedback.textContent = "กำลังอัปเดตข้อมูล " + parsed.records.length + " รายการ...";
+      const result = await api("import_wp_approval",{records:parsed.records});
+      await refreshAll();
+      feedback.textContent = "อัปเดตอัตโนมัติสำเร็จ " + result.imported + " รายการ จากชีต " + parsed.sheetName;
+    } catch (error) {
+      feedback.textContent = "นำเข้าไม่สำเร็จ: " + error.message;
+      feedback.classList.add("error");
+    } finally {
+      button.disabled = false;
+      $("excel-import-input").value = "";
+    }
+  }
+\n  function monthKey(date) { return date ? String(date).slice(0,7) : "ไม่ระบุเดือน"; }
   function monthLabel(key) {
     if (key === "ไม่ระบุเดือน") return key;
     const parts = key.split("-").map(Number);
@@ -180,6 +285,8 @@
         else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") { pill.textContent = "Real-time ขัดข้อง"; pill.classList.add("offline"); }
       });
   }
+  $("excel-import-button").addEventListener("click",() => $("excel-import-input").click());
+  $("excel-import-input").addEventListener("change",event => { const file=event.target.files && event.target.files[0]; if(file) importExcelAutomatically(file); });
   $("search-input").addEventListener("input",render);
   $("month-filter").addEventListener("change",render);
   $("refresh-button").addEventListener("click",refreshAll);
