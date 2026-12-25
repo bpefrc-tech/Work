@@ -12,18 +12,24 @@ function normalizeGroup(value, fallback = '') {
 function groupFromRecord(record, data = record?.data || record || {}) {
   // Resolve the physical BL location first. Internal group fields are fallbacks
   // only, so stale metadata can never move a BL1 record into BL2 (or vice versa).
-  return inferGroupFromValue(data?.location) ||
-    inferGroupFromValue(record?.location) ||
-    inferGroupFromValue(data?.workingArea) ||
-    inferGroupFromValue(data?.legacyBL) ||
+  // Concession / BL and the central table's group_key are authoritative.
+  // Physical Location / Working Area values such as BL35 or DBR03 are not
+  // concession identifiers and must never override BL1 / BL2 classification.
+  return inferGroupFromValue(data?.concession) ||
     inferGroupFromValue(data?.bl) ||
+    inferGroupFromValue(data?.legacyBL) ||
+    inferGroupFromValue(data?.legacySource?.Concession) ||
+    inferGroupFromValue(data?.legacySource?.concession) ||
     inferGroupFromValue(data?.legacySource?.bl) ||
     inferGroupFromValue(record?.group_key) ||
     inferGroupFromValue(record?.groupKey) ||
     inferGroupFromValue(data?.group_key) ||
     inferGroupFromValue(data?.groupKey) ||
     inferGroupFromValue(record?.group) ||
-    inferGroupFromValue(data?.group);
+    inferGroupFromValue(data?.group) ||
+    inferGroupFromValue(data?.location) ||
+    inferGroupFromValue(record?.location) ||
+    inferGroupFromValue(data?.workingArea);
 }
 // Excel may label the same two areas as IBL/BLE or BL1/BL2, sometimes
 // embedded in a longer Location / Working Area description.
@@ -666,14 +672,19 @@ $('excel-import').addEventListener('change', async event => {
         const workOrder = String(row[woKey] ?? '').trim();
         if (!workOrder) { skipped++; return; }
         const groupValue = groupKey ? row[groupKey] : '';
+        const concessionValue = fieldKeys.concession ? row[fieldKeys.concession] : '';
         const locationValue = fieldKeys.location ? row[fieldKeys.location] : '';
         const workingAreaValue = fieldKeys.workingArea ? row[fieldKeys.workingArea] : '';
-        // Prefer an explicit area in the Excel row. Only use the dedicated page
-        // or current tab as a fallback when the source row has no BL identifier.
-        const sourceGroup = inferGroupFromValue(groupValue) ||
-          inferGroupFromValue(locationValue) ||
-          inferGroupFromValue(workingAreaValue);
-        const group = sourceGroup || normalizeGroup(fixedGroup) || currentGroup;
+        // Concession is the primary source of truth. If a row explicitly has a
+        // Concession value but it is not BL1 / BL2, reject it rather than silently
+        // assigning it to the currently selected tab.
+        const hasExplicitConcession = String(concessionValue ?? '').trim() !== '';
+        const concessionGroup = inferGroupFromValue(concessionValue);
+        const sourceGroup = concessionGroup ||
+          (!hasExplicitConcession ? inferGroupFromValue(groupValue) : '') ||
+          (!hasExplicitConcession ? inferGroupFromValue(locationValue) : '') ||
+          (!hasExplicitConcession ? inferGroupFromValue(workingAreaValue) : '');
+        const group = sourceGroup || (!hasExplicitConcession ? (normalizeGroup(fixedGroup) || currentGroup) : '');
         // A dedicated BL page must reject rows explicitly assigned to the other BL.
         if (!group || (fixedGroup && group !== normalizeGroup(fixedGroup))) { skipped++; return; }
         const normalized = normalizeWorkOrder(workOrder);
@@ -690,6 +701,11 @@ $('excel-import').addEventListener('change', async event => {
         record.status = statusKey ? String(row[statusKey] ?? '').trim() : '';
         for (const [field, key] of Object.entries(fieldKeys)) {
           if (key) record[field] = String(row[key] ?? '').trim();
+        }
+        if (fieldKeys.concession) {
+          record.concession = concessionGroup
+            ? locationForGroup(concessionGroup)
+            : String(concessionValue ?? '').trim();
         }
         groupsToReplace.add(group);
         if (importedById.has(id)) duplicateRows++;
@@ -806,7 +822,7 @@ $('permit-form').addEventListener('submit',async event=>{
       // Replace the existing Permit record in the shared database before closing.
       // Cancel the debounced save scheduled by savePermits and wait for older writes.
       await flushCloudSave('upsert_permits');
-      await cloudApi('upsert_permits', permits.map(p => ({ id: p.id, group: p.group, data: p })));
+      await cloudApi('upsert_permits', permits.filter(p => p.group === target.group).map(p => ({ id: p.id, group: p.group, data: p })));
       cloudSyncStatus('บันทึกข้อมูล Permit ล่าสุดแล้ว');
     } catch (error) {
       Object.assign(target,previous);
