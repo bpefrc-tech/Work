@@ -77,6 +77,19 @@ const groupDisplayLabel = group => {
   return normalized ? locationForGroup(normalized) : '';
 };
 let cloudReady = false;
+let cloudInitializationPromise = null;
+async function ensureCloudReady() {
+  if (cloudReady) return true;
+  if (cloudInitializationPromise) await cloudInitializationPromise;
+  // The user may open the form while the first startup request is still
+  // completing, or after a temporary network failure. Retry initialization
+  // before refusing an edit; initializeCloudAccess reloads authoritative rows.
+  if (!cloudReady) {
+    cloudInitializationPromise = initializeCloudAccess();
+    await cloudInitializationPromise;
+  }
+  return cloudReady;
+}
 let cloudSyncTimers = {};
 let cloudSyncInFlight = {};
 async function cloudApi(action, payload = {}) {
@@ -863,6 +876,12 @@ $('permit-form').addEventListener('submit',async event=>{
     }
   }
   if(editPermitId){
+    if (!(await ensureCloudReady())) {
+      alert('ยังเชื่อมต่อฐานข้อมูลกลางไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง ข้อมูลเดิมยังคงอยู่');
+      return;
+    }
+    // Re-find the row after cloud initialization because the central database
+    // replaces the local Permit array with its authoritative records.
     const target=permits.find(p=>p.id===editPermitId);
     if(!target){alert('ไม่พบ Permit ที่ต้องการอัปเดต');return;}
     const linkedOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalizeWorkOrder(target.workOrder));
@@ -1158,7 +1177,7 @@ async function initializeCloudAccess() {
   }
 }
 
-initializeCloudAccess();
+cloudInitializationPromise = initializeCloudAccess();
 if(window.matchMedia('(max-width: 760px)').matches){setMobileView(viewMode==='permits'?'permits':'orders');}else{const mineNav=document.querySelector('.mobile-bottom-nav');if(mineNav)mineNav.hidden=true;}
 document.querySelectorAll('.group-tab').forEach(tab=>tab.classList.toggle('is-active',tab.dataset.group===currentGroup));renderAll();
 // Re-evaluate active Permit locks after midnight or when returning to this tab.
