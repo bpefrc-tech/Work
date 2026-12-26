@@ -1161,9 +1161,16 @@ async function initializeCloudAccess() {
       const group = linkedOrder?.group || storedGroup;
       return { ...data, id: record.id, group, location: locationForGroup(group) };
     }).filter(record => record.group);
-    localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
-    localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+    // A successful response from the central API is the connection signal.
+    // Browser storage is only a local cache; quota/private-mode errors must not
+    // be reported as a database connection failure.
     cloudReady = true;
+    try {
+      localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
+      localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+    } catch (cacheError) {
+      console.warn('โหลดข้อมูลจากฐานข้อมูลกลางสำเร็จ แต่บันทึกสำเนาในอุปกรณ์ไม่สำเร็จ:', cacheError);
+    }
     if (dashboard) dashboard.hidden = false;
     cloudSyncStatus('เชื่อมต่อฐานข้อมูลกลางแล้ว');
     renderAll();
