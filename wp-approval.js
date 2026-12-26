@@ -182,7 +182,7 @@
       '<button type="button" class="delete-doc" data-delete-doc="' + escapeHtml(doc.id) + '">ลบไฟล์</button></div></li>'
     ).join("");
     return '<div class="attachment-panel"><div class="attachment-top"><strong>เอกสารแนบ · ' + escapeHtml(req) + '</strong>' +
-      '<label class="file-picker">＋ เพิ่ม / อัปเดตไฟล์<input type="file" multiple data-upload-for="' + escapeHtml(registerId) + '" data-permit-req="' + escapeHtml(req) + '"' accept=".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label></div>' +
+      '<label class="file-picker">＋ เพิ่ม / อัปเดตไฟล์<input type="file" multiple data-upload-for="' + escapeHtml(registerId) + '" data-permit-req="' + escapeHtml(req) + '" accept=".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label></div>' +
       '<p class="attachment-help">เลือกได้หลายไฟล์ · PDF / Word / Excel · ไม่เกิน 25 MB ต่อไฟล์ · อัปโหลดชื่อเดิมเพื่อแทนที่ไฟล์ปัจจุบัน</p>' +
       '<ul class="doc-list">' + list + '</ul><p class="upload-feedback" data-upload-feedback="' + escapeHtml(registerId) + '" aria-live="polite"></p></div>';
   }
