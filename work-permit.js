@@ -582,33 +582,6 @@ function renderOrders() {
     button.innerHTML = opening ? 'ซ่อนรายละเอียด <span>−</span>' : 'ดูรายละเอียดเพิ่มเติม <span>＋</span>';
   }));
 }
-function openSavedPermitEditor(existingPermit) {
-  if (!existingPermit || !permits.some(p => p.id === existingPermit.id)) return;
-  const form = $('permit-form');
-  form.reset();
-  form.dataset.group = existingPermit.group;
-  form.dataset.editPermitId = existingPermit.id;
-  form.dataset.changeReview = '0';
-  populateTechnicianNames(existingPermit.group);
-  form.elements.workOrder.value = existingPermit.workOrder || '';
-  form.elements.description.value = existingPermit.description || '';
-  const requesterField = form.elements.requesterName;
-  requesterField.value = Array.from(requesterField.options).some(option => option.value === existingPermit.requesterName)
-    ? existingPermit.requesterName : '';
-  form.elements.pic.value = existingPermit.pic || '';
-  form.elements.startDate.value = existingPermit.startDate || '';
-  form.elements.endDate.value = existingPermit.endDate || '';
-  form.elements.startTime.value = existingPermit.startTime || '';
-  form.elements.endTime.value = existingPermit.endTime || '';
-  form.elements.notes.value = existingPermit.notes || '';
-  form.querySelectorAll('input[name="workType"]').forEach(field => field.checked = (existingPermit.workTypes || []).includes(field.value));
-  form.querySelectorAll('input[name="equipment"]').forEach(field => field.checked = (existingPermit.equipment || []).includes(field.value));
-  const heading = form.querySelector('.dialog-heading h2');
-  const submit = form.querySelector('button[type="submit"]');
-  if (heading) heading.textContent = `แก้ไข Permit – ${groupDisplayLabel(existingPermit.group)}`;
-  if (submit) submit.textContent = 'บันทึกการอัปเดต';
-  dialog.showModal();
-}
 function renderPermits() {
   const query = $('permit-search').value.trim().toLowerCase();
   const monthSelect = $('permit-month-filter');
@@ -629,15 +602,10 @@ function renderPermits() {
     <td>${escapeHtml(p.workTypes.join(', '))}</td><td>${escapeHtml(p.equipment.join(', '))}</td>
     <td>${dateRange(p.startDate,p.endDate)}</td><td>${escapeHtml(thaiTime(p.startTime))}-${escapeHtml(thaiTime(p.endTime))}</td>
     <td><span class="status-select ${p.status==='อนุมัติ'?'status--approved':p.status==='รออนุมัติ'?'status--pending':p.status==='ขอไม่ได้'?'status--rejected':p.status==='รอแก้ไข'?'status--revision':'status--empty'}">${p.status || 'รอกรอกเลข Permit Req. No.'}</span></td>
-    <td class="permit-row-actions"><button type="button" class="button button--quiet" data-edit-saved-permit="${escapeHtml(p.id)}">แก้ไข</button><button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
+    <td class="permit-row-actions"><button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
   </tr>
   <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}" hidden><td colspan="12"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>ศูนย์ตรวจสอบคำขอ</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
   $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table"><table class="permit-table"><thead><tr><th>เดือน / วันที่เริ่ม</th><th>BL / Location</th><th>Work Order</th><th>SAP</th><th>WP Approval</th><th>Permit Req. No.</th><th>ประเภทงาน</th><th>อุปกรณ์ที่ใช้</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  document.querySelectorAll('[data-edit-saved-permit]').forEach(button => button.addEventListener('click', () => {
-    const target = permits.find(p => p.id === button.dataset.editSavedPermit);
-    if (!target || target.group !== (fixedGroup || currentGroup)) return;
-    openSavedPermitEditor(target);
-  }));
   document.querySelectorAll('[data-permit-more]').forEach(button => button.addEventListener('click', () => {
     const panel = $('permit-request-detail-' + button.dataset.permitMore);
     if (!panel) return;
@@ -903,7 +871,10 @@ $('permit-form').addEventListener('submit',async event=>{
       return;
     }
     if(lockedGroup && target.group !== lockedGroup){alert(`ไม่สามารถแก้ไข Permit ข้ามกลุ่มได้ หน้านี้รองรับเฉพาะ ${lockedGroup}`);return;}
-    // Editing operational details must not overwrite or clear existing request / approval numbers.
+    if(String(target.requestNo || '').trim() || String(target.approval || '').trim()){
+      alert('Permit นี้กรอก Permit Req. No. หรือ WP Approval แล้ว จึงไม่สามารถแก้ไขได้');
+      return;
+    }
     const startDate=String(data.get('startDate')||''),endDate=String(data.get('endDate')||'');
     const requesterName=String(data.get('requesterName')||'').trim();
     const pic=String(data.get('pic')||'').trim();
@@ -988,7 +959,7 @@ $('permit-form').addEventListener('submit',async event=>{
 
 function currentDeviceId(){return localStorage.getItem('bpe-work-device-id-v1')||'';}
 function statusClass(status){return status==='อนุมัติ'?'approved':status==='ขอไม่ได้'?'rejected':status==='รอแก้ไข'?'revision':status==='ปิดงาน'?'closed':'pending';}
-function renderRequestCard(p,admin=false){
+function renderRequestCard(p,admin=false,owner=false){
  const status=p.status||'รออนุมัติ';
  const requester=p.requesterName||'ไม่ระบุชื่อผู้ขอ';
  const pic=p.pic?(/^(BPE[- ]?)/i.test(p.pic)?p.pic:'BPE-'+p.pic):'ไม่ระบุ PIC';
@@ -1014,15 +985,47 @@ function renderRequestCard(p,admin=false){
   </section>
   ${p.notes?'<section class="review-section review-note"><h4>หมายเหตุจากผู้ขอ</h4><p>'+escapeHtml(p.notes)+'</p></section>':''}
   ${p.adminNote?'<section class="review-section review-note review-note--admin"><h4>การตอบกลับจากผู้ดูแล</h4><p>'+escapeHtml(p.adminNote)+'</p></section>':''}
+  ${owner && ['รออนุมัติ','รอแก้ไข',''].includes(p.status||'') ? '<div class="admin-actions"><button type="button" data-edit-my-request="'+escapeHtml(p.id)+'">แก้ไข / อัปเดตคำขอ</button></div>' : ''}
   ${admin?'<div class="admin-actions"><button data-request-action="approve" data-id="'+escapeHtml(p.id)+'">อนุมัติ</button><button data-request-action="reject" data-id="'+escapeHtml(p.id)+'">ขอไม่ได้</button><button data-request-action="revise" data-id="'+escapeHtml(p.id)+'">ขอข้อมูลเพิ่ม</button><button data-request-action="close" data-id="'+escapeHtml(p.id)+'">ปิดงาน</button></div>':''}
  </article>`;
 }
 function renderRequestViews(){
  const mine=permits.filter(p=>p.ownerDeviceId===currentDeviceId() && p.group===currentGroup).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
  const mineList=$('mobile-request-list');
- if(mineList){mineList.innerHTML=mine.map(p=>renderRequestCard(p,false)).join('');$('mobile-request-empty').hidden=mine.length>0;}
+ if(mineList){mineList.innerHTML=mine.map(p=>renderRequestCard(p,false,true)).join('');$('mobile-request-empty').hidden=mine.length>0;}
  const calendar=$('mobile-calendar-list');
  if(calendar){const scheduled=mine.filter(p=>!['ยกเลิก','ปิดงาน'].includes(p.status)).sort((a,b)=>a.startDate.localeCompare(b.startDate));calendar.innerHTML=scheduled.map(p=>'<article class="calendar-card"><div class="calendar-date"><b>'+escapeHtml(thaiDate(p.startDate))+'</b><span>'+escapeHtml(thaiTime(p.startTime)||'ไม่ระบุเวลา')+'</span></div><div class="calendar-detail"><strong>'+escapeHtml(p.workOrder)+'</strong><span>'+escapeHtml(groupDisplayLabel(p.group))+' · '+escapeHtml(p.status||'รออนุมัติ')+'</span><small>'+escapeHtml(p.description||'')+'</small></div></article>').join('');$('mobile-calendar-empty').hidden=scheduled.length>0;}
+ mineList?.querySelectorAll('[data-edit-my-request]').forEach(button => button.addEventListener('click', () => {
+  const target = permits.find(p => p.id === button.dataset.editMyRequest);
+  if (!target || target.ownerDeviceId !== currentDeviceId() || target.group !== currentGroup) return;
+  if (!['รออนุมัติ','รอแก้ไข',''].includes(target.status || '')) {
+    alert('คำขอนี้อยู่ระหว่างการดำเนินการ ไม่สามารถแก้ไขได้');
+    return;
+  }
+  const form = $('permit-form');
+  form.reset();
+  form.dataset.group = target.group;
+  form.dataset.editPermitId = target.id;
+  form.dataset.changeReview = '0';
+  populateTechnicianNames(target.group);
+  form.elements.workOrder.value = target.workOrder || '';
+  form.elements.description.value = target.description || '';
+  const requesterField = form.elements.requesterName;
+  requesterField.value = Array.from(requesterField.options).some(option => option.value === target.requesterName) ? target.requesterName : '';
+  form.elements.pic.value = target.pic || '';
+  form.elements.startDate.value = target.startDate || '';
+  form.elements.endDate.value = target.endDate || '';
+  form.elements.startTime.value = target.startTime || '';
+  form.elements.endTime.value = target.endTime || '';
+  form.elements.notes.value = target.notes || '';
+  form.querySelectorAll('input[name="workType"]').forEach(field => field.checked = (target.workTypes || []).includes(field.value));
+  form.querySelectorAll('input[name="equipment"]').forEach(field => field.checked = (target.equipment || []).includes(field.value));
+  const heading = form.querySelector('.dialog-heading h2');
+  const submit = form.querySelector('button[type="submit"]');
+  if (heading) heading.textContent = 'แก้ไข / อัปเดตคำขอ Permit';
+  if (submit) submit.textContent = 'บันทึกการอัปเดต';
+  dialog.showModal();
+ }));
  const q=($('admin-request-search')?.value||'').trim().toLowerCase();
  const status=$('admin-status-filter')?.value||'ALL';
  const all=permits.filter(p=>p.group===(fixedGroup||currentGroup)&&(status==='ALL'||(p.status||'รออนุมัติ')===status)&&[p.workOrder,p.requesterName,p.pic,p.group,p.description].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
