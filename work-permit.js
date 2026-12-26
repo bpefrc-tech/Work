@@ -154,9 +154,10 @@ function loadPermits() {
       typeof p.startDate === 'string' &&
       typeof p.endDate === 'string'
     ).map(p => {
+      const normalized = normalizePermitData(p);
       const group = normalizeGroup(p.location) || normalizeGroup(p.group);
       return {
-        ...p,
+        ...normalized,
         group,
         location: locationForGroup(group),
         workTypes: Array.isArray(p.workTypes) ? p.workTypes : [],
@@ -1049,7 +1050,7 @@ function queueWorkRealtimeReload() {
       })));
       showUnverifiedWorkOrderWarning(cloud.workOrders || []);
       permits = (cloud.permits || []).map(record => {
-        const data = record.data || {};
+        const data = normalizePermitData(record.data || {});
         const storedGroup = groupFromRecord(record, data);
         const linkedOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalizeWorkOrder(data.workOrder || data.wo || ''));
         const group = linkedOrder?.group || storedGroup;
@@ -1103,7 +1104,7 @@ async function initializeCloudAccess() {
     // Once the central database is reachable, it is authoritative. Do not merge
     // stale device-local Permit rows back into it: deleted records would return.
     permits = (cloud.permits || []).map(record => {
-      const data = record.data || {};
+      const data = normalizePermitData(record.data || {});
       const storedGroup = groupFromRecord(record, data);
       const linkedOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalizeWorkOrder(data.workOrder || data.wo || ''));
       const group = linkedOrder?.group || storedGroup;
