@@ -121,6 +121,26 @@ async function flushCloudSave(action) {
   }
 }
 const PERMITS_STORAGE_KEY = 'bpe-work-permit-permits-v1';
+// Normalize legacy database / Excel / Thai column labels before rendering.
+function normalizePermitData(source = {}) {
+  const pick = (...keys) => { for (const key of keys) { const value = source?.[key]; if (value !== undefined && value !== null && value !== '') return value; } return ''; };
+  const list = value => Array.isArray(value) ? value : String(value || '').split(/[,;|]/).map(v => v.trim()).filter(Boolean);
+  return {
+    ...source,
+    workOrder: String(pick('workOrder', 'Work Order', 'WORK ORDER', 'wo')).trim(),
+    description: String(pick('description', 'Description', 'DESCRIPTION')).trim(),
+    sap: String(pick('sap', 'SAP', 'Sap', 'SAP No.', 'SAP Number')).trim(),
+    approval: String(pick('approval', 'WP Approval', 'WP_Approval', 'เลขอนุมัติ')).trim(),
+    requestNo: String(pick('requestNo', 'Permit Req. No.', 'Permit Req No', 'Permit Request No.')).trim(),
+    workTypes: list(pick('workTypes', 'workType', 'ประเภทงาน', 'ประเภท')).map(String),
+    equipment: list(pick('equipment', 'Equipment', 'อุปกรณ์ที่ใช้')).map(String),
+    startDate: String(pick('startDate', 'Start Date', 'วันที่เริ่ม', 'วันที่เริ่มปฏิบัติงาน')).trim(),
+    endDate: String(pick('endDate', 'End Date', 'วันที่สิ้นสุด', 'วันที่สิ้นสุดการปฏิบัติงาน')).trim(),
+    startTime: String(pick('startTime', 'Start Time', 'เวลาเริ่ม', 'เวลาเข้าทำงาน')).trim(),
+    endTime: String(pick('endTime', 'End Time', 'เวลาสิ้นสุด')).trim(),
+    status: String(pick('status', 'Status', 'สถานะ')).trim()
+  };
+}
 function loadPermits() {
   try {
     const saved = localStorage.getItem(PERMITS_STORAGE_KEY);
@@ -574,7 +594,8 @@ function renderPermits() {
   const rows = visible.map(p => `<tr>
     <td><span class="permit-date-month">${escapeHtml(monthHeading([p],monthInfo(p.startDate)))}</span></td>
     <td>${escapeHtml(locationForGroup(p.group) || '-')}</td>
-    <td>${escapeHtml(p.workOrder)}</td>
+    <td>${escapeHtml(p.workOrder || '-')}</td>
+    <td>${escapeHtml(p.sap || '-')}</td>
     <td>${p.approvalLocked ? `<span class="approval-locked">${escapeHtml(p.approval)}</span>` : `<input class="approval-input" data-approval-id="${escapeHtml(p.id)}" type="text" minlength="13" maxlength="13" autocomplete="off" value="${escapeHtml(p.approval)}" placeholder="13 ตัวอักษร" aria-label="WP Approval กรอก 13 ตัวอักษร" ${p.requestNoLocked ? '' : 'disabled'}>`}</td>
     <td>${p.requestNoLocked ? `<span class="request-no-locked">${escapeHtml(p.requestNo)}</span>` : `<input class="request-no-input" data-request-id="${escapeHtml(p.id)}" type="text" minlength="12" maxlength="12" autocomplete="off" value="${escapeHtml(p.requestNo)}" placeholder="12 ตัวอักษร" aria-label="Permit Req. No. กรอก 12 ตัวอักษร">`}</td>
     <td>${escapeHtml(p.workTypes.join(', '))}</td><td>${escapeHtml(p.equipment.join(', '))}</td>
@@ -582,8 +603,8 @@ function renderPermits() {
     <td><span class="status-select ${p.status==='อนุมัติ'?'status--approved':p.status==='รออนุมัติ'?'status--pending':p.status==='ขอไม่ได้'?'status--rejected':p.status==='รอแก้ไข'?'status--revision':'status--empty'}">${p.status || 'รอกรอกเลข Permit Req. No.'}</span></td>
     <td class="permit-row-actions"><button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
   </tr>
-  <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}" hidden><td colspan="11"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>ศูนย์ตรวจสอบคำขอ</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
-  $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table"><table class="permit-table"><thead><tr><th>เดือน / วันที่เริ่ม</th><th>BL / Location</th><th>Work Order</th><th>WP Approval</th><th>Permit Req. No.</th><th>ประเภทงาน</th><th>อุปกรณ์ที่ใช้</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}" hidden><td colspan="12"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>ศูนย์ตรวจสอบคำขอ</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
+  $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table"><table class="permit-table"><thead><tr><th>เดือน / วันที่เริ่ม</th><th>BL / Location</th><th>Work Order</th><th>SAP</th><th>WP Approval</th><th>Permit Req. No.</th><th>ประเภทงาน</th><th>อุปกรณ์ที่ใช้</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   document.querySelectorAll('[data-permit-more]').forEach(button => button.addEventListener('click', () => {
     const panel = $('permit-request-detail-' + button.dataset.permitMore);
     if (!panel) return;
@@ -1032,7 +1053,7 @@ function queueWorkRealtimeReload() {
         const storedGroup = groupFromRecord(record, data);
         const linkedOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalizeWorkOrder(data.workOrder || data.wo || ''));
         const group = linkedOrder?.group || storedGroup;
-        return { ...data, id: record.id, group, location: locationForGroup(group) };
+        return { ...normalizePermitData(data), id: record.id, group, location: locationForGroup(group) };
       }).filter(record => record.group);
       localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
       localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
