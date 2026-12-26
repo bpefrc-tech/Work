@@ -3,150 +3,158 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16385c">
-  <meta name="description" content="WP Approval register and document management · BPE FRC">
-  <title>WP Approval | BPE Work Permit</title>
+  <meta name="theme-color" content="#102d46">
+  <meta name="description" content="WP Approval · BPE FRC Work Permit">
+  <title>WP Approval | BPE Work</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{font-family:"IBM Plex Sans Thai",sans-serif;color:#19334d;background:#f2f6fa;font-synthesis:none;font-optical-sizing:auto}
+    :root{font-family:"IBM Plex Sans Thai",sans-serif;color:#1d3448;background:#f3f6f8;font-synthesis:none;font-optical-sizing:auto}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#eaf1f8 0,#f5f7fa 260px,#f5f7fa 100%)}
-    a{color:inherit}
-    .topbar{background:#16385c;color:#fff;padding:15px clamp(16px,4vw,48px);display:flex;align-items:center;gap:18px;box-shadow:0 5px 20px #0b29441c}
-    .back{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#e4effa;border:1px solid #ffffff35;border-radius:9px;padding:9px 12px;font-size:13px;white-space:nowrap}
-    .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
-    .brand-mark{width:42px;height:42px;border-radius:12px;background:#ffffff16;border:1px solid #ffffff45;display:grid;place-items:center;font:700 15px Prompt,sans-serif;letter-spacing:.5px}
-    .brand-copy{display:grid;gap:1px}.brand-copy strong{font:600 15px Prompt,sans-serif;letter-spacing:.3px}.brand-copy small{font-size:9px;letter-spacing:1.1px;color:#b8d0e7}
-    .top-actions{margin-left:auto;display:flex;align-items:center;gap:9px}
-    .top-link{font-size:12px;color:#e4effa;text-decoration:none;padding:9px 11px;border-radius:8px}.top-link:hover,.back:hover{background:#ffffff17}
-    .page{width:min(1500px,100%);margin:0 auto;padding:30px clamp(14px,3vw,38px) 48px}
-    .hero{position:relative;overflow:hidden;border-radius:17px;padding:27px clamp(20px,3vw,34px);background:linear-gradient(115deg,#173e64,#225982 68%,#31769a);color:white;box-shadow:0 12px 28px #173e6420}
-    .hero:after{content:"WP";position:absolute;right:35px;top:-36px;font:700 150px Prompt,sans-serif;color:#ffffff0b;letter-spacing:-10px;pointer-events:none}
-    .eyebrow{margin:0 0 5px;color:#a9c9e5;font:600 10px Prompt,sans-serif;letter-spacing:2px}
-    h1{font:600 clamp(25px,4vw,34px) Prompt,sans-serif;margin:0;letter-spacing:-.4px}
-    .hero p:last-child{margin:7px 0 0;color:#d7e7f5;font-size:13px}
-    .hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-    .tag{font-size:10px;padding:5px 10px;border:1px solid #ffffff3d;border-radius:99px;color:#e2effa;background:#ffffff0c}
-    .statusbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}
-    .sync-info{display:flex;align-items:center;gap:9px;color:#657b90;font-size:11px}
-    .live-pill{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:6px 10px;background:#e2f4e9;color:#267348;font-size:10px;font-weight:600}
-    .live-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#36a56a;box-shadow:0 0 0 3px #36a56a20}
-    .live-pill.offline{background:#fff0e8;color:#a65a28}.live-pill.offline:before{background:#d77a40;box-shadow:0 0 0 3px #d77a4020}
-    .button{border:0;border-radius:9px;padding:10px 14px;font:500 12px "IBM Plex Sans Thai",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-    .button:disabled{opacity:.55;cursor:wait}
-    .button-primary{background:#1765a5;color:white;box-shadow:0 3px 8px #1765a526}
-    .button-light{background:white;color:#31516f;border:1px solid #dbe5ee}
-    .button:hover{filter:brightness(.97)}
-    .register-card{background:#fff;border:1px solid #e0e8f0;border-radius:15px;box-shadow:0 8px 28px #183b5c0a;overflow:hidden}
-    .card-heading{padding:21px 22px 17px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #edf1f5}
-    .card-heading h2{font:600 18px Prompt,sans-serif;color:#1b4266;margin:0}
-    .card-heading p{font-size:11px;color:#7d8fa1;margin:4px 0 0}
-    .count{font-size:11px;color:#42627f;background:#edf4fa;border-radius:99px;padding:7px 11px;white-space:nowrap}
-    .toolbar{padding:15px 22px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #edf1f5;flex-wrap:wrap}
-    .search-wrap{position:relative;flex:1;min-width:210px}
-    .search-wrap:before{content:"⌕";position:absolute;left:12px;top:5px;font-size:22px;color:#8498aa}
-    input[type=search],select{height:40px;border:1px solid #d9e3ec;border-radius:9px;background:#fff;color:#29445e;font:400 12px "IBM Plex Sans Thai",sans-serif;outline:none}
-    input[type=search]{width:100%;padding:0 12px 0 36px}
-    select{padding:0 32px 0 12px;min-width:150px}
-    input:focus,select:focus{border-color:#6da2ce;box-shadow:0 0 0 3px #6da2ce20}
-    .month-group{padding:18px 22px 5px}
-    .month-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-    .month-heading h3{font:600 14px Prompt,sans-serif;margin:0;color:#294e70}
-    .month-heading span{font-size:10px;color:#8092a3;background:#f1f5f8;padding:4px 9px;border-radius:99px}
-    .table-scroll{overflow:auto;border:1px solid #e5ebf1;border-radius:10px}
-    table{width:100%;border-collapse:collapse;min-width:850px;font-size:11px}
-    th,td{padding:12px 13px;text-align:left;border-bottom:1px solid #edf1f5;vertical-align:top}
-    th{background:#f5f8fb;color:#607991;font-size:10px;font-weight:600;white-space:nowrap}
-    tbody tr:last-child td{border-bottom:0}
-    tbody tr:hover td{background:#fbfdff}
-    .wo-value{font:600 11px Prompt,sans-serif;color:#24547e;white-space:nowrap}
-    .description-cell{min-width:220px;max-width:390px;white-space:normal;line-height:1.55;color:#4d6479}
-    .code-value,.req-value{font:500 11px Prompt,sans-serif;color:#365c7c;white-space:nowrap}
-    .appr-badge{display:inline-block;background:#e4f5eb;color:#26744a;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:600}
-    .docs-toggle{border:1px solid #d8e5f0;border-radius:7px;background:#f5f9fc;color:#28618f;padding:6px 9px;font:500 10px "IBM Plex Sans Thai",sans-serif;cursor:pointer;white-space:nowrap}
-    .docs-toggle:hover{background:#eaf3fa}
-    .docs-row td{background:#f8fbfd!important;padding:12px 14px}
-    .docs-row[hidden]{display:none}
-    .attachment-panel{border:1px solid #e1eaf1;border-radius:10px;background:white;padding:14px}
-    .attachment-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-    .attachment-top strong{font-size:12px;color:#294d6d}
-    .file-picker{display:inline-flex;align-items:center;gap:7px;border:1px solid #cbddec;background:#f3f8fc;color:#28618f;padding:7px 11px;border-radius:8px;font-size:10px;cursor:pointer}
+    body{margin:0;min-height:100vh;background:#f3f6f8}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit}
+    .shell{min-height:100vh;display:grid;grid-template-columns:240px minmax(0,1fr)}
+    .sidebar{background:#102d46;color:#e8f0f6;padding:25px 17px;display:flex;flex-direction:column;gap:28px}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 8px}
+    .brand-mark{width:43px;height:43px;border:1px solid #ffffff45;border-radius:12px;display:grid;place-items:center;font:700 15px Prompt,sans-serif;background:#ffffff12}
+    .brand-text strong{display:block;font:600 14px Prompt,sans-serif;letter-spacing:.5px}
+    .brand-text small{display:block;color:#9eb6ca;font-size:9px;letter-spacing:1px;margin-top:2px}
+    .nav-label{padding:0 11px;color:#8ca8be;font-size:9px;font-weight:700;letter-spacing:1.6px}
+    .side-nav{display:grid;gap:7px}
+    .side-nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;color:#c2d2df;font-size:12px}
+    .side-nav a.active{background:#1e4d70;color:white;box-shadow:inset 3px 0 #65b4db}
+    .side-nav .nav-icon{width:22px;text-align:center;font-size:16px}
+    .side-note{margin-top:auto;border-top:1px solid #ffffff1c;padding:17px 8px 0;color:#92aabd;font-size:10px;line-height:1.7}
+    .side-note strong{display:block;color:#d9e5ed;font:600 11px Prompt,sans-serif;letter-spacing:1px}
+    .main{min-width:0;padding:25px clamp(15px,3vw,42px) 35px}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}
+    .breadcrumb{font-size:11px;color:#8393a1}.breadcrumb b{color:#314e65;font-weight:600}
+    .top-links{display:flex;gap:8px}
+    .top-links a{font-size:11px;color:#46637a;border:1px solid #dce5eb;background:white;border-radius:8px;padding:8px 12px}
+    .heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}
+    .kicker{margin:0 0 5px;color:#6c8ba3;font-size:9px;font-weight:700;letter-spacing:1.8px}
+    h1{margin:0;color:#163c59;font:600 clamp(25px,3vw,34px) Prompt,sans-serif;letter-spacing:-.5px}
+    .subtitle{margin:6px 0 0;color:#7b8c9a;font-size:12px}
+    .heading-mark{font:700 42px Prompt,sans-serif;color:#dce6ed;letter-spacing:-3px}
+    .status-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:white;border:1px solid #e1e8ed;border-radius:11px;padding:12px 15px;margin-bottom:17px}
+    .sync-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#81909c;font-size:10px}
+    .live-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:99px;background:#e8f5ed;color:#28764b;font-size:10px;font-weight:600}
+    .live-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#37a66b;box-shadow:0 0 0 3px #37a66b20}
+    .live-pill.offline{background:#fff0e9;color:#a85d35}.live-pill.offline:before{background:#d77a40;box-shadow:0 0 0 3px #d77a4020}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:8px;padding:9px 13px;cursor:pointer;font-size:11px;font-weight:600}
+    .btn:disabled{opacity:.55;cursor:wait}
+    .btn-primary{background:#17699b;color:white}.btn-secondary{background:white;color:#46647c;border:1px solid #dbe5ec}
+    .register{background:white;border:1px solid #e0e7ec;border-radius:13px;overflow:hidden;box-shadow:0 5px 20px #17354c08}
+    .register-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 21px;border-bottom:1px solid #edf1f4}
+    .register-title{display:flex;align-items:center;gap:11px}
+    .title-icon{width:37px;height:37px;border-radius:10px;background:#eaf2f7;color:#28658e;display:grid;place-items:center;font-size:17px}
+    h2{margin:0;color:#23465f;font:600 16px Prompt,sans-serif}
+    .register-head p{margin:3px 0 0;color:#8b99a5;font-size:10px}
+    .count{white-space:nowrap;border-radius:99px;background:#eef4f7;color:#527087;padding:6px 10px;font-size:10px}
+    .toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:14px 21px;border-bottom:1px solid #edf1f4}
+    .search-wrap{position:relative;flex:1;min-width:220px}
+    .search-wrap:before{content:"⌕";position:absolute;left:12px;top:4px;color:#91a1ae;font-size:21px}
+    input[type=search],select{height:39px;border:1px solid #dce5eb;border-radius:8px;background:white;color:#304e65;font-size:11px;outline:none}
+    input[type=search]{width:100%;padding:0 12px 0 35px}
+    select{padding:0 30px 0 11px;min-width:145px}
+    input:focus,select:focus{border-color:#77a9c8;box-shadow:0 0 0 3px #77a9c81c}
+    .alert{margin:14px 21px;padding:10px 12px;border:1px solid #f1d9c8;border-radius:8px;background:#fff5ed;color:#9b5a2d;font-size:11px}
+    .alert[hidden],.empty-state[hidden],.docs-row[hidden]{display:none}
+    .month-group{padding:18px 21px 3px}
+    .month-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+    .month-heading h3{margin:0;color:#34556d;font:600 13px Prompt,sans-serif}
+    .month-heading span{padding:4px 9px;border-radius:99px;background:#f0f4f6;color:#84939f;font-size:9px}
+    .table-scroll{overflow:auto;border:1px solid #e5ebef;border-radius:9px}
+    table{width:100%;min-width:790px;border-collapse:collapse;font-size:10px}
+    th,td{padding:12px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #edf1f4}
+    th{background:#f6f8fa;color:#728695;font-size:9px;font-weight:700;white-space:nowrap}
+    tbody tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfdfe}
+    .wo-value,.code-value,.req-value{font:600 10px Prompt,sans-serif;color:#315f7e;white-space:nowrap}
+    .description-cell{min-width:210px;max-width:360px;line-height:1.6;color:#586f80;white-space:normal}
+    .appr-badge{display:inline-block;padding:4px 9px;border-radius:99px;background:#e7f5ec;color:#28744a;font-size:9px;font-weight:700}
+    .docs-toggle{padding:6px 9px;border:1px solid #d8e5ee;border-radius:7px;background:#f4f8fb;color:#28618f;font-size:9px;cursor:pointer;white-space:nowrap}
+    .docs-row td{background:#f7fafc!important;padding:12px}
+    .attachment-panel{border:1px solid #e1eaf0;border-radius:9px;background:white;padding:13px}
+    .attachment-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .attachment-top strong{font-size:11px;color:#31536c}
+    .file-picker{position:relative;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #ccdeea;border-radius:7px;background:#f3f8fb;color:#28618f;font-size:9px;cursor:pointer}
     .file-picker input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-    .attachment-help{font-size:10px;color:#8495a5;margin:9px 0}
-    .doc-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
-    .doc-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px;border:1px solid #edf1f5;border-radius:8px}
-    .doc-name{font-size:11px;color:#36536e;min-width:0;overflow-wrap:anywhere}
-    .doc-meta{display:block;font-size:9px;color:#93a0ad;margin-top:3px}
+    .attachment-help{margin:8px 0;color:#8a99a5;font-size:9px}
+    .doc-list{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+    .doc-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border:1px solid #edf1f4;border-radius:7px}
+    .doc-name{min-width:0;overflow-wrap:anywhere;color:#3d5b72;font-size:10px}
+    .doc-meta{display:block;margin-top:3px;color:#93a0aa;font-size:9px}
     .doc-actions{display:flex;gap:6px;flex-shrink:0}
-    .doc-actions button{border:1px solid #dce6ee;background:#f7fafc;color:#3a6385;border-radius:7px;padding:6px 8px;font:500 10px "IBM Plex Sans Thai",sans-serif;cursor:pointer}
-    .doc-actions .delete-doc{color:#a34b4b;background:#fff8f8;border-color:#f0dada}
-    .no-docs{font-size:10px;color:#9aa7b3;padding:7px 0}
-    .upload-feedback{font-size:10px;margin:8px 0 0}
-    .empty-state{padding:55px 20px;text-align:center;color:#8293a3}
-    .empty-icon{width:54px;height:54px;border-radius:16px;background:#eef4f8;color:#6d8ba5;display:grid;place-items:center;font-size:25px;margin:0 auto 12px}
-    .empty-state strong{display:block;color:#4b6680;font-size:13px;margin-bottom:4px}
-    .empty-state span{font-size:11px}
-    .alert{margin:14px 22px;padding:11px 13px;border-radius:8px;background:#fff5ed;border:1px solid #f3dfce;color:#9b5a2d;font-size:11px}
-    .alert[hidden],.empty-state[hidden]{display:none}
-    .import-feedback{padding:0 22px 14px;margin:0;font-size:11px;color:#28734b}
+    .doc-actions button{padding:6px 8px;border:1px solid #dce6ed;border-radius:6px;background:#f7fafc;color:#3b6381;font-size:9px;cursor:pointer}
+    .doc-actions .delete-doc{border-color:#efdada;background:#fff8f8;color:#a34b4b}
+    .no-docs{padding:6px 0;color:#98a5af;font-size:10px}
+    .upload-feedback{margin:7px 0 0;font-size:10px}
+    .empty-state{padding:54px 18px;text-align:center;color:#8293a0}
+    .empty-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 10px;border-radius:14px;background:#edf3f6;color:#6e8ca3;font-size:22px}
+    .empty-state strong{display:block;margin-bottom:4px;color:#526e82;font-size:12px}
+    .empty-state span{font-size:10px}
+    .import-feedback{margin:0;padding:0 21px 15px;color:#28734b;font-size:10px}
     .import-feedback.error{color:#a33b3b}
-    .footer{padding:22px 10px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#91a0ae;font-size:10px}
-    .footer strong{font:600 12px Prompt,sans-serif;color:#58738b;letter-spacing:1px}
-    @media(max-width:650px){
-      .topbar{padding:11px 13px;gap:9px}.back{font-size:0;padding:9px 10px}.back span{font-size:17px}.brand-mark{width:36px;height:36px}.brand-copy strong{font-size:12px}.brand-copy small{font-size:7px;letter-spacing:.6px}.top-actions{gap:2px}.top-link{font-size:10px;padding:8px 6px}
-      .page{padding:18px 11px 30px}.hero{padding:22px 18px}.hero:after{right:8px;font-size:110px}.hero p:last-child{font-size:11px}.statusbar{align-items:flex-start}.sync-info{flex-wrap:wrap}.card-heading{padding:17px 14px}.card-heading h2{font-size:16px}.toolbar{padding:12px 13px}.search-wrap{flex-basis:100%}.toolbar select{flex:1;min-width:0}.month-group{padding:15px 12px 4px}.alert{margin:12px}.import-feedback{padding:0 13px 13px}.doc-item{align-items:flex-start;flex-direction:column}.doc-actions{width:100%}.doc-actions button{flex:1}
-    }
+    .footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:20px 4px 0;color:#94a1ab;font-size:9px}
+    .footer strong{color:#607b90;font:600 10px Prompt,sans-serif;letter-spacing:1px}
+    @media(max-width:800px){.shell{grid-template-columns:1fr}.sidebar{display:none}.main{padding:16px 12px 28px}.topline{margin-bottom:20px}.heading{margin-bottom:17px}.heading-mark{font-size:30px}.register-head{padding:15px}.toolbar{padding:12px 14px}.month-group{padding:14px 12px 3px}.alert{margin:12px}.import-feedback{padding:0 14px 13px}}
+    @media(max-width:520px){.top-links a{padding:7px 9px;font-size:10px}.breadcrumb{font-size:10px}.heading-mark{display:none}.subtitle{font-size:11px}.status-strip{align-items:flex-start;padding:11px}.sync-group{gap:7px}.search-wrap{flex-basis:100%;min-width:0}.toolbar select{flex:1;min-width:0}.toolbar .btn{flex:1}.register-head p{max-width:230px;line-height:1.5}.doc-item{align-items:flex-start;flex-direction:column}.doc-actions{width:100%}.doc-actions button{flex:1}.footer{line-height:1.6}}
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="back" href="index.html"><span aria-hidden="true">←</span> กลับหน้าหลัก</a>
-    <a class="brand" href="index.html" aria-label="BPE Work หน้าหลัก">
-      <span class="brand-mark">BPE</span>
-      <span class="brand-copy"><strong>WORK PERMIT</strong><small>FRC TECHNOLOGY · SAFE WORK SYSTEM</small></span>
-    </a>
-    <nav class="top-actions" aria-label="เมนูหลัก">
-      <a class="top-link" href="work-permit-ibl.html">BL1</a>
-      <a class="top-link" href="work-permit-ble.html">BL2</a>
-    </nav>
-  </header>
-  <main class="page">
-    <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">BPE FIELD WORKSPACE · APPROVAL REGISTER</p>
-      <h1 id="page-title">WP Approval</h1>
-      <p>ทะเบียนรายการอนุมัติ WP และจัดเก็บเอกสารประกอบการอนุมัติ</p>
-      <div class="hero-tags"><span class="tag">สถานะ APPR</span><span class="tag">Excel Import</span><span class="tag">Document Center</span></div>
-    </section>
-    <section class="statusbar" aria-label="สถานะการเชื่อมต่อ">
-      <div class="sync-info"><span class="live-pill" id="realtime-status">กำลังเชื่อมต่อ Real-time</span><span id="last-sync-time">กำลังเตรียมซิงก์ข้อมูล...</span></div>
-      <button class="button button-light" id="refresh-button" type="button"><span aria-hidden="true">↻</span> รีเฟรชข้อมูล</button>
-    </section>
-    <section class="register-card" aria-labelledby="register-title">
-      <header class="card-heading">
-        <div><h2 id="register-title">รายการ WP Approval</h2><p>แสดงเฉพาะรายการที่มีสถานะ APPR จากฐานข้อมูลกลาง</p></div>
-        <span class="count" id="row-count">กำลังโหลด...</span>
-      </header>
-      <div class="toolbar">
-        <label class="search-wrap"><input id="search-input" type="search" placeholder="ค้นหา Work Order, Description, WP Approval หรือ Permit Req. No." aria-label="ค้นหารายการ WP Approval"></label>
-        <select id="month-filter" aria-label="กรองตามเดือน"><option value="ALL">ทุกเดือน</option></select>
-        <button class="button button-primary" id="excel-import-button" type="button"><span aria-hidden="true">⇧</span> นำเข้า Excel</button>
-        <input id="excel-import-input" type="file" accept=".xlsx,.xls" hidden>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="BPE Work หน้าหลัก">
+        <span class="brand-mark">BPE</span>
+        <span class="brand-text"><strong>WORK PERMIT</strong><small>FRC TECHNOLOGY</small></span>
+      </a>
+      <div>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="side-nav" aria-label="เมนูหลัก">
+          <a href="index.html"><span class="nav-icon">⌂</span>หน้าหลัก</a>
+          <a href="work-permit-ibl.html"><span class="nav-icon">▤</span>Work Permit BL1</a>
+          <a href="work-permit-ble.html"><span class="nav-icon">▤</span>Work Permit BL2</a>
+          <a class="active" href="wp-approval.html" aria-current="page"><span class="nav-icon">✓</span>WP Approval</a>
+        </nav>
       </div>
-      <div class="alert" id="load-error" role="alert" hidden></div>
-      <div id="approval-groups" aria-live="polite"></div>
-      <div class="empty-state" id="empty-state" hidden>
-        <div class="empty-icon" aria-hidden="true">▤</div>
-        <strong>ยังไม่พบรายการ WP Approval</strong>
-        <span>ลองเปลี่ยนคำค้นหา หรือกดนำเข้าไฟล์ Excel เพื่อเพิ่มข้อมูล</span>
+      <div class="side-note"><strong>BPE · FRC</strong>Safety First<br>Work Smart · Together</div>
+    </aside>
+    <main class="main">
+      <div class="topline">
+        <div class="breadcrumb"><a href="index.html">BPE Work</a> &nbsp;/&nbsp; <b>WP Approval</b></div>
+        <nav class="top-links" aria-label="พื้นที่ทำงาน"><a href="work-permit-ibl.html">BL1</a><a href="work-permit-ble.html">BL2</a></nav>
       </div>
-      <p class="import-feedback" id="import-feedback" role="status" aria-live="polite"></p>
-    </section>
-    <footer class="footer"><strong>BPE · MAINTENANCE &amp; ENGINEERING</strong><span>Safety First · Work Smart · Together</span></footer>
-  </main>
+      <section class="heading">
+        <div><p class="kicker">BPE FIELD WORKSPACE / DOCUMENT CONTROL</p><h1>WP Approval</h1><p class="subtitle">ทะเบียนอนุมัติ Work Permit และศูนย์จัดเก็บเอกสาร</p></div>
+        <div class="heading-mark" aria-hidden="true">WP.</div>
+      </section>
+      <section class="status-strip" aria-label="สถานะระบบ">
+        <div class="sync-group"><span class="live-pill" id="realtime-status">กำลังเชื่อมต่อ Real-time</span><span id="last-sync-time">กำลังเตรียมซิงก์ข้อมูล...</span></div>
+        <button class="btn btn-secondary" id="refresh-button" type="button">↻ รีเฟรชข้อมูล</button>
+      </section>
+      <section class="register" aria-labelledby="register-title">
+        <header class="register-head">
+          <div class="register-title"><span class="title-icon" aria-hidden="true">✓</span><div><h2 id="register-title">ทะเบียนรายการอนุมัติ</h2><p>ข้อมูลจากฐานข้อมูลกลาง · แสดงเฉพาะสถานะ APPR</p></div></div>
+          <span class="count" id="row-count">กำลังโหลด...</span>
+        </header>
+        <div class="toolbar">
+          <label class="search-wrap"><input id="search-input" type="search" placeholder="ค้นหา Work Order, Description, WP Approval หรือ Permit Req. No." aria-label="ค้นหารายการ WP Approval"></label>
+          <select id="month-filter" aria-label="กรองตามเดือน"><option value="ALL">ทุกเดือน</option></select>
+          <button class="btn btn-primary" id="excel-import-button" type="button">⇧ นำเข้า Excel</button>
+          <input id="excel-import-input" type="file" accept=".xlsx,.xls" hidden>
+        </div>
+        <div class="alert" id="load-error" role="alert" hidden></div>
+        <div id="approval-groups" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden><div class="empty-icon" aria-hidden="true">▤</div><strong>ยังไม่พบรายการ WP Approval</strong><span>ลองเปลี่ยนคำค้นหา หรือเลือกนำเข้าไฟล์ Excel</span></div>
+        <p class="import-feedback" id="import-feedback" role="status" aria-live="polite"></p>
+      </section>
+      <footer class="footer"><strong>BPE · MAINTENANCE &amp; ENGINEERING</strong><span>Controlled workspace · WP Approval</span></footer>
+    </main>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="wp-approval.js?v=wp-approval-ui-20261226-1" defer></script>
+  <script src="wp-approval.js?v=wp-approval-rebuild-20261226-2" defer></script>
 </body>
 </html>
