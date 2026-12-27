@@ -595,7 +595,13 @@ function renderOrders() {
   const query = $('order-search').value.trim().toLowerCase(), type = $('type-filter').value;
   const selectedConcession = currentGroup === 'IBL' ? 'BL1' : 'BL2';
   const rows = workOrders.filter(row =>
+    // Fail closed on incomplete imported records: a row without Work Type or
+    // Work Status cannot be validated safely for Permit creation. This also
+    // prevents legacy rows whose source status was dropped during import from
+    // appearing as if they were eligible.
     !isFinishedWorkOrder(row) &&
+    String(row.type ?? '').trim() !== '' &&
+    String(workOrderStatus(row) ?? '').trim() !== '' &&
     workOrderConcession(row) === selectedConcession &&
     (allGroupsView || row.group === currentGroup) &&
     (type === 'ALL' || row.type === type) &&
