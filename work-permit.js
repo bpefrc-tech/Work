@@ -998,6 +998,11 @@ $('permit-form').addEventListener('submit',async event=>{
     alert('ไม่สามารถสร้าง Permit ได้ เนื่องจากไม่พบ Work Order ใน Concession ที่ตรงกัน หรือพบเลข WO ซ้ำข้าม BL กรุณาตรวจสอบ Concession BL1 / BL2 ก่อน');
     return;
   }
+  const missingSourceFields = workOrderMissingRequiredFields(sourceOrder);
+  if (missingSourceFields.length) {
+    alert('ไม่สามารถบันทึก Permit ได้ เนื่องจากข้อมูล Work Order ต้นทางไม่ครบ: ' + missingSourceFields.join(', ') + ' กรุณาอัปเดต Work Order ก่อน');
+    return;
+  }
   if(!startDate || !endDate){alert('กรุณาระบุวันที่เริ่มและวันที่สิ้นสุด');return;}
   if(endDate<startDate){alert('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มปฏิบัติงาน');return;}
   const row={group,workOrder};
