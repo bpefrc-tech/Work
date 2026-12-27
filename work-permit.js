@@ -693,20 +693,40 @@ function isFinishedWorkOrder(row) {
   };
   return scan(row) || excluded.has(String(workOrderStatus(row) ?? '').normalize('NFKC').trim().toUpperCase().replace(/[\s\u200B-\u200D\uFEFF]+/g, ''));
 }
+function bangkokDateTimeKey() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return values.year + '-' + values.month + '-' + values.day + 'T' +
+    values.hour + ':' + values.minute + ':' + values.second;
+}
+function isPermitExpired(permit, nowKey = bangkokDateTimeKey()) {
+  if (!permit?.endDate) return false;
+  // Compare the scheduled end date AND end time in Bangkok time. Legacy rows
+  // without an end time remain valid through the end of their final date.
+  const endTime = String(permit.endTime || '').trim() || '23:59:59';
+  const normalizedTime = /^\\d{2}:\\d{2}$/.test(endTime) ? endTime + ':00' : endTime;
+  const expiryKey = String(permit.endDate).slice(0, 10) + 'T' + normalizedTime;
+  return nowKey >= expiryKey;
+}
 function activePermitForOrder(row) {
-  // A Work Order can have only one active Permit across devices.
-  // Reuse its existing draft/revision instead of creating a second record.
+  // One non-expired Permit per Work Order. Once its scheduled end date/time
+  // has passed, a fresh Permit may be created even if the old one was approved
+  // or already has a request / approval number.
   return permits.find(p =>
     sameWorkOrder(p, row) &&
-    !['ยกเลิก', 'ปิดงาน'].includes(p.status)
+    !['ยกเลิก', 'ปิดงาน'].includes(p.status) &&
+    !isPermitExpired(p)
   );
 }
 function overlappingPermits(row, startDate, endDate) {
-  // Inclusive overlap: any shared calendar date is a conflict. Cancelled or
-  // closed Permits no longer reserve dates and must not block a new request.
+  // Expired, cancelled, and closed Permits no longer reserve dates.
   return permits.filter(p =>
     sameWorkOrder(p, row) &&
     !['ยกเลิก', 'ปิดงาน'].includes(p.status) &&
+    !isPermitExpired(p) &&
     p.startDate && p.endDate &&
     p.startDate <= endDate &&
     p.endDate >= startDate
@@ -1214,7 +1234,7 @@ $('permit-form').addEventListener('submit',async event=>{
       renderOrders();
       return;
     }
-    const existing=permits.find(p=>sameWorkOrder(p,{group:formGroup,workOrder:formWorkOrder})&&!['ยกเลิก','ปิดงาน'].includes(p.status));
+    const existing=permits.find(p=>sameWorkOrder(p,{group:formGroup,workOrder:formWorkOrder})&&!['ยกเลิก','ปิดงาน'].includes(p.status)&&!isPermitExpired(p));
     if(existing){
       if(String(existing.requestNo || '').trim() || String(existing.approval || '').trim()){
         alert('Work Order นี้มี Permit เดิมที่กรอก Permit Req. No. หรือ WP Approval แล้ว ไม่สามารถแก้ไขหรือสร้าง Permit ซ้ำได้');
