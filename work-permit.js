@@ -248,13 +248,17 @@ const PERMITS_STORAGE_KEY = 'bpe-work-permit-permits-v1';
 function normalizePermitData(source = {}) {
   const pick = (...keys) => { for (const key of keys) { const value = source?.[key]; if (value !== undefined && value !== null && value !== '') return value; } return ''; };
   const list = value => Array.isArray(value) ? value : String(value || '').split(/[,;|]/).map(v => v.trim()).filter(Boolean);
+  const approval = String(pick('approval', 'WP Approval', 'WP_Approval', 'เลขอนุมัติ')).trim();
+  const requestNo = String(pick('requestNo', 'Permit Req. No.', 'Permit Req No', 'Permit Request No.', 'req')).trim();
   return {
     ...source,
     workOrder: String(pick('workOrder', 'Work Order', 'WORK ORDER', 'wo')).trim(),
     description: String(pick('description', 'Description', 'DESCRIPTION', 'desc')).trim(),
     sap: String(pick('sap', 'SAP', 'Sap', 'SAP No.', 'SAP Number', 'SAP PM Order', 'SAP PM Order No.', 'SAP Order')).trim(),
-    approval: String(pick('approval', 'WP Approval', 'WP_Approval', 'เลขอนุมัติ')).trim(),
-    requestNo: String(pick('requestNo', 'Permit Req. No.', 'Permit Req No', 'Permit Request No.', 'req')).trim(),
+    approval,
+    approvalLocked: source?.approvalLocked === true || approval.length >= 13,
+    requestNo,
+    requestNoLocked: source?.requestNoLocked === true || requestNo.length >= 12,
     workTypes: list(pick('workTypes', 'workType', 'ประเภทงาน', 'ประเภท', 'special')).map(String),
     equipment: list(pick('equipment', 'Equipment', 'อุปกรณ์ที่ใช้')).map(String),
     startDate: String(pick('startDate', 'Start Date', 'วันที่เริ่ม', 'วันที่เริ่มปฏิบัติงาน', 'start')).trim(),
