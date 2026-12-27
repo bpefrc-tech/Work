@@ -403,3 +403,5 @@
  .header-tool-copy strong{font-size:8px}
  .header-tool-copy small{font-size:5.5px}
 }
+
+.header-actions:has(.install-pill[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
