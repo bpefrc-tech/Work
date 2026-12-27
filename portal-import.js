@@ -6,8 +6,15 @@
   const status=document.getElementById('portal-import-status');
   const message=document.getElementById('portal-import-message');
   const progress=document.getElementById('portal-import-progress');
+  const percent=document.getElementById('portal-import-percent');
+  const spinner=document.getElementById('portal-import-spinner');
   if(!input||!status||!message)return;
-  const say=(text,color='#315b7d')=>{status.hidden=false;message.textContent=text;message.style.color=color;};
+  const say=(text,value=0,state='loading')=>{
+    status.hidden=false;status.dataset.state=state;message.textContent=text;
+    if(progress){progress.value=Math.max(0,Math.min(100,Number(value)||0));progress.hidden=state!=='loading';}
+    if(percent){percent.textContent=state==='loading'?`${Math.round(value)}%`:'';percent.hidden=state!=='loading';}
+    if(spinner)spinner.hidden=state!=='loading';
+  };
   const api=async(action,payload={})=>{
     const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','apikey':KEY},body:JSON.stringify({action,payload})});
     const data=await response.json().catch(()=>({}));
@@ -43,11 +50,11 @@
     return concession||normalizeGroup(record?.group_key)||normalizeGroup(record?.group)||normalizeGroup(data.group);
   };
   const label=group=>group==='IBL'?'BL1':'BL2';
-  const updateProgress=(done,total)=>{if(progress)progress.value=total?Math.round(done/total*100):0;};
+  const updateProgress=(done,total)=>{const pct=total?Math.round(10+(done/total)*80):10;if(progress)progress.value=pct;if(percent)percent.textContent=pct+'%';};
   input.addEventListener('change',async()=>{
     const file=input.files?.[0];if(!file)return;
-    input.disabled=true;updateProgress(0,1);
-    say('เลือกไฟล์แล้ว: '+file.name+' — กำลังตรวจสอบฐานข้อมูลกลาง...');
+    input.disabled=true;
+    say('กำลังตรวจสอบไฟล์และฐานข้อมูลกลาง',2,'loading');
     try{
       if(!window.XLSX)throw new Error('โหลดตัวอ่าน Excel ไม่สำเร็จ กรุณารีเฟรชหน้าแล้วลองใหม่');
       const latest=await api('load',{});
@@ -105,7 +112,7 @@
       }
       const records=[...imported.values()];
       if(!records.length)throw new Error('ไม่พบ Work Order ที่นำเข้าได้ กรุณาตรวจสอบคอลัมน์ Work Order, Description และ Concession/BL');
-      say('ตรวจสอบผ่าน '+records.length.toLocaleString('en-US')+' รายการ — กำลังเตรียมบันทึกข้อมูล...');
+      say('ตรวจสอบไฟล์ผ่าน '+records.length.toLocaleString('en-US')+' รายการ กำลังเตรียมบันทึกข้อมูล',10,'loading');
       const importId=crypto.randomUUID(),batchSize=100,total=Math.ceil(records.length/batchSize);
       let stagedRows=0;
       for(let batchNo=0;batchNo<total;batchNo++){
@@ -113,12 +120,13 @@
         const result=await api('upsert_work_orders',{__batchImport:true,importId,batchNo,totalBatches:total,records:batch});
         if(!result||Number(result.staged)!==batch.length)throw new Error('รับข้อมูลชุดที่ '+(batchNo+1)+' ไม่ครบ ระบบยังไม่แทนที่ข้อมูลเดิม');
         stagedRows+=Number(result.staged);updateProgress(stagedRows,records.length);
-        say('กำลังส่งข้อมูล Work Order: '+stagedRows.toLocaleString('en-US')+' / '+records.length.toLocaleString('en-US')+' รายการ');
+        say('กำลังนำเข้าข้อมูล Work Order '+stagedRows.toLocaleString('en-US')+' / '+records.length.toLocaleString('en-US')+' รายการ',progress?.value??10,'loading');
       }
       if(stagedRows!==records.length)throw new Error('จำนวนข้อมูลที่เตรียมไว้ไม่ครบ ระบบยังไม่แทนที่ข้อมูลเดิม');
-      say('ข้อมูลครบแล้ว กำลังยืนยันการอัปเดตฐานข้อมูลกลาง...');
+      say('ข้อมูลครบแล้ว กำลังยืนยันการอัปเดตฐานข้อมูลกลาง',93,'loading');
       const saved=await api('upsert_work_orders',{__finalizeImport:true,importId});
       if(!saved||Number(saved.saved)!==records.length)throw new Error('ฐานข้อมูลกลางยืนยันจำนวนรายการไม่ครบ กรุณาตรวจสอบก่อนนำเข้าใหม่');
+      say('บันทึกแล้ว กำลังตรวจสอบข้อมูลในฐานข้อมูลกลาง',97,'loading');
       const verify=await api('load',{});
       const verified=(verify.workOrders||[]).filter(row=>groups.has(groupOf(row)));
       const verifiedKeys=new Set(verified.map(row=>groupOf(row)+':'+norm(row.data?.workOrder??row.data?.['Work Order']??row.data?.['WORK ORDER']??row.data?.wo??row.work_order??'')));
@@ -129,12 +137,10 @@
         if(actual!==expectedByGroup.get(group)||expected.some(row=>!verifiedKeys.has(row.id)))throw new Error('บันทึกแล้วแต่ตรวจสอบรายการ '+label(group)+' ไม่ครบหรือไม่ตรงกัน กรุณาติดต่อผู้ดูแลระบบ');
       }
       const counts=[...groups].map(group=>label(group)+' '+expectedByGroup.get(group).toLocaleString('en-US')+' รายการ').join(' / ');
-      say('สำเร็จ: ฐานข้อมูลกลางยืนยันแล้ว '+records.length.toLocaleString('en-US')+' รายการ ('+counts+') เพิ่มใหม่ '+records.filter(row=>!previous.has(row.id)).length.toLocaleString('en-US')+' / ปรับปรุง '+records.filter(row=>previous.has(row.id)).length.toLocaleString('en-US')+' / ข้าม '+skipped.toLocaleString('en-US')+' รายการ — ประวัติ Permit ไม่ถูกแก้ไข','#247447');
-      updateProgress(records.length,records.length);
+      say('นำเข้าข้อมูลสำเร็จ ฐานข้อมูลกลางยืนยันแล้ว '+records.length.toLocaleString('en-US')+' รายการ ('+counts+') เพิ่มใหม่ '+records.filter(row=>!previous.has(row.id)).length.toLocaleString('en-US')+' / ปรับปรุง '+records.filter(row=>previous.has(row.id)).length.toLocaleString('en-US')+' / ข้าม '+skipped.toLocaleString('en-US')+' รายการ — ประวัติ Permit ไม่ถูกแก้ไข',100,'success');
     }catch(error){
       console.error('Portal Excel import failed:',error);
-      say('นำเข้าไม่สำเร็จ: '+(error?.message||'เกิดข้อผิดพลาด')+' — ข้อมูลเดิมยังไม่ถูกแทนที่หากยังไม่ผ่านขั้นตอนยืนยัน','#a33333');
-      updateProgress(0,1);
+      say('นำเข้าไม่สำเร็จ: '+(error?.message||'เกิดข้อผิดพลาด')+' — โปรดตรวจสอบสถานะฐานข้อมูลก่อนนำเข้าใหม่',0,'error');
     }finally{input.disabled=false;input.value='';}
   });
 })();
