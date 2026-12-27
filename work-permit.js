@@ -761,7 +761,7 @@ $('excel-import').addEventListener('change', async event => {
     ]));
     let skipped = 0, duplicateRows = 0;
 
-    const normalizeColumn = value => String(value ?? '').trim().toLowerCase().replace(/[\\s_.-]+/g, '').replace(/\\//g, '');
+    const normalizeColumn = value => String(value ?? '').trim().toLowerCase().replace(/[\s_.-]+/g, '').replace(/\//g, '');
     const findKey = (keys, names) => {
       const normalizedKeys = keys.map(key => [key, normalizeColumn(key)]);
       const aliases = names.map(normalizeColumn);
@@ -820,7 +820,7 @@ $('excel-import').addEventListener('change', async event => {
         const group = normalizedConcession
           ? concessionGroup
           : explicitGroup;
-        if (!group || (fixedGroup && group !== normalizeGroup(fixedGroup))) { skipped++; return; }
+        if (!group) { skipped++; return; }
         const normalized = normalizeWorkOrder(workOrder);
         if (importedWorkOrderKeys.has(normalized)) {
           duplicateRows++;
