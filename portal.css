@@ -92,3 +92,8 @@
  .header-actions{grid-template-columns:1fr 1.45fr auto;gap:5px}
  .header-pill,.header-pill.home-pill,.header-pill.import-pill,.header-pill.install-pill{padding:0 5px;font-size:9px}
 }
+
+/* Saved Permit shortcuts: single-column layout on all screen sizes */
+.saved-panel .quick-links{grid-template-columns:minmax(0,1fr)}
+.saved-panel .quick-link{border-right:0;border-bottom:1px solid #d9e1ef}
+.saved-panel .quick-link:last-child{border-bottom:0}
