@@ -707,7 +707,7 @@ function isPermitExpired(permit, nowKey = bangkokDateTimeKey()) {
   // Compare the scheduled end date AND end time in Bangkok time. Legacy rows
   // without an end time remain valid through the end of their final date.
   const endTime = String(permit.endTime || '').trim() || '23:59:59';
-  const normalizedTime = /^\\d{2}:\\d{2}$/.test(endTime) ? endTime + ':00' : endTime;
+  const normalizedTime = /^\d{2}:\d{2}$/.test(endTime) ? endTime + ':00' : endTime;
   const expiryKey = String(permit.endDate).slice(0, 10) + 'T' + normalizedTime;
   return nowKey >= expiryKey;
 }
