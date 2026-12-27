@@ -18,11 +18,12 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
 .statusline{font-size:12px;color:#5c718a}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 14px}
 .tabs{display:flex;gap:9px}.tab,.refresh{border:1px solid #cbd9e8;border-radius:12px;background:#fff;color:#31516f;padding:11px 20px;font-weight:700;cursor:pointer;min-height:44px}.tab.active{background:#164f85;border-color:#164f85;color:white;box-shadow:0 5px 14px #164f852b}
 .search{flex:1;min-width:230px;min-height:44px;border:1px solid #d1deeb;border-radius:12px;padding:10px 14px;background:#fff;outline:none}.search:focus{border-color:#3d8bd0;box-shadow:0 0 0 3px #3d8bd01c}.refresh{margin-left:auto}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:16px 0}
 .stat{background:#fff;border:1px solid #e0e9f2;border-radius:15px;padding:13px 17px;box-shadow:0 5px 16px #173e6408}.stat small{display:block;color:#6d8298;font-size:12px}.stat strong{display:block;margin-top:2px;color:#163f68;font-size:24px}
 .panel{background:#fff;border:1px solid #e0e8f1;border-radius:18px;box-shadow:0 8px 24px #173e6409;overflow:hidden}
 .panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid #e9eff5}.panelhead h2{margin:0;font-size:18px;color:#173e65}.panelhead span{font-size:12px;color:#71849a}
-.tablewrap{overflow:auto}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1120px}th{position:sticky;top:0;background:#f0f5fa;color:#48627c;font-size:12px;text-align:left;padding:13px 14px;white-space:nowrap;border-bottom:1px solid #dfe8f1}td{padding:13px 14px;border-bottom:1px solid #edf1f5;font-size:13px;vertical-align:top}tbody tr:hover{background:#f8fbfe}tbody tr:last-child td{border-bottom:0}.wo{font-weight:700;color:#174f83;white-space:nowrap}.desc{min-width:220px;max-width:360px}.pill{display:inline-flex;align-items:center;border-radius:99px;padding:4px 10px;background:#e5f7ed;color:#187447;font-size:11px;font-weight:800;white-space:nowrap}.area{font-weight:800;color:#245a89}.empty{padding:48px 16px;text-align:center;color:#71849a}.error{color:#a43d3d}.muted{color:#7b8da1}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1120px}th{position:sticky;top:0;background:#f0f5fa;color:#48627c;font-size:12px;text-align:left;padding:13px 14px;white-space:nowrap;border-bottom:1px solid #dfe8f1}td{padding:13px 14px;border-bottom:1px solid #edf1f5;font-size:13px;vertical-align:top}tbody tr:hover{background:#f8fbfe}tbody tr:last-child td{border-bottom:0}.wo{font-weight:700;color:#174f83;white-space:nowrap}.desc{min-width:220px;max-width:360px}.pill{display:inline-flex;align-items:center;border-radius:99px;padding:4px 10px;background:#e5f7ed;color:#187447;font-size:11px;font-weight:800;white-space:nowrap}.pill.expired{background:#fee2e2;color:#b42318;border:1px solid #f3a6a6}.expired-row{background:#fff5f5}.expired-row td:first-child{border-left:4px solid #dc2626}.area{font-weight:800;color:#245a89}.empty{padding:48px 16px;text-align:center;color:#71849a}.error{color:#a43d3d}.muted{color:#7b8da1}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.page{padding:12px 9px 28px}.hero{padding:21px 19px;border-radius:17px}.topline{margin-bottom:10px}.toolbar{gap:8px}.tabs{width:100%}.tab{flex:1;padding:9px 8px}.search{min-width:100%;order:2}.refresh{margin-left:0;flex:1}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:21px}.panelhead{padding:15px}.panelhead h2{font-size:16px}}
 </style>
 </head>
@@ -37,16 +38,19 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
   <input class="search" id="search" type="search" placeholder="ค้นหา Work Order, Description, SAP หรือเลขอนุมัติ">
   <button class="refresh" id="refresh" type="button">↻ รีเฟรชข้อมูล</button>
  </section>
- <section class="stats" aria-label="สรุปรายการอนุมัติ">
-  <div class="stat"><small>Permit อนุมัติทั้งหมด</small><strong id="total">0</strong></div>
-  <div class="stat"><small>BL1 · IBL</small><strong id="bl1">0</strong></div>
-  <div class="stat"><small>BL2 · BLE</small><strong id="bl2">0</strong></div>
+ <section class="stats" aria-label="สรุป Permit อนุมัติและหมดอายุ">
+  <div class="stat"><small>อนุมัติทั้งหมด</small><strong id="total">0</strong></div>
+  <div class="stat"><small>หมดอายุทั้งหมด</small><strong id="expiredTotal">0</strong></div>
+  <div class="stat"><small>BL1 อนุมัติ</small><strong id="bl1">0</strong></div>
+  <div class="stat"><small>BL1 หมดอายุ</small><strong id="bl1Expired">0</strong></div>
+  <div class="stat"><small>BL2 อนุมัติ</small><strong id="bl2">0</strong></div>
+  <div class="stat"><small>BL2 หมดอายุ</small><strong id="bl2Expired">0</strong></div>
  </section>
  <section class="panel">
   <div class="panelhead"><h2>รายการ Permit ที่อนุมัติแล้ว</h2><span id="shown">0 รายการ</span></div>
   <div class="tablewrap"><table>
-   <thead><tr><th>เลขอนุมัติ</th><th>Work Order</th><th>Description</th><th>พื้นที่</th><th>SAP</th><th>วันที่เริ่ม</th><th>วันที่สิ้นสุด</th><th>เวลา</th><th>ประเภทงาน</th><th>ผู้ขอ / PIC</th><th>สถานะ</th></tr></thead>
-   <tbody id="rows"><tr><td colspan="11" class="empty">กำลังโหลดข้อมูล…</td></tr></tbody>
+   <thead><tr><th>เลขอนุมัติ</th><th>Work Order</th><th>Description</th><th>พื้นที่</th><th>วันที่เริ่ม</th><th>วันที่สิ้นสุด</th><th>เวลา</th><th>ผู้ขอ / PIC</th><th>สถานะ</th></tr></thead>
+   <tbody id="rows"><tr><td colspan="9" class="empty">กำลังโหลดข้อมูล…</td></tr></tbody>
   </table></div>
  </section>
 </main>
@@ -59,11 +63,14 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
  const clean=v=>String(v??'').trim();
  const normArea=v=>{const s=clean(v).toUpperCase();if(['BL1','IBL'].includes(s))return'BL1';if(['BL2','BLE'].includes(s))return'BL2';return''};
  const approved=p=>clean(p.status)==='อนุมัติ';
- const date=v=>{if(!v)return'—';const s=clean(v);let m=s.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})/);if(m){const y=Number(m[1]);return String(Number(m[3])).padStart(2,'0')+'/'+String(Number(m[2])).padStart(2,'0')+'/'+(y>=2400?y:y+543);}m=s.match(/^(\\d{1,2})[\\/-](\\d{1,2})[\\/-](\\d{4})$/);if(m){const y=Number(m[3]);return String(Number(m[1])).padStart(2,'0')+'/'+String(Number(m[2])).padStart(2,'0')+'/'+(y>=2400?y:y+543);}const d=new Date(s);if(Number.isNaN(d.getTime()))return s;const parts=new Intl.DateTimeFormat('en-GB-u-ca-gregory',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Bangkok'}).formatToParts(d);const get=t=>parts.find(p=>p.type===t)?.value;const y=Number(get('year'));return get('day')+'/'+get('month')+'/'+(y>=2400?y:y+543)};
+ const dateParts=v=>{if(!v)return null;const s=clean(v);let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);let y,mo,da;if(m){y=Number(m[1]);mo=Number(m[2]);da=Number(m[3]);}else if((m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/))){da=Number(m[1]);mo=Number(m[2]);y=Number(m[3]);}else{const d=new Date(s);if(Number.isNaN(d.getTime()))return null;const parts=new Intl.DateTimeFormat('en-GB-u-ca-gregory',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Bangkok'}).formatToParts(d);const get=t=>Number(parts.find(p=>p.type===t)?.value);y=get('year');mo=get('month');da=get('day');}if(y>=2400)y-=543;if(!y||mo<1||mo>12||da<1||da>31)return null;return {y,mo,da};};
+ const date=v=>{const p=dateParts(v);return p?String(p.da).padStart(2,'0')+'/'+String(p.mo).padStart(2,'0')+'/'+(p.y+543):clean(v)||'—'};
+ const todayParts=()=>{const parts=new Intl.DateTimeFormat('en-GB-u-ca-gregory',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Bangkok'}).formatToParts(new Date());const get=t=>Number(parts.find(p=>p.type===t)?.value);return {y:get('year'),mo:get('month'),da:get('day')}};
+ const isExpired=p=>{const e=dateParts(p.endDate);if(!e)return false;const t=todayParts();return e.y<t.y||(e.y===t.y&&(e.mo<t.mo||(e.mo===t.mo&&e.da<t.da)));};
  const esc=v=>clean(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function load(){
   $('connection').textContent='กำลังโหลดข้อมูลจากฐานข้อมูลกลาง…';$('connection').classList.remove('error');
-  $('rows').innerHTML='<tr><td colspan="11" class="empty">กำลังโหลดข้อมูล…</td></tr>';
+  $('rows').innerHTML='<tr><td colspan="9" class="empty">กำลังโหลดข้อมูล…</td></tr>';
   $('refresh').disabled=true;
   try{
    const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','apikey':KEY},body:JSON.stringify({action:'load',payload:{}})});
@@ -71,18 +78,22 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
    permits=(result.permits||[]).map(r=>{const d=r.data||{};return {...d,id:r.id||d.id,group:normArea(d.concession||d.Concession||d.bl||d.BL||d.location||r.group_key||r.group||d.group),workOrder:d.workOrder||d.wo||d['Work Order']||'',description:d.description||d.desc||d.Description||'',sap:d.sap||d.SAP||'',approval:d.approval||d.wpApproval||d['WP Approval']||'',startDate:d.startDate||d.start||'',endDate:d.endDate||d.end||'',startTime:d.startTime||d.timeStart||'',endTime:d.endTime||d.timeEnd||'',workTypes:d.workTypes||d.special||d.type||'',requesterName:d.requesterName||d.requester||d.req||d['ผู้ขอ']||'',pic:d.pic||d.PIC||'',requestNo:d.requestNo||d.requestNo||d['Permit Req. No.']||'',equipment:d.equipment||d.Equipment||[]};}).filter(p=>p.group&&approved(p));
    $('connection').textContent='เชื่อมต่อฐานข้อมูลกลางแล้ว · อัปเดต '+new Date().toLocaleTimeString('th-TH');
    render();
-  }catch(e){$('connection').textContent='โหลดข้อมูลไม่สำเร็จ: '+e.message;$('connection').classList.add('error');$('rows').innerHTML='<tr><td colspan="11" class="empty error">ไม่สามารถดึงข้อมูลได้ กรุณากดรีเฟรชอีกครั้ง</td></tr>';}
+  }catch(e){$('connection').textContent='โหลดข้อมูลไม่สำเร็จ: '+e.message;$('connection').classList.add('error');$('rows').innerHTML='<tr><td colspan="9" class="empty error">ไม่สามารถดึงข้อมูลได้ กรุณากดรีเฟรชอีกครั้ง</td></tr>';}
   finally{$('refresh').disabled=false;}
  }
  function render(){
+  const expired=permits.filter(isExpired);
   $('total').textContent=permits.length.toLocaleString('th-TH');
+  $('expiredTotal').textContent=expired.length.toLocaleString('th-TH');
   $('bl1').textContent=permits.filter(p=>p.group==='BL1').length.toLocaleString('th-TH');
+  $('bl1Expired').textContent=permits.filter(p=>p.group==='BL1'&&isExpired(p)).length.toLocaleString('th-TH');
   $('bl2').textContent=permits.filter(p=>p.group==='BL2').length.toLocaleString('th-TH');
+  $('bl2Expired').textContent=permits.filter(p=>p.group==='BL2'&&isExpired(p)).length.toLocaleString('th-TH');
   const q=clean($('search').value).toLocaleLowerCase();
   const list=permits.filter(p=>(area==='ALL'||p.group===area)&&[p.workOrder,p.description,p.sap,p.approval,p.pic,p.requesterName].join(' ').toLocaleLowerCase().includes(q)).sort((a,b)=>clean(b.startDate).localeCompare(clean(a.startDate)));
   $('shown').textContent=list.length.toLocaleString('th-TH')+' รายการ';
-  if(!list.length){$('rows').innerHTML='<tr><td colspan="11" class="empty">ไม่พบ Permit ที่ได้รับอนุมัติในเงื่อนไขนี้</td></tr>';return;}
-  $('rows').innerHTML=list.map(p=>'<tr><td><strong>'+esc(p.approval||'—')+'</strong></td><td class="wo">'+esc(p.workOrder||'—')+'</td><td class="desc">'+esc(p.description||'—')+'</td><td class="area">'+esc(p.group)+'</td><td>'+esc(p.sap||'—')+'</td><td>'+date(p.startDate)+'</td><td>'+date(p.endDate)+'</td><td>'+esc([p.startTime,p.endTime].filter(Boolean).join(' – ')||'—')+'</td><td>'+esc(Array.isArray(p.workTypes)?p.workTypes.join(', '):p.workTypes||'—')+'</td><td>'+esc(p.requesterName||'—')+'<br><span class="muted">'+esc(p.pic||'')+'</span></td><td><span class="pill">อนุมัติ</span></td></tr>').join('');
+  if(!list.length){$('rows').innerHTML='<tr><td colspan="9" class="empty">ไม่พบ Permit ที่ได้รับอนุมัติในเงื่อนไขนี้</td></tr>';return;}
+  $('rows').innerHTML=list.map(p=>{const expired=isExpired(p);return '<tr class="'+(expired?'expired-row':'')+'"><td><strong>'+esc(p.approval||'—')+'</strong></td><td class="wo">'+esc(p.workOrder||'—')+'</td><td class="desc">'+esc(p.description||'—')+'</td><td class="area">'+esc(p.group)+'</td><td>'+date(p.startDate)+'</td><td>'+date(p.endDate)+'</td><td>'+esc([p.startTime,p.endTime].filter(Boolean).join(' – ')||'—')+'</td><td>'+esc(p.requesterName||'—')+'<br><span class="muted">'+esc(p.pic||'')+'</span></td><td><span class="pill '+(expired?'expired':'')+'">'+(expired?'หมดอายุ':'อนุมัติ')+'</span></td></tr>';}).join('');
  }
  document.querySelectorAll('[data-area]').forEach(btn=>btn.addEventListener('click',()=>{area=btn.dataset.area;document.querySelectorAll('[data-area]').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});render();}));
  $('search').addEventListener('input',render);$('refresh').addEventListener('click',load);load();setInterval(load,60000);
