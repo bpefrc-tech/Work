@@ -762,9 +762,15 @@ $('excel-import').addEventListener('change', async event => {
         const normalizedConcession = String(concessionValue ?? '').trim().toUpperCase();
         const concessionGroup = normalizedConcession === 'BL1' ? 'IBL' :
           normalizedConcession === 'BL2' ? 'BLE' : '';
-        // Concession is mandatory evidence. Never infer a BL from Work Order,
-        // Location, Working Area, the active tab, or stale group metadata.
-        const group = concessionGroup;
+        // If Concession is blank, accept an explicit BL/Group column value.
+        // Only exact BL1/BL2 or IBL/BLE values are valid; never infer from a
+        // building Location, Working Area, Work Order number, or active tab.
+        const normalizedGroupValue = String(groupValue ?? '').trim().toUpperCase();
+        const explicitGroup = normalizedGroupValue === 'BL1' || normalizedGroupValue === 'IBL' ? 'IBL' :
+          normalizedGroupValue === 'BL2' || normalizedGroupValue === 'BLE' ? 'BLE' : '';
+        const group = normalizedConcession
+          ? concessionGroup
+          : explicitGroup;
         if (!group || (fixedGroup && group !== normalizeGroup(fixedGroup))) { skipped++; return; }
         const normalized = normalizeWorkOrder(workOrder);
         if (importedWorkOrderKeys.has(normalized)) {
