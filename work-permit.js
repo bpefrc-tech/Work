@@ -784,7 +784,9 @@ function startPermitExpiryRefresh() {
 }
 // Apply the same expiry-based re-request rule only on the dedicated BL1 and BL2 pages.
 function isExpiryReRequestRule() {
-  return fixedGroup === 'IBL' || fixedGroup === 'BLE';
+  // Every Work Order entry point uses the same expiry-only re-request rule.
+  // Permit Req. No. and WP Approval never keep an expired Permit active.
+  return true;
 }
 function activePermitForOrder(row) {
   if (isExpiryReRequestRule()) {
