@@ -64,3 +64,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6b9
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Shared navigation used on BL1, BL2 and WP Approval pages */
+.work-page-nav{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px;padding:0}
+.work-page-nav a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 17px;border:1px solid #cbd9e2;border-bottom:3px solid #d5a638;border-radius:11px;background:linear-gradient(145deg,#fff,#f2f6f8);color:#294e68;text-decoration:none;font:700 13px 'Anuphan','IBM Plex Sans Thai',sans-serif;box-shadow:0 3px 9px #102b4610;transition:background .16s,border-color .16s,transform .16s}
+.work-page-nav a:hover{border-color:#d8ae4d;background:#fffaf0;transform:translateY(-1px)}
+.work-page-nav a.is-active{border-color:#173f63;border-bottom-color:#f2bd3d;background:linear-gradient(110deg,#173f63,#0b2b48);color:#fff;box-shadow:0 5px 14px #102b462b}
+.work-page-nav .menu-icon{font-size:16px;line-height:1}
+@media(max-width:680px){.work-page-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:13px}.work-page-nav a{min-height:42px;padding:8px 6px;font-size:11px;text-align:center}.work-page-nav a:last-child{grid-column:1/-1}}
