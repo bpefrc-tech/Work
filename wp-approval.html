@@ -2,26 +2,90 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WP Approval</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f56">
+<title>WP Approval | BPE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Anuphan:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-width:320px;min-height:100%;background:#fff;font-family:Arial,sans-serif}
-.tabs{display:flex;gap:6px;padding:8px;border-bottom:1px solid #e5e7eb;background:#fff}
-.tab{flex:1;min-height:42px;border:1px solid #d1d5db;border-radius:4px;background:#f8fafc;color:#374151;font:600 14px Arial,sans-serif;cursor:pointer}
-.tab[aria-selected=true]{background:#e5e7eb;border-color:#9ca3af;color:#111827}
-.frame{display:block;width:100%;height:calc(100vh - 59px);min-height:600px;border:0;background:#fff}
-.frame[hidden]{display:none}
+:root{font-family:'Anuphan','IBM Plex Sans Thai',sans-serif;color:#172b45;background:#f2f6fb;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;min-width:320px;background:linear-gradient(180deg,#eaf2fb 0,#f5f8fc 260px,#f5f8fc 100%)}
+button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(12px,3vw,36px) 44px}
+.hero{position:relative;overflow:hidden;padding:26px 30px;border-radius:22px;color:#fff;background:linear-gradient(115deg,#102c50,#145b9c 68%,#2384c8);box-shadow:0 14px 32px #123c681f}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff2b;border-radius:50%;right:-65px;top:-190px;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff0a}
+.kicker{font-size:11px;letter-spacing:2px;color:#b8dcff;font-weight:700}.hero h1{margin:5px 0;font-size:clamp(25px,3vw,36px)}.hero p{margin:0;color:#d8eaff;font-size:14px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:1600px;margin:0 auto 16px}.back{color:#245781;text-decoration:none;font-weight:700;font-size:13px}
+.statusline{font-size:12px;color:#5c718a}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 14px}
+.tabs{display:flex;gap:9px}.tab,.refresh{border:1px solid #cbd9e8;border-radius:12px;background:#fff;color:#31516f;padding:11px 20px;font-weight:700;cursor:pointer;min-height:44px}.tab.active{background:#164f85;border-color:#164f85;color:white;box-shadow:0 5px 14px #164f852b}
+.search{flex:1;min-width:230px;min-height:44px;border:1px solid #d1deeb;border-radius:12px;padding:10px 14px;background:#fff;outline:none}.search:focus{border-color:#3d8bd0;box-shadow:0 0 0 3px #3d8bd01c}.refresh{margin-left:auto}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat{background:#fff;border:1px solid #e0e9f2;border-radius:15px;padding:13px 17px;box-shadow:0 5px 16px #173e6408}.stat small{display:block;color:#6d8298;font-size:12px}.stat strong{display:block;margin-top:2px;color:#163f68;font-size:24px}
+.panel{background:#fff;border:1px solid #e0e8f1;border-radius:18px;box-shadow:0 8px 24px #173e6409;overflow:hidden}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid #e9eff5}.panelhead h2{margin:0;font-size:18px;color:#173e65}.panelhead span{font-size:12px;color:#71849a}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1120px}th{position:sticky;top:0;background:#f0f5fa;color:#48627c;font-size:12px;text-align:left;padding:13px 14px;white-space:nowrap;border-bottom:1px solid #dfe8f1}td{padding:13px 14px;border-bottom:1px solid #edf1f5;font-size:13px;vertical-align:top}tbody tr:hover{background:#f8fbfe}tbody tr:last-child td{border-bottom:0}.wo{font-weight:700;color:#174f83;white-space:nowrap}.desc{min-width:220px;max-width:360px}.pill{display:inline-flex;align-items:center;border-radius:99px;padding:4px 10px;background:#e5f7ed;color:#187447;font-size:11px;font-weight:800;white-space:nowrap}.area{font-weight:800;color:#245a89}.empty{padding:48px 16px;text-align:center;color:#71849a}.error{color:#a43d3d}.muted{color:#7b8da1}
+@media(max-width:680px){.page{padding:12px 9px 28px}.hero{padding:21px 19px;border-radius:17px}.topline{margin-bottom:10px}.toolbar{gap:8px}.tabs{width:100%}.tab{flex:1;padding:9px 8px}.search{min-width:100%;order:2}.refresh{margin-left:0;flex:1}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:21px}.panelhead{padding:15px}.panelhead h2{font-size:16px}}
 </style>
 </head>
 <body>
-<div class="tabs" role="tablist" aria-label="พื้นที่ Permit">
-<button class="tab" type="button" role="tab" aria-selected="true" aria-controls="bl1" data-group="bl1">BL1 (IBL)</button>
-<button class="tab" type="button" role="tab" aria-selected="false" aria-controls="bl2" data-group="bl2">BL2 (BLE)</button>
-</div>
-<iframe class="frame" id="bl1" title="Permit BL1 (IBL)" src="work-permit-ibl.html?view=permits&amp;embed=1"></iframe>
-<iframe class="frame" id="bl2" title="Permit BL2 (BLE)" src="work-permit-ble.html?view=permits&amp;embed=1" loading="lazy" hidden></iframe>
+<main class="page">
+ <div class="topline"><a class="back" href="index.html">← กลับหน้าหลัก BPE</a><span class="statusline" id="connection">กำลังเชื่อมต่อฐานข้อมูลกลาง…</span></div>
+ <header class="hero"><div class="kicker">BPE · WORK PERMIT MANAGEMENT</div><h1>WP Approval</h1><p>รายการ Work Permit ที่ได้รับการอนุมัติแล้วเท่านั้น</p></header>
+ <section class="toolbar" aria-label="ตัวกรองรายการ">
+  <div class="tabs" role="tablist" aria-label="เลือกพื้นที่">
+   <button class="tab active" data-area="ALL" aria-selected="true">ทั้งหมด</button><button class="tab" data-area="BL1" aria-selected="false">BL1 · IBL</button><button class="tab" data-area="BL2" aria-selected="false">BL2 · BLE</button>
+  </div>
+  <input class="search" id="search" type="search" placeholder="ค้นหา Work Order, Description, SAP หรือเลขอนุมัติ">
+  <button class="refresh" id="refresh" type="button">↻ รีเฟรชข้อมูล</button>
+ </section>
+ <section class="stats" aria-label="สรุปรายการอนุมัติ">
+  <div class="stat"><small>Permit อนุมัติทั้งหมด</small><strong id="total">0</strong></div>
+  <div class="stat"><small>BL1 · IBL</small><strong id="bl1">0</strong></div>
+  <div class="stat"><small>BL2 · BLE</small><strong id="bl2">0</strong></div>
+ </section>
+ <section class="panel">
+  <div class="panelhead"><h2>รายการ Permit ที่อนุมัติแล้ว</h2><span id="shown">0 รายการ</span></div>
+  <div class="tablewrap"><table>
+   <thead><tr><th>เลขอนุมัติ</th><th>Work Order</th><th>Description</th><th>พื้นที่</th><th>SAP</th><th>วันที่เริ่ม</th><th>วันที่สิ้นสุด</th><th>เวลา</th><th>ประเภทงาน</th><th>ผู้ขอ / PIC</th><th>สถานะ</th></tr></thead>
+   <tbody id="rows"><tr><td colspan="11" class="empty">กำลังโหลดข้อมูล…</td></tr></tbody>
+  </table></div>
+ </section>
+</main>
 <script>
-(()=>{const tabs=[...document.querySelectorAll('[role=tab]')],frames={bl1:document.getElementById('bl1'),bl2:document.getElementById('bl2')};function set(group,focus=false){tabs.forEach(t=>{const on=t.dataset.group===group;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;if(on&&focus)t.focus()});frames.bl1.hidden=group!=='bl1';frames.bl2.hidden=group!=='bl2';try{history.replaceState(null,'',group==='bl1'?'#BL1':'#BL2')}catch(e){}}tabs.forEach((t,i)=>{t.addEventListener('click',()=>set(t.dataset.group));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();set(tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length].dataset.group,true)}})});set(location.hash.toUpperCase()==='#BL2'?'bl2':'bl1')})();
+(()=>{
+ const API='https://sztagqafqplarggxhvny.supabase.co/functions/v1/bpe-work-api';
+ const KEY='sb_publishable_52lRxkVugE1MWbhteXCG4A_vt7k7TUb';
+ const $=id=>document.getElementById(id);
+ let permits=[],area='ALL';
+ const clean=v=>String(v??'').trim();
+ const normArea=v=>{const s=clean(v).toUpperCase();if(['BL1','IBL'].includes(s))return'BL1';if(['BL2','BLE'].includes(s))return'BL2';return''};
+ const approved=p=>['อนุมัติ','APPROVED'].includes(clean(p.status).toUpperCase()==='APPROVED'?'APPROVED':clean(p.status));
+ const date=v=>{if(!v)return'—';const d=new Date(v+'T00:00:00');return Number.isNaN(d.getTime())?v:d.toLocaleDateString('th-TH',{day:'2-digit',month:'short',year:'numeric'})};
+ const esc=v=>clean(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function load(){
+  $('connection').textContent='กำลังโหลดข้อมูลจากฐานข้อมูลกลาง…';$('connection').classList.remove('error');
+  $('rows').innerHTML='<tr><td colspan="11" class="empty">กำลังโหลดข้อมูล…</td></tr>';
+  $('refresh').disabled=true;
+  try{
+   const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','apikey':KEY},body:JSON.stringify({action:'load',payload:{}})});
+   const result=await response.json();if(!response.ok)throw new Error(result.message||result.error||'เชื่อมต่อฐานข้อมูลไม่สำเร็จ');
+   permits=(result.permits||[]).map(r=>{const d=r.data||{};return {...d,id:r.id||d.id,group:normArea(d.bl||d.BL||d.location||r.group_key||r.group||d.group),workOrder:d.workOrder||d.wo||d['Work Order']||'',description:d.description||d.desc||d.Description||'',sap:d.sap||d.SAP||'',approval:d.approval||d.wpApproval||d['WP Approval']||'',startDate:d.startDate||d.start||'',endDate:d.endDate||d.end||'',startTime:d.startTime||d.timeStart||'',endTime:d.endTime||d.timeEnd||'',workTypes:d.workTypes||d.special||d.type||'',requesterName:d.requesterName||d.req||'',pic:d.pic||''};}).filter(p=>p.group&&approved(p));
+   $('connection').textContent='เชื่อมต่อฐานข้อมูลกลางแล้ว · อัปเดต '+new Date().toLocaleTimeString('th-TH');
+   render();
+  }catch(e){$('connection').textContent='โหลดข้อมูลไม่สำเร็จ: '+e.message;$('connection').classList.add('error');$('rows').innerHTML='<tr><td colspan="11" class="empty error">ไม่สามารถดึงข้อมูลได้ กรุณากดรีเฟรชอีกครั้ง</td></tr>';}
+  finally{$('refresh').disabled=false;}
+ }
+ function render(){
+  $('total').textContent=permits.length.toLocaleString('th-TH');
+  $('bl1').textContent=permits.filter(p=>p.group==='BL1').length.toLocaleString('th-TH');
+  $('bl2').textContent=permits.filter(p=>p.group==='BL2').length.toLocaleString('th-TH');
+  const q=clean($('search').value).toLocaleLowerCase();
+  const list=permits.filter(p=>(area==='ALL'||p.group===area)&&[p.workOrder,p.description,p.sap,p.approval,p.pic,p.requesterName].join(' ').toLocaleLowerCase().includes(q)).sort((a,b)=>clean(b.startDate).localeCompare(clean(a.startDate)));
+  $('shown').textContent=list.length.toLocaleString('th-TH')+' รายการ';
+  if(!list.length){$('rows').innerHTML='<tr><td colspan="11" class="empty">ไม่พบ Permit ที่ได้รับอนุมัติในเงื่อนไขนี้</td></tr>';return;}
+  $('rows').innerHTML=list.map(p=>'<tr><td><strong>'+esc(p.approval||'—')+'</strong></td><td class="wo">'+esc(p.workOrder||'—')+'</td><td class="desc">'+esc(p.description||'—')+'</td><td class="area">'+esc(p.group)+'</td><td>'+esc(p.sap||'—')+'</td><td>'+date(p.startDate)+'</td><td>'+date(p.endDate)+'</td><td>'+esc([p.startTime,p.endTime].filter(Boolean).join(' – ')||'—')+'</td><td>'+esc(Array.isArray(p.workTypes)?p.workTypes.join(', '):p.workTypes||'—')+'</td><td>'+esc(p.requesterName||'—')+'<br><span class="muted">'+esc(p.pic||'')+'</span></td><td><span class="pill">อนุมัติ</span></td></tr>').join('');
+ }
+ document.querySelectorAll('[data-area]').forEach(btn=>btn.addEventListener('click',()=>{area=btn.dataset.area;document.querySelectorAll('[data-area]').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});render();}));
+ $('search').addEventListener('input',render);$('refresh').addEventListener('click',load);load();setInterval(load,60000);
+})();
 </script>
-</body>
-</html>
+</body></html>
