@@ -256,7 +256,7 @@ function normalizePermitData(source = {}) {
     description: String(pick('description', 'Description', 'DESCRIPTION', 'desc')).trim(),
     sap: String(pick('sap', 'SAP', 'Sap', 'SAP No.', 'SAP Number', 'SAP PM Order', 'SAP PM Order No.', 'SAP Order')).trim(),
     approval,
-    approvalLocked: source?.approvalLocked === true || approval.length >= 13,
+    approvalLocked: approval.length >= 13,
     requestNo,
     requestNoLocked: source?.requestNoLocked === true || requestNo.length >= 12,
     workTypes: list(pick('workTypes', 'workType', 'ประเภทงาน', 'ประเภท', 'special')).map(String),
