@@ -1435,7 +1435,6 @@ $('permit-form').addEventListener('submit',async event=>{
       localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
       clearTimeout(cloudSyncTimers.upsert_permits);
       if (!cloudReady) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ กรุณารอให้ระบบเชื่อมต่อแล้วลองบันทึกอีกครั้ง');
-      await flushCloudSave('upsert_permits');
       await cloudApi('upsert_permits', [{ id: target.id, group: target.group, data: target }]);
       cloudSyncStatus('บันทึกข้อมูล Permit ล่าสุดแล้ว');
     } catch (error) {
@@ -1488,9 +1487,9 @@ $('permit-form').addEventListener('submit',async event=>{
   const newPermit = {id:`permit-${Date.now()}-${permits.length}`,group,location:locationForGroup(group),workLocation:locationForGroup(group),workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:'',createdAt:new Date().toISOString()};
   try {
     if (!(await ensureCloudReady())) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่ได้ จึงไม่สามารถสร้าง Permit ได้');
-    // The database trigger is the final atomic duplicate guard across BL1/BL2
-    // and all devices. Confirm the central write before showing success locally.
-    await flushCloudSave('upsert_permits');
+    // The server resolves an existing active Work Order to its existing Permit ID.
+    // Do not flush a whole-device cache here; submit only this requested Permit.
+    clearTimeout(cloudSyncTimers.upsert_permits);
     await cloudApi('upsert_permits', [{ id: newPermit.id, group: newPermit.group, data: newPermit }]);
   } catch (error) {
     alert('ไม่สามารถสร้าง Permit ได้: ' + error.message + '\\nระบบยังไม่บันทึกคำขอใหม่ กรุณาตรวจสอบ Permit เดิมหรือรอสักครู่แล้วลองอีกครั้ง');
