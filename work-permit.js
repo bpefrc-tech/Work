@@ -716,7 +716,6 @@ function renderOrders() {
     } catch (error) { console.warn('อ่านข้อมูลผู้ขอไม่สำเร็จ', error); }
     form.elements.workOrder.value = row.workOrder;
     form.elements.description.value = row.description;
-    form.elements.sap.value = String(row.sap || row['SAP PM Order'] || row['SAP PM Order No.'] || '').trim();
     form.dataset.changeReview = '0';
     const heading = form.querySelector('.dialog-heading h2');
     const submit = form.querySelector('button[type="submit"]');
@@ -729,7 +728,6 @@ function renderOrders() {
         ? existingPermit.requesterName
         : '';
       form.elements.pic.value = existingPermit.pic || '';
-      form.elements.sap.value = existingPermit.sap || '';
       form.elements.startDate.value = existingPermit.startDate || '';
       form.elements.endDate.value = existingPermit.endDate || '';
       form.elements.startTime.value = existingPermit.startTime || '';
@@ -1151,7 +1149,7 @@ $('permit-form').addEventListener('submit',async event=>{
       workTypes,equipment,requesterName,pic,location:locationForGroup(target.group),workLocation:target.workLocation || locationForGroup(target.group),startDate,endDate,
       startTime:String(data.get('startTime')||''),
       endTime:String(data.get('endTime')||''),
-      notes:String(data.get('notes')||''),sap:String(data.get('sap')||'').trim(),
+      notes:String(data.get('notes')||''),
       updatedAt:new Date().toISOString()
     });
     if(!savePermits()){Object.assign(target,previous);alert('บันทึกการแก้ไขไม่สำเร็จ');return;}
