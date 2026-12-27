@@ -151,3 +151,86 @@ body:has(> .page) th{background:#eaf1f5!important;border-bottom:2px solid #d5e0e
 }
 .portal .workspace-card .workspace-mark{color:#fff!important}
 .portal .workspace-card .workspace-name{color:#f7d77e!important}
+
+
+/* Compact 3-column portal utility menu — final override */
+.portal .header{
+  min-height:0!important;
+  padding:9px clamp(14px,2.4vw,32px)!important;
+  gap:14px!important;
+  background:linear-gradient(110deg,#eaf6ff 0%,#fff 52%,#e7f3ff 100%)!important;
+  border-bottom:2px solid #a9cce5!important;
+  box-shadow:0 2px 9px #174b7612!important;
+}
+.portal .brand-symbol{
+  width:42px!important;height:42px!important;border-radius:10px!important;
+  background:#14835f!important;border:1px solid #42a985!important;
+  color:#fff!important;font-size:18px!important;box-shadow:none!important;
+}
+.portal .brand-divider{height:32px!important;background:#b4cddd!important}
+.portal .brand-name strong{font-size:19px!important;color:#17466b!important}
+.portal .brand-name small{font-size:8px!important;color:#66849b!important}
+.portal .header-actions{
+  flex:1 1 620px!important;min-width:0!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:7px!important;align-items:stretch!important;
+}
+.portal .header-tool{
+  min-width:0!important;min-height:48px!important;height:48px!important;
+  padding:5px 9px!important;display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:flex-start!important;gap:7px!important;
+  border-radius:8px!important;border:1px solid transparent!important;
+  border-bottom-width:2px!important;box-shadow:none!important;
+}
+.portal .header-tool-icon{
+  width:27px!important;height:27px!important;flex:0 0 27px!important;
+  border-radius:7px!important;font-size:16px!important;
+}
+.portal .header-tool-copy{flex:1 1 auto!important;gap:0!important}
+.portal .header-tool-copy strong{font-size:11px!important;line-height:1.2!important;white-space:normal!important}
+.portal .header-tool-copy small{font-size:7px!important;line-height:1.15!important}
+.portal .header-tool-arrow{display:none!important}
+.portal .header-tool.home-pill{
+  background:#16835f!important;border-color:#299a76!important;border-bottom-color:#086347!important;
+}
+.portal .header-tool.home-pill .header-tool-icon{background:#ffffff24!important;color:#fff!important}
+.portal .header-tool.home-pill .header-tool-copy strong,
+.portal .header-tool.home-pill .header-tool-copy small{color:#fff!important}
+.portal .header-tool.import-pill{
+  background:#d94a50!important;border-color:#e46c70!important;border-bottom-color:#ae2e37!important;
+}
+.portal .header-tool.import-pill .header-tool-icon{background:#ffffff24!important;color:#fff!important}
+.portal .header-tool.import-pill .header-tool-copy strong,
+.portal .header-tool.import-pill .header-tool-copy small{color:#fff!important}
+.portal .header-tool.install-pill{
+  background:#fff!important;border-color:#b9d4e8!important;border-bottom-color:#6da5ce!important;
+}
+.portal .header-tool.install-pill .header-tool-icon{background:#eaf5fd!important;color:#276b9b!important}
+.portal .header-tool.install-pill .header-tool-copy strong{color:#245b82!important}
+.portal .header-tool.install-pill .header-tool-copy small{color:#718ba0!important}
+.portal .header-tool:hover,.portal .header-tool:focus-visible{
+  transform:none!important;filter:brightness(.98)!important;box-shadow:0 2px 6px #174b7615!important;
+}
+.portal .header-actions:has(.install-pill[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:850px){
+  .portal .header{align-items:center!important;flex-direction:column!important;gap:8px!important;padding:9px 12px!important}
+  .portal .brand{width:100%!important;min-width:0!important}
+  .portal .header-actions{width:100%!important;flex:0 0 auto!important}
+}
+@media(max-width:600px){
+  .portal .header{gap:7px!important;padding:8px 10px!important}
+  .portal .brand-symbol{width:34px!important;height:34px!important;font-size:15px!important}
+  .portal .brand-divider{height:27px!important}
+  .portal .brand-name strong{font-size:15px!important}
+  .portal .brand-name small{font-size:6px!important}
+  .portal .header-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+  .portal .header-tool{height:46px!important;min-height:46px!important;padding:4px 5px!important;gap:4px!important;justify-content:center!important}
+  .portal .header-tool-icon{width:22px!important;height:22px!important;flex-basis:22px!important;font-size:13px!important}
+  .portal .header-tool-copy strong{font-size:9px!important;line-height:1.15!important;text-align:center!important}
+  .portal .header-tool-copy small{font-size:5.5px!important;text-align:center!important}
+}
+@media(max-width:360px){
+  .portal .header-tool{height:43px!important;min-height:43px!important;padding:3px 2px!important}
+  .portal .header-tool-icon{display:none!important}
+  .portal .header-tool-copy strong{font-size:8px!important}
+}
