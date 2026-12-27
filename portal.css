@@ -405,3 +405,67 @@
 }
 
 .header-actions:has(.install-pill[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+
+
+/* Homepage utility cards: green / red / white on a clean blue-white header */
+.header{
+  background:linear-gradient(110deg,#eaf6ff 0%,#ffffff 52%,#e7f3ff 100%);
+  border-bottom:4px solid #9bc8eb;
+  box-shadow:0 4px 16px #174b7620;
+}
+.brand-symbol{
+  background:linear-gradient(145deg,#0e8b63,#08734f);
+  border:2px solid #b8f0d8;
+  color:#fff;
+  box-shadow:0 4px 12px #075b4630;
+}
+.brand-divider{background:#9abbd5}
+.brand-name strong{color:#123b62}
+.brand-name small{color:#54738d}
+.header-tool{
+  min-height:68px;
+  border:1px solid transparent;
+  border-bottom-width:4px;
+  border-radius:13px;
+  box-shadow:0 5px 14px #16466c20,inset 0 1px 0 #ffffff88;
+}
+.header-tool.home-pill{
+  background:linear-gradient(145deg,#1b9b70,#08744f);
+  border-color:#42b88f;
+  border-bottom-color:#075b43;
+  color:#fff;
+}
+.header-tool.home-pill .header-tool-icon{background:#ffffff24;color:#fff}
+.header-tool.home-pill .header-tool-copy strong,
+.header-tool.home-pill .header-tool-copy small,
+.header-tool.home-pill .header-tool-arrow{color:#fff}
+.header-tool.import-pill{
+  background:linear-gradient(145deg,#ed6262,#c9343d);
+  border-color:#f28b8b;
+  border-bottom-color:#a92330;
+  color:#fff;
+}
+.header-tool.import-pill .header-tool-icon{background:#ffffff24;color:#fff}
+.header-tool.import-pill .header-tool-copy strong,
+.header-tool.import-pill .header-tool-copy small,
+.header-tool.import-pill .header-tool-arrow{color:#fff}
+.header-tool.install-pill{
+  background:linear-gradient(145deg,#fff,#f2f8ff);
+  border:1px solid #a9cce8;
+  border-bottom:4px solid #5d9bc9;
+  color:#174a75;
+}
+.header-tool.install-pill .header-tool-icon{background:#e2f1ff;color:#17629a}
+.header-tool.install-pill .header-tool-copy strong{color:#174a75}
+.header-tool.install-pill .header-tool-copy small{color:#64819a}
+.header-tool.install-pill .header-tool-arrow{color:#17629a}
+.header-tool.home-pill:hover,.header-tool.import-pill:hover,
+.header-tool.install-pill:hover{filter:brightness(1.04);transform:translateY(-2px)}
+@media(max-width:850px){
+  .header{background:linear-gradient(110deg,#eaf6ff,#fff 52%,#e7f3ff)}
+}
+@media(max-width:600px){
+  .header-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .header-actions:has(.install-pill[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .header-tool{min-height:70px;padding:8px 6px}
+}
