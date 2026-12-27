@@ -134,3 +134,20 @@ body:has(> .page) th{background:#eaf1f5!important;border-bottom:2px solid #d5e0e
   body:has(> .page) .hero{padding:21px 18px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Portal workspace cards share one navy-and-gold treatment for BL1 and BL2. */
+.portal .workspace-card,
+.portal .workspace-card.ibl,
+.portal .workspace-card.ble{
+  background:linear-gradient(105deg,rgba(6,31,59,.97),rgba(18,79,121,.88)),url('assets/mrt-maintenance.webp') center/cover!important;
+  border:2px solid #e8c66f!important;
+}
+.portal .workspace-card:after,
+.portal .workspace-card.ble:after{border-color:#f2d98c!important;color:#fff!important}
+.portal .workspace-card .workspace-action,
+.portal .workspace-card.ble .workspace-action{
+  background:linear-gradient(110deg,#ffdc64,#e8b943)!important;
+  border-color:#ffe18a!important;color:#132c51!important;
+}
+.portal .workspace-card .workspace-mark{color:#fff!important}
+.portal .workspace-card .workspace-name{color:#f7d77e!important}
