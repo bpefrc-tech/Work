@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css?v=permit-layout-refine-20261227-2">
   <link rel="stylesheet" href="app-mode.css?v=app-interactions-20261225-1">
 <style>
+.permit-page-title{margin:0 0 16px;text-align:left;font-size:24px;font-weight:800;color:#173b68}
 #permit-area-tabs{min-height:100vh;background:radial-gradient(circle at 85% 5%,rgba(47,139,226,.22),transparent 28%),linear-gradient(180deg,#eaf3ff 0%,#f7faff 42%,#fff 100%);padding:26px clamp(12px,3vw,36px);box-sizing:border-box}
 .permit-shell-heading{max-width:1480px;margin:0 auto 22px;padding:26px 30px;border-radius:26px;color:#fff;background:linear-gradient(112deg,#082e66 0%,#0759ad 56%,#2d91e8 100%);box-shadow:0 18px 42px rgba(12,75,145,.22);position:relative;overflow:hidden}
 .permit-shell-heading:after{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(255,255,255,.17);border-radius:50%;right:-70px;top:-220px;box-shadow:0 0 0 28px rgba(255,255,255,.04),0 0 0 58px rgba(255,255,255,.035)}
@@ -86,6 +87,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     <p class="empty-note" id="orders-empty">ยังไม่มีข้อมูล Work Order ในพื้นที่นี้</p>
   </section>
   <section class="panel panel--permits" id="permits">
+    <h2 class="permit-page-title">Permit ที่ขอแล้ว</h2>
     <div class="mobile-section-intro"><span class="section-chip">02 / MY REQUESTS</span><h2>ติดตามคำขอของฉัน</h2><p>ตรวจสอบสถานะและหมายเหตุจากผู้ดูแล</p></div>
     <nav class="permit-area-switch" aria-label="เลือกพื้นที่ Permit"><a href="work-permit-ibl.html?view=permits" class="is-active" aria-current="page">BL1 · IBL</a><a href="work-permit-ble.html?view=permits" class="" >BL2 · BLE</a></nav>
     <div class="permit-premium-stats" aria-label="สรุปสถานะ Permit">
