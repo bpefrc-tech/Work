@@ -252,3 +252,37 @@ body:has(> .page) th{background:#eaf1f5!important;border-bottom:2px solid #d5e0e
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
   }
 }
+
+
+/* Homepage utility menu: subtle maintenance-tools photo with distinct light tints. */
+.portal .header-tool{
+  background-position:center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  min-height:46px!important;height:46px!important;
+  opacity:1!important;
+}
+.portal .header-tool.home-pill{
+  background-image:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)),url('assets/mrt-maintenance.webp')!important;
+  border:1px solid #d7e0e7!important;border-bottom:2px solid #c2d0d9!important;
+}
+.portal .header-tool.home-pill .header-tool-icon{background:#e9eef2!important;color:#34566e!important}
+.portal .header-tool.home-pill .header-tool-copy strong{color:#29475e!important}
+.portal .header-tool.home-pill .header-tool-copy small{color:#6b8190!important}
+.portal .header-tool.import-pill{
+  background-image:linear-gradient(rgba(255,226,133,.87),rgba(255,226,133,.87)),url('assets/mrt-maintenance.webp')!important;
+  border:1px solid #e8cb70!important;border-bottom:2px solid #d4ad3c!important;
+}
+.portal .header-tool.import-pill .header-tool-icon{background:#fff3c9!important;color:#805f12!important}
+.portal .header-tool.import-pill .header-tool-copy strong{color:#654c13!important}
+.portal .header-tool.import-pill .header-tool-copy small{color:#8b712e!important}
+.portal .header-tool.install-pill{
+  background-image:linear-gradient(rgba(193,225,247,.88),rgba(193,225,247,.88)),url('assets/mrt-maintenance.webp')!important;
+  border:1px solid #a9cce5!important;border-bottom:2px solid #78acd0!important;
+}
+.portal .header-tool.install-pill .header-tool-icon{background:#e6f4ff!important;color:#28648e!important}
+.portal .header-tool.install-pill .header-tool-copy strong{color:#245b82!important}
+.portal .header-tool.install-pill .header-tool-copy small{color:#557c98!important}
+.portal .header-tool:hover,.portal .header-tool:focus-visible{
+  filter:brightness(.97)!important;box-shadow:0 2px 6px #174b7615!important;
+}
