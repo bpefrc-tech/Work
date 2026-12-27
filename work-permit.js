@@ -877,14 +877,33 @@ $('excel-import').addEventListener('change', async event => {
       .filter(row => !groupsToReplace.has(row.group))
       .concat(incomingRecords.map(record => record.data));
 
-    // Commit the imported rows to the central database synchronously.
-    // Do not report success or update the on-screen/local copy until the API confirms.
-    feedback.textContent = 'กำลังอัปเดตข้อมูลเข้า Database กลาง...';
+    // Stage the full workbook in small requests, then atomically replace both BL groups.
+    // The final step runs only after every batch has been acknowledged by the server.
+    feedback.textContent = 'กำลังเตรียมข้อมูลนำเข้า...';
     feedback.style.color = '#315b7d';
     await flushCloudSave('upsert_work_orders');
-    const cloudWrite = await cloudApi('upsert_work_orders', incomingRecords);
+    const importId = crypto.randomUUID();
+    const batchSize = 100;
+    const totalBatches = Math.ceil(incomingRecords.length / batchSize);
+    let stagedRows = 0;
+    for (let batchNo = 0; batchNo < totalBatches; batchNo++) {
+      const records = incomingRecords.slice(batchNo * batchSize, (batchNo + 1) * batchSize);
+      const staged = await cloudApi('import_work_orders_batch', {
+        importId, batchNo, totalBatches, records
+      });
+      if (!staged || Number(staged.staged) !== records.length) {
+        throw new Error(`รับข้อมูลชุดที่ ${batchNo + 1}/${totalBatches} ไม่ครบ ระบบยังไม่แทนที่ข้อมูลเดิม`);
+      }
+      stagedRows += Number(staged.staged);
+      feedback.textContent = `กำลังส่งข้อมูล Work Order เข้า Database: ${stagedRows.toLocaleString('en-US')} / ${incomingRecords.length.toLocaleString('en-US')} รายการ`;
+    }
+    if (stagedRows !== incomingRecords.length) {
+      throw new Error('จำนวนข้อมูลที่พักไว้ไม่ตรงกับไฟล์ ระบบยังไม่แทนที่ข้อมูลเดิม');
+    }
+    feedback.textContent = 'ตรวจสอบข้อมูลครบแล้ว กำลังบันทึกแทนที่ข้อมูลเดิม...';
+    const cloudWrite = await cloudApi('import_work_orders_finalize', { importId });
     if (!cloudWrite || Number(cloudWrite.saved) !== incomingRecords.length) {
-      throw new Error('ฐานข้อมูลกลางตอบกลับไม่ครบจำนวนรายการที่นำเข้า ระบบยังไม่ยืนยันความสำเร็จ กรุณาลองใหม่');
+      throw new Error('ฐานข้อมูลกลางยืนยันจำนวนรายการไม่ครบ ระบบยังไม่รายงานว่าสำเร็จ');
     }
 
     workOrders = canonicalizeWorkOrders(nextOrders);
