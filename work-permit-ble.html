@@ -38,6 +38,7 @@
   <section class="panel panel--permits" id="permits">
     <div class="mobile-section-intro"><span class="section-chip">02 / MY REQUESTS</span><h2>ติดตามคำขอของฉัน</h2><p>ตรวจสอบสถานะและหมายเหตุจากผู้ดูแล</p></div>
     <div class="permit-premium-hero"><div><span class="permit-premium-kicker">BPE WORK · WORK PERMIT MANAGEMENT</span><h2>Permit ที่ขอแล้ว</h2><p>ตรวจสอบรายการคำขอและติดตามสถานะ Permit ของพื้นที่นี้</p></div><span class="permit-premium-shield" aria-hidden="true">✓</span></div>
+    <nav class="permit-area-switch" aria-label="เลือกพื้นที่ Permit"><a href="work-permit-ibl.html?view=permits" class="" >BL1 · IBL</a><a href="work-permit-ble.html?view=permits" class="is-active" aria-current="page">BL2 · BLE</a></nav>
     <div class="permit-premium-stats" aria-label="สรุปสถานะ Permit">
       <div class="permit-stat permit-stat--all"><span class="permit-stat-icon">▤</span><div><small>ทั้งหมด</small><strong id="permit-stat-total">0</strong></div></div>
       <div class="permit-stat permit-stat--approved"><span class="permit-stat-icon">✓</span><div><small>อนุมัติ</small><strong id="permit-stat-approved">0</strong></div></div>
@@ -45,7 +46,7 @@
       <div class="permit-stat permit-stat--other"><span class="permit-stat-icon">×</span><div><small>สถานะอื่น</small><strong id="permit-stat-other">0</strong></div></div>
     </div>
     <div class="panel-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>รายการ Permit</h2></div><span class="count" id="permit-count">0 รายการ</span></div>
-    <div class="toolbar"><input id="permit-search" type="search" placeholder="ค้นหาเลข WO หรือ WP Approval" aria-label="ค้นหา Permit"><select id="permit-month-filter" aria-label="เลือกดู Permit ตามเดือน"><option value="ALL">ทุกเดือน</option></select></div>
+    <div class="permit-filter-toolbar" aria-label="ค้นหาและกรอง Permit"><input id="permit-search" type="search" placeholder="ค้นหา WO, Description, SAP หรือเลขอนุมัติ" aria-label="ค้นหา Permit"><select id="permit-month-filter" aria-label="เลือกดู Permit ตามเดือน"><option value="ALL">ทุกเดือน</option></select><select id="permit-status-filter" aria-label="กรองตามสถานะ"><option value="ALL">ทุกสถานะ</option><option value="APPROVED">อนุมัติ</option><option value="PENDING">รออนุมัติ</option><option value="OTHER">สถานะอื่น</option></select><input id="permit-date-from" type="date" aria-label="วันที่เริ่มต้น"><input id="permit-date-to" type="date" aria-label="วันที่สิ้นสุด"><button id="permit-refresh" class="permit-refresh" type="button">↻ รีเฟรช</button></div>
     <div id="permits-month-groups"></div>
     <p class="empty-note" id="permits-empty">ยังไม่มี Permit ที่บันทึกไว้</p>
   </section>
