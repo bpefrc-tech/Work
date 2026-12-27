@@ -1,3 +1,14 @@
+function removeLegacySourceDataControl() {
+  const target = 'ดูข้อมูลworkorderทั้งหมดจากไฟล์ต้นทาง';
+  document.querySelectorAll('button,a,label,[role="button"]').forEach(element => {
+    const label = String(element.textContent || '').replace(/\\s+/g, '').toLowerCase();
+    if (label.includes(target)) element.remove();
+  });
+}
+removeLegacySourceDataControl();
+const legacyControlObserver = new MutationObserver(removeLegacySourceDataControl);
+legacyControlObserver.observe(document.documentElement, { childList: true, subtree: true });
+
 const BPE_WORK_API_URL = 'https://sztagqafqplarggxhvny.supabase.co/functions/v1/bpe-work-api';
 // Canonical internal groups and the exact BL / Location shown to users.
 const LOCATION_BY_GROUP = Object.freeze({ IBL: 'BL1', BLE: 'BL2' });
@@ -482,24 +493,28 @@ function sameWorkOrder(a, b) {
     normalizeWorkOrder(a.workOrder) === normalizeWorkOrder(b.workOrder);
 }
 function workOrderStatus(row) {
-  const sources = [row || {}, row?.sourceData || {}, row?.legacySource || {}];
-  const preferredKeys = ['status', 'Status', 'Work Status', 'WorkStatus', 'Job Status', 'JobStatus',
-    'Assignment Status', 'Assign Status', 'System Status', 'User Status', 'สถานะงาน', 'สถานะ',
-    'สถานะใบสั่งงาน', 'สถานะ Work Order'];
+  // The imported source columns are authoritative. Check them before the
+  // normalized compatibility field so a newly named status column is not
+  // masked by an older cached row.status value.
+  const sources = [row?.sourceData || {}, row?.legacySource || {}, row || {}];
+  const preferredKeys = ['Work Status', 'WorkStatus', 'Job Status', 'JobStatus',
+    'Assignment Status', 'Assign Status', 'System Status', 'User Status', 'Status',
+    'สถานะงาน', 'สถานะ', 'สถานะใบสั่งงาน', 'สถานะ Work Order'];
   for (const source of sources) {
     for (const key of preferredKeys) {
       const value = source?.[key];
       if (value !== null && value !== undefined && String(value).trim()) return String(value).trim();
     }
   }
-  // Accept any current or future source column whose header identifies it as a status field.
+  // Automatically accept every present and future source header containing
+  // "status" or "สถานะ", without maintaining a fixed list of status values.
   for (const source of sources) {
     const entry = Object.entries(source).find(([key, value]) =>
       /status|สถานะ/i.test(String(key)) && value !== null && value !== undefined && String(value).trim()
     );
     if (entry) return String(entry[1]).trim();
   }
-  return '';
+  return String(row?.status ?? row?.Status ?? '').trim();
 }
 function workOrderConcession(row) {
   const source = row?.sourceData || row?.legacySource || {};
@@ -816,7 +831,10 @@ $('excel-import').addEventListener('change', async event => {
       const woKey = findKey(keys, ['Work Order', 'WorkOrder', 'WO', 'เลขที่ Work Order', 'เลข WO', 'หมายเลข Work Order']);
       const descKey = findKey(keys, ['Description', 'รายละเอียด', 'รายละเอียดงาน', 'คำอธิบาย']);
       const typeKey = findKey(keys, ['Type', 'ประเภท', 'ประเภทงาน', 'Order Type', 'OrderType', 'Work Type', 'WorkType', 'WO Type', 'ประเภทใบสั่งงาน']);
-      const statusKey = findKey(keys, ['Work Status', 'WorkStatus', 'Job Status', 'JobStatus', 'Assignment Status', 'Assign Status', 'Status', 'System Status', 'User Status', 'สถานะงาน', 'สถานะ', 'สถานะใบสั่งงาน', 'สถานะ Work Order']);
+      const statusAliases = ['Work Status', 'WorkStatus', 'Job Status', 'JobStatus', 'Assignment Status', 'Assign Status', 'Status', 'System Status', 'User Status', 'สถานะงาน', 'สถานะ', 'สถานะใบสั่งงาน', 'สถานะ Work Order'];
+      // Prefer recognized status headers, then automatically detect any other
+      // current/future source column whose header contains status / สถานะ.
+      const statusKey = findKey(keys, statusAliases) || keys.find(key => /status|สถานะ/i.test(String(key))) || '';
       // Read the explicit BL/group field only. Location and Working Area
       // often contain building codes such as BL18 or DBL07, not BL1/BL2.
       const groupKey = findKey(keys, ['Group', 'กลุ่ม', 'กลุ่มงาน', 'BL', 'BL Location', 'BL / Location']);
