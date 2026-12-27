@@ -702,14 +702,54 @@ function bangkokDateTimeKey() {
   return values.year + '-' + values.month + '-' + values.day + 'T' +
     values.hour + ':' + values.minute + ':' + values.second;
 }
+function permitExpiryKey(permit) {
+  const rawDate = String(permit?.endDate || '').trim();
+  if (!rawDate) return '';
+  let year, month, day;
+  let match = rawDate.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (match) {
+    year = Number(match[1]); month = Number(match[2]); day = Number(match[3]);
+  } else {
+    // Support legacy Thai date values (DD/MM/YYYY or DD-MM-YYYY), including
+    // Buddhist Era years, without changing the stored Permit record.
+    match = rawDate.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+    if (!match) return '';
+    day = Number(match[1]); month = Number(match[2]); year = Number(match[3]);
+  }
+  if (year >= 2400) year -= 543;
+  const check = new Date(Date.UTC(year, month - 1, day));
+  if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) return '';
+  const rawTime = String(permit?.endTime || '').trim();
+  let hour = 23, minute = 59, second = 59;
+  if (rawTime) {
+    const time = rawTime.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*(AM|PM)?$/i);
+    if (time) {
+      hour = Number(time[1]); minute = Number(time[2]); second = Number(time[3] || 0);
+      const meridiem = String(time[4] || '').toUpperCase();
+      if (meridiem === 'PM' && hour < 12) hour += 12;
+      if (meridiem === 'AM' && hour === 12) hour = 0;
+      if (hour > 23 || minute > 59 || second > 59) return '';
+    } else {
+      // An unrecognized legacy time must not lock a Work Order forever.
+      // Keep the date as the safe fallback and expire it at end-of-day.
+      hour = 23; minute = 59; second = 59;
+    }
+  }
+  return [String(year).padStart(4, '0'), String(month).padStart(2, '0'), String(day).padStart(2, '0')].join('-') +
+    'T' + [String(hour).padStart(2, '0'), String(minute).padStart(2, '0'), String(second).padStart(2, '0')].join(':');
+}
 function isPermitExpired(permit, nowKey = bangkokDateTimeKey()) {
-  if (!permit?.endDate) return false;
-  // Compare the scheduled end date AND end time in Bangkok time. Legacy rows
-  // without an end time remain valid through the end of their final date.
-  const endTime = String(permit.endTime || '').trim() || '23:59:59';
-  const normalizedTime = /^\d{2}:\d{2}$/.test(endTime) ? endTime + ':00' : endTime;
-  const expiryKey = String(permit.endDate).slice(0, 10) + 'T' + normalizedTime;
-  return nowKey >= expiryKey;
+  const expiryKey = permitExpiryKey(permit);
+  return Boolean(expiryKey && nowKey >= expiryKey);
+}
+// Refresh the Work Order actions while the page remains open so a Permit
+// becomes requestable immediately after its Bangkok end date/time has passed.
+let permitExpiryRefreshTimer = null;
+function startPermitExpiryRefresh() {
+  if (permitExpiryRefreshTimer) return;
+  permitExpiryRefreshTimer = setInterval(() => {
+    if (document.visibilityState === 'visible' && !dialog?.open) renderOrders();
+  }, 15000);
 }
 function activePermitForOrder(row) {
   // One non-expired Permit per Work Order. Once its scheduled end date/time
@@ -1508,6 +1548,8 @@ function startWorkRealtime() {
       if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') cloudSyncStatus('Real-time ขัดข้อง กำลังพยายามเชื่อมต่อ', true);
     });
 }
+
+startPermitExpiryRefresh();
 
 async function initializeCloudAccess() {
   const dashboard = document.querySelector('.dashboard');
