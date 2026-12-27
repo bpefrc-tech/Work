@@ -32,15 +32,15 @@ function normalizeGroup(value, fallback = '') {
 // BL / Location is the canonical area. Prefer it over legacy group metadata
 // when the two disagree (for example group=BLE but location=BL1).
 function groupFromRecord(record, data = record?.data || record || {}) {
-  // Explicit area evidence always wins. If it is absent, accept the canonical
-  // group stored by the central database (group_key / record.group / data.group).
-  // The API validates IBL=BL1 and BLE=BL2 before writing these records.
-  const explicit = explicitConcessionGroup({ data });
-  if (explicit) return explicit;
+  // The central database group is authoritative for saved records.
+  // It is validated against the source Work Order on write; legacy area fields
+  // may be stale and must never override that canonical assignment.
   const canonical = normalizeGroup(record?.group_key) ||
     normalizeGroup(record?.group) ||
     normalizeGroup(data?.group);
-  return canonical || '';
+  if (canonical) return canonical;
+  // For unverified legacy/import rows, use explicit source evidence only.
+  return explicitConcessionGroup({ data }) || '';
 }
 // Excel may label the same two areas as IBL/BLE or BL1/BL2, sometimes
 // embedded in a longer Location / Working Area description.
@@ -58,6 +58,10 @@ function explicitConcessionGroup(row) {
   const data = row?.data || row || {};
   return inferGroupFromValue(data?.concession) ||
     inferGroupFromValue(data?.Concession) ||
+    inferGroupFromValue(data?.sourceData?.concession) ||
+    inferGroupFromValue(data?.sourceData?.Concession) ||
+    inferGroupFromValue(data?.sourceData?.bl) ||
+    inferGroupFromValue(data?.sourceData?.BL) ||
     inferGroupFromValue(data?.legacySource?.Concession) ||
     inferGroupFromValue(data?.legacySource?.concession) ||
     inferGroupFromValue(data?.legacySource?.bl) ||
