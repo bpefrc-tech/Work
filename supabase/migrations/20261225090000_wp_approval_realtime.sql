@@ -1,4 +1,4 @@
--- BPE Work Permit: WP Approval register, document metadata and cross-device sync.
+-- BPE Work Permit: cross-device synchronization for core Work Order and Permit data.
 -- Safe to apply repeatedly. Existing work permit data is preserved.
 
 create unique index if not exists bpe_work_permits_active_work_order_uidx
