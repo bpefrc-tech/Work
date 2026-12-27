@@ -108,6 +108,42 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
   .wp-approval-page .wp-approval-workspace-cards .workspace-action{min-height:40px;margin-top:10px;padding:8px 15px}
 }
 </style>
+<style>
+
+/* WP Approval visual alignment with the BL2 Work Permit page. */
+.wp-approval-page .work-page-nav{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:10px clamp(10px,3vw,36px);min-height:54px;border-radius:0;background:#fff;border:0;border-bottom:1px solid #d7e2e9;box-shadow:0 5px 16px #0a2b4510}
+.wp-approval-page .work-page-nav a{display:inline-flex;align-items:center;gap:8px;min-height:43px;padding:9px 17px;border:1px solid transparent;border-radius:10px;color:#34566e;background:transparent;font:700 14px Kanit,sans-serif;text-decoration:none;box-shadow:none}
+.wp-approval-page .work-page-nav a.is-active{color:#082b4b;background:#fff5d9;border-color:#e8c66f;box-shadow:inset 0 -3px #e4b13a}
+.wp-approval-page .work-page-nav a:hover{background:#eef5f8;color:#082b4b}
+.wp-approval-page .dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:1720px;margin:0 auto;padding:22px clamp(12px,2.8vw,40px) 34px}
+.wp-approval-page .welcome-strip{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:174px;padding:25px clamp(18px,3vw,36px);border:1px solid #275574;border-bottom:5px solid #f2bd3d;border-radius:18px;color:#fff;background:linear-gradient(108deg,#062541 0%,#0c4166 62%,#145e7d 100%);box-shadow:0 12px 28px #0a2b4526}
+.wp-approval-page .welcome-strip:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.25;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 22px,#b7d8e71b 23px 24px,transparent 25px 48px)}
+.wp-approval-page .electrical-welcome-copy{min-width:0;flex:1}
+.wp-approval-page .welcome-kicker{color:#ffd66c;font:700 11px Kanit,sans-serif;letter-spacing:1.8px}
+.wp-approval-page .welcome-strip h2{margin:6px 0;color:#fff;font:700 clamp(21px,2.4vw,31px)/1.35 Kanit,sans-serif}
+.wp-approval-page .welcome-strip p{margin:0;color:#d9e9f2;font:400 13px Kanit,sans-serif}
+.wp-approval-page .electrical-motto{display:inline-flex;align-self:flex-start;margin-top:13px;padding:7px 12px;border:1px solid #eac35f88;border-radius:6px;background:#f2bd3d;color:#092d4c;font:700 10px Kanit,sans-serif;letter-spacing:.5px}
+.wp-approval-page .electrical-visual{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #ffffff2c;border-radius:14px;background:#ffffff0b}
+.wp-approval-page .electrical-visual span{display:grid;place-items:center;width:42px;height:42px;border:1px solid #f2bd3d88;border-radius:10px;background:#ffffff0b;color:#f9d878}
+.wp-approval-page .electrical-visual-bolt{font:800 29px 'Segoe UI Symbol',sans-serif}
+.wp-approval-page .electrical-visual-gear{font:800 22px 'Segoe UI Symbol',sans-serif}
+.wp-approval-page .electrical-visual-shield{font:800 23px 'Segoe UI Symbol',sans-serif}
+.wp-approval-page .welcome-mark{display:grid;place-items:center;flex:0 0 auto;width:76px;height:76px;border:2px solid #f2bd3d;border-radius:50%;color:#f9d878;font:800 23px Kanit,sans-serif;box-shadow:0 0 0 7px #ffffff0b,inset 0 0 0 4px #ffffff0b}
+.wp-approval-page .welcome-mark span{color:#fff;font-size:9px;letter-spacing:1px}
+.wp-approval-page .toolbar{margin:0;gap:12px}
+.wp-approval-page .tab,.wp-approval-page .refresh{border-radius:10px}
+.wp-approval-page .tab.active{background:linear-gradient(110deg,#092d4d,#155a7d);border-color:#d8a633;color:#fff}
+.wp-approval-page .stats{margin:0}
+.wp-approval-page .stat{border-color:#dbe5ea;border-radius:12px;background:linear-gradient(145deg,#fff,#f4f8fa);box-shadow:0 5px 15px #0b2d460b}
+.wp-approval-page .stat strong{color:#0b3554}
+.wp-approval-page .panel{border-color:#dbe5eb;border-radius:16px;box-shadow:0 8px 24px #0b2d4610}
+.wp-approval-page .panelhead{background:linear-gradient(100deg,#092c4b,#145579);border-bottom:3px solid #e9b83e}
+.wp-approval-page .panelhead h2,.wp-approval-page .panelhead span{color:#fff}
+.wp-approval-page th{background:#e8f0f4;color:#244a62}
+.wp-approval-page td{color:#29475c}
+@media(max-width:760px){.wp-approval-page .work-page-nav{justify-content:flex-start;gap:5px;padding:7px 8px;overflow-x:auto}.wp-approval-page .work-page-nav a{flex:none;min-height:40px;padding:8px 11px;font-size:11px;white-space:nowrap}.wp-approval-page .dashboard{padding:12px 9px 28px;gap:13px}.wp-approval-page .welcome-strip{min-height:150px;gap:9px;padding:17px 13px;border-radius:13px}.wp-approval-page .welcome-strip h2{font-size:19px}.wp-approval-page .welcome-strip p{font-size:11px}.wp-approval-page .electrical-motto{margin-top:9px;padding:6px 7px;font-size:8px}.wp-approval-page .electrical-visual{gap:5px;padding:4px 7px}.wp-approval-page .electrical-visual span{width:31px;height:31px;border-radius:8px}.wp-approval-page .electrical-visual-bolt{font-size:23px}.wp-approval-page .electrical-visual-gear,.wp-approval-page .electrical-visual-shield{font-size:17px}.wp-approval-page .welcome-mark{width:55px;height:55px;border-width:1px;font-size:16px;box-shadow:0 0 0 4px #ffffff0b}.wp-approval-page .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wp-approval-page .topline{align-items:flex-start;flex-direction:column;gap:8px}}
+
+</style>
 </head>
 <body class="app-body wp-approval-page">
 <header class="app-header">
@@ -115,37 +151,14 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
  <a class="bpe-brand" href="index.html" aria-label="BPE หน้าหลัก"><span class="bpe-brand-mark">BPE</span><span class="bpe-brand-caption">Better Solution. Brighter Future.</span></a>
  <div class="app-brand"><h1>Work Permit</h1><p>ระบบขออนุญาตทำงาน</p></div>
 </header>
-<nav class="workspace-grid wp-approval-workspace-cards" aria-label="เมนู Work Permit">
-  <a class="workspace-card ibl" href="work-permit-ibl.html?view=orders" aria-label="เปิดรายการ Work Order">
-    <span class="workspace-index">01</span>
-    <span class="workspace-symbol" aria-hidden="true">⌂</span>
-    <span class="workspace-mark">WO</span>
-    <span class="workspace-area">รายการ Work Order</span>
-    <span class="workspace-name">WORK ORDER MANAGEMENT</span>
-    <span class="workspace-desc">เลือกและตรวจสอบรายการงานเพื่อดำเนินการขออนุญาต</span>
-    <span class="workspace-action">เปิดรายการ <b aria-hidden="true">→</b></span>
-  </a>
-  <a class="workspace-card ble" href="work-permit-ibl.html?view=permits" aria-label="เปิด Permit ที่ขอแล้ว">
-    <span class="workspace-index">02</span>
-    <span class="workspace-symbol" aria-hidden="true">▣</span>
-    <span class="workspace-mark">PERMIT</span>
-    <span class="workspace-area">Permit ที่ขอแล้ว</span>
-    <span class="workspace-name">SAVED WORK PERMITS</span>
-    <span class="workspace-desc">ตรวจสอบรายการ Permit และสถานะคำขอที่บันทึกไว้</span>
-    <span class="workspace-action">เปิดรายการ <b aria-hidden="true">→</b></span>
-  </a>
-  <a class="workspace-card ibl is-current" href="https://bpefrc-tech.github.io/Work/wp-approval.html" target="_self" aria-current="page" aria-label="WP Approval หน้าปัจจุบัน">
-    <span class="workspace-index">03</span>
-    <span class="workspace-symbol" aria-hidden="true">▦</span>
-    <span class="workspace-mark">WP</span>
-    <span class="workspace-area">WP Approval</span>
-    <span class="workspace-name">WORK PERMIT APPROVAL</span>
-    <span class="workspace-desc">ระบบตรวจสอบและอนุมัติใบอนุญาตปฏิบัติงาน</span>
-    <span class="workspace-action">หน้าปัจจุบัน <b aria-hidden="true">✓</b></span>
-  </a>
+<nav class="work-page-nav" aria-label="เมนู Work Permit">
+  <a href="work-permit-ibl.html?view=orders"><span class="menu-icon">⌂</span>รายการ Work Order</a>
+  <a href="work-permit-ibl.html?view=permits"><span class="menu-icon">▣</span>Permit ที่ขอแล้ว</a>
+  <a href="wp-approval.html" class="is-active" aria-current="page"><span class="menu-icon">▦</span>WP Approval</a>
+  <a href="index.html"><span class="menu-icon">⌂</span>หน้าหลัก</a>
 </nav>
-<main class="page">
- <div class="topline"><span class="statusline" id="connection">กำลังเชื่อมต่อฐานข้อมูลกลาง…</span></div> <header class="hero"><div class="kicker">MRT ELECTRICAL MAINTENANCE · WORK PERMIT</div><h1>ระบบอนุมัติใบอนุญาตทำงาน</h1><p>WP Approval · BL1 (IBL) · BL2 (BLE)</p><span class="hero-motto">SAFETY FIRST · PREVENTIVE MAINTENANCE</span><span class="hero-mark" aria-hidden="true">ϟ</span></header>
+<main class="dashboard">
+ <div class="topline"><span class="statusline" id="connection">กำลังเชื่อมต่อฐานข้อมูลกลาง…</span></div> <section class="welcome-strip"><div class="electrical-welcome-copy"><span class="welcome-kicker">MRT ELECTRICAL MAINTENANCE · WORK PERMIT</span><h2>ระบบอนุมัติใบอนุญาตทำงาน</h2><p>WP Approval · BL1 (IBL) · BL2 (BLE)</p><span class="electrical-motto">SAFETY FIRST&nbsp; · &nbsp;PREVENTIVE MAINTENANCE</span></div><div class="electrical-visual" aria-hidden="true"><span class="electrical-visual-bolt">ϟ</span><span class="electrical-visual-gear">⚙</span><span class="electrical-visual-shield">✓</span></div><div class="welcome-mark">WP<span>APPROVAL</span></div></section>
  <section class="toolbar" aria-label="ตัวกรองรายการ">
   <div class="tabs" role="tablist" aria-label="เลือกพื้นที่">
    <button class="tab active" data-area="ALL" aria-selected="true">ทั้งหมด</button><button class="tab" data-area="BL1" aria-selected="false">BL1 · IBL</button><button class="tab" data-area="BL2" aria-selected="false">BL2 · BLE</button>
