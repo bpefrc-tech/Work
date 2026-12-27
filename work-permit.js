@@ -888,8 +888,8 @@ $('excel-import').addEventListener('change', async event => {
     let stagedRows = 0;
     for (let batchNo = 0; batchNo < totalBatches; batchNo++) {
       const records = incomingRecords.slice(batchNo * batchSize, (batchNo + 1) * batchSize);
-      const staged = await cloudApi('import_work_orders_batch', {
-        importId, batchNo, totalBatches, records
+      const staged = await cloudApi('upsert_work_orders', {
+        __batchImport: true, importId, batchNo, totalBatches, records
       });
       if (!staged || Number(staged.staged) !== records.length) {
         throw new Error(`รับข้อมูลชุดที่ ${batchNo + 1}/${totalBatches} ไม่ครบ ระบบยังไม่แทนที่ข้อมูลเดิม`);
@@ -901,7 +901,7 @@ $('excel-import').addEventListener('change', async event => {
       throw new Error('จำนวนข้อมูลที่พักไว้ไม่ตรงกับไฟล์ ระบบยังไม่แทนที่ข้อมูลเดิม');
     }
     feedback.textContent = 'ตรวจสอบข้อมูลครบแล้ว กำลังบันทึกแทนที่ข้อมูลเดิม...';
-    const cloudWrite = await cloudApi('import_work_orders_finalize', { importId });
+    const cloudWrite = await cloudApi('upsert_work_orders', { __finalizeImport: true, importId });
     if (!cloudWrite || Number(cloudWrite.saved) !== incomingRecords.length) {
       throw new Error('ฐานข้อมูลกลางยืนยันจำนวนรายการไม่ครบ ระบบยังไม่รายงานว่าสำเร็จ');
     }
