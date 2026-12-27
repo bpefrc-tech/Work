@@ -35,7 +35,7 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
   <div class="tabs" role="tablist" aria-label="เลือกพื้นที่">
    <button class="tab active" data-area="ALL" aria-selected="true">ทั้งหมด</button><button class="tab" data-area="BL1" aria-selected="false">BL1 · IBL</button><button class="tab" data-area="BL2" aria-selected="false">BL2 · BLE</button>
   </div>
-  <input class="search" id="search" type="search" placeholder="ค้นหา Work Order, Description, SAP หรือเลขอนุมัติ">
+  <input class="search" id="monthFilter" type="month" aria-label="เลือกเดือนตามวันที่เริ่มปฏิบัติงาน" title="กรองตามเดือนของวันที่เริ่มปฏิบัติงาน">
   <button class="refresh" id="refresh" type="button">↻ รีเฟรชข้อมูล</button>
  </section>
  <section class="stats" aria-label="สรุป Permit อนุมัติและหมดอายุ">
@@ -88,14 +88,18 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
   $('bl1Expired').textContent=permits.filter(p=>p.group==='BL1'&&isExpired(p)).length.toLocaleString('th-TH');
   $('bl2').textContent=permits.filter(p=>p.group==='BL2').length.toLocaleString('th-TH');
   $('bl2Expired').textContent=permits.filter(p=>p.group==='BL2'&&isExpired(p)).length.toLocaleString('th-TH');
-  const q=clean($('search').value).toLocaleLowerCase();
-  const list=permits.filter(p=>(area==='ALL'||p.group===area)&&[p.workOrder,p.description,p.sap,p.approval,p.pic,p.requesterName].join(' ').toLocaleLowerCase().includes(q)).sort((a,b)=>clean(b.startDate).localeCompare(clean(a.startDate)));
+  const selectedMonth=$('monthFilter').value;
+  const list=permits.filter(p=>{
+   if(area!=='ALL'&&p.group!==area)return false;
+   if(selectedMonth){const start=dateParts(p.startDate);if(!start)return false;const permitMonth=String(start.y).padStart(4,'0')+'-'+String(start.mo).padStart(2,'0');if(permitMonth!==selectedMonth)return false;}
+   return true;
+  }).sort((a,b)=>clean(b.startDate).localeCompare(clean(a.startDate)));
   $('shown').textContent=list.length.toLocaleString('th-TH')+' รายการ';
   if(!list.length){$('rows').innerHTML='<tr><td colspan="9" class="empty">ไม่พบ Permit ที่ได้รับอนุมัติในเงื่อนไขนี้</td></tr>';return;}
   $('rows').innerHTML=list.map(p=>{const expired=isExpired(p);return '<tr class="'+(expired?'expired-row':'')+'"><td><strong>'+esc(p.approval||'—')+'</strong></td><td class="wo">'+esc(p.workOrder||'—')+'</td><td class="desc">'+esc(p.description||'—')+'</td><td class="area">'+esc(p.group)+'</td><td>'+date(p.startDate)+'</td><td>'+date(p.endDate)+'</td><td>'+esc([p.startTime,p.endTime].filter(Boolean).join(' – ')||'—')+'</td><td>'+esc(p.requesterName||'—')+'<br><span class="muted">'+esc(p.pic||'')+'</span></td><td><span class="pill '+(expired?'expired':'')+'">'+(expired?'หมดอายุ':'อนุมัติ')+'</span></td></tr>';}).join('');
  }
  document.querySelectorAll('[data-area]').forEach(btn=>btn.addEventListener('click',()=>{area=btn.dataset.area;document.querySelectorAll('[data-area]').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});render();}));
- $('search').addEventListener('input',render);$('refresh').addEventListener('click',load);load();setInterval(load,60000);
+ $('monthFilter').addEventListener('change',render);$('refresh').addEventListener('click',load);load();setInterval(load,60000);
 })();
 </script>
 </body></html>
