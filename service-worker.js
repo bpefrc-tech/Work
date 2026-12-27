@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'bpe-work-shell-v16-bl-location-priority-20261225';
+const CACHE_VERSION = 'bpe-work-shell-v17-dynamic-status-20261227';
 const SHELL_ASSETS = [
   './',
   './index.html',
