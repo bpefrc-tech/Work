@@ -83,10 +83,11 @@
           const workOrder=String(row[woKey]??'').trim();if(!workOrder){skipped++;continue;}
           const concessionValue=fieldKeys.concession?row[fieldKeys.concession]:'';
           const concessionText=String(concessionValue??'').trim().toUpperCase();
-          const concessionGroup=normalizeGroup(concessionText);
+          const concessionGroup=inferGroup(concessionText);
           const explicitGroup=normalizeGroup(groupKey?row[groupKey]:'');
           const sheetGroup=normalizeGroup(sheetName);
-          const group=concessionText?concessionGroup:(explicitGroup||sheetGroup);
+          // The source BL column is authoritative. Sheet name is the fallback; Concession is only a fallback when it explicitly contains BL1/BL2.
+          const group=explicitGroup||sheetGroup||concessionGroup;
           if(!group){skipped++;continue;}
           const key=norm(workOrder);
           if(seen.has(key))throw new Error('ไฟล์มี Work Order ซ้ำ: '+workOrder+' ('+label(seen.get(key))+' / '+label(group)+')');
@@ -98,7 +99,7 @@
           const record={...old,sourceData,workOrder,description:String(row[descKey]??'').trim(),type:typeKey?String(row[typeKey]??'').trim():'',group,bl:label(group)};
           record.status=statusKey?String(row[statusKey]??'').trim():'';
           for(const [field,column] of Object.entries(fieldKeys))if(column)record[field]=String(row[column]??'').trim();
-          if(fieldKeys.concession)record.concession=concessionGroup?label(concessionGroup):String(concessionValue??'').trim();
+          if(fieldKeys.concession)record.concession=label(group); // Store canonical BL group; preserve original Concession in sourceData.
           groups.add(group);imported.set(id,{id,group,data:record});
         }
       }
