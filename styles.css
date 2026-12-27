@@ -1411,3 +1411,11 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
 .work-order-source-field{min-width:0;border:1px solid #e5ebf0;border-radius:8px;background:#fff;padding:8px 10px}
 .work-order-source-field span{display:block;color:#738394;font-size:10px;margin-bottom:3px;overflow-wrap:anywhere}
 .work-order-source-field strong{display:block;color:#253d50;font-size:12px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+
+
+/* Central database health and authoritative update timestamp */
+.central-db-status{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:10px clamp(16px,3.5vw,44px);background:#f7fafc;border-bottom:1px solid #dce6ef;color:#40566b;font-size:13px;font-weight:600}
+.central-db-status [data-state="ok"]{color:#176b43}
+.central-db-status [data-state="error"]{color:#b12f35}
+.central-db-status [data-state="checking"]{color:#8a6100}
+@media(max-width:600px){.central-db-status{align-items:flex-start;flex-direction:column;gap:4px;font-size:12px;padding:9px 14px}}
