@@ -644,6 +644,12 @@ function sameWorkOrder(a, b) {
     normalizeWorkOrder(a.workOrder) !== '' &&
     normalizeWorkOrder(a.workOrder) === normalizeWorkOrder(b.workOrder);
 }
+// Work Order numbers are globally unique across BL1 / BL2. A Permit recorded
+// against the wrong BL must still block a duplicate request in either area.
+function sameWorkOrderAnywhere(a, b) {
+  return normalizeWorkOrder(a?.workOrder) !== '' &&
+    normalizeWorkOrder(a?.workOrder) === normalizeWorkOrder(b?.workOrder);
+}
 function workOrderStatus(row) {
   // The imported source columns are authoritative. Check them before the
   // normalized compatibility field so a newly named status column is not
@@ -759,7 +765,7 @@ function activePermitForOrder(row) {
   if (isExpiryReRequestRule()) {
     // Any existing BL1 Permit blocks a new request until its exact end date/time
     // has passed, regardless of request / approval number or displayed status.
-    return permits.find(p => sameWorkOrder(p, row) && !isPermitExpired(p));
+    return permits.find(p => sameWorkOrderAnywhere(p, row) && !isPermitExpired(p));
   }
   return permits.find(p =>
     sameWorkOrder(p, row) &&
@@ -1279,9 +1285,11 @@ $('permit-form').addEventListener('submit',async event=>{
       renderOrders();
       return;
     }
-    const existing=permits.find(p=>sameWorkOrder(p,{group:formGroup,workOrder:formWorkOrder})&&(
-       isExpiryReRequestRule() ? !isPermitExpired(p) : !['ยกเลิก','ปิดงาน'].includes(p.status)
-     ));
+    const formOrderRef={group:formGroup,workOrder:formWorkOrder};
+    const existing=permits.find(p=>(isExpiryReRequestRule()
+      ? sameWorkOrderAnywhere(p,formOrderRef) && !isPermitExpired(p)
+      : sameWorkOrder(p,formOrderRef) && !['ยกเลิก','ปิดงาน'].includes(p.status)
+    ));
     if(existing){
       if(String(existing.requestNo || '').trim() || String(existing.approval || '').trim()){
         alert('Work Order นี้มี Permit เดิมที่กรอก Permit Req. No. หรือ WP Approval แล้ว ไม่สามารถแก้ไขหรือสร้าง Permit ซ้ำได้');
@@ -1526,7 +1534,9 @@ function queueWorkRealtimeReload() {
         const data = normalizePermitData(record.data || {});
         const storedGroup = groupFromRecord(record, data);
         const linkedOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalizeWorkOrder(data.workOrder || data.wo || ''));
-        const group = linkedOrder?.group || storedGroup;
+        // Explicit BL on a saved Permit is authoritative; don't reassign it
+        // from a same-number Work Order that belongs to the opposite BL.
+        const group = storedGroup || linkedOrder?.group || '';
         return { ...normalizePermitData(data), id: record.id, group, location: locationForGroup(group) };
       }).filter(record => record.group);
       localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
@@ -1583,7 +1593,9 @@ async function initializeCloudAccess() {
       const data = normalizePermitData(record.data || {});
       const storedGroup = groupFromRecord(record, data);
       const linkedOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalizeWorkOrder(data.workOrder || data.wo || ''));
-      const group = linkedOrder?.group || storedGroup;
+      // Explicit BL on a saved Permit is authoritative; don't reassign it
+        // from a same-number Work Order that belongs to the opposite BL.
+        const group = storedGroup || linkedOrder?.group || '';
       return { ...data, id: record.id, group, location: locationForGroup(group) };
     }).filter(record => record.group);
     // A successful response from the central API is the connection signal.
