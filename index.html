@@ -59,7 +59,7 @@
     .portal .section-heading h2,.portal .quick-access-heading h2{font:600 21px/1.35 'Kanit',sans-serif!important;color:#173b58!important}
     .portal .section-heading p{font:400 12px 'Kanit',sans-serif!important;color:#74889a!important}
     .portal .workspace-grid{gap:18px!important}
-    .portal .workspace-card,.portal .workspace-card.ibl,.portal .workspace-card.ble{min-height:225px!important;padding:26px clamp(20px,3.4vw,42px)!important;border:1px solid rgba(226,197,128,.9)!important;border-radius:18px!important;background:linear-gradient(110deg,rgba(7,37,65,.97),rgba(17,77,105,.87)),url('assets/mrt-maintenance.webp') center/cover!important;box-shadow:0 12px 28px rgba(17,51,77,.13)!important;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important}
+    .portal .workspace-card,.portal .workspace-card.ibl,.portal .workspace-card.ble{min-height:190px!important;padding:20px 26px!important;border:1px solid rgba(226,197,128,.9)!important;border-radius:16px!important;background:linear-gradient(110deg,rgba(7,37,65,.91),rgba(17,77,105,.68)),url('assets/mrt-maintenance.webp') center/cover!important;box-shadow:0 10px 24px rgba(17,51,77,.12)!important;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important}
     .portal .workspace-card:before{opacity:.12!important}
     .portal .workspace-card:after{width:96px!important;height:96px!important;right:34px!important;border:2px solid rgba(255,255,255,.42)!important;color:#fff!important;font-size:47px!important}
     .portal .workspace-index{font:500 10px 'Kanit',sans-serif!important;letter-spacing:1.5px!important;color:#ffffffa8!important}
@@ -163,21 +163,35 @@
   </style>
 
   <style id="workspace-toolbag-background">
-    /* Homepage workspace cards only: electrician tool-bag background for BL1 and BL2. */
+    /* Homepage workspace cards: illustrated cartoon-style maintenance tools and spare parts. */
     .portal .workspace-card,
     .portal .workspace-card.ibl,
     .portal .workspace-card.ble{
       background-image:
-        linear-gradient(105deg,rgba(5,29,52,.94) 0%,rgba(9,48,73,.82) 58%,rgba(9,48,73,.58) 100%),
-        url('https://media.kleintools.io/images/original/klein/5541819_14_app1.jpg')!important;
-      background-size:cover!important;
-      background-position:center 48%!important;
+        linear-gradient(105deg,rgba(5,29,52,.92) 0%,rgba(9,48,73,.78) 58%,rgba(9,48,73,.62) 100%),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20900%20420'%3E%3Cg%20fill%3D'none'%20stroke%3D'%2523f0cd79'%20stroke-width%3D'13'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%20opacity%3D'.88'%3E%3Cpath%20d%3D'M690%2085a62%2062%200%200%200-78%2078l-105%20105%2042%2042%20105-105a62%2062%200%200%200%2078-78l-38%2038-42-42z'%2F%3E%3Cpath%20d%3D'M180%2080l45%2045-45%2045-45-45z'%2F%3E%3Cpath%20d%3D'M350%20275a55%2055%200%201%200%20110%200%2055%2055%200%201%200-110%200z'%2F%3E%3Cpath%20d%3D'M405%20198v-25m0%20204v-25m77-77h25m-204%200h25m132-54%2018-18m-144%20144%2018-18m108%200%2018%2018m-144-144%2018%2018'%2F%3E%3Cpath%20d%3D'M760%20280l26-26%2026%2026-26%2026z'%2F%3E%3Cpath%20d%3D'M95%20285h90m-45-45v90'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%2523d9b76a'%20opacity%3D'.9'%3E%3Ccircle%20cx%3D'285'%20cy%3D'95'%20r%3D'9'%2F%3E%3Ccircle%20cx%3D'560'%20cy%3D'85'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'825'%20cy%3D'120'%20r%3D'11'%2F%3E%3Ccircle%20cx%3D'250'%20cy%3D'330'%20r%3D'7'%2F%3E%3Ccircle%20cx%3D'610'%20cy%3D'350'%20r%3D'9'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important;
+      background-size:cover,cover!important;
+      background-position:center!important;
       background-repeat:no-repeat!important;
     }
     .portal .workspace-card:hover,
     .portal .workspace-card:focus-visible{
-      background-position:center 48%!important;
+      background-position:center!important;
       filter:saturate(1.08)!important;
+    }
+    @media(min-width:761px){
+      .portal .workspace-grid{
+        grid-template-columns:repeat(2,minmax(0,420px))!important;
+        justify-content:center!important;
+        gap:22px!important;
+      }
+      .portal .workspace-card,.portal .workspace-card.ibl,.portal .workspace-card.ble{
+        min-height:190px!important;
+        padding:18px 24px!important;
+      }
+      .portal .workspace-card:after{width:68px!important;height:68px!important;right:24px!important;font-size:34px!important}
+      .portal .workspace-mark{font-size:2.9rem!important}
+      .portal .workspace-action{min-height:34px!important;margin-top:11px!important;padding:6px 15px!important}
     }
     @media(max-width:760px){
       .portal .workspace-card,
