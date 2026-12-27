@@ -7,8 +7,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=work-order-complete-20261227-1">
   <link rel="stylesheet" href="app-mode.css?v=app-interactions-20261225-1">
+<style>
+#permit-area-tabs{min-height:100vh;background:#fff;padding:14px;box-sizing:border-box}
+.permit-area-tabs{display:flex;gap:8px;max-width:100%;margin:0 auto 12px}
+.permit-area-tab{flex:1;min-height:44px;border:1px solid #d6e1ec;border-radius:8px;background:#f5f8fb;color:#244866;font:600 14px inherit;cursor:pointer}
+.permit-area-tab.is-active{background:#16385c;color:#fff;border-color:#16385c}
+#permit-area-frame{display:block;width:100%;height:calc(100vh - 84px);min-height:560px;border:0;background:#f4f6f9}
+@media(max-width:600px){#permit-area-tabs{padding:8px}#permit-area-frame{height:calc(100dvh - 76px);min-height:480px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const frame=document.getElementById('permit-area-frame');
+ document.querySelectorAll('.permit-area-tab').forEach(tab=>tab.addEventListener('click',()=>{
+  const area=tab.dataset.area;
+  document.querySelectorAll('.permit-area-tab').forEach(item=>{
+   const active=item===tab;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',String(active));
+  });
+  frame.src=area==='BL2'?'work-permit-ble.html?view=permits&embed=1':'work-permit-ibl.html?view=permits&embed=1';
+ }));
+});
+</script>
 </head>
 <body class="app-body" data-work-group="IBL">
+<section id="permit-area-tabs" hidden aria-label="เลือกพื้นที่ Permit">
+  <nav class="permit-area-tabs" role="tablist" aria-label="พื้นที่ Permit">
+    <button type="button" class="permit-area-tab is-active" role="tab" aria-selected="true" data-area="BL1">BL1 (IBL)</button>
+    <button type="button" class="permit-area-tab" role="tab" aria-selected="false" data-area="BL2">BL2 (BLE)</button>
+  </nav>
+  <iframe id="permit-area-frame" title="รายการ Permit ตามพื้นที่" src="work-permit-ibl.html?view=permits&amp;embed=1"></iframe>
+</section>
 <header class="app-header">
   <a class="button button--quiet" href="index.html" aria-label="กลับหน้าแรก">← กลับหน้าแรก</a>
   <a class="bpe-brand" href="index.html" aria-label="BPE หน้าหลัก"><span class="bpe-brand-mark">BPE</span><span class="bpe-brand-caption">Better Solution. Brighter Future.</span></a>
