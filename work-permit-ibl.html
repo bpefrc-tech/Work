@@ -14,6 +14,9 @@
 .permit-shell-kicker{font-size:11px;letter-spacing:2px;color:#b9dcff;font-weight:700}
 .permit-shell-heading h1{font-size:clamp(24px,3vw,36px);margin:5px 0 3px;font-weight:800}
 .permit-shell-heading p{margin:0;color:#d7eaff;font-size:14px}
+.permit-shell-nav{display:flex;flex-wrap:wrap;gap:9px;max-width:1480px;margin:0 auto 18px}
+.permit-shell-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid #c9dcf2;border-radius:13px;background:#fff;color:#164879;text-decoration:none;font:700 13px 'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;box-shadow:0 5px 14px rgba(25,74,130,.07);transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.permit-shell-nav a:hover{transform:translateY(-2px);background:#edf6ff;box-shadow:0 9px 20px rgba(25,74,130,.13)}
 .permit-area-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1000px;margin:0 auto 20px}
 .permit-area-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:100px;padding:16px 22px 16px 92px;border:1px solid #d4e3f5;border-radius:22px;background:rgba(255,255,255,.88);color:#173b68;text-align:left;font:800 21px 'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;cursor:pointer;box-shadow:0 9px 24px rgba(25,74,130,.09);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .permit-area-tab:before{content:attr(data-number);position:absolute;left:22px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:52px;height:52px;border-radius:17px;background:#e7f1ff;color:#1263bb;font-size:16px;font-weight:900}
@@ -24,7 +27,7 @@
 .permit-area-tab.is-active:before{background:rgba(255,255,255,.18);color:#fff}
 .permit-area-tab.is-active:after{color:#d6ecff}
 #permit-area-frame{display:block;width:100%;height:calc(100vh - 300px);min-height:660px;border:1px solid #dce8f7;border-radius:24px;background:#fff;box-shadow:0 14px 38px rgba(20,64,116,.1)}
-@media(max-width:700px){#permit-area-tabs{padding:14px 9px}.permit-shell-heading{padding:20px;border-radius:18px;margin-bottom:14px}.permit-area-tabs{gap:9px;margin-bottom:12px}.permit-area-tab{min-height:78px;padding:11px 8px 11px 61px;border-radius:15px;font-size:15px}.permit-area-tab:before{left:10px;width:40px;height:40px;border-radius:12px;font-size:12px}#permit-area-frame{height:calc(100dvh - 245px);min-height:600px;border-radius:14px}}
+@media(max-width:700px){#permit-area-tabs{padding:14px 9px}.permit-shell-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}.permit-shell-nav a{padding:8px 6px;min-height:42px;font-size:11px;text-align:center}.permit-shell-heading{padding:20px;border-radius:18px;margin-bottom:14px}.permit-area-tabs{gap:9px;margin-bottom:12px}.permit-area-tab{min-height:78px;padding:11px 8px 11px 61px;border-radius:15px;font-size:15px}.permit-area-tab:before{left:10px;width:40px;height:40px;border-radius:12px;font-size:12px}#permit-area-frame{height:calc(100dvh - 245px);min-height:600px;border-radius:14px}}
 @media(max-width:390px){.permit-area-tabs{grid-template-columns:1fr}.permit-area-tab{min-height:68px}}
 @media(prefers-reduced-motion:reduce){.permit-area-tab{transition:none}}
 </style>
@@ -44,6 +47,12 @@ document.addEventListener('DOMContentLoaded',()=>{
 <body class="app-body" data-work-group="IBL">
 <section id="permit-area-tabs" hidden aria-label="เลือกพื้นที่ Permit">
   <div class="permit-shell-heading"><div class="permit-shell-kicker">BPE FIELD WORKSPACE</div><h1>Permit ที่ขอแล้ว</h1><p>WORK PERMIT MANAGEMENT · SAFETY FIRST · WORK SMART</p></div>
+  <nav class="permit-shell-nav" aria-label="เมนูนำทาง Permit">
+    <a href="work-permit-ibl.html?view=orders">รายการ Work Order BL1</a>
+    <a href="work-permit-ble.html?view=orders">รายการ Work Order BL2</a>
+    <a href="wp-approval.html">WP Approval</a>
+    <a href="index.html">กลับหน้าหลัก</a>
+  </nav>
   <nav class="permit-area-tabs" role="tablist" aria-label="พื้นที่ Permit">
     <button type="button" class="permit-area-tab is-active" role="tab" aria-selected="true" data-area="BL1" data-number="BL1">BL1 (IBL)</button>
     <button type="button" class="permit-area-tab" role="tab" aria-selected="false" data-area="BL2" data-number="BL2">BL2 (BLE)</button>
