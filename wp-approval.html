@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kanit-font.css?v=20261227-1">
+<link rel="stylesheet" href="styles.css?v=wp-approval-shared-layout-20261227-1">
 <style>
 :root{font-family:'Anuphan','IBM Plex Sans Thai',sans-serif;color:#172b45;background:#f2f6fb;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;min-width:320px;background:linear-gradient(180deg,#eaf2fb 0,#f5f8fc 260px,#f5f8fc 100%)}
@@ -28,7 +29,24 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
 @media(max-width:680px){.page{padding:12px 9px 28px}.hero{padding:21px 19px;border-radius:17px}.topline{margin-bottom:10px}.toolbar{gap:8px}.tabs{width:100%}.tab{flex:1;padding:9px 8px}.search{min-width:100%;order:2}.refresh{margin-left:0;flex:1}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:21px}.panelhead{padding:15px}.panelhead h2{font-size:16px}}
 </style>
 <link rel="stylesheet" href="wp-approval-electrical.css?v=electrical-ui-20261227-1">
-  <link rel="stylesheet" href="mrt-electrical-unified.css?v=20261227-2">\n</head>
+  <link rel="stylesheet" href="mrt-electrical-unified.css?v=20261227-2">\n<style>
+/* WP Approval shares the same full-width header, navigation and workspace spacing as BL1/BL2. */
+body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image:linear-gradient(#0d426008 1px,transparent 1px),linear-gradient(90deg,#0d426008 1px,transparent 1px);background-size:28px 28px}
+.wp-approval-page .app-header{min-height:104px;padding:17px clamp(18px,4vw,44px);background:linear-gradient(112deg,#061f3b 0%,#0b3558 62%,#155579 100%);border-bottom:5px solid #e8b943;box-shadow:0 8px 24px #082b4b26}
+.wp-approval-page .bpe-brand{min-width:164px;padding-right:22px;border-right:1px solid #ffffff55}
+.wp-approval-page .bpe-brand-mark{font:700 34px Kanit,sans-serif;letter-spacing:-1px;color:#fff}
+.wp-approval-page .bpe-brand-caption{font-size:9px;color:#d9e7ef}
+.wp-approval-page .app-brand h1{font:700 clamp(24px,2.5vw,32px) Kanit,sans-serif;color:#fff}
+.wp-approval-page .app-brand p{font:500 14px Kanit,sans-serif;color:#dcecf8}
+.wp-approval-page .app-header .button--quiet{background:#ffffff12;color:#fff;border:1px solid #d9b65d}
+.wp-approval-page .work-page-nav{margin:0 3.4% 18px;padding:0;min-height:54px;border-radius:0 0 15px 15px;background:#fff;border:1px solid #e7edf3;border-top:0;box-shadow:0 3px 12px #183d5a0d}
+.wp-approval-page .work-page-nav a{min-height:54px;font:600 14px Kanit,sans-serif;color:#52677b;border:0;border-radius:0;background:transparent;box-shadow:none}
+.wp-approval-page .work-page-nav a.is-active{background:#fff4d4;color:#061f3b;box-shadow:inset 0 -3px #e8b943}
+.wp-approval-page .page{max-width:1660px;padding:0 clamp(12px,3vw,36px) 44px}
+.wp-approval-page .hero{border-radius:16px}
+@media(max-width:680px){.wp-approval-page .app-header{min-height:88px;padding:13px}.wp-approval-page .bpe-brand{min-width:88px;padding-right:12px}.wp-approval-page .bpe-brand-mark{font-size:27px}.wp-approval-page .app-brand h1{font-size:22px}.wp-approval-page .app-brand p{font-size:12px}.wp-approval-page .work-page-nav{margin:0 8px 13px;border-radius:0 0 12px 12px;overflow-x:auto}.wp-approval-page .work-page-nav a{min-width:118px;font-size:11px}.wp-approval-page .page{padding:0 9px 28px}}
+</style>
+</head>
 <body>
 <main class="page">
  <div class="topline"><a class="back" href="index.html">← กลับหน้าหลัก BPE</a><span class="statusline" id="connection">กำลังเชื่อมต่อฐานข้อมูลกลาง…</span></div>
