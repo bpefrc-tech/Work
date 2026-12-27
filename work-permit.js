@@ -378,6 +378,18 @@ if (pageParams.has('view') && (viewMode === 'orders' || viewMode === 'permits'))
       body.permit-page-view .dashboard { display:grid !important; grid-template-columns:minmax(0,1fr) !important; max-width:1480px; width:calc(100% - 32px); margin:18px auto 28px; }
       body.permit-page-view .panel--permits { grid-column:1 / -1; width:100%; min-width:0; margin:0; }
       body.permit-page-view .panel--permits .table-wrap { max-width:100%; }
+      body.permit-page-view .permit-area-switch{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}
+      body.permit-page-view .permit-area-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:112px;padding:10px 22px;border:1px solid #c9ddf4;border-radius:13px;background:#fff;color:#174c82;font-weight:800;text-decoration:none;box-shadow:0 5px 15px #174c8010;transition:transform .18s,box-shadow .18s}
+      body.permit-page-view .permit-area-switch a:hover{transform:translateY(-2px);box-shadow:0 8px 20px #1477c52b}
+      body.permit-page-view .permit-area-switch a.is-active{color:#fff;border-color:#0876d1;background:linear-gradient(120deg,#0752a0,#168de0);box-shadow:0 0 0 3px #168de026,0 8px 22px #0876d13d}
+      body.permit-page-view .permit-filter-toolbar{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(3,minmax(140px,1fr)) auto;gap:10px;margin:0 0 16px;align-items:center}
+      body.permit-page-view .permit-filter-toolbar input,body.permit-page-view .permit-filter-toolbar select{width:100%;min-width:0;min-height:44px;padding:9px 12px;border:1px solid #d5e4f5;border-radius:12px;background:#fff;color:#183b60;box-shadow:0 4px 12px #164b800c}
+      body.permit-page-view .permit-refresh{min-height:44px;padding:9px 16px;border:0;border-radius:12px;background:linear-gradient(120deg,#087b59,#18a879);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px #0b98602b}
+      body.permit-page-view .permit-refresh:hover{filter:brightness(1.06);transform:translateY(-1px)}
+      body.permit-page-view .permit-single-table{width:100%;border:1px solid #dce8f7;border-radius:16px;box-shadow:0 8px 22px #164b8010}
+      body.permit-page-view .permit-table{width:100%;min-width:1120px}
+      @media(max-width:980px){body.permit-page-view .permit-filter-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(max-width:700px){body.permit-page-view .permit-filter-toolbar{grid-template-columns:1fr}body.permit-page-view .permit-area-switch a{flex:1}}
       @media(max-width:700px) { body.permit-page-view .dashboard { width:calc(100% - 16px); margin:10px auto 24px; } }
     `;
     document.head.appendChild(layoutStyle);
@@ -852,7 +864,20 @@ function renderPermits() {
   const availableMonths = [...new Set(permits.filter(p => (allGroupsView || p.group === currentGroup) && p.startDate).map(p => monthInfo(p.startDate).key))].sort().reverse();
   monthSelect.innerHTML = '<option value="ALL">ทุกเดือน</option>' + availableMonths.map(key => { const [year,month] = key.split('-').map(Number); return `<option value="${key}">${new Intl.DateTimeFormat('th-TH',{month:'long'}).format(new Date(year,month-1,1))} ${year+543}</option>`; }).join('');
   monthSelect.value = availableMonths.includes(selectedMonth) ? selectedMonth : 'ALL';
-  const visible = permits.filter(p => p.group === (fixedGroup || currentGroup) && (monthSelect.value === 'ALL' || monthInfo(p.startDate).key === monthSelect.value) && [p.workOrder,p.description,p.sap,p.approval,p.requestNo,p.pic].join(' ').toLowerCase().includes(query)).sort((a,b) => (b.startDate || '').localeCompare(a.startDate || ''));
+  const dateFrom = $('permit-date-from')?.value || '';
+  const dateTo = $('permit-date-to')?.value || '';
+  const statusFilter = $('permit-status-filter')?.value || 'ALL';
+  const visible = permits.filter(p => {
+    if (p.group !== (fixedGroup || currentGroup)) return false;
+    if (monthSelect.value !== 'ALL' && monthInfo(p.startDate).key !== monthSelect.value) return false;
+    if (dateFrom && String(p.endDate || p.startDate || '') < dateFrom) return false;
+    if (dateTo && String(p.startDate || '') > dateTo) return false;
+    const status = String(p.status || '').trim();
+    if (statusFilter === 'APPROVED' && status !== 'อนุมัติ') return false;
+    if (statusFilter === 'PENDING' && status !== 'รออนุมัติ' && status) return false;
+    if (statusFilter === 'OTHER' && (status === 'อนุมัติ' || status === 'รออนุมัติ' || !status)) return false;
+    return [p.workOrder,p.description,p.sap,p.approval,p.requestNo,p.pic].join(' ').toLowerCase().includes(query);
+  }).sort((a,b) => (b.startDate || '').localeCompare(a.startDate || ''));
   const approvedCount = visible.filter(p => p.status === 'อนุมัติ').length;
   const pendingCount = visible.filter(p => p.status === 'รออนุมัติ' || !p.status).length;
   const otherCount = Math.max(0, visible.length - approvedCount - pendingCount);
@@ -926,7 +951,7 @@ function renderPermits() {
 }
 function renderAll(){ renderOrders(); renderPermits(); renderRequestViews(); }
 document.querySelectorAll('.group-tab').forEach(tab => tab.addEventListener('click', () => { if (fixedGroup) return; currentGroup = normalizeGroup(tab.dataset.group, 'IBL'); const url = new URL(location.href); url.searchParams.set('group',currentGroup); history.replaceState({},'',url); document.querySelectorAll('.group-tab').forEach(x=>x.classList.toggle('is-active',x===tab)); const heading=document.querySelector('.app-header h1'); if(heading) heading.textContent=`Work Permit – ${groupDisplayLabel(currentGroup)}`; populateTechnicianNames(currentGroup); renderAll(); }));
-$('order-search').addEventListener('input',renderOrders); $('type-filter').addEventListener('change',renderOrders); $('permit-search').addEventListener('input',renderPermits); $('permit-month-filter').addEventListener('change',renderPermits);
+$('order-search').addEventListener('input',renderOrders); $('type-filter').addEventListener('change',renderOrders); $('permit-search').addEventListener('input',renderPermits); $('permit-month-filter').addEventListener('change',renderPermits); ['permit-status-filter','permit-date-from','permit-date-to'].forEach(id => $(id)?.addEventListener('change',renderPermits)); $('permit-refresh')?.addEventListener('click',()=>location.reload());
 $('close-dialog').addEventListener('click',()=>dialog.close()); $('cancel-dialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{
   const form=$('permit-form');
