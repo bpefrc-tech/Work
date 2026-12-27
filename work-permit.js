@@ -166,6 +166,26 @@ async function cloudApi(action, payload = {}) {
   }
   return result;
 }
+
+async function refreshPermitsFromCentral() {
+  // Do not flush the whole device cache before reading: it may be stale and
+  // can attempt to insert a Work Order that already exists centrally.
+  clearTimeout(cloudSyncTimers.upsert_permits);
+  if (cloudSyncInFlight.upsert_permits) {
+    try { await cloudSyncInFlight.upsert_permits; } catch (error) {
+      console.warn('A pending Permit sync failed; refreshing from central data:', error);
+    }
+  }
+  const latest = await cloudApi('load', {});
+  updateCentralDatabaseTimestamp(latest);
+  permits = (latest.permits || []).map(record => {
+    const data = normalizePermitData(record.data || {});
+    const group = groupFromRecord(record, data);
+    return { ...data, id: record.id, group, location: locationForGroup(group) };
+  }).filter(record => record.group);
+  localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+  return permits;
+}
 let centralDatabaseLastUpdatedAt = null;
 function renderCentralDatabaseStatus(connected, updatedAt = centralDatabaseLastUpdatedAt) {
   const connection = document.getElementById('central-db-connection');
@@ -1329,6 +1349,16 @@ $('permit-form').addEventListener('submit',async event=>{
   // If another device created this Work Order's Permit after this page loaded,
   // convert this submission into an update of that same record, never an insert.
   if(!editPermitId){
+    if (!(await ensureCloudReady())) {
+      alert('ยังเชื่อมต่อฐานข้อมูลกลางไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง');
+      return;
+    }
+    try {
+      await refreshPermitsFromCentral();
+    } catch (error) {
+      alert('ตรวจสอบ Permit ล่าสุดจากฐานข้อมูลกลางไม่สำเร็จ: ' + error.message + ' กรุณาลองอีกครั้ง');
+      return;
+    }
     const formGroup=fixedGroup||form.dataset.group||currentGroup;
     const formWorkOrder=String(data.get('workOrder')||'');
     const sourceOrder=workOrders.find(row=>sameWorkOrder(row,{group:formGroup,workOrder:formWorkOrder}));
@@ -1357,16 +1387,14 @@ $('permit-form').addEventListener('submit',async event=>{
       alert('ยังเชื่อมต่อฐานข้อมูลกลางไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง ข้อมูลเดิมยังคงอยู่');
       return;
     }
-    // Wait for any in-flight save, then refresh the authoritative central
-    // records again immediately before applying an edit.
-    await flushCloudSave('upsert_permits');
-    const latest = await cloudApi('load', {});
-    permits = (latest.permits || []).map(record => {
-      const data = normalizePermitData(record.data || {});
-      const group = groupFromRecord(record, data);
-      return { ...data, id: record.id, group, location: locationForGroup(group) };
-    }).filter(record => record.group);
-    localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+    // Read the latest central Permit records immediately before applying an edit.
+    // Never flush a possibly stale device cache over the central database here.
+    try {
+      await refreshPermitsFromCentral();
+    } catch (error) {
+      alert('ตรวจสอบ Permit ล่าสุดจากฐานข้อมูลกลางไม่สำเร็จ: ' + error.message + ' ข้อมูลเดิมยังคงอยู่ กรุณาลองอีกครั้ง');
+      return;
+    }
     // Always update the exact existing record; never fall back to an insert.
     const target=permits.find(p=>p.id===editPermitId);
     if(!target){alert('ไม่พบ Permit ที่ต้องการอัปเดต');return;}
