@@ -962,7 +962,7 @@ function renderOrders() {
       }
       if (String(existing.requestNo || '').trim() || String(existing.approval || '').trim()) {
         renderAll();
-        alert('Permit นี้มีข้อมูล Permit Req. No. หรือ WP Approval แล้ว จึงไม่สามารถแก้ไขจากหน้า Work Order ได้');
+        alert('Permit Req. No. และ WP Approval ต้องว่างทั้งคู่ จึงจะแก้ไขคำขอได้');
         return;
       }
       openPermitForm(button, existing);
@@ -1357,8 +1357,17 @@ $('permit-form').addEventListener('submit',async event=>{
       alert('ยังเชื่อมต่อฐานข้อมูลกลางไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง ข้อมูลเดิมยังคงอยู่');
       return;
     }
-    // Re-find the row after cloud initialization because the central database
-    // replaces the local Permit array with its authoritative records.
+    // Wait for any in-flight save, then refresh the authoritative central
+    // records again immediately before applying an edit.
+    await flushCloudSave('upsert_permits');
+    const latest = await cloudApi('load', {});
+    permits = (latest.permits || []).map(record => {
+      const data = normalizePermitData(record.data || {});
+      const group = groupFromRecord(record, data);
+      return { ...data, id: record.id, group, location: locationForGroup(group) };
+    }).filter(record => record.group);
+    localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+    // Always update the exact existing record; never fall back to an insert.
     const target=permits.find(p=>p.id===editPermitId);
     if(!target){alert('ไม่พบ Permit ที่ต้องการอัปเดต');return;}
     const linkedOrder = workOrders.find(item => normalizeWorkOrder(item.workOrder) === normalizeWorkOrder(target.workOrder));
@@ -1368,7 +1377,7 @@ $('permit-form').addEventListener('submit',async event=>{
     }
     if(lockedGroup && target.group !== lockedGroup){alert(`ไม่สามารถแก้ไข Permit ข้ามกลุ่มได้ หน้านี้รองรับเฉพาะ ${lockedGroup}`);return;}
     if(String(target.requestNo || '').trim() || String(target.approval || '').trim()){
-      alert('Permit นี้กรอก Permit Req. No. หรือ WP Approval แล้ว จึงไม่สามารถแก้ไขได้');
+      alert('Permit Req. No. และ WP Approval ต้องว่างทั้งคู่ จึงจะแก้ไขคำขอได้');
       return;
     }
     const startDate=String(data.get('startDate')||''),endDate=String(data.get('endDate')||'');
