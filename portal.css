@@ -203,3 +203,27 @@
  .safety-item,.safety-item:nth-child(odd){border-right:0;border-bottom:1px solid #cbd9eb}
  .safety-item:last-child{border-bottom:0}
 }
+
+
+/* Electrical maintenance hero: dedicated icon column */
+.hero-title-row{display:flex;align-items:center;gap:clamp(18px,3vw,42px)}
+.hero-title-row h1{flex:1;min-width:0}
+.hero-electric-column{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 10px;border-left:1px solid #f4cf70a8}
+.electric-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid #f5d37b;border-radius:12px;background:linear-gradient(145deg,#164b7a,#08264d);color:#ffd35c;font:700 27px/1 'Prompt',sans-serif;box-shadow:0 5px 14px #00152b66,inset 0 1px 2px #ffffff55}
+.electric-bolt{font-size:34px}
+.electric-gear{font-size:25px}
+.electric-shield{font-size:25px}
+@media(max-width:600px){
+ .hero-title-row{gap:10px;align-items:center}
+ .hero-electric-column{gap:7px;padding:7px 0 7px 8px}
+ .electric-icon{width:34px;height:34px;border-radius:9px;font-size:20px}
+ .electric-bolt{font-size:25px}
+ .electric-gear,.electric-shield{font-size:18px}
+}
+@media(max-width:370px){
+ .hero-title-row{gap:7px}
+ .hero-electric-column{gap:5px;padding-left:6px}
+ .electric-icon{width:29px;height:29px;font-size:17px}
+ .electric-bolt{font-size:22px}
+ .electric-gear,.electric-shield{font-size:16px}
+}
