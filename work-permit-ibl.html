@@ -44,6 +44,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  }));
 });
 </script>
+
+<style>
+.permit-area-switch--search{display:grid;grid-template-columns:minmax(105px,1fr) minmax(220px,2fr) minmax(105px,1fr);align-items:center;gap:18px;margin:0 0 20px}
+.permit-area-switch--search input{width:100%;min-width:0;min-height:46px;padding:10px 15px;border:1px solid #c9d9ec;border-radius:12px;background:#fff;color:#173b68;font:500 14px 'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;box-sizing:border-box;box-shadow:0 5px 14px rgba(25,74,130,.06)}
+.permit-area-switch--search a{text-align:center}
+@media(max-width:600px){.permit-area-switch--search{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:7px}.permit-area-switch--search a{padding:9px 5px;font-size:11px}.permit-area-switch--search input{font-size:12px;padding:8px;min-height:42px}}
+</style>
 </head>
 <body class="app-body" data-work-group="IBL">
 <section id="permit-area-tabs" hidden aria-label="เลือกพื้นที่ Permit">
@@ -87,9 +94,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     <p class="empty-note" id="orders-empty">ยังไม่มีข้อมูล Work Order ในพื้นที่นี้</p>
   </section>
   <section class="panel panel--permits" id="permits">
-    <h2 class="permit-page-title">Permit ที่ขอแล้ว</h2>
     <div class="mobile-section-intro"><span class="section-chip">02 / MY REQUESTS</span><h2>ติดตามคำขอของฉัน</h2><p>ตรวจสอบสถานะและหมายเหตุจากผู้ดูแล</p></div>
-    <nav class="permit-area-switch" aria-label="เลือกพื้นที่ Permit"><a href="work-permit-ibl.html?view=permits" class="is-active" aria-current="page">BL1 · IBL</a><a href="work-permit-ble.html?view=permits" class="" >BL2 · BLE</a></nav>
+    <nav class="permit-area-switch permit-area-switch--search" aria-label="เลือกพื้นที่และค้นหา Permit"><a href="work-permit-ibl.html?view=permits" class="is-active" aria-current="page">BL1 · IBL</a><input id="permit-search" type="search" placeholder="ค้นหา Work Order / Description" aria-label="ค้นหา Work Order หรือ Description"><a href="work-permit-ble.html?view=permits">BL2 · BLE</a></nav>
     <div class="permit-premium-stats" aria-label="สรุปสถานะ Permit">
       <div class="permit-stat permit-stat--all"><span class="permit-stat-icon">▤</span><div><small>ทั้งหมด</small><strong id="permit-stat-total">0</strong></div></div>
       <div class="permit-stat permit-stat--approved"><span class="permit-stat-icon">✓</span><div><small>อนุมัติ</small><strong id="permit-stat-approved">0</strong></div></div>
@@ -97,7 +103,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       <div class="permit-stat permit-stat--other"><span class="permit-stat-icon">×</span><div><small>สถานะอื่น</small><strong id="permit-stat-other">0</strong></div></div>
     </div>
     <div class="panel-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>รายการ Permit</h2></div><span class="count" id="permit-count">0 รายการ</span></div>
-    <div class="permit-filter-toolbar" aria-label="ค้นหาและกรอง Permit"><input id="permit-search" type="search" placeholder="ค้นหา WO, Description, SAP หรือเลขอนุมัติ" aria-label="ค้นหา Permit"><select id="permit-month-filter" aria-label="เลือกดู Permit ตามเดือน"><option value="ALL">ทุกเดือน</option></select><select id="permit-status-filter" aria-label="กรองตามสถานะ"><option value="ALL">ทุกสถานะ</option><option value="APPROVED">อนุมัติ</option><option value="PENDING">รออนุมัติ</option><option value="OTHER">สถานะอื่น</option></select><button id="permit-refresh" class="permit-refresh" type="button">↻ รีเฟรช</button></div>
+    <div class="permit-filter-toolbar" aria-label="กรอง Permit"><select id="permit-month-filter" aria-label="เลือกดู Permit ตามเดือน"><option value="ALL">ทุกเดือน</option></select><select id="permit-status-filter" aria-label="กรองตามสถานะ"><option value="ALL">ทุกสถานะ</option><option value="APPROVED">อนุมัติ</option><option value="PENDING">รออนุมัติ</option><option value="OTHER">สถานะอื่น</option></select><button id="permit-refresh" class="permit-refresh" type="button">↻ รีเฟรช</button></div>
     <div id="permits-month-groups"></div>
     <p class="empty-note" id="permits-empty">ยังไม่มี Permit ที่บันทึกไว้</p>
   </section>
