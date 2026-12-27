@@ -144,6 +144,33 @@
     @media(prefers-reduced-motion:reduce){.portal *, .portal *:before,.portal *:after{transition:none!important;animation:none!important}}
   </style>
 
+
+  <style id="workspace-toolbag-background">
+    /* Homepage workspace cards only: electrician tool-bag background for BL1 and BL2. */
+    .portal .workspace-card,
+    .portal .workspace-card.ibl,
+    .portal .workspace-card.ble{
+      background-image:
+        linear-gradient(105deg,rgba(5,29,52,.94) 0%,rgba(9,48,73,.82) 58%,rgba(9,48,73,.58) 100%),
+        url('https://media.kleintools.io/images/original/klein/5541819_14_app1.jpg')!important;
+      background-size:cover!important;
+      background-position:center 48%!important;
+      background-repeat:no-repeat!important;
+    }
+    .portal .workspace-card:hover,
+    .portal .workspace-card:focus-visible{
+      background-position:center 48%!important;
+      filter:saturate(1.08)!important;
+    }
+    @media(max-width:760px){
+      .portal .workspace-card,
+      .portal .workspace-card.ibl,
+      .portal .workspace-card.ble{
+        background-position:center!important;
+      }
+    }
+  </style>
+
 </head>
 <body>
   <main class="portal">
