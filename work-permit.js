@@ -154,6 +154,27 @@ async function cloudApi(action, payload = {}) {
   }
   return result;
 }
+let centralDatabaseLastUpdatedAt = null;
+function renderCentralDatabaseStatus(connected, updatedAt = centralDatabaseLastUpdatedAt) {
+  const connection = document.getElementById('central-db-connection');
+  const timestamp = document.getElementById('central-db-updated');
+  if (connection) {
+    connection.textContent = connected ? 'เชื่อมต่อฐานข้อมูล: ปกติ' : 'เชื่อมต่อฐานข้อมูล: ขัดข้อง';
+    connection.dataset.state = connected ? 'ok' : 'error';
+  }
+  if (timestamp) {
+    timestamp.textContent = updatedAt
+      ? 'อัปเดตล่าสุดจากฐานข้อมูลกลาง: ' + new Date(updatedAt).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'Asia/Bangkok' })
+      : 'อัปเดตล่าสุดจากฐานข้อมูลกลาง: ยังไม่มีข้อมูลเวลา';
+  }
+}
+function updateCentralDatabaseTimestamp(cloud) {
+  const rows = [...(cloud?.workOrders || []), ...(cloud?.permits || [])];
+  const times = rows.map(row => Date.parse(row.updated_at || row.updatedAt || ''))
+    .filter(value => Number.isFinite(value));
+  if (times.length) centralDatabaseLastUpdatedAt = new Date(Math.max(...times)).toISOString();
+  renderCentralDatabaseStatus(cloudReady);
+}
 function cloudSyncStatus(message, isError = false) {
   const badge = document.querySelector('.env-label');
   if (badge) {
@@ -161,6 +182,7 @@ function cloudSyncStatus(message, isError = false) {
     badge.style.borderColor = isError ? '#e2a4a4' : '#8bbce8';
     badge.style.color = isError ? '#ffd7d7' : '#d5e8fa';
   }
+  renderCentralDatabaseStatus(!isError && cloudReady);
 }
 function queueCloudSave(action, records) {
   if (!cloudReady) return;
@@ -1007,6 +1029,10 @@ document.addEventListener('change', async event => {
     if (!cloudWrite || Number(cloudWrite.saved) !== incomingRecords.length) {
       throw new Error('ฐานข้อมูลกลางยืนยันจำนวนรายการไม่ครบ ระบบยังไม่รายงานว่าสำเร็จ');
     }
+    // Read back from the central database after finalize so the displayed
+    // timestamp is sourced from persisted rows, not the browser clock.
+    const confirmedCloud = await cloudApi('load', fixedGroup ? { group: normalizeGroup(fixedGroup) } : {});
+    updateCentralDatabaseTimestamp(confirmedCloud);
 
     workOrders = canonicalizeWorkOrders(nextOrders);
     try {
@@ -1299,6 +1325,7 @@ function queueWorkRealtimeReload() {
       await flushCloudSave('upsert_work_orders');
       await flushCloudSave('upsert_permits');
       const cloud = await cloudApi('load', fixedGroup ? { group: normalizeGroup(fixedGroup) } : {});
+      updateCentralDatabaseTimestamp(cloud);
       workOrders = canonicalizeWorkOrders((cloud.workOrders || []).map(record => ({
         ...(record.data || {}), group: groupFromRecord(record), bl: locationForGroup(groupFromRecord(record)),
         workOrder: String(record.data?.workOrder ?? record.data?.['Work Order'] ?? record.data?.['WORK ORDER'] ?? record.data?.wo ?? record.work_order ?? '').trim(),
@@ -1347,6 +1374,7 @@ async function initializeCloudAccess() {
   try {
     cloudSyncStatus('กำลังเชื่อมต่อฐานข้อมูลกลาง...');
     const cloud = await cloudApi('load', fixedGroup ? { group: normalizeGroup(fixedGroup) } : {});
+    updateCentralDatabaseTimestamp(cloud);
     // The central database is authoritative for Work Orders as well as Permits.
     // This prevents stale device-local imports from reappearing on another device.
     workOrders = canonicalizeWorkOrders((cloud.workOrders || []).map(record => ({
