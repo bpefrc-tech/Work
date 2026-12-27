@@ -873,18 +873,22 @@ $('excel-import').addEventListener('change', async event => {
         // Concession is the primary source of truth. If a row explicitly has a
         // Concession value but it is not BL1 / BL2, reject it rather than silently
         // assigning it to the currently selected tab.
+        const normalizeImportGroup = value => {
+          const normalized = String(value ?? '').trim().toUpperCase();
+          if (normalized === 'BL1' || normalized === 'IBL') return 'IBL';
+          if (normalized === 'BL2' || normalized === 'BLE') return 'BLE';
+          return '';
+        };
         const normalizedConcession = String(concessionValue ?? '').trim().toUpperCase();
-        const concessionGroup = normalizedConcession === 'BL1' ? 'IBL' :
-          normalizedConcession === 'BL2' ? 'BLE' : '';
-        // If Concession is blank, accept an explicit BL/Group column value.
-        // Only exact BL1/BL2 or IBL/BLE values are valid; never infer from a
-        // building Location, Working Area, Work Order number, or active tab.
-        const normalizedGroupValue = String(groupValue ?? '').trim().toUpperCase();
-        const explicitGroup = normalizedGroupValue === 'BL1' || normalizedGroupValue === 'IBL' ? 'IBL' :
-          normalizedGroupValue === 'BL2' || normalizedGroupValue === 'BLE' ? 'BLE' : '';
+        const concessionGroup = normalizeImportGroup(normalizedConcession);
+        // A single workbook may identify its area in Concession, BL/Group,
+        // or in an explicitly named BL1/BL2/IBL/BLE worksheet. Never infer
+        // from building Location, Working Area, Work Order number, or active tab.
+        const explicitGroup = normalizeImportGroup(groupValue);
+        const sheetGroup = normalizeImportGroup(sheetName);
         const group = normalizedConcession
           ? concessionGroup
-          : explicitGroup;
+          : (explicitGroup || sheetGroup);
         if (!group) { skipped++; return; }
         const normalized = normalizeWorkOrder(workOrder);
         if (importedWorkOrderKeys.has(normalized)) {
