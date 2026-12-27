@@ -1,0 +1,229 @@
+/* BPE Work BL1 — Electrical Maintenance visual theme. Presentation only; data and workflow selectors remain unchanged. */
+body.app-body[data-work-group="IBL"]{
+  --ibl-navy:#082b4b;--ibl-blue:#124f79;--ibl-blue-2:#1c6c96;--ibl-gold:#f2bd3d;
+  --ibl-ink:#17364d;--ibl-muted:#647b8c;--ibl-line:#d9e4eb;
+  background:#edf3f6;color:var(--ibl-ink);
+}
+body.app-body[data-work-group="IBL"] .app-header{
+  position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:clamp(12px,2vw,28px);
+  padding:18px clamp(14px,3.5vw,48px);color:#fff;
+  background:linear-gradient(108deg,#061e37 0%,#0a3558 58%,#145779 100%);
+  border-bottom:5px solid var(--ibl-gold);box-shadow:0 8px 24px #082b4b26;
+}
+body.app-body[data-work-group="IBL"] .app-header:after{
+  content:"ϟ";position:absolute;z-index:-1;right:5%;top:-42px;color:#f2bd3d13;
+  font:900 190px/1 'Segoe UI Symbol',sans-serif;transform:rotate(9deg);pointer-events:none;
+}
+body.app-body[data-work-group="IBL"] .app-header .button--quiet{
+  order:0;min-height:42px;border:1px solid #d9b65d;background:#ffffff12;color:#fff;border-radius:10px;
+}
+body.app-body[data-work-group="IBL"] .bpe-brand{order:1;display:flex;align-items:center;gap:10px;text-decoration:none}
+body.app-body[data-work-group="IBL"] .bpe-brand-mark{
+  display:grid;place-items:center;width:48px;height:48px;border-radius:12px;
+  background:linear-gradient(145deg,#ffe08a,#dca52d);color:#082b4b;
+  font:800 21px 'Prompt',sans-serif;box-shadow:inset 0 1px #fff9,0 4px 12px #0003;
+}
+body.app-body[data-work-group="IBL"] .bpe-brand-caption{max-width:130px;color:#d5e5ee;font:500 10px/1.4 'Prompt',sans-serif}
+body.app-body[data-work-group="IBL"] .app-brand{order:2;margin-left:auto;text-align:right}
+body.app-body[data-work-group="IBL"] .app-brand h1{color:#fff;font:700 clamp(22px,2.3vw,29px)/1.2 'Prompt','IBM Plex Sans Thai',sans-serif}
+body.app-body[data-work-group="IBL"] .app-brand p{margin:4px 0 0;color:#d4e4ed;font-size:13px}
+body.app-body[data-work-group="IBL"] .work-page-nav{
+  position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px clamp(10px,3vw,36px);background:#fff;border-bottom:1px solid #d7e2e9;
+  box-shadow:0 5px 16px #0a2b4510;
+}
+body.app-body[data-work-group="IBL"] .work-page-nav a{
+  display:inline-flex;align-items:center;gap:8px;min-height:43px;padding:9px 17px;
+  border:1px solid transparent;border-radius:10px;color:#34566e;font-weight:700;text-decoration:none;
+}
+body.app-body[data-work-group="IBL"] .work-page-nav a.is-active{
+  color:#082b4b;background:#fff5d9;border-color:#e8c66f;box-shadow:inset 0 -3px #e4b13a;
+}
+body.app-body[data-work-group="IBL"] .work-page-nav a:hover{background:#eef5f8;color:#082b4b}
+body.app-body[data-work-group="IBL"] .dashboard{
+  width:min(100%,1720px);padding:22px clamp(12px,2.8vw,40px) 34px;gap:20px;
+  background-image:linear-gradient(#0d426008 1px,transparent 1px),linear-gradient(90deg,#0d426008 1px,transparent 1px);
+  background-size:28px 28px;
+}
+body.app-body[data-work-group="IBL"] .welcome-strip{
+  position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:20px;
+  min-height:174px;padding:25px clamp(18px,3vw,36px);border:1px solid #275574;border-bottom:5px solid var(--ibl-gold);
+  border-radius:18px;color:#fff;background:linear-gradient(108deg,#062541 0%,#0c4166 62%,#145e7d 100%);
+  box-shadow:0 12px 28px #0a2b4526;
+}
+body.app-body[data-work-group="IBL"] .welcome-strip:before{
+  content:"";position:absolute;z-index:-1;inset:0;opacity:.25;pointer-events:none;
+  background:repeating-linear-gradient(135deg,transparent 0 22px,#b7d8e71b 23px 24px,transparent 25px 48px);
+}
+body.app-body[data-work-group="IBL"] .electrical-welcome-copy{min-width:0;flex:1}
+body.app-body[data-work-group="IBL"] .welcome-kicker{color:#ffd66c;font:700 11px 'Prompt',sans-serif;letter-spacing:1.8px}
+body.app-body[data-work-group="IBL"] .welcome-strip h2{margin:6px 0;color:#fff;font:700 clamp(21px,2.4vw,31px)/1.35 'IBM Plex Sans Thai',sans-serif}
+body.app-body[data-work-group="IBL"] .welcome-strip p{margin:0;color:#d9e9f2;font-size:13px}
+body.app-body[data-work-group="IBL"] .electrical-motto{
+  display:inline-flex;margin-top:13px;padding:7px 12px;border:1px solid #eac35f88;border-radius:6px;
+  background:#f2bd3d;color:#092d4c;font:700 10px 'Prompt',sans-serif;letter-spacing:.5px;
+}
+body.app-body[data-work-group="IBL"] .electrical-visual{
+  flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 16px;
+  border-left:1px solid #d9e9f244;border-right:1px solid #d9e9f244;
+}
+body.app-body[data-work-group="IBL"] .electrical-visual span{
+  display:grid;place-items:center;width:42px;height:42px;border:1px solid #f3ce73;border-radius:11px;
+  background:linear-gradient(145deg,#1a5b7c,#092b49);color:#ffdb78;box-shadow:0 4px 12px #00182b66;
+}
+body.app-body[data-work-group="IBL"] .electrical-visual-bolt{font:800 29px 'Segoe UI Symbol',sans-serif}
+body.app-body[data-work-group="IBL"] .electrical-visual-gear{font:800 22px 'Segoe UI Symbol',sans-serif}
+body.app-body[data-work-group="IBL"] .electrical-visual-shield{font:800 23px 'Segoe UI Symbol',sans-serif}
+body.app-body[data-work-group="IBL"] .welcome-mark{
+  flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:92px;height:92px;border:2px solid #f2bd3d;border-radius:50%;color:#f9d878;
+  font:800 24px 'Prompt',sans-serif;box-shadow:0 0 0 8px #ffffff0b,inset 0 0 0 5px #ffffff0b;
+}
+body.app-body[data-work-group="IBL"] .welcome-mark span{color:#fff;font-size:12px;letter-spacing:2px}
+body.app-body[data-work-group="IBL"] .panel{
+  min-width:0;padding:20px;border:1px solid #dbe5eb;border-radius:16px;background:#fff;
+  box-shadow:0 8px 24px #0b2d4610;
+}
+body.app-body[data-work-group="IBL"] .panel--orders .panel-heading{
+  margin:-20px -20px 17px;padding:15px 20px;border-radius:15px 15px 0 0;
+  background:linear-gradient(100deg,#092c4b,#145579);border-bottom:3px solid #e9b83e;
+}
+body.app-body[data-work-group="IBL"] .panel--permits .panel-heading{
+  padding-bottom:12px;border-bottom:1px solid #e2e9ed;
+}
+body.app-body[data-work-group="IBL"] .panel-heading h2{color:#0b3554;font-weight:700}
+body.app-body[data-work-group="IBL"] .panel--orders .panel-heading h2{color:#fff}
+body.app-body[data-work-group="IBL"] .panel .eyebrow{color:#d5ad4f;letter-spacing:1.5px}
+body.app-body[data-work-group="IBL"] .panel--orders .panel-heading .eyebrow{color:#f6d47f}
+body.app-body[data-work-group="IBL"] .count{border:1px solid #dce5e9;background:#f2f6f8;color:#35566c}
+body.app-body[data-work-group="IBL"] .panel--orders .count{background:#ffffff16;border-color:#ffffff45;color:#fff}
+body.app-body[data-work-group="IBL"] .toolbar input,
+body.app-body[data-work-group="IBL"] .toolbar select,
+body.app-body[data-work-group="IBL"] .permit-filter-toolbar select{
+  min-height:45px;border:1px solid #cbd9e1;border-radius:10px;background:#fbfdfe;color:#183b54;
+}
+body.app-body[data-work-group="IBL"] .work-order-card{
+  margin:0 0 12px;padding:16px;border:1px solid #dbe5ea;border-left:4px solid #d9a92f;border-radius:12px;
+  background:linear-gradient(110deg,#fff,#f8fbfc);box-shadow:0 4px 13px #0b2d460b;
+}
+body.app-body[data-work-group="IBL"] .work-order-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.app-body[data-work-group="IBL"] .work-order-identity strong{color:#0b3554;font:700 16px 'Prompt','IBM Plex Sans Thai',sans-serif}
+body.app-body[data-work-group="IBL"] .work-order-card-badges{display:flex;flex-wrap:wrap;gap:6px}
+body.app-body[data-work-group="IBL"] .work-order-type,
+body.app-body[data-work-group="IBL"] .work-order-status{
+  display:inline-flex;align-items:center;min-height:26px;padding:4px 9px;border-radius:6px;
+  background:#eaf1f5;color:#36566b;font-size:11px;font-weight:700;
+}
+body.app-body[data-work-group="IBL"] .work-order-description{margin-top:12px;padding:11px 13px;border-radius:9px;background:#f1f6f8}
+body.app-body[data-work-group="IBL"] .work-order-description>span{color:#a47a1f;font:700 10px 'Prompt',sans-serif;letter-spacing:1.2px}
+body.app-body[data-work-group="IBL"] .work-order-description p{margin:4px 0 0;color:#29475c;font-size:13px;line-height:1.6}
+body.app-body[data-work-group="IBL"] .create-from-order{
+  min-height:42px;padding:9px 17px;border:1px solid #c3952d;border-radius:9px;
+  background:linear-gradient(180deg,#ffdc79,#eeb638);color:#102f49;font-weight:800;
+  box-shadow:0 3px 9px #9d741e2b;
+}
+body.app-body[data-work-group="IBL"] .create-from-order:hover:not(:disabled){background:#f5c64e;filter:none}
+body.app-body[data-work-group="IBL"] .permit-area-switch{gap:12px;margin:0 0 17px}
+body.app-body[data-work-group="IBL"] .permit-area-switch a{
+  min-width:120px;min-height:48px;padding:10px 18px;border:1px solid #d5e0e6;border-radius:10px;
+  background:#f4f7f9;color:#31536a;font-weight:800;
+}
+body.app-body[data-work-group="IBL"] .permit-area-switch a.is-active{
+  border-color:#d8a633;background:linear-gradient(110deg,#092d4d,#155a7d);color:#fff;box-shadow:0 4px 12px #0b355426;
+}
+body.app-body[data-work-group="IBL"] .permit-premium-stats .permit-stat{
+  border-color:#dbe5ea;border-radius:12px;background:linear-gradient(145deg,#fff,#f4f8fa);box-shadow:0 5px 15px #0b2d460b;
+}
+body.app-body[data-work-group="IBL"] .permit-premium-stats .permit-stat-icon{background:#e8f1f5;color:#145579}
+body.app-body[data-work-group="IBL"] .permit-premium-stats .permit-stat--approved .permit-stat-icon{background:#e5f4ea;color:#21804b}
+body.app-body[data-work-group="IBL"] .permit-premium-stats .permit-stat--pending .permit-stat-icon{background:#fff3d6;color:#98640a}
+body.app-body[data-work-group="IBL"] .permit-filter-toolbar select{
+  min-height:43px;padding:9px 12px;
+}
+body.app-body[data-work-group="IBL"] .permit-refresh{
+  min-height:43px;border:1px solid #176d58;border-radius:9px;background:#11795f;color:#fff;font-weight:700;
+}
+body.app-body[data-work-group="IBL"] .month-heading{
+  border-left-color:#d5a32d;background:#edf3f6;color:#153b55;
+}
+body.app-body[data-work-group="IBL"] .table-wrap{border-color:#dce6eb;border-radius:11px}
+body.app-body[data-work-group="IBL"] th{background:#e8f0f4;color:#244a62}
+body.app-body[data-work-group="IBL"] .status--pending{background:#fff0c6;color:#805600}
+body.app-body[data-work-group="IBL"] .status--approved{background:#e1f3e8;color:#216b3e}
+body.app-body[data-work-group="IBL"] .mobile-bottom-nav{
+  border-top:3px solid #e8b63b;background:#082b49;box-shadow:0 -8px 24px #061c2b22;
+}
+body.app-body[data-work-group="IBL"] .mobile-nav-item{color:#d7e7ef}
+body.app-body[data-work-group="IBL"] .mobile-nav-item.is-active{color:#ffdc7c}
+body.app-body[data-work-group="IBL"] .mobile-nav-item.is-active .nav-symbol{color:#092d4d;background:#f2c34d}
+body.app-body[data-work-group="IBL"] .work-footer{
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  padding:18px 12px;background:#082b49;border-top:4px solid #e9b83e;color:#dce8ee;
+}
+body.app-body[data-work-group="IBL"] .work-footer strong{color:#f2c34d;font:800 24px 'Prompt',sans-serif}
+body.app-body[data-work-group="IBL"] .notice{padding:12px 14px;border:1px solid #ead79e;border-radius:9px;background:#fff9e8;color:#6b5624}
+body.app-body[data-work-group="IBL"] dialog{border:1px solid #d7e3e9;border-top:5px solid #e7b63e;border-radius:16px;box-shadow:0 22px 70px #061f3766}
+body.app-body[data-work-group="IBL"] dialog .dialog-heading h2{color:#0b3554}
+body.app-body[data-work-group="IBL"] dialog .button--primary{background:linear-gradient(110deg,#0b4167,#176b8d);color:#fff}
+body.app-body[data-work-group="IBL"] dialog fieldset{border-color:#dbe5e9}
+body.app-body[data-work-group="IBL"] dialog legend{color:#986e19;font-weight:700}
+@media(max-width:900px){
+ body.app-body[data-work-group="IBL"] .app-header{flex-wrap:wrap}
+ body.app-body[data-work-group="IBL"] .app-brand{margin-left:0;text-align:left}
+ body.app-body[data-work-group="IBL"] .dashboard{grid-template-columns:minmax(0,1fr)}
+ body.app-body[data-work-group="IBL"] .panel--orders{position:static}
+}
+@media(max-width:760px){
+ body.app-body[data-work-group="IBL"] .app-header{gap:8px 10px;padding:11px 12px}
+ body.app-body[data-work-group="IBL"] .app-header .button--quiet{order:0;min-height:39px;padding:8px 10px;font-size:12px}
+ body.app-body[data-work-group="IBL"] .bpe-brand{order:1;margin-right:auto}
+ body.app-body[data-work-group="IBL"] .bpe-brand-mark{width:38px;height:38px;font-size:17px}
+ body.app-body[data-work-group="IBL"] .bpe-brand-caption{display:none}
+ body.app-body[data-work-group="IBL"] .app-brand{order:2;width:100%;margin:0;text-align:left}
+ body.app-body[data-work-group="IBL"] .app-brand h1{font-size:21px}
+ body.app-body[data-work-group="IBL"] .app-brand p{font-size:11px}
+ body.app-body[data-work-group="IBL"] .work-page-nav{justify-content:flex-start;gap:5px;padding:7px 8px;overflow-x:auto}
+ body.app-body[data-work-group="IBL"] .work-page-nav a{flex:none;min-height:40px;padding:8px 11px;font-size:11px;white-space:nowrap}
+ body.app-body[data-work-group="IBL"] .dashboard{padding:12px 9px 90px;gap:13px}
+ body.app-body[data-work-group="IBL"] .welcome-strip{min-height:150px;gap:9px;padding:17px 13px;border-radius:13px}
+ body.app-body[data-work-group="IBL"] .welcome-strip h2{font-size:19px}
+ body.app-body[data-work-group="IBL"] .welcome-strip p{font-size:11px}
+ body.app-body[data-work-group="IBL"] .welcome-kicker{font-size:8px;letter-spacing:1px}
+ body.app-body[data-work-group="IBL"] .electrical-motto{font-size:8px;padding:6px 7px}
+ body.app-body[data-work-group="IBL"] .electrical-visual{gap:5px;padding:4px 7px}
+ body.app-body[data-work-group="IBL"] .electrical-visual span{width:31px;height:31px;border-radius:8px}
+ body.app-body[data-work-group="IBL"] .electrical-visual-bolt{font-size:23px}
+ body.app-body[data-work-group="IBL"] .electrical-visual-gear,body.app-body[data-work-group="IBL"] .electrical-visual-shield{font-size:17px}
+ body.app-body[data-work-group="IBL"] .welcome-mark{width:55px;height:55px;border-width:1px;font-size:16px;box-shadow:0 0 0 4px #ffffff0b}
+ body.app-body[data-work-group="IBL"] .welcome-mark span{font-size:8px;letter-spacing:1px}
+ body.app-body[data-work-group="IBL"] .panel{padding:13px;border-radius:12px}
+ body.app-body[data-work-group="IBL"] .panel--orders .panel-heading{margin:-13px -13px 13px;padding:12px 13px;border-radius:11px 11px 0 0}
+ body.app-body[data-work-group="IBL"] .panel-heading h2{font-size:17px}
+ body.app-body[data-work-group="IBL"] .work-order-card{padding:12px;margin-bottom:10px}
+ body.app-body[data-work-group="IBL"] .work-order-card-head{gap:8px}
+ body.app-body[data-work-group="IBL"] .work-order-identity strong{font-size:14px}
+ body.app-body[data-work-group="IBL"] .work-order-card-badges{gap:5px}
+ body.app-body[data-work-group="IBL"] .work-order-type,body.app-body[data-work-group="IBL"] .work-order-status{font-size:9px}
+ body.app-body[data-work-group="IBL"] .work-order-description{padding:9px 10px}
+ body.app-body[data-work-group="IBL"] .work-order-description p{font-size:12px}
+ body.app-body[data-work-group="IBL"] .create-from-order{width:100%;min-height:44px}
+ body.app-body[data-work-group="IBL"] .permit-area-switch{gap:7px}
+ body.app-body[data-work-group="IBL"] .permit-area-switch a{min-width:0;min-height:43px;flex:1;padding:8px 9px;font-size:12px}
+ body.app-body[data-work-group="IBL"] .permit-premium-stats{gap:7px}
+ body.app-body[data-work-group="IBL"] .permit-premium-stats .permit-stat{min-height:64px;padding:8px;gap:6px}
+ body.app-body[data-work-group="IBL"] .permit-premium-stats .permit-stat-icon{width:27px;height:27px;flex-basis:27px;font-size:15px}
+ body.app-body[data-work-group="IBL"] .permit-premium-stats .permit-stat small{font-size:9px}
+ body.app-body[data-work-group="IBL"] .permit-premium-stats .permit-stat strong{font-size:18px}
+ body.app-body[data-work-group="IBL"] .permit-filter-toolbar{grid-template-columns:1fr;gap:7px}
+ body.app-body[data-work-group="IBL"] .permit-filter-toolbar select,body.app-body[data-work-group="IBL"] .permit-refresh{width:100%;min-height:42px}
+ body.app-body[data-work-group="IBL"] .work-footer{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){
+ body.app-body[data-work-group="IBL"] .welcome-strip{gap:6px;padding:14px 9px}
+ body.app-body[data-work-group="IBL"] .welcome-strip h2{font-size:16px}
+ body.app-body[data-work-group="IBL"] .electrical-visual{padding:3px 5px}
+ body.app-body[data-work-group="IBL"] .electrical-visual span{width:27px;height:27px}
+ body.app-body[data-work-group="IBL"] .welcome-mark{width:45px;height:45px;font-size:13px}
+ body.app-body[data-work-group="IBL"] .welcome-mark span{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){body.app-body[data-work-group="IBL"] *{scroll-behavior:auto!important;transition:none!important}}
