@@ -1048,7 +1048,7 @@ function renderPermits() {
     <td>${escapeHtml(p.workOrder || '-')}</td>
     <td class="permit-description-cell">${escapeHtml(p.description || '-')}</td>
     <td>${escapeHtml(p.workLocation || '-')}</td>
-    <td>${p.approvalLocked ? `<span class="approval-locked">${escapeHtml(p.approval)}</span>` : `<input class="approval-input" data-approval-id="${escapeHtml(p.id)}" type="text" minlength="13" maxlength="13" autocomplete="off" value="${escapeHtml(p.approval)}" placeholder="13 ตัวอักษร" aria-label="เลขอนุมัติ กรอก 13 ตัวอักษร" ${p.requestNoLocked ? '' : 'disabled'}>`}</td>
+    <td>${p.approvalLocked ? `<span class="approval-locked">${escapeHtml(p.approval)}</span>` : `<input class="approval-input" data-approval-id="${escapeHtml(p.id)}" type="text" minlength="13" maxlength="13" autocomplete="off" value="${escapeHtml(p.approval)}" placeholder="13 ตัวอักษร" aria-label="เลขอนุมัติ กรอก 13 ตัวอักษร">`}</td>
     <td>${p.requestNoLocked ? `<span class="request-no-locked">${escapeHtml(p.requestNo)}</span>` : `<input class="request-no-input" data-request-id="${escapeHtml(p.id)}" type="text" minlength="12" maxlength="12" autocomplete="off" value="${escapeHtml(p.requestNo)}" placeholder="12 ตัวอักษร" aria-label="Permit Req. No. กรอก 12 ตัวอักษร">`}</td>
     <td>${dateRange(p.startDate,p.endDate)}</td>
     <td>${escapeHtml(thaiTime(p.startTime))}-${escapeHtml(thaiTime(p.endTime))}</td>
