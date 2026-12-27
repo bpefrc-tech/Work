@@ -1029,7 +1029,13 @@ function renderPermits() {
     if (statusFilter === 'APPROVED' && status !== 'อนุมัติ') return false;
     if (statusFilter === 'PENDING' && status !== 'รออนุมัติ' && status) return false;
     if (statusFilter === 'OTHER' && (status === 'อนุมัติ' || status === 'รออนุมัติ' || !status)) return false;
-    return [p.workOrder,p.description,p.sap,p.approval,p.requestNo,p.pic].join(' ').toLowerCase().includes(query);
+    const searchable = [p.workOrder, p.description, p.sap, p.approval, p.requestNo, p.pic]
+      .map(value => String(value ?? '').normalize('NFKC').trim())
+      .join(' ')
+      .toLocaleLowerCase();
+    // Search against the saved WP Approval value itself, not the editable input;
+    // this keeps filtering available after the 13-character field is locked.
+    return searchable.includes(query);
   }).sort((a,b) => (b.startDate || '').localeCompare(a.startDate || ''));
   const approvedCount = visible.filter(p => p.status === 'อนุมัติ').length;
   const pendingCount = visible.filter(p => p.status === 'รออนุมัติ' || !p.status).length;
