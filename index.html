@@ -36,8 +36,8 @@
         <button class="header-pill install-pill" id="install-app" type="button" hidden>＋ ติดตั้งแอป</button>
       </nav>
     </header>
-    <section id="portal-import-status" class="portal-import-status" aria-live="polite" hidden>
-      <div id="portal-import-message">กำลังเตรียมการนำเข้า...</div>
+    <section id="portal-import-status" class="portal-import-status" data-state="loading" aria-live="polite" role="status" hidden>
+      <div class="portal-import-title"><span id="portal-import-spinner" class="portal-import-spinner" aria-hidden="true"></span><strong id="portal-import-message">กำลังประมวลผล</strong><strong id="portal-import-percent" class="portal-import-percent">0%</strong></div>
       <progress id="portal-import-progress" max="100" value="0" aria-label="ความคืบหน้าการนำเข้า"></progress>
     </section>
     <section class="main-content" aria-labelledby="page-title">
@@ -98,7 +98,7 @@
     </footer>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-  <script src="portal-import.js?v=portal-direct-import-20261227-1" defer></script>
+  <script src="portal-import.js?v=progress-toast-20261227-1" defer></script>
   <script src="app-mode.js?v=app-interactions-20261225-1" defer></script>
   <script src="app.js?v=portal-direct-import-20261227-1" defer></script>
 </body>
