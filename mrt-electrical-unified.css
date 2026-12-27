@@ -1,0 +1,136 @@
+/* BPE Work — Unified MRT Electrical Maintenance design system.
+   Visual-only overrides shared by Portal, BL1, BL2 and WP Approval.
+   Does not change data, API calls, database schema, or workflow behavior. */
+:root{
+  --mrt-navy:#061f3b;--mrt-navy-2:#0b3558;--mrt-blue:#155579;
+  --mrt-gold:#e8b943;--mrt-gold-light:#fff4d4;--mrt-ink:#17364d;
+  --mrt-muted:#62798a;--mrt-bg:#edf3f6;--mrt-line:#d7e2e8;
+  --mrt-card:#fff;
+}
+html{scroll-behavior:smooth}
+body.app-body,body:has(.portal){
+  color:var(--mrt-ink);
+}
+body.app-body{
+  background-color:var(--mrt-bg)!important;
+  background-image:linear-gradient(#0d426008 1px,transparent 1px),linear-gradient(90deg,#0d426008 1px,transparent 1px)!important;
+  background-size:28px 28px!important;
+}
+body.app-body .app-header{
+  background:linear-gradient(108deg,var(--mrt-navy),var(--mrt-navy-2) 62%,var(--mrt-blue))!important;
+  border-bottom:5px solid var(--mrt-gold)!important;
+  box-shadow:0 8px 24px #082b4b26!important;
+}
+body.app-body .app-header:after{color:#e8b94318!important}
+body.app-body .bpe-brand-mark{
+  background:linear-gradient(145deg,#ffe08a,#dca52d)!important;color:var(--mrt-navy)!important;
+}
+body.app-body .app-brand h1{color:#fff!important}
+body.app-body .app-brand p{color:#d4e4ed!important}
+body.app-body .app-header .button--quiet{
+  border:1px solid #d9b65d!important;background:#ffffff12!important;color:#fff!important;
+}
+body.app-body .work-page-nav{
+  background:#fff!important;border-bottom:1px solid var(--mrt-line)!important;
+  box-shadow:0 5px 16px #0a2b4510!important;
+}
+body.app-body .work-page-nav a{
+  color:#34566e!important;border-color:transparent!important;background:transparent!important;
+  box-shadow:none!important;border-radius:10px!important;
+}
+body.app-body .work-page-nav a.is-active{
+  color:var(--mrt-navy)!important;background:var(--mrt-gold-light)!important;
+  border:1px solid #e8c66f!important;box-shadow:inset 0 -3px #e4b13a!important;
+}
+body.app-body .work-page-nav a:hover{background:#eef5f8!important;color:var(--mrt-navy)!important}
+body.app-body .dashboard{background:transparent}
+body.app-body .welcome-strip,
+body.app-body .panel,
+body.app-body .stat,
+body.app-body .permit-stat{
+  border-color:var(--mrt-line)!important;box-shadow:0 8px 24px #102b4610!important;
+}
+body.app-body .welcome-strip{
+  background:linear-gradient(108deg,var(--mrt-navy),var(--mrt-navy-2) 68%,var(--mrt-blue))!important;
+  border-bottom:4px solid var(--mrt-gold)!important;color:#fff!important;
+}
+body.app-body .welcome-strip h2,
+body.app-body .welcome-strip p{color:#fff!important}
+body.app-body .panel{background:#fff!important;border-radius:16px!important}
+body.app-body .panel-heading{border-bottom:1px solid #e3ebef}
+body.app-body .panel h2,body.app-body .permit-page-title{color:var(--mrt-navy)!important}
+body.app-body .eyebrow,body.app-body .welcome-kicker{color:#a77818!important}
+body.app-body .button--primary,
+body.app-body .permit-refresh,
+body.app-body .button--confirm{
+  background:linear-gradient(110deg,#173f63,#0b2b48)!important;color:#fff!important;
+  border-color:var(--mrt-gold)!important;
+}
+body.app-body .group-tab.is-active{
+  background:var(--mrt-navy)!important;border-color:var(--mrt-gold)!important;color:#fff!important;
+}
+body.app-body .table-wrap,body.app-body .tablewrap{border-color:var(--mrt-line)!important}
+body.app-body table th,body.app-body .tablewrap th{
+  background:#eaf1f5!important;color:#294d66!important;border-bottom:2px solid #d5e0e7!important;
+}
+body.app-body table td{color:#294357}
+body.app-body tbody tr:hover{background:#f5f9fb!important}
+body.app-body .month-heading{background:#f4f7f8!important;border-left-color:var(--mrt-gold)!important;color:var(--mrt-navy)!important}
+body.app-body .work-footer{background:var(--mrt-navy)!important;border-top:4px solid var(--mrt-gold)!important;color:#d9e7ef!important}
+body.app-body dialog{border-top:5px solid var(--mrt-gold)}
+body.app-body input:focus,body.app-body select:focus,body.app-body textarea:focus{
+  outline:none;border-color:#b88a27!important;box-shadow:0 0 0 3px #f2bd3d35!important;
+}
+/* Permit-area chooser and embedded pages use the same navy/gold identity. */
+body.app-body #permit-area-tabs{
+  background-color:var(--mrt-bg)!important;
+  background-image:linear-gradient(#0d426008 1px,transparent 1px),linear-gradient(90deg,#0d426008 1px,transparent 1px)!important;
+  background-size:28px 28px!important;
+}
+body.app-body .permit-shell-heading,
+body.app-body .permit-shell-heading,
+body.app-body .permit-shell-heading{
+  background:linear-gradient(108deg,var(--mrt-navy),var(--mrt-navy-2) 62%,var(--mrt-blue))!important;
+  border-bottom:5px solid var(--mrt-gold)!important;
+}
+body.app-body .permit-shell-kicker{color:#ffd66c!important}
+body.app-body .permit-area-tab.is-active{
+  border-color:var(--mrt-gold)!important;background:linear-gradient(110deg,#173f63,#0b2b48)!important;
+  box-shadow:0 0 0 3px #f2bd3d25,0 12px 30px #082b4b30!important;
+}
+body.app-body .permit-area-tab:before{background:#fff4d4!important;color:var(--mrt-navy)!important}
+body.app-body .permit-area-tab.is-active:before{background:#ffffff24!important;color:#fff!important}
+body.app-body .permit-area-switch--search a.is-active{
+  background:var(--mrt-navy)!important;color:#fff!important;border-color:var(--mrt-gold)!important;
+}
+/* WP Approval page */
+body:has(> .page){
+  background-color:var(--mrt-bg)!important;
+  background-image:linear-gradient(#0d426008 1px,transparent 1px),linear-gradient(90deg,#0d426008 1px,transparent 1px)!important;
+  background-size:28px 28px!important;
+}
+body:has(> .page) .hero{
+  background:linear-gradient(108deg,var(--mrt-navy),var(--mrt-navy-2) 62%,var(--mrt-blue))!important;
+  border:1px solid #244f6b!important;border-bottom:5px solid var(--mrt-gold)!important;
+}
+body:has(> .page) .hero .kicker{color:#ffd66c!important}
+body:has(> .page) .tab.active{
+  background:linear-gradient(110deg,#173f63,#0b2b48)!important;border-color:var(--mrt-gold)!important;
+}
+body:has(> .page) .stat,
+body:has(> .page) .panel{border-color:var(--mrt-line)!important;box-shadow:0 8px 24px #102b4610!important}
+body:has(> .page) .stat:before{background:var(--mrt-gold)!important}
+body:has(> .page) .panelhead{background:linear-gradient(90deg,#f5f8fa,#fff)!important}
+body:has(> .page) th{background:#eaf1f5!important;border-bottom:2px solid #d5e0e7!important}
+@media(max-width:760px){
+  body.app-body .work-page-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  body.app-body .work-page-nav a{min-height:42px;padding:8px 6px!important;font-size:11px!important}
+  body.app-body .app-header{gap:10px!important;padding:14px!important;flex-wrap:wrap}
+  body.app-body .app-brand{margin-left:auto}
+  body.app-body .dashboard{padding:14px 10px 28px!important}
+  body.app-body .panel{padding:14px!important}
+  body.app-body .permit-shell-heading{padding:20px!important}
+  body:has(> .page) .page{padding:12px 9px 28px!important}
+  body:has(> .page) .hero{padding:21px 18px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
