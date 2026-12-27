@@ -8,12 +8,21 @@
   <link rel="stylesheet" href="styles.css?v=work-order-complete-20261227-1">
   <link rel="stylesheet" href="app-mode.css?v=app-interactions-20261225-1">
 <style>
-#permit-area-tabs{min-height:100vh;background:#fff;padding:14px;box-sizing:border-box}
-.permit-area-tabs{display:flex;gap:8px;max-width:100%;margin:0 auto 12px}
-.permit-area-tab{flex:1;min-height:44px;border:1px solid #d6e1ec;border-radius:8px;background:#f5f8fb;color:#244866;font:600 14px inherit;cursor:pointer}
-.permit-area-tab.is-active{background:#16385c;color:#fff;border-color:#16385c}
-#permit-area-frame{display:block;width:100%;height:calc(100vh - 84px);min-height:560px;border:0;background:#f4f6f9}
-@media(max-width:600px){#permit-area-tabs{padding:8px}#permit-area-frame{height:calc(100dvh - 76px);min-height:480px}}
+#permit-area-tabs{min-height:100vh;background:linear-gradient(180deg,#f2f6fb 0%,#ffffff 260px);padding:24px clamp(12px,3vw,32px);box-sizing:border-box}
+.permit-area-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px;margin:0 auto 18px}
+.permit-area-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;flex:1;min-height:86px;padding:14px 20px 14px 82px;border:1px solid #d9e4ef;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#f8fbff 100%);color:#244866;text-align:left;font:700 17px 'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(22,56,92,.07);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
+.permit-area-tab::before{content:attr(data-number);position:absolute;left:20px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#e8f1fa;color:#285a83;font:700 14px 'Prompt',sans-serif;letter-spacing:.3px}
+.permit-area-tab::after{display:block;color:#71869a;font:500 12px 'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;content:'พื้นที่ IBL · รายการ Permit ที่ขอแล้ว'}
+.permit-area-tab[data-area="BL2"]::after{content:'พื้นที่ BLE · รายการ Permit ที่ขอแล้ว'}
+.permit-area-tab:hover{transform:translateY(-2px);border-color:#8eafce;box-shadow:0 9px 22px rgba(22,56,92,.12)}
+.permit-area-tab:focus-visible{outline:3px solid #8fc4ef;outline-offset:3px}
+.permit-area-tab.is-active{border-color:#163f65;background:linear-gradient(120deg,#123453 0%,#1d5a83 100%);color:#fff;box-shadow:0 8px 22px rgba(16,55,87,.22)}
+.permit-area-tab.is-active::before{background:rgba(255,255,255,.16);color:#fff}
+.permit-area-tab.is-active::after{color:#d7e9f8}
+#permit-area-frame{display:block;width:100%;height:calc(100vh - 132px);min-height:560px;border:1px solid #e1e9f1;border-radius:14px;background:#fff;box-shadow:0 5px 20px rgba(22,56,92,.06)}
+@media(max-width:600px){#permit-area-tabs{padding:14px 10px}.permit-area-tabs{gap:9px;margin-bottom:12px}.permit-area-tab{min-height:78px;padding:11px 10px 11px 62px;border-radius:13px;font-size:14px}.permit-area-tab::before{left:11px;width:40px;height:40px;border-radius:12px;font-size:12px}.permit-area-tab::after{font-size:10px}#permit-area-frame{height:calc(100dvh - 112px);min-height:480px;border-radius:10px}}
+@media(max-width:390px){.permit-area-tabs{grid-template-columns:1fr}.permit-area-tab{min-height:70px}}
+@media(prefers-reduced-motion:reduce){.permit-area-tab{transition:none}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
