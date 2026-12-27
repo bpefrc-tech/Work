@@ -504,6 +504,29 @@ function selectionChanged(existing, workTypes, equipment) {
   // The exception applies when either the work type OR the equipment differs.
   return !sameSelection(existing.workTypes, workTypes) || !sameSelection(existing.equipment, equipment);
 }
+function workOrderMissingRequiredFields(row) {
+  const missing = [];
+  if (!String(row?.workOrder || '').trim()) missing.push('Work Order');
+  if (!String(row?.description || '').trim()) missing.push('Description');
+  if (!String(row?.type || '').trim()) missing.push('Work Type');
+  if (!String(row?.status || '').trim()) missing.push('Work Status');
+  if (!explicitConcessionGroup(row)) missing.push('Concession (BL1/BL2)');
+  return missing;
+}
+function workOrderSourceDetails(row) {
+  const source = row?.sourceData && typeof row.sourceData === 'object'
+    ? row.sourceData
+    : row || {};
+  const hiddenKeys = new Set(['sourceData','group','group_key','legacySource']);
+  const entries = Object.entries(source).filter(([key,value]) =>
+    !hiddenKeys.has(key) && value !== null && value !== undefined && String(value).trim() !== ''
+  );
+  if (!entries.length) return '<p class="empty-note">ไม่มีรายละเอียดเพิ่มเติมจากไฟล์ต้นทาง</p>';
+  return '<div class="work-order-source-grid">' + entries.map(([key,value]) =>
+    '<div class="work-order-source-field"><span>' + escapeHtml(key) + '</span><strong>' +
+    escapeHtml(Array.isArray(value) ? value.join(', ') : String(value)) + '</strong></div>'
+  ).join('') + '</div>';
+}
 function renderOrders() {
   const query = $('order-search').value.trim().toLowerCase(), type = $('type-filter').value;
   const rows = workOrders.filter(row =>
@@ -519,15 +542,20 @@ function renderOrders() {
     const workStatus = String(row.status ?? '').trim();
     const statusLabel = workStatus || 'ไม่ระบุสถานะงาน';
     const statusClassName = /assign/i.test(workStatus) ? 'work-order-status--assigned' : /complete|closed|เสร็จ|ปิดงาน/i.test(workStatus) ? 'work-order-status--complete' : /cancel|ยกเลิก/i.test(workStatus) ? 'work-order-status--cancelled' : 'work-order-status--default';
+    const missingRequired = workOrderMissingRequiredFields(row);
     const canEditPermit = activePermit && !String(activePermit.requestNo || '').trim() && !String(activePermit.approval || '').trim();
     const action = activePermit
       ? '<span class="permit-requested-badge">มี Permit แล้ว</span>' + (canEditPermit
           ? '<button type="button" class="button button--quiet edit-from-order" data-index="'+i+'">แก้ไขคำขอ</button>'
           : '<span class="permit-requested-badge">กรอกเลข Permit แล้ว · แก้ไขไม่ได้</span>')
-      : `<button type="button" class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
+      : missingRequired.length
+        ? '<button type="button" class="button button--quiet" disabled>ข้อมูล Work Order ไม่ครบ</button>'
+        : `<button type="button" class="button button--primary create-from-order" data-index="${i}">สร้าง Permit</button>`;
     return `<article class="work-order-card">
       <div class="work-order-card-head"><div class="work-order-identity"><strong>${escapeHtml(row.workOrder)}</strong></div><div class="work-order-card-badges"><span class="work-order-type">Concession: ${escapeHtml(locationForGroup(row.group))}</span><span class="work-order-type">ประเภท: ${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span><span class="work-order-status ${statusClassName}">สถานะงาน: ${escapeHtml(statusLabel)}</span></div></div>
       <div class="work-order-description"><span>DESCRIPTION</span><p>${escapeHtml(row.description || 'ไม่มีรายละเอียด')}</p></div>
+      ${missingRequired.length ? '<p class="import-feedback" style="color:#a33333">ยังสร้าง Permit ไม่ได้ — ข้อมูลจำเป็นขาด: ' + escapeHtml(missingRequired.join(', ')) + '</p>' : ''}
+      <details class="work-order-source-details"><summary>ดูข้อมูล Work Order ทั้งหมดจากไฟล์ต้นทาง</summary>${workOrderSourceDetails(row)}</details>
       <div class="work-order-card-actions">${action}</div>
     </article>`;
   }).join('');
@@ -537,6 +565,11 @@ function renderOrders() {
     if (isFinishedWorkOrder(row)) {
       alert('Work Order นี้มีสถานะ COMPLETE, FINISH หรือ WDVMMNGAPPR จึงไม่สามารถสร้าง Permit ได้');
       renderOrders();
+      return;
+    }
+    const missingRequired = workOrderMissingRequiredFields(row);
+    if (missingRequired.length) {
+      alert('ไม่สามารถสร้าง Permit ได้ เนื่องจากข้อมูล Work Order ไม่ครบ: ' + missingRequired.join(', ') + ' กรุณาแก้ไขข้อมูลต้นทางและนำเข้าใหม่');
       return;
     }
     const form = $('permit-form');
@@ -790,8 +823,13 @@ $('excel-import').addEventListener('change', async event => {
         importedWorkOrderKeys.set(normalized, group);
         const id = group + ':' + normalized;
         const previous = previousById.get(id) || {};
+        const sourceData = Object.fromEntries(keys.map(key => [
+          String(key).trim(),
+          row[key] instanceof Date ? row[key].toISOString() : String(row[key] ?? '').trim()
+        ]));
         const record = {
           ...previous,
+          sourceData,
           workOrder,
           description: String(row[descKey] ?? '').trim(),
           type: typeKey ? String(row[typeKey] ?? '').trim() : '',
@@ -845,14 +883,9 @@ $('excel-import').addEventListener('change', async event => {
       console.warn('ข้อมูลถูกบันทึกในฐานข้อมูลกลางแล้ว แต่บันทึกสำเนาในอุปกรณ์ไม่สำเร็จ:', cacheError);
     }
 
-    let sourceFileMessage = '';
-    try {
-      await saveImportedDocument(file, [...groupsToReplace].join(','));
-      sourceFileMessage = ` และเก็บไฟล์ต้นฉบับ ${file.name} แล้ว`;
-    } catch (documentError) {
-      console.warn('บันทึกไฟล์ Excel ต้นฉบับไม่สำเร็จ แต่ข้อมูลปัจจุบันซิงก์เข้าฐานข้อมูลกลางแล้ว', documentError);
-      sourceFileMessage = ' (ข้อมูลซิงก์แล้ว แต่เก็บไฟล์ต้นฉบับในอุปกรณ์นี้ไม่สำเร็จ)';
-    }
+    // Store the imported column values in the database record itself.
+    // Do not retain a separate copy of the uploaded source workbook on the device.
+    const sourceFileMessage = '';
 
     renderAll();
     feedback.textContent = `บันทึกฐานข้อมูลกลางสำเร็จทันที: แทนที่ข้อมูล Work Order เดิมของ ${[...groupsToReplace].map(groupDisplayLabel).join(' และ ')} ด้วยข้อมูลจากไฟล์ล่าสุด ${incomingRecords.length.toLocaleString('en-US')} รายการ (ข้าม ${skipped} รายการ)${sourceFileMessage}`;
