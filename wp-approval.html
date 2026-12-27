@@ -45,24 +45,67 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 .wp-approval-page .page{max-width:1660px;padding:0 clamp(12px,3vw,36px) 44px}
 .wp-approval-page .hero{border-radius:16px}
 @media(max-width:680px){.wp-approval-page .app-header{min-height:88px;padding:13px}.wp-approval-page .bpe-brand{min-width:88px;padding-right:12px}.wp-approval-page .bpe-brand-mark{font-size:27px}.wp-approval-page .app-brand h1{font-size:22px}.wp-approval-page .app-brand p{font-size:12px}.wp-approval-page .work-page-nav{margin:0 8px 13px;border-radius:0 0 12px 12px;overflow-x:auto}.wp-approval-page .work-page-nav a{min-width:118px;font-size:11px}.wp-approval-page .page{padding:0 9px 28px}}
-/* WP Approval cards — same visual rules as the BL1/BL2 portal cards. */
-.wp-approval-page .wp-approval-workspace-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px);margin:0 clamp(12px,3.4%,52px) 24px;padding:0}
-.wp-approval-page .wp-approval-workspace-cards .workspace-card{--accent:#fff;position:relative;isolation:isolate;min-width:0;min-height:260px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:27px clamp(22px,3.4vw,46px);overflow:hidden;border:2px solid #fff;border-radius:18px;background:linear-gradient(105deg,rgba(3,43,105,.97),rgba(0,76,158,.84)),url('assets/mrt-maintenance.webp') center/cover;box-shadow:0 12px 26px #082b5a38;transition:transform .2s,box-shadow .2s;text-decoration:none;color:#fff}
-.wp-approval-page .wp-approval-workspace-cards .workspace-card:before{content:"";position:absolute;z-index:-1;right:-20px;bottom:-70px;width:280px;height:230px;background:url('assets/mrt-maintenance.webp') center/cover;opacity:.23;mix-blend-mode:screen;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
-.wp-approval-page .wp-approval-workspace-cards .workspace-card:after{content:"Ⓜ";position:absolute;right:30px;top:50%;transform:translateY(-50%);width:112px;height:112px;border:3px solid #ffffffa8;border-radius:50%;display:grid;place-items:center;color:#fff;background:#0a397a55;font-size:56px;opacity:.9;pointer-events:none}
-.wp-approval-page .wp-approval-workspace-cards .workspace-card.ble{border-color:#fff;background:linear-gradient(105deg,rgba(3,43,105,.97),rgba(0,76,158,.84)),url('assets/mrt-maintenance.webp') 72% center/cover}
-.wp-approval-page .wp-approval-workspace-cards .workspace-card.ble:after{border-color:#ffffffa8}
-.wp-approval-page .wp-approval-workspace-cards .workspace-index{position:absolute;right:20px;top:16px;color:#ffffffb8;font:600 11px 'Prompt',sans-serif;letter-spacing:1px}
-.wp-approval-page .wp-approval-workspace-cards .workspace-mark{position:relative;z-index:1;color:#fff;font:700 clamp(3rem,4.7vw,4.3rem)/1 'Prompt',sans-serif;letter-spacing:1px}
-.wp-approval-page .wp-approval-workspace-cards .workspace-area{position:relative;z-index:1;margin-top:0;color:#ffd13f;font:700 1.25rem 'Prompt',sans-serif}
-.wp-approval-page .wp-approval-workspace-cards .workspace-name{position:relative;z-index:1;margin-top:5px;color:#f7d77e;font:600 12px 'Prompt',sans-serif;letter-spacing:1px}
-.wp-approval-page .wp-approval-workspace-cards .workspace-desc{position:relative;z-index:1;max-width:70%;margin-top:9px;color:#fff;font-size:.92rem;text-shadow:0 1px 5px #0006}
-.wp-approval-page .wp-approval-workspace-cards .workspace-action{position:relative;z-index:1;display:flex;align-items:center;gap:12px;min-height:48px;margin-top:17px;padding:10px 28px;border:1px solid #ffe99a;border-radius:999px;background:linear-gradient(180deg,#ffdf69,#f4b900);color:#092b58;font-weight:700;font-size:1rem;box-shadow:0 3px 10px #0002;transition:transform .2s}
-.wp-approval-page .wp-approval-workspace-cards .workspace-action b{font-size:1.2rem}
-.wp-approval-page .wp-approval-workspace-cards .workspace-card:hover,.wp-approval-page .wp-approval-workspace-cards .workspace-card:focus-visible{transform:translateY(-5px);box-shadow:0 18px 34px #062a5a55;outline:3px solid #f3c33d;outline-offset:2px}
-@media(max-width:850px){.wp-approval-page .wp-approval-workspace-cards .workspace-card{min-height:235px}.wp-approval-page .wp-approval-workspace-cards .workspace-card:after{right:18px;width:82px;height:82px;font-size:42px}}
-@media(max-width:600px){.wp-approval-page .wp-approval-workspace-cards{grid-template-columns:1fr;gap:12px;margin:0 10px 18px}.wp-approval-page .wp-approval-workspace-cards .workspace-card{min-height:190px;padding:18px 20px;border-radius:14px}.wp-approval-page .wp-approval-workspace-cards .workspace-card:after{right:20px;top:50%;transform:translateY(-50%);width:70px;height:70px;font-size:36px}.wp-approval-page .wp-approval-workspace-cards .workspace-index{right:13px;top:11px}.wp-approval-page .wp-approval-workspace-cards .workspace-mark{font-size:2.75rem}.wp-approval-page .wp-approval-workspace-cards .workspace-area{font-size:1rem}.wp-approval-page .wp-approval-workspace-cards .workspace-name{font-size:9px}.wp-approval-page .wp-approval-workspace-cards .workspace-desc{max-width:75%;font-size:.74rem}.wp-approval-page .wp-approval-workspace-cards .workspace-action{min-height:40px;margin-top:12px;padding:8px 18px;font-size:.78rem}}
-@media(max-width:370px){.wp-approval-page .wp-approval-workspace-cards{grid-template-columns:1fr}.wp-approval-page .wp-approval-workspace-cards .workspace-card{min-height:170px}.wp-approval-page .wp-approval-workspace-cards .workspace-card:after{right:22px;top:50%;transform:translateY(-50%);width:74px;height:74px;font-size:38px}.wp-approval-page .wp-approval-workspace-cards .workspace-index{right:12px;top:12px}.wp-approval-page .wp-approval-workspace-cards .workspace-mark{font-size:2.8rem}}
+/* WP Approval navigation cards — match the Work Order item-card design. */
+.wp-approval-page .wp-approval-workspace-cards{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;margin:0 clamp(12px,3.4%,52px) 24px;padding:0;
+}
+.wp-approval-page .wp-approval-workspace-cards .workspace-card{
+  min-width:0;min-height:0;margin:0;padding:16px;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  border:1px solid #dbe5ea;border-left:4px solid #d9a92f;border-radius:12px;
+  background:linear-gradient(110deg,#fff,#f8fbfc);
+  box-shadow:0 4px 13px #0b2d460b;
+  color:#29475c;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.wp-approval-page .wp-approval-workspace-cards .workspace-index,
+.wp-approval-page .wp-approval-workspace-cards .workspace-symbol{display:none}
+.wp-approval-page .wp-approval-workspace-cards .workspace-mark{
+  display:block;margin:0;color:#0b3554;
+  font:700 16px 'Kanit','Prompt',sans-serif;letter-spacing:0;line-height:1.5;
+}
+.wp-approval-page .wp-approval-workspace-cards .workspace-area{
+  display:block;margin:2px 0 0;color:#173e5d;
+  font:700 16px 'Kanit','Prompt',sans-serif;line-height:1.5;
+}
+.wp-approval-page .wp-approval-workspace-cards .workspace-name{
+  display:inline-flex;align-self:flex-start;align-items:center;
+  min-height:26px;margin:8px 0 0;padding:4px 9px;border-radius:6px;
+  background:#eaf1f5;color:#36566b;
+  font:700 11px 'Kanit',sans-serif;letter-spacing:0;
+}
+.wp-approval-page .wp-approval-workspace-cards .workspace-desc{
+  display:block;max-width:none;margin:12px 0 0;padding:11px 13px;
+  border-radius:9px;background:#f1f6f8;color:#29475c;
+  font:400 13px/1.6 'Kanit',sans-serif;text-shadow:none;
+}
+.wp-approval-page .wp-approval-workspace-cards .workspace-action{
+  display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;gap:8px;
+  min-height:42px;margin:12px 0 0;padding:9px 17px;
+  border:1px solid #c3952d;border-radius:9px;
+  background:linear-gradient(180deg,#ffdc79,#eeb638);color:#102f49;
+  font:800 13px 'Kanit',sans-serif;box-shadow:0 3px 9px #9d741e2b;
+}
+.wp-approval-page .wp-approval-workspace-cards .workspace-action b{font-size:16px}
+.wp-approval-page .wp-approval-workspace-cards .workspace-card:hover,
+.wp-approval-page .wp-approval-workspace-cards .workspace-card:focus-visible{
+  transform:translateY(-2px);border-color:#c9d8df;border-left-color:#c3952d;
+  box-shadow:0 8px 20px #0b2d4618;outline:2px solid #d9a92f;outline-offset:2px;
+}
+.wp-approval-page .wp-approval-workspace-cards .workspace-card.is-current{
+  border-left-color:#155a7d;background:linear-gradient(110deg,#fff,#f3f8fa);
+}
+@media(max-width:850px){
+  .wp-approval-page .wp-approval-workspace-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:600px){
+  .wp-approval-page .wp-approval-workspace-cards{grid-template-columns:1fr;gap:10px;margin:0 10px 18px}
+  .wp-approval-page .wp-approval-workspace-cards .workspace-card{padding:13px;border-radius:11px}
+  .wp-approval-page .wp-approval-workspace-cards .workspace-mark,
+  .wp-approval-page .wp-approval-workspace-cards .workspace-area{font-size:15px}
+  .wp-approval-page .wp-approval-workspace-cards .workspace-desc{margin-top:9px;padding:9px 11px;font-size:12px}
+  .wp-approval-page .wp-approval-workspace-cards .workspace-action{min-height:40px;margin-top:10px;padding:8px 15px}
+}
 </style>
 </head>
 <body class="app-body wp-approval-page">
