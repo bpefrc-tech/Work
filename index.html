@@ -145,6 +145,23 @@
   </style>
 
 
+
+  <style id="hero-title-only">
+    /* Keep the existing hero background; replace its text content with one title. */
+    .portal .hero{justify-content:flex-start!important;align-items:center!important}
+    .portal .hero-copy{max-width:100%!important;width:100%!important}
+    .portal .hero-main-title{
+      margin:0!important;
+      font:800 clamp(2.8rem,7.2vw,6rem)/1.08 'Kanit',sans-serif!important;
+      letter-spacing:.02em!important;
+      color:#fff!important;
+      text-shadow:0 4px 22px rgba(0,18,35,.55)!important;
+    }
+    @media(max-width:760px){
+      .portal .hero-main-title{font-size:clamp(2.35rem,9vw,4.2rem)!important;letter-spacing:0!important}
+    }
+  </style>
+
   <style id="workspace-toolbag-background">
     /* Homepage workspace cards only: electrician tool-bag background for BL1 and BL2. */
     .portal .workspace-card,
@@ -208,20 +225,8 @@
     <section class="main-content" aria-labelledby="page-title">
       <div class="hero">
         <div class="hero-copy">
-          <p class="hero-kicker">BPE · MRT ELECTRICAL MAINTENANCE</p>
-          <div class="hero-title-row">
-            <h1 id="page-title">MRT Operations <em>Hub</em></h1>
-            <div class="hero-electric-column" aria-label="Electrical maintenance">
-              <span class="electric-icon electric-bolt" aria-hidden="true">ϟ</span>
-              <span class="electric-icon electric-gear" aria-hidden="true">⚙</span>
-              <span class="electric-icon electric-shield" aria-hidden="true">✓</span>
-            </div>
-          </div>
-          <p class="hero-tagline">ศูนย์กลางบริหารจัดการงานและใบอนุญาตปฏิบัติงาน</p>
-          <p class="hero-quote">Electrical Maintenance · Work Permit · Safety Management</p>
-          <p class="hero-motto">WORK SAFE&nbsp; · &nbsp;WORK SMART&nbsp; · &nbsp;WORK TOGETHER</p>
+          <h1 id="page-title" class="hero-main-title">BPE WORK PERMIT</h1>
         </div>
-        <div class="hero-caption"><span></span> MRT ELECTRICAL MAINTENANCE</div>
       </div>
       <section class="workspaces" aria-labelledby="workspace-title">
         <div class="section-heading">
