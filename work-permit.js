@@ -226,16 +226,16 @@ function normalizePermitData(source = {}) {
   return {
     ...source,
     workOrder: String(pick('workOrder', 'Work Order', 'WORK ORDER', 'wo')).trim(),
-    description: String(pick('description', 'Description', 'DESCRIPTION')).trim(),
+    description: String(pick('description', 'Description', 'DESCRIPTION', 'desc')).trim(),
     sap: String(pick('sap', 'SAP', 'Sap', 'SAP No.', 'SAP Number', 'SAP PM Order', 'SAP PM Order No.', 'SAP Order')).trim(),
     approval: String(pick('approval', 'WP Approval', 'WP_Approval', 'เลขอนุมัติ')).trim(),
-    requestNo: String(pick('requestNo', 'Permit Req. No.', 'Permit Req No', 'Permit Request No.')).trim(),
-    workTypes: list(pick('workTypes', 'workType', 'ประเภทงาน', 'ประเภท')).map(String),
+    requestNo: String(pick('requestNo', 'Permit Req. No.', 'Permit Req No', 'Permit Request No.', 'req')).trim(),
+    workTypes: list(pick('workTypes', 'workType', 'ประเภทงาน', 'ประเภท', 'special')).map(String),
     equipment: list(pick('equipment', 'Equipment', 'อุปกรณ์ที่ใช้')).map(String),
-    startDate: String(pick('startDate', 'Start Date', 'วันที่เริ่ม', 'วันที่เริ่มปฏิบัติงาน')).trim(),
-    endDate: String(pick('endDate', 'End Date', 'วันที่สิ้นสุด', 'วันที่สิ้นสุดการปฏิบัติงาน')).trim(),
-    startTime: String(pick('startTime', 'Start Time', 'เวลาเริ่ม', 'เวลาเข้าทำงาน')).trim(),
-    endTime: String(pick('endTime', 'End Time', 'เวลาสิ้นสุด')).trim(),
+    startDate: String(pick('startDate', 'Start Date', 'วันที่เริ่ม', 'วันที่เริ่มปฏิบัติงาน', 'start')).trim(),
+    endDate: String(pick('endDate', 'End Date', 'วันที่สิ้นสุด', 'วันที่สิ้นสุดการปฏิบัติงาน', 'end')).trim(),
+    startTime: String(pick('startTime', 'Start Time', 'เวลาเริ่ม', 'เวลาเข้าทำงาน', 'timeStart')).trim(),
+    endTime: String(pick('endTime', 'End Time', 'เวลาสิ้นสุด', 'timeEnd')).trim(),
     status: String(pick('status', 'Status', 'สถานะ')).trim()
   };
 }
