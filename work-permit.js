@@ -522,21 +522,24 @@ function workOrderConcession(row) {
     source?.Concession ?? source?.concession ?? '').trim().toUpperCase();
 }
 function isFinishedWorkOrder(row) {
-  // Exclude a Work Order if ANY source column identified as a status field
-  // contains one of the three closed statuses. This avoids a blank or
-  // unrelated normalized "Status" field masking the actual source status
-  // (for example WOSTATUS / WO Status / a newly added status header).
+  // Source records can arrive in several shapes: flattened rows, nested data,
+  // sourceData, or legacySource. Walk every nested object so no source status
+  // column can be hidden by a normalized or compatibility field.
   const excluded = new Set(['FINISH', 'COMPLETE', 'WDVMMNGAPPR']);
-  const sources = [row?.sourceData, row?.legacySource, row].filter(Boolean);
-  for (const source of sources) {
-    for (const [key, value] of Object.entries(source)) {
-      if (!/status|สถานะ/i.test(String(key))) continue;
-      const normalized = String(value ?? '').trim().toUpperCase().replace(/\s+/g, '');
-      if (excluded.has(normalized)) return true;
+  const visited = new Set();
+  const scan = value => {
+    if (!value || typeof value !== 'object' || visited.has(value)) return false;
+    visited.add(value);
+    for (const [key, child] of Object.entries(value)) {
+      if (/status|สถานะ/i.test(String(key))) {
+        const normalized = String(child ?? '').normalize('NFKC').trim().toUpperCase().replace(/[\s\u200B-\u200D\uFEFF]+/g, '');
+        if (excluded.has(normalized)) return true;
+      }
+      if (child && typeof child === 'object' && scan(child)) return true;
     }
-  }
-  const fallback = String(workOrderStatus(row) ?? '').trim().toUpperCase().replace(/\s+/g, '');
-  return excluded.has(fallback);
+    return false;
+  };
+  return scan(row) || excluded.has(String(workOrderStatus(row) ?? '').normalize('NFKC').trim().toUpperCase().replace(/[\s\u200B-\u200D\uFEFF]+/g, ''));
 }
 function activePermitForOrder(row) {
   // A Work Order can have only one active Permit across devices.
