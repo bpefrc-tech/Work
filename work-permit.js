@@ -522,8 +522,21 @@ function workOrderConcession(row) {
     source?.Concession ?? source?.concession ?? '').trim().toUpperCase();
 }
 function isFinishedWorkOrder(row) {
-  const status = workOrderStatus(row).toUpperCase().replace(/\s+/g, '');
-  return ['COMPLETE', 'FINISH', 'WDVMMNGAPPR'].includes(status);
+  // Exclude a Work Order if ANY source column identified as a status field
+  // contains one of the three closed statuses. This avoids a blank or
+  // unrelated normalized "Status" field masking the actual source status
+  // (for example WOSTATUS / WO Status / a newly added status header).
+  const excluded = new Set(['FINISH', 'COMPLETE', 'WDVMMNGAPPR']);
+  const sources = [row?.sourceData, row?.legacySource, row].filter(Boolean);
+  for (const source of sources) {
+    for (const [key, value] of Object.entries(source)) {
+      if (!/status|สถานะ/i.test(String(key))) continue;
+      const normalized = String(value ?? '').trim().toUpperCase().replace(/\s+/g, '');
+      if (excluded.has(normalized)) return true;
+    }
+  }
+  const fallback = String(workOrderStatus(row) ?? '').trim().toUpperCase().replace(/\s+/g, '');
+  return excluded.has(fallback);
 }
 function activePermitForOrder(row) {
   // A Work Order can have only one active Permit across devices.
