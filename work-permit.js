@@ -751,13 +751,12 @@ function startPermitExpiryRefresh() {
     if (document.visibilityState === 'visible' && !dialog?.open) renderOrders();
   }, 15000);
 }
-// Expiry-based re-request behavior is intentionally limited to the BL1 / IBL page.
-// The shared script is also used by BL2, whose behavior must remain unchanged.
-function isBl1ExpiryRule() {
-  return fixedGroup === 'IBL';
+// Apply the same expiry-based re-request rule only on the dedicated BL1 and BL2 pages.
+function isExpiryReRequestRule() {
+  return fixedGroup === 'IBL' || fixedGroup === 'BLE';
 }
 function activePermitForOrder(row) {
-  if (isBl1ExpiryRule()) {
+  if (isExpiryReRequestRule()) {
     // Any existing BL1 Permit blocks a new request until its exact end date/time
     // has passed, regardless of request / approval number or displayed status.
     return permits.find(p => sameWorkOrder(p, row) && !isPermitExpired(p));
@@ -770,7 +769,7 @@ function activePermitForOrder(row) {
 function overlappingPermits(row, startDate, endDate) {
   return permits.filter(p =>
     sameWorkOrder(p, row) &&
-    (isBl1ExpiryRule()
+    (isExpiryReRequestRule()
       ? !isPermitExpired(p)
       : !['ยกเลิก', 'ปิดงาน'].includes(p.status)) &&
     p.startDate && p.endDate &&
@@ -1281,7 +1280,7 @@ $('permit-form').addEventListener('submit',async event=>{
       return;
     }
     const existing=permits.find(p=>sameWorkOrder(p,{group:formGroup,workOrder:formWorkOrder})&&(
-       isBl1ExpiryRule() ? !isPermitExpired(p) : !['ยกเลิก','ปิดงาน'].includes(p.status)
+       isExpiryReRequestRule() ? !isPermitExpired(p) : !['ยกเลิก','ปิดงาน'].includes(p.status)
      ));
     if(existing){
       if(String(existing.requestNo || '').trim() || String(existing.approval || '').trim()){
@@ -1557,7 +1556,7 @@ function startWorkRealtime() {
     });
 }
 
-if (isBl1ExpiryRule()) startPermitExpiryRefresh();
+if (isExpiryReRequestRule()) startPermitExpiryRefresh();
 
 async function initializeCloudAccess() {
   const dashboard = document.querySelector('.dashboard');
