@@ -2,31 +2,6 @@
   'use strict';
 
   const installButton = document.getElementById('install-app');
-  const portalImportInput = document.getElementById('portal-excel-import');
-  if (portalImportInput) portalImportInput.addEventListener('change', async () => {
-    const file = portalImportInput.files && portalImportInput.files[0];
-    if (!file) return;
-    try {
-      const db = await new Promise((resolve, reject) => {
-        const req = indexedDB.open('bpe-work-permit-imported-documents', 1);
-        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('documents')) req.result.createObjectStore('documents', { keyPath: 'id' }); };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-      await new Promise((resolve, reject) => {
-        const tx = db.transaction('documents', 'readwrite');
-        tx.objectStore('documents').put({ id: 'portal-pending-import', name: file.name, type: file.type || '', size: file.size, lastModified: file.lastModified || 0, blob: file });
-        tx.oncomplete = resolve;
-        tx.onerror = () => reject(tx.error);
-        tx.onabort = () => reject(tx.error);
-      });
-      db.close();
-      location.href = 'work-permit.html?portalImport=1#import-data';
-    } catch (error) {
-      alert('เตรียมไฟล์ไม่สำเร็จ: ' + (error && error.message || 'เกิดข้อผิดพลาด'));
-      portalImportInput.value = '';
-    }
-  });
   let deferredPrompt = null;
 
   const isIos = () => /iphone|ipad|ipod/i.test(window.navigator.userAgent)
