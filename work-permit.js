@@ -412,6 +412,37 @@ if (pageParams.get('embed') === '1' && viewMode === 'permits' && fixedGroup) {
     body.wp-approval-embed .panel--permits .panel-heading { margin-bottom: 12px; }
     body.wp-approval-embed .panel--permits .table-wrap { max-width: 100%; }
     @media (max-width: 700px) { body.wp-approval-embed .panel--permits { padding: 10px 8px; } }
+
+    body.wp-approval-embed{min-width:320px;background:linear-gradient(180deg,#edf5ff 0%,#f8fbff 240px,#fff 100%)}
+    body.wp-approval-embed .panel--permits{padding:22px clamp(12px,2vw,28px);background:transparent}
+    body.wp-approval-embed .permit-premium-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:23px 28px;margin:0 0 18px;border-radius:20px;color:#fff;background:linear-gradient(110deg,#063578,#086cc9 65%,#36a4ef);box-shadow:0 12px 28px rgba(8,76,153,.2);position:relative;overflow:hidden}
+    body.wp-approval-embed .permit-premium-hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff30;border-radius:50%;right:25px;top:-160px;box-shadow:0 0 0 25px #ffffff0c,0 0 0 50px #ffffff0a}
+    body.wp-approval-embed .permit-premium-kicker{font-size:10px;letter-spacing:1.8px;color:#c6e4ff;font-weight:700}
+    body.wp-approval-embed .permit-premium-hero h2{color:#fff;font-size:clamp(22px,2.5vw,30px);margin:4px 0}
+    body.wp-approval-embed .permit-premium-hero p{margin:0;color:#d7ebff;font-size:13px}
+    body.wp-approval-embed .permit-premium-shield{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:#ffffff20;border:1px solid #ffffff55;font-size:32px;font-weight:900;box-shadow:0 0 24px #8ed5ff55;z-index:1}
+    body.wp-approval-embed .permit-premium-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+    body.wp-approval-embed .permit-stat{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #e0eaf7;border-radius:18px;background:#fff;box-shadow:0 6px 18px #164b8010;min-width:0}
+    body.wp-approval-embed .permit-stat-icon{display:grid;place-items:center;flex:0 0 43px;height:43px;border-radius:50%;font-size:22px;font-weight:900;background:#eaf3ff;color:#0871d4}
+    body.wp-approval-embed .permit-stat small{display:block;color:#667d98;font-size:12px}
+    body.wp-approval-embed .permit-stat strong{display:block;color:#102f58;font-size:27px;line-height:1.2;font-weight:800}
+    body.wp-approval-embed .permit-stat--approved .permit-stat-icon{background:#e2f8ec;color:#08a45a}
+    body.wp-approval-embed .permit-stat--pending .permit-stat-icon{background:#fff2df;color:#ef941e}
+    body.wp-approval-embed .permit-stat--other .permit-stat-icon{background:#ffe8ed;color:#e43c61}
+    body.wp-approval-embed .panel-heading{margin-bottom:12px}
+    body.wp-approval-embed .panel-heading h2{font-size:19px}
+    body.wp-approval-embed .panel--permits .toolbar{display:grid;grid-template-columns:minmax(180px,1fr) 180px;gap:10px;margin-bottom:16px}
+    body.wp-approval-embed .panel--permits .toolbar input,body.wp-approval-embed .panel--permits .toolbar select{min-height:46px;border:1px solid #d7e5f6;border-radius:14px;padding:10px 14px;background:#fff;box-shadow:0 4px 12px #1b4d7c0c}
+    body.wp-approval-embed .permit-single-table{border:1px solid #dce8f7;border-radius:16px;box-shadow:0 8px 22px #164b8010}
+    body.wp-approval-embed .permit-table{font-size:12px;min-width:1120px}
+    body.wp-approval-embed .permit-table th{background:#eaf2ff;color:#153d70;font-weight:800;border-bottom:1px solid #d7e5f6}
+    body.wp-approval-embed .permit-table td{padding:12px 11px;border-bottom:1px solid #edf2f9}
+    body.wp-approval-embed .permit-table tbody tr:hover td{background:#f5f9ff}
+    body.wp-approval-embed .permit-table .status-select{border-radius:99px;padding:6px 11px;font-weight:700}
+    body.wp-approval-embed .permit-table .button{border-radius:10px}
+    body.wp-approval-embed .permit-table .button--quiet{background:#eaf3ff;color:#12539a}
+    @media(max-width:760px){body.wp-approval-embed .panel--permits{padding:12px 8px}body.wp-approval-embed .permit-premium-hero{padding:17px;border-radius:15px}body.wp-approval-embed .permit-premium-shield{width:44px;height:44px;font-size:24px}body.wp-approval-embed .permit-premium-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body.wp-approval-embed .permit-stat{padding:11px;gap:9px;border-radius:14px}body.wp-approval-embed .permit-stat-icon{flex-basis:36px;height:36px;font-size:18px}body.wp-approval-embed .permit-stat strong{font-size:22px}body.wp-approval-embed .panel--permits .toolbar{grid-template-columns:1fr}body.wp-approval-embed .panel-heading{align-items:flex-start}}
+
   `;
   document.head.appendChild(style);
 }
@@ -825,6 +856,11 @@ function renderPermits() {
   monthSelect.innerHTML = '<option value="ALL">ทุกเดือน</option>' + availableMonths.map(key => { const [year,month] = key.split('-').map(Number); return `<option value="${key}">${new Intl.DateTimeFormat('th-TH',{month:'long'}).format(new Date(year,month-1,1))} ${year+543}</option>`; }).join('');
   monthSelect.value = availableMonths.includes(selectedMonth) ? selectedMonth : 'ALL';
   const visible = permits.filter(p => p.group === (fixedGroup || currentGroup) && (monthSelect.value === 'ALL' || monthInfo(p.startDate).key === monthSelect.value) && [p.workOrder,p.description,p.sap,p.approval,p.requestNo,p.pic].join(' ').toLowerCase().includes(query)).sort((a,b) => (b.startDate || '').localeCompare(a.startDate || ''));
+  const approvedCount = visible.filter(p => p.status === 'อนุมัติ').length;
+  const pendingCount = visible.filter(p => p.status === 'รออนุมัติ' || !p.status).length;
+  const otherCount = Math.max(0, visible.length - approvedCount - pendingCount);
+  const statValues = {'permit-stat-total':visible.length,'permit-stat-approved':approvedCount,'permit-stat-pending':pendingCount,'permit-stat-other':otherCount};
+  Object.entries(statValues).forEach(([id,value]) => { const node=$(id); if(node) node.textContent=Number(value).toLocaleString('th-TH'); });
   $('permit-count').textContent = `${visible.length} รายการ`;
   $('permits-empty').hidden = visible.length > 0;
   const rows = visible.map(p => `<tr>
