@@ -1,0 +1,66 @@
+/* BPE WP Approval — MRT Electrical Maintenance visual theme.
+   Presentation only: preserve existing approval data, filters, API calls and JavaScript. */
+:root{font-family:'Anuphan','IBM Plex Sans Thai',sans-serif;color:#17364d;background:#edf3f6}
+body{background:#edf3f6}
+.page{max-width:1660px;padding-top:22px}
+.topline{margin-bottom:18px}
+.back{display:inline-flex;align-items:center;gap:8px;color:#174d70;font-weight:800}
+.back:hover{color:#a87512}
+.statusline{padding:7px 11px;border:1px solid #d7e3e9;border-radius:8px;background:#fff;color:#536e80}
+.hero{isolation:isolate;min-height:164px;padding:27px clamp(20px,3vw,38px);border:1px solid #244f6b;border-bottom:5px solid #f2bd3d;border-radius:18px;background:linear-gradient(108deg,#061e37 0%,#0a3558 58%,#145779 100%);box-shadow:0 12px 28px #082b4b26}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.2;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 22px,#b7d8e71b 23px 24px,transparent 25px 48px)}
+.hero:after{content:"ϟ";position:absolute;z-index:-1;right:7%;top:-34px;width:auto;height:auto;border:0;border-radius:0;box-shadow:none;color:#f2bd3d24;font:900 190px/1 'Segoe UI Symbol',sans-serif;transform:rotate(9deg);pointer-events:none}
+.kicker{color:#ffd66c;font:700 11px 'Prompt','Anuphan',sans-serif;letter-spacing:1.8px}
+.hero h1{margin:7px 0;color:#fff;font:700 clamp(26px,3vw,36px)/1.25 'Anuphan','IBM Plex Sans Thai',sans-serif}
+.hero p{color:#d9e9f2;font-size:14px}
+.toolbar{gap:10px;margin:20px 0 15px}
+.tabs{gap:9px}
+.tab,.refresh{min-height:46px;border:1px solid #cbd9e2;border-radius:11px;background:linear-gradient(145deg,#fff,#f2f6f8);color:#294e68;box-shadow:0 3px 9px #102b4610;transition:background .16s,border-color .16s,transform .16s}
+.tab:hover,.refresh:hover{border-color:#d8ae4d;background:#fffaf0}
+.tab.active{border-color:#d5a638;background:linear-gradient(110deg,#173f63,#0b2b48);color:#fff;box-shadow:0 5px 14px #102b462b}
+.search{min-height:46px;border:1px solid #ccdbe4;border-radius:11px;background:#fff;color:#17364d}
+.search:focus{border-color:#b88a27;box-shadow:0 0 0 3px #f2bd3d35}
+.stats{gap:12px;margin:17px 0 20px}
+.stat{position:relative;overflow:hidden;min-height:82px;padding:13px 16px;border:1px solid #dce5eb;border-radius:13px;background:linear-gradient(145deg,#fff,#f7fafb);box-shadow:0 6px 17px #102b460c}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#d9ad43}
+.stat small{color:#587184;font-weight:600}
+.stat strong{color:#102f4c;font:700 24px/1.2 'Prompt','Anuphan',sans-serif;font-variant-numeric:tabular-nums}
+.panel{border:1px solid #d8e3e9;border-radius:16px;box-shadow:0 9px 25px #102b4610}
+.panelhead{padding:17px 20px;border-bottom:1px solid #e3ebef;background:linear-gradient(90deg,#f5f8fa,#fff)}
+.panelhead h2{color:#102f4c;font-size:18px;font-weight:800}
+.panelhead span{color:#60798b}
+.tablewrap{background:#fff}
+table{min-width:1120px}
+th{background:#eaf1f5;color:#294d66;font-weight:800;border-bottom:2px solid #d5e0e7}
+td{color:#294357}
+tbody tr:hover{background:#f5f9fb}
+.wo{color:#15527a}
+.area{color:#15527a}
+.pill{border:1px solid #b8dcc6}
+.pill.expired{border-color:#efb0b0}
+.expired-row{background:#fff7f5}
+.empty{color:#6b8292}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e6b947;outline-offset:2px}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){
+ .page{padding:12px 9px 28px}
+ .topline{align-items:flex-start;flex-direction:column;gap:8px}
+ .hero{min-height:150px;padding:21px 18px;border-radius:16px}
+ .hero:after{right:-4px;top:6px;font-size:125px}
+ .toolbar{gap:8px}
+ .tabs{width:100%}
+ .tab{flex:1;padding:9px 8px}
+ .search{min-width:100%;order:2}
+ .refresh{margin-left:0;flex:1}
+ .stats{gap:8px}
+ .stat{min-height:72px;padding:10px}
+ .stat strong{font-size:21px}
+ .panelhead{padding:14px}
+ .panelhead h2{font-size:16px}
+}
+@media(max-width:390px){
+ .hero h1{font-size:24px}
+ .hero p{max-width:85%;font-size:12px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
