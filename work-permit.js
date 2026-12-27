@@ -101,11 +101,21 @@ let cloudSyncInFlight = {};
 async function cloudApi(action, payload = {}) {
   const response = await fetch(BPE_WORK_API_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      // Supabase Edge Functions require the project's publishable API key
+      // even when JWT verification is disabled for this server-side gateway.
+      'apikey': BPE_SUPABASE_PUBLIC_KEY,
+      'Authorization': 'Bearer ' + BPE_SUPABASE_PUBLIC_KEY
+    },
     body: JSON.stringify({ action, payload })
   });
   const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(result.message || result.error || 'เชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ');
+  if (!response.ok) {
+    const detail = result.message || result.error || response.statusText || 'ไม่ทราบสาเหตุ';
+    throw new Error('Supabase API (' + response.status + '): ' + detail);
+  }
   return result;
 }
 function cloudSyncStatus(message, isError = false) {
