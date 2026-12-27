@@ -328,6 +328,23 @@ async function saveImportedDocument(file, group) {
 const WORK_ORDERS_STORAGE_KEY = 'bpe-work-permit-work-orders-v1';
 const pageParams = new URLSearchParams(location.search);
 const viewMode = ['orders','permits','all'].includes(pageParams.get('view')) ? pageParams.get('view') : 'all';
+if (viewMode === 'permits' && pageParams.get('embed') !== '1' && fixedGroupForShell()) {
+  // The BL1 Permit URL becomes an area switcher; each iframe still loads its
+  // own dedicated page and its own group-scoped data source.
+  document.body.classList.add('permit-area-shell');
+  const shellStyle = document.createElement('style');
+  shellStyle.textContent = `
+    body.permit-area-shell { min-width:320px; margin:0; padding:0; background:#fff; }
+    body.permit-area-shell > .app-header,
+    body.permit-area-shell > .work-page-nav,
+    body.permit-area-shell > .dashboard,
+    body.permit-area-shell > .work-footer,
+    body.permit-area-shell > dialog { display:none !important; }
+    body.permit-area-shell #permit-area-tabs { display:block !important; }
+  `;
+  document.head.appendChild(shellStyle);
+}
+function fixedGroupForShell() { return document.body.dataset.workGroup === 'IBL'; }
 if (pageParams.get('embed') === '1') {
   const embedStyle = document.createElement('style');
   embedStyle.textContent = `
