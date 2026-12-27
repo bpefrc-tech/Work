@@ -791,10 +791,17 @@ dialog.addEventListener('close',()=>{
   const heading=form.querySelector('.dialog-heading h2'); if(heading) heading.textContent=fixedGroup ? `สร้าง Permit – ${groupDisplayLabel(fixedGroup)}` : 'สร้าง Permit';
   const submit=form.querySelector('button[type="submit"]'); if(submit) submit.textContent='บันทึก Permit';
 });
-$('excel-import').addEventListener('change', async event => {
+document.addEventListener('change', async event => {
+  // Delegate from document so the import still works if a page script replaces
+  // the input node after initialization. Show visible feedback immediately.
+  if (event.target?.id !== 'excel-import') return;
   const file = event.target.files?.[0];
   if (!file) return;
   const feedback = $('import-feedback');
+  if (feedback) {
+    feedback.textContent = `เลือกไฟล์แล้ว: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB) — กำลังเริ่มตรวจสอบ...`;
+    feedback.style.color = '#315b7d';
+  }
   try {
     feedback.textContent = 'กำลังตรวจสอบการเชื่อมต่อฐานข้อมูลกลาง...';
     feedback.style.color = '#315b7d';
@@ -991,14 +998,18 @@ $('excel-import').addEventListener('change', async event => {
       const count = incomingRecords.filter(record => record.group === group).length;
       return `${groupDisplayLabel(group)} ${count.toLocaleString('en-US')} รายการ`;
     }).join(' / ');
-    feedback.textContent = `สำเร็จ: อัปเดตเข้าสู่ฐานข้อมูลกลางแล้ว ยืนยันจากระบบแล้ว ${incomingRecords.length.toLocaleString('en-US')} รายการ (${groupCounts}) เพิ่มใหม่ ${added.toLocaleString('en-US')} / ปรับปรุง ${updated.toLocaleString('en-US')} / ข้าม ${skipped.toLocaleString('en-US')} รายการ${sourceFileMessage}`;
-    feedback.style.color = '#247447';
+    if (feedback) {
+      feedback.textContent = `สำเร็จ: อัปเดตเข้าสู่ฐานข้อมูลกลางแล้ว ยืนยันจากระบบแล้ว ${incomingRecords.length.toLocaleString('en-US')} รายการ (${groupCounts}) เพิ่มใหม่ ${added.toLocaleString('en-US')} / ปรับปรุง ${updated.toLocaleString('en-US')} / ข้าม ${skipped.toLocaleString('en-US')} รายการ${sourceFileMessage}`;
+      feedback.style.color = '#247447';
+    }
     cloudSyncStatus('อัปเดตฐานข้อมูลกลางสำเร็จ');
     alert(`นำเข้า Excel สำเร็จ\nสถานะ: อัปเดตเข้าสู่ฐานข้อมูลกลางเรียบร้อยแล้ว\nจำนวนที่ฐานข้อมูลยืนยัน: ${incomingRecords.length.toLocaleString('en-US')} รายการ\nแยกกลุ่ม: ${groupCounts}\nเพิ่มใหม่: ${added.toLocaleString('en-US')} | ปรับปรุง: ${updated.toLocaleString('en-US')} | ข้าม: ${skipped.toLocaleString('en-US')} รายการ`);
   } catch (error) {
     const failureMessage = `ไม่สำเร็จ: ยังยืนยันการอัปเดตฐานข้อมูลกลางไม่ได้ — ${error?.message || 'เกิดข้อผิดพลาด'}`;
-    feedback.textContent = failureMessage;
-    feedback.style.color = '#a33333';
+    if (feedback) {
+      feedback.textContent = failureMessage;
+      feedback.style.color = '#a33333';
+    }
     cloudSyncStatus('นำเข้าไม่สำเร็จ — ยังไม่ยืนยันการอัปเดตฐานข้อมูลกลาง');
     alert(`นำเข้า Excel ไม่สำเร็จ\n${failureMessage}\nโปรดตรวจสอบสถานะก่อนนำเข้าอีกครั้ง และอย่านำเข้าไฟล์ซ้ำทันที`);
   } finally {
