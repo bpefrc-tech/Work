@@ -208,6 +208,89 @@
     }
   </style>
 
+
+  <style id="portal-three-pill-menu">
+    /* Three primary portal actions: one horizontal navy-and-gold capsule row. */
+    .portal .header{flex-wrap:nowrap!important;align-items:center!important}
+    .portal .header-actions{
+      flex:0 1 auto!important;min-width:0!important;width:auto!important;
+      display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+      justify-content:flex-end!important;gap:11px!important
+    }
+    .portal .header-tool,
+    .portal .header-tool.home-pill,
+    .portal .header-tool.import-pill,
+    .portal .header-tool.install-pill{
+      box-sizing:border-box!important;min-width:0!important;min-height:50px!important;height:50px!important;
+      display:flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:flex-start!important;
+      gap:10px!important;padding:7px 17px!important;
+      border:1px solid #d9bd79!important;border-bottom:3px solid #a98238!important;
+      border-radius:999px!important;
+      background:linear-gradient(145deg,#173f60 0%,#0b2945 58%,#071e35 100%)!important;
+      box-shadow:0 5px 0 rgba(5,25,43,.16),0 8px 18px rgba(8,35,58,.16),inset 0 1px 0 rgba(255,255,255,.16)!important;
+      color:#f5dfaa!important;text-decoration:none!important;
+      transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important
+    }
+    .portal .header-tool.home-pill,
+    .portal .header-tool.import-pill,
+    .portal .header-tool.install-pill{background:linear-gradient(145deg,#173f60 0%,#0b2945 58%,#071e35 100%)!important}
+    .portal .header-tool-icon{
+      width:32px!important;height:32px!important;flex:0 0 32px!important;
+      display:grid!important;place-items:center!important;border-radius:50%!important;
+      background:linear-gradient(145deg,#f7dfa1,#d5ad59)!important;color:#173651!important;
+      font-size:18px!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.7),0 2px 5px rgba(0,0,0,.2)!important
+    }
+    .portal .header-tool-copy{min-width:0!important;display:flex!important;flex-direction:column!important;gap:2px!important}
+    .portal .header-tool-copy strong{font:600 12px/1.25 'Kanit',sans-serif!important;color:#fff0c8!important;white-space:nowrap!important}
+    .portal .header-tool-copy small{font:500 8px/1.2 'Kanit',sans-serif!important;color:#d6bd83!important;letter-spacing:.55px!important;white-space:nowrap!important}
+    .portal .header-tool-arrow{color:#e7c778!important;font-size:15px!important}
+    .portal .header-tool:hover,
+    .portal .header-tool:focus-visible{
+      transform:translateY(-2px)!important;filter:brightness(1.12)!important;
+      border-color:#ffe6a8!important;
+      box-shadow:0 7px 0 rgba(5,25,43,.12),0 12px 22px rgba(8,35,58,.22),inset 0 1px 0 rgba(255,255,255,.2)!important;
+      outline:2px solid rgba(222,190,119,.55)!important;outline-offset:3px!important
+    }
+    .portal .header-tool:active{transform:translateY(1px)!important;box-shadow:0 2px 0 rgba(5,25,43,.18),0 4px 9px rgba(8,35,58,.15)!important}
+    @media(max-width:1100px){
+      .portal .header{flex-wrap:wrap!important}
+      .portal .header-actions{
+        flex:1 1 100%!important;width:100%!important;
+        display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+        gap:9px!important;justify-content:stretch!important
+      }
+      .portal .header-tool,
+      .portal .header-tool.home-pill,
+      .portal .header-tool.import-pill,
+      .portal .header-tool.install-pill{width:100%!important;justify-content:center!important;padding:7px 10px!important}
+    }
+    @media(max-width:760px){
+      .portal .header{padding:10px 14px!important;gap:10px!important}
+      .portal .header-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+      .portal .header-tool,
+      .portal .header-tool.home-pill,
+      .portal .header-tool.import-pill,
+      .portal .header-tool.install-pill{
+        min-height:46px!important;height:46px!important;gap:5px!important;padding:5px 4px!important;
+        border-radius:15px!important
+      }
+      .portal .header-tool-icon{width:25px!important;height:25px!important;flex-basis:25px!important;font-size:14px!important}
+      .portal .header-tool-copy{align-items:center!important}
+      .portal .header-tool-copy strong{font-size:clamp(8px,2.5vw,10px)!important;white-space:normal!important;text-align:center!important;line-height:1.2!important}
+      .portal .header-tool-copy small{display:none!important}
+      .portal .header-tool-arrow{display:none!important}
+    }
+    @media(max-width:390px){
+      .portal .header-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+      .portal .header-tool,
+      .portal .header-tool.home-pill,
+      .portal .header-tool.import-pill,
+      .portal .header-tool.install-pill{padding:5px 2px!important;gap:3px!important}
+      .portal .header-tool-copy strong{font-size:8px!important}
+    }
+    @media(prefers-reduced-motion:reduce){.portal .header-tool{transition:none!important}}
+  </style>
+
 </head>
 <body>
   <main class="portal">
