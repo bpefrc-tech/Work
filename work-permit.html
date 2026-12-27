@@ -55,6 +55,7 @@
   <div class="dialog-heading"><div><p class="eyebrow">NEW RECORD</p><h2>สร้าง Permit</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="ปิด">×</button></div>
   <label>Work Order<input name="workOrder" required readonly placeholder="เลือกจากรายการ Work Order"></label>
   <label>Description<input name="description" readonly placeholder="รายละเอียดงาน"></label>
+  <label>Location<select name="workLocation" required><option value="">เลือก Location</option></select></label>
   <label>SAP / SAP PM Order<input name="sap" autocomplete="off" placeholder="ดึงจาก Work Order หรือกรอก SAP"></label>
   <fieldset><legend>ประเภทงาน</legend><div class="checks"><label><input type="checkbox" name="workType" value="HI"> HI</label><label><input type="checkbox" name="workType" value="CE"> CE</label><label><input type="checkbox" name="workType" value="HT"> HT</label><label><input type="checkbox" name="workType" value="CF"> CF</label><label><input type="checkbox" name="workType" value="DE"> DE</label></div></fieldset>
   <fieldset><legend>อุปกรณ์ที่ใช้</legend><div class="checks"><label><input type="checkbox" name="equipment" value="บันได"> บันได</label><label><input type="checkbox" name="equipment" value="นั่งร้าน"> นั่งร้าน</label><label><input type="checkbox" name="equipment" value="รถกระเช้า"> รถกระเช้า</label><label><input type="checkbox" name="equipment" value="PL"> PL</label><label><input type="checkbox" name="equipment" value="รถ Lift"> รถ Lift</label></div></fieldset>
@@ -65,6 +66,6 @@
   <div class="dialog-actions"><button class="button button--quiet" type="button" id="cancel-dialog">ยกเลิก</button><button class="button button--primary" type="submit">บันทึก Permit</button></div>
 </form>
 </dialog>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="work-permit.js?v=central-db-status-20261227-1"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="work-permit.js?v=location-mapping-20261227-1"></script>
 <script src="app-mode.js?v=app-interactions-20261225-1"></script>
 </body></html>
