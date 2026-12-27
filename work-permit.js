@@ -362,6 +362,31 @@ if (pageParams.has('view') && (viewMode === 'orders' || viewMode === 'permits'))
   const heading = document.querySelector('.app-header h1');
   if (heading) heading.textContent = `Work Permit – ${groupDisplayLabel(currentGroup)}`;
 }
+// Compact embed mode is used by WP Approval to display only the saved Permit list.
+if (pageParams.get('embed') === '1' && viewMode === 'permits' && fixedGroup) {
+  document.body.classList.add('wp-approval-embed');
+  const style = document.createElement('style');
+  style.id = 'wp-approval-embed-style';
+  style.textContent = `
+    body.wp-approval-embed { min-width: 320px; background: #f4f6f9; }
+    body.wp-approval-embed .app-header,
+    body.wp-approval-embed .work-page-nav,
+    body.wp-approval-embed .mobile-bottom-nav,
+    body.wp-approval-embed .welcome-strip,
+    body.wp-approval-embed .notice,
+    body.wp-approval-embed .work-footer,
+    body.wp-approval-embed .panel--orders,
+    body.wp-approval-embed .mobile-my-requests,
+    body.wp-approval-embed .mobile-utility-panel { display: none !important; }
+    body.wp-approval-embed .dashboard { display: block !important; width: 100%; max-width: none; margin: 0; padding: 0; gap: 0; }
+    body.wp-approval-embed .panel--permits { display: block !important; min-height: 100vh; margin: 0; padding: 14px; border: 0; border-radius: 0; box-shadow: none; }
+    body.wp-approval-embed .panel--permits .mobile-section-intro { display: none !important; }
+    body.wp-approval-embed .panel--permits .panel-heading { margin-bottom: 12px; }
+    body.wp-approval-embed .panel--permits .table-wrap { max-width: 100%; }
+    @media (max-width: 700px) { body.wp-approval-embed .panel--permits { padding: 10px 8px; } }
+  `;
+  document.head.appendChild(style);
+}
 function setDesktopPage(page) {
   const targets = {
     orders: document.querySelector('.panel--orders'),
