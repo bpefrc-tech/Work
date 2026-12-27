@@ -37,7 +37,14 @@
   </section>
   <section class="panel panel--permits" id="permits">
     <div class="mobile-section-intro"><span class="section-chip">02 / MY REQUESTS</span><h2>ติดตามคำขอของฉัน</h2><p>ตรวจสอบสถานะและหมายเหตุจากผู้ดูแล</p></div>
-    <div class="panel-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>Permit ที่ขอแล้ว</h2></div><span class="count" id="permit-count">0 รายการ</span></div>
+    <div class="permit-premium-hero"><div><span class="permit-premium-kicker">BPE WORK · WORK PERMIT MANAGEMENT</span><h2>Permit ที่ขอแล้ว</h2><p>ตรวจสอบรายการคำขอและติดตามสถานะ Permit ของพื้นที่นี้</p></div><span class="permit-premium-shield" aria-hidden="true">✓</span></div>
+    <div class="permit-premium-stats" aria-label="สรุปสถานะ Permit">
+      <div class="permit-stat permit-stat--all"><span class="permit-stat-icon">▤</span><div><small>ทั้งหมด</small><strong id="permit-stat-total">0</strong></div></div>
+      <div class="permit-stat permit-stat--approved"><span class="permit-stat-icon">✓</span><div><small>อนุมัติ</small><strong id="permit-stat-approved">0</strong></div></div>
+      <div class="permit-stat permit-stat--pending"><span class="permit-stat-icon">◷</span><div><small>รออนุมัติ</small><strong id="permit-stat-pending">0</strong></div></div>
+      <div class="permit-stat permit-stat--other"><span class="permit-stat-icon">×</span><div><small>สถานะอื่น</small><strong id="permit-stat-other">0</strong></div></div>
+    </div>
+    <div class="panel-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>รายการ Permit</h2></div><span class="count" id="permit-count">0 รายการ</span></div>
     <div class="toolbar"><input id="permit-search" type="search" placeholder="ค้นหาเลข WO หรือ WP Approval" aria-label="ค้นหา Permit"><select id="permit-month-filter" aria-label="เลือกดู Permit ตามเดือน"><option value="ALL">ทุกเดือน</option></select></div>
     <div id="permits-month-groups"></div>
     <p class="empty-note" id="permits-empty">ยังไม่มี Permit ที่บันทึกไว้</p>
@@ -61,6 +68,6 @@
   <div class="dialog-actions"><button class="button button--quiet" type="button" id="cancel-dialog">ยกเลิก</button><button class="button button--primary" type="submit">บันทึก Permit</button></div>
 </form>
 </dialog>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="work-permit.js?v=permit-area-tabs-20261227-2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="work-permit.js?v=permit-premium-20261227-3"></script>
 <script src="app-mode.js?v=app-interactions-20261225-1"></script>
 </body></html>
