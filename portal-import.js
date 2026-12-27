@@ -120,10 +120,12 @@
       if(!saved||Number(saved.saved)!==records.length)throw new Error('ฐานข้อมูลกลางยืนยันจำนวนรายการไม่ครบ กรุณาตรวจสอบก่อนนำเข้าใหม่');
       const verify=await api('load',{});
       const verified=(verify.workOrders||[]).filter(row=>groups.has(groupOf(row)));
+      const verifiedKeys=new Set(verified.map(row=>groupOf(row)+':'+norm(row.data?.workOrder??row.data?.['Work Order']??row.data?.['WORK ORDER']??row.data?.wo??row.work_order??'')));
       const expectedByGroup=new Map([...groups].map(group=>[group,records.filter(row=>row.group===group).length]));
       for(const group of groups){
+        const expected=records.filter(row=>row.group===group);
         const actual=verified.filter(row=>groupOf(row)===group).length;
-        if(actual!==expectedByGroup.get(group))throw new Error('บันทึกแล้วแต่ตรวจสอบจำนวน '+label(group)+' ไม่ตรงกัน กรุณาติดต่อผู้ดูแลระบบ');
+        if(actual!==expectedByGroup.get(group)||expected.some(row=>!verifiedKeys.has(row.id)))throw new Error('บันทึกแล้วแต่ตรวจสอบรายการ '+label(group)+' ไม่ครบหรือไม่ตรงกัน กรุณาติดต่อผู้ดูแลระบบ');
       }
       const counts=[...groups].map(group=>label(group)+' '+expectedByGroup.get(group).toLocaleString('en-US')+' รายการ').join(' / ');
       say('สำเร็จ: ฐานข้อมูลกลางยืนยันแล้ว '+records.length.toLocaleString('en-US')+' รายการ ('+counts+') เพิ่มใหม่ '+records.filter(row=>!previous.has(row.id)).length.toLocaleString('en-US')+' / ปรับปรุง '+records.filter(row=>previous.has(row.id)).length.toLocaleString('en-US')+' / ข้าม '+skipped.toLocaleString('en-US')+' รายการ — ประวัติ Permit ไม่ถูกแก้ไข','#247447');
