@@ -751,22 +751,28 @@ function startPermitExpiryRefresh() {
     if (document.visibilityState === 'visible' && !dialog?.open) renderOrders();
   }, 15000);
 }
+// Expiry-based re-request behavior is intentionally limited to the BL1 / IBL page.
+// The shared script is also used by BL2, whose behavior must remain unchanged.
+function isBl1ExpiryRule() {
+  return fixedGroup === 'IBL';
+}
 function activePermitForOrder(row) {
-  // One non-expired Permit per Work Order. Once its scheduled end date/time
-  // has passed, a fresh Permit may be created even if the old one was approved
-  // or already has a request / approval number.
+  if (isBl1ExpiryRule()) {
+    // Any existing BL1 Permit blocks a new request until its exact end date/time
+    // has passed, regardless of request / approval number or displayed status.
+    return permits.find(p => sameWorkOrder(p, row) && !isPermitExpired(p));
+  }
   return permits.find(p =>
     sameWorkOrder(p, row) &&
-    !['ยกเลิก', 'ปิดงาน'].includes(p.status) &&
-    !isPermitExpired(p)
+    !['ยกเลิก', 'ปิดงาน'].includes(p.status)
   );
 }
 function overlappingPermits(row, startDate, endDate) {
-  // Expired, cancelled, and closed Permits no longer reserve dates.
   return permits.filter(p =>
     sameWorkOrder(p, row) &&
-    !['ยกเลิก', 'ปิดงาน'].includes(p.status) &&
-    !isPermitExpired(p) &&
+    (isBl1ExpiryRule()
+      ? !isPermitExpired(p)
+      : !['ยกเลิก', 'ปิดงาน'].includes(p.status)) &&
     p.startDate && p.endDate &&
     p.startDate <= endDate &&
     p.endDate >= startDate
@@ -1274,7 +1280,9 @@ $('permit-form').addEventListener('submit',async event=>{
       renderOrders();
       return;
     }
-    const existing=permits.find(p=>sameWorkOrder(p,{group:formGroup,workOrder:formWorkOrder})&&!['ยกเลิก','ปิดงาน'].includes(p.status)&&!isPermitExpired(p));
+    const existing=permits.find(p=>sameWorkOrder(p,{group:formGroup,workOrder:formWorkOrder})&&(
+       isBl1ExpiryRule() ? !isPermitExpired(p) : !['ยกเลิก','ปิดงาน'].includes(p.status)
+     ));
     if(existing){
       if(String(existing.requestNo || '').trim() || String(existing.approval || '').trim()){
         alert('Work Order นี้มี Permit เดิมที่กรอก Permit Req. No. หรือ WP Approval แล้ว ไม่สามารถแก้ไขหรือสร้าง Permit ซ้ำได้');
@@ -1549,7 +1557,7 @@ function startWorkRealtime() {
     });
 }
 
-startPermitExpiryRefresh();
+if (isBl1ExpiryRule()) startPermitExpiryRefresh();
 
 async function initializeCloudAccess() {
   const dashboard = document.querySelector('.dashboard');
