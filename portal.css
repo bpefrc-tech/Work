@@ -227,3 +227,119 @@
  .electric-bolt{font-size:22px}
  .electric-gear,.electric-shield{font-size:16px}
 }
+
+
+/* BPE Work homepage refresh: MRT Operations Hub */
+.portal{background:#eef4fa;color:#102b50}
+.header{min-height:88px;padding:10px clamp(18px,4vw,64px);background:linear-gradient(110deg,#0878c9 0%,#07509b 58%,#082b61 100%);border-bottom:5px solid #e9bd4d}
+.brand{gap:15px}
+.brand-symbol{display:grid;place-items:center;width:54px;height:54px;border:2px solid #f3cc67;border-radius:15px;background:#062e63;color:#ffd76b;font:800 22px/1 'Kanit',sans-serif;letter-spacing:0;text-shadow:none}
+.brand-divider{height:42px;background:#f4cf70}
+.brand-name strong{font:800 23px/1.1 'Kanit',sans-serif;letter-spacing:1.1px}
+.brand-name small{display:block;color:#d8eaff;font:500 9px/1.5 'Kanit',sans-serif;letter-spacing:1px}
+.header-pill{border-radius:10px}
+.main-content{width:min(100%,1500px);padding-bottom:32px}
+.portal-photo{top:88px;height:390px;background-position:center 44%;filter:saturate(1.12) contrast(1.08)}
+.portal-shade{top:88px;height:390px;background:linear-gradient(90deg,rgba(3,24,57,.94) 0%,rgba(4,35,77,.82) 42%,rgba(4,34,70,.18) 100%),linear-gradient(0deg,rgba(3,24,57,.34),transparent 55%)}
+.hero{min-height:350px;margin-bottom:28px;padding:38px clamp(26px,5vw,76px);border:0;border-bottom:5px solid #e9bd4d}
+.hero-copy{max-width:680px;padding:20px 0}
+.hero-kicker{font:700 clamp(1rem,1.8vw,1.25rem)/1.4 'Kanit',sans-serif;letter-spacing:2px;color:#f4ce72;text-shadow:0 2px 8px #00152b}
+.hero-title-row{gap:26px}
+.hero h1{font:800 clamp(2.5rem,5.3vw,4.7rem)/1.08 'Kanit',sans-serif;letter-spacing:-1px}
+.hero-tagline{font:600 clamp(1rem,1.7vw,1.35rem)/1.5 'Kanit',sans-serif}
+.hero-quote{font:500 clamp(.9rem,1.35vw,1.1rem)/1.5 'Kanit',sans-serif;color:#e3efff}
+.hero-motto{display:inline-flex;margin-top:17px;padding:9px 15px;border:1px solid #f0cb6d88;border-radius:7px;background:#062d5b99;color:#ffdc7b;font:700 .76rem 'Kanit',sans-serif;letter-spacing:1px}
+.section-heading{margin-bottom:17px;gap:7px 14px}
+.section-heading h2,.quick-access-heading h2{font:800 clamp(1.2rem,2vw,1.55rem) 'Kanit',sans-serif;color:#12345b}
+.section-heading p{font:400 .82rem 'Kanit',sans-serif}
+.workspace-grid{gap:22px}
+.workspace-card,.workspace-card.ble{min-height:245px;padding:28px clamp(24px,4vw,46px);border:1px solid #d7e5f4;border-bottom:5px solid #edc45d;border-radius:18px;background:linear-gradient(110deg,rgba(4,54,119,.96),rgba(4,91,169,.82)),url('assets/mrt-maintenance.webp') center/cover;box-shadow:0 12px 30px #143b681f}
+.workspace-card.ble{border-bottom-color:#e6a933;background:linear-gradient(110deg,rgba(7,48,98,.96),rgba(16,112,175,.78)),url('assets/mrt-maintenance.webp') 70% center/cover}
+.workspace-card:before{opacity:.13}
+.workspace-card:after{right:36px;width:118px;height:118px;border-width:3px;color:#fff;font-size:52px}
+.workspace-mark{font:800 clamp(3rem,5vw,4.2rem)/1 'Kanit',sans-serif}
+.workspace-area{color:#ffe08a;font:700 1.15rem 'Kanit',sans-serif}
+.workspace-name{font:600 .85rem 'Kanit',sans-serif;letter-spacing:1px}
+.workspace-desc{font:500 .9rem 'Kanit',sans-serif}
+.workspace-action,.workspace-card.ble .workspace-action{min-height:42px;padding:9px 22px;border:0;border-radius:9px;background:linear-gradient(110deg,#ffe18a,#eab63f);color:#12345b;font:700 .9rem 'Kanit',sans-serif}
+.workspace-card:hover,.workspace-card:focus-visible{transform:translateY(-5px);box-shadow:0 18px 38px #143b6833}
+.quick-access{margin:26px 0 0;padding:20px;border:1px solid #d7e3f0;border-radius:18px;background:#fff;box-shadow:0 8px 24px #163b6812}
+.quick-access-heading{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.quick-access-heading h2{margin:0}
+.quick-access-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.quick-access-card{min-height:100px;display:flex;align-items:center;gap:15px;padding:16px 18px;border:1px solid #dbe6f1;border-radius:13px;background:linear-gradient(120deg,#f8fbff,#fff);transition:transform .18s,box-shadow .18s,border-color .18s}
+.quick-access-card:hover,.quick-access-card:focus-visible{transform:translateY(-3px);border-color:#7fb6e8;box-shadow:0 10px 22px #17467518;outline:none}
+.quick-access-icon{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:14px;background:#075ba8;color:#fff;font-size:25px}
+.quick-access-card.approval .quick-access-icon{background:#b47b17}
+.quick-access-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.quick-access-copy strong{color:#12345b;font:700 1rem 'Kanit',sans-serif}
+.quick-access-copy small{color:#60758d;font:400 .76rem/1.45 'Kanit',sans-serif}
+.quick-access-arrow{margin-left:auto;color:#b27a18;font-size:25px}
+.safety-strip{margin-top:22px;border-radius:14px;border-color:#d9e5f2;background:#fff}
+.footer{min-height:84px;padding:18px clamp(18px,4vw,64px);background:linear-gradient(105deg,#06275a,#07559b 60%,#07336e);border-top:5px solid #e9bd4d}
+.footer-brand strong{font:800 30px 'Kanit',sans-serif}
+.footer-brand span{font:600 14px 'Kanit',sans-serif}
+.footer-motto{font:600 1rem 'Kanit',sans-serif}
+.footer-copy{font:500 .68rem 'Kanit',sans-serif}
+@media(max-width:850px){
+ .hero{min-height:320px}
+ .workspace-card,.workspace-card.ble{min-height:220px}
+}
+@media(max-width:600px){
+ .header{min-height:0;padding:10px 12px;gap:8px}
+ .brand{gap:8px}
+ .brand-symbol{width:42px;height:42px;border-radius:12px;font-size:18px}
+ .brand-divider{height:34px}
+ .brand-name strong{font-size:16px}
+ .brand-name small{font-size:7px;letter-spacing:.45px}
+ .header-actions{width:auto;display:flex;gap:4px}
+ .header-pill,.header-pill.home-pill,.header-pill.import-pill,.header-pill.install-pill{min-height:38px;padding:0 8px;font-size:9px;white-space:nowrap}
+ .portal-photo,.portal-shade{top:83px;height:300px}
+ .portal-photo{background-position:62% center}
+ .portal-shade{background:linear-gradient(90deg,rgba(3,24,57,.94),rgba(4,35,77,.7) 65%,rgba(4,34,70,.3)),linear-gradient(0deg,rgba(3,24,57,.45),transparent)}
+ .main-content{padding:0 12px 20px}
+ .hero{min-height:290px;margin:0 -12px 20px;padding:22px 18px;border-bottom-width:4px}
+ .hero-copy{max-width:100%;padding:10px 0}
+ .hero-kicker{font-size:.8rem;letter-spacing:1px}
+ .hero-title-row{gap:8px}
+ .hero h1{font-size:clamp(2rem,8.4vw,2.8rem)}
+ .hero-electric-column{gap:6px;padding:6px 0 6px 7px}
+ .electric-icon{width:30px;height:30px;font-size:17px}
+ .electric-bolt{font-size:22px}
+ .electric-gear,.electric-shield{font-size:16px}
+ .hero-tagline{font-size:.88rem}
+ .hero-quote{font-size:.78rem}
+ .hero-motto{margin-top:12px;padding:7px 9px;font-size:.58rem;letter-spacing:.5px}
+ .section-heading{gap:4px 8px;margin-bottom:10px}
+ .section-heading h2{font-size:1.05rem}
+ .section-heading p{font-size:.69rem}
+ .workspace-grid{grid-template-columns:1fr;gap:11px}
+ .workspace-card,.workspace-card.ble{min-height:180px;padding:17px 18px;border-radius:14px}
+ .workspace-card:after{right:18px;width:68px;height:68px;font-size:34px}
+ .workspace-mark{font-size:2.65rem}
+ .workspace-area{font-size:.9rem}
+ .workspace-name{font-size:.65rem}
+ .workspace-desc{font-size:.72rem;max-width:76%}
+ .workspace-action,.workspace-card.ble .workspace-action{min-height:38px;margin-top:10px;padding:7px 15px;font-size:.72rem}
+ .quick-access{margin-top:18px;padding:13px;border-radius:14px}
+ .quick-access-heading{gap:8px;margin-bottom:9px;flex-wrap:wrap}
+ .quick-access-heading h2{font-size:1rem}
+ .quick-access-grid{grid-template-columns:1fr;gap:8px}
+ .quick-access-card{min-height:78px;padding:10px;gap:10px;border-radius:11px}
+ .quick-access-icon{width:42px;height:42px;border-radius:11px;font-size:20px}
+ .quick-access-copy strong{font-size:.8rem}
+ .quick-access-copy small{font-size:.66rem}
+ .quick-access-arrow{font-size:20px}
+ .safety-strip{margin-top:16px}
+ .footer{padding:13px 10px;gap:5px}
+ .footer-brand{width:100%;justify-content:center;gap:12px}
+ .footer-brand strong{font-size:24px}
+ .footer-brand span{font-size:11px}
+ .footer-motto{font-size:.85rem}
+ .footer-copy{width:100%;font-size:.6rem}
+}
+@media(max-width:370px){
+ .header-actions{gap:2px}
+ .header-pill,.header-pill.home-pill,.header-pill.import-pill,.header-pill.install-pill{font-size:8px;padding:0 5px}
+ .hero-electric-column{display:none}
+}
