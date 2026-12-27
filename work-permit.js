@@ -987,12 +987,20 @@ $('excel-import').addEventListener('change', async event => {
     const sourceFileMessage = '';
 
     renderAll();
-    feedback.textContent = `บันทึกฐานข้อมูลกลางสำเร็จทันที: แทนที่ข้อมูล Work Order เดิมของ ${[...groupsToReplace].map(groupDisplayLabel).join(' และ ')} ด้วยข้อมูลจากไฟล์ล่าสุด ${incomingRecords.length.toLocaleString('en-US')} รายการ (ข้าม ${skipped} รายการ)${sourceFileMessage}`;
+    const groupCounts = [...groupsToReplace].map(group => {
+      const count = incomingRecords.filter(record => record.group === group).length;
+      return `${groupDisplayLabel(group)} ${count.toLocaleString('en-US')} รายการ`;
+    }).join(' / ');
+    feedback.textContent = `สำเร็จ: อัปเดตเข้าสู่ฐานข้อมูลกลางแล้ว ยืนยันจากระบบแล้ว ${incomingRecords.length.toLocaleString('en-US')} รายการ (${groupCounts}) เพิ่มใหม่ ${added.toLocaleString('en-US')} / ปรับปรุง ${updated.toLocaleString('en-US')} / ข้าม ${skipped.toLocaleString('en-US')} รายการ${sourceFileMessage}`;
     feedback.style.color = '#247447';
-    cloudSyncStatus('อัปเดตฐานข้อมูลกลางแล้ว');
+    cloudSyncStatus('อัปเดตฐานข้อมูลกลางสำเร็จ');
+    alert(`นำเข้า Excel สำเร็จ\nสถานะ: อัปเดตเข้าสู่ฐานข้อมูลกลางเรียบร้อยแล้ว\nจำนวนที่ฐานข้อมูลยืนยัน: ${incomingRecords.length.toLocaleString('en-US')} รายการ\nแยกกลุ่ม: ${groupCounts}\nเพิ่มใหม่: ${added.toLocaleString('en-US')} | ปรับปรุง: ${updated.toLocaleString('en-US')} | ข้าม: ${skipped.toLocaleString('en-US')} รายการ`);
   } catch (error) {
-    feedback.textContent = `นำเข้าไม่สำเร็จ: ${error.message}`;
+    const failureMessage = `ไม่สำเร็จ: ยังยืนยันการอัปเดตฐานข้อมูลกลางไม่ได้ — ${error?.message || 'เกิดข้อผิดพลาด'}`;
+    feedback.textContent = failureMessage;
     feedback.style.color = '#a33333';
+    cloudSyncStatus('นำเข้าไม่สำเร็จ — ยังไม่ยืนยันการอัปเดตฐานข้อมูลกลาง');
+    alert(`นำเข้า Excel ไม่สำเร็จ\n${failureMessage}\nโปรดตรวจสอบสถานะก่อนนำเข้าอีกครั้ง และอย่านำเข้าไฟล์ซ้ำทันที`);
   } finally {
     event.target.value = '';
   }
