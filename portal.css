@@ -97,3 +97,6 @@
 .saved-panel .quick-links{grid-template-columns:minmax(0,1fr)}
 .saved-panel .quick-link{border-right:0;border-bottom:1px solid #d9e1ef}
 .saved-panel .quick-link:last-child{border-bottom:0}
+
+/* Keep the saved Permit actions side by side */
+.saved-list{margin-left:0}
