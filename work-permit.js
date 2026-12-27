@@ -12,6 +12,17 @@ legacyControlObserver.observe(document.documentElement, { childList: true, subtr
 const BPE_WORK_API_URL = 'https://sztagqafqplarggxhvny.supabase.co/functions/v1/bpe-work-api';
 // Canonical internal groups and the exact BL / Location shown to users.
 const LOCATION_BY_GROUP = Object.freeze({ IBL: 'BL1', BLE: 'BL2' });
+// Site-level Location options are separated by IBL/BL1 and BLE/BL2.
+const WORK_LOCATIONS_BY_GROUP = Object.freeze({"IBL":[["BL10","Tao Poon Station"],["BL11","Bang Sue Station"],["BL12","Kamphaeng Phet Station"],["BL13","Chatuchak Station"],["IS131","Blue L IVS_N05 (BNV06)"],["BL14","Phahon Yothin Station"],["IS141","Blue L IVS_N04 (BNV05)"],["BL15","Lat Phrao Station"],["PR15","Park & Ride Building"],["BL16","Ratchadaphisek Station"],["BL17","Sutthisan Station"],["IS171","Blue L IVS_N03 (BNV02)"],["BL18","Huai Khwang Station"],["IS181","Blue L IVS_N02 (BNV01)"],["BL19","Thailand Cultural C. Station"],["IS191","Blue L IVS_N01 (BNV00)"],["BL20","Rama 9 Station"],["BL21","Petchaburi Station"],["IS211","East Building"],["IS212","West Building"],["BL22","Sukhumvit Station"],["BL23","Queen Sirikit N.C.C. Station"],["IS231","Blue L IVS_S02 (BSV03)"],["BL24","Khlong Toei Station"],["BL25","Lumphini Station"],["BL26","Si Lom Station"],["BL27","Sam Yan Station"],["BL28","Hua Lamphong Station"],["IS282","Hua Lamphong End 2"],["BSS01","Bulk Substation 1"],["BSS02","Bulk Substation 2"],["DBR01","Rama 9 Depot"],["DBR03","Depot Main workshop"],["DBR04","Operation Control Center"],["DBR05","Rama 9 Depot Stabling Yard"],["DBR06","Train Washing Plant"],["DBR07","Rama 9 Depot, Hazardous Storage"],["DBR08","Rama 9 Depot, Waste Storage"],["DBR09","Test Track Building"],["DBR10","Permanent Way Building"],["DBR11","Guard House 1"],["DBR12","Guard House 2"],["DBR13","Cleaner building"]],"BLE":[["BL01","Tha Phra Station"],["BL02","Charan Sanitwong 13 Station"],["BL03","Fai Chai Station"],["BL04","Bang Khun Non Station"],["BL05","Bang Yi Khan Station"],["BL06","Sirindhorn Station"],["BL07","Bang Phlat Station"],["BL08","Bang O Station"],["BL09","Bang Pho Station"],["IS281","Hua Lamphong 2"],["BL29","Wat Mangkon Station"],["IS291","Intervention Shaft, IVS-29"],["BL30","Sam Yot Station"],["IS301","Intervention Shaft, IVS-30"],["BL31","Sanam Chai Station"],["IS321","Intervention Shaft, IVS-32-E1"],["BL32","Itsaraphap Station"],["IS322","Intervention Shaft, IVS-32-E2"],["BL33","Bang Phai Station"],["BL34","Bang Wa Station"],["BL35","Phet Kasem 48 Station"],["BL36","Phasi Charoen Station"],["BL37","Bang Khae Station"],["BL38","Lak Song Station"],["BSS03","Bulk Sub Station 3"],["BSS04","Bulk Sub Station 4"],["CUT01","Cut and Cover, Bang Sue Area"],["CUT02","Cut and Cover, Itsaraphap Area"],["DBL01","Lak Song Depot"],["DBL02","Administration Offices"],["DBL03","Operation Control Centre"],["DBL04","Park and Ride"],["DBL05","Main Workshop"],["DBL06","Permanent Way Workshop"],["DBL07","Dormitory Building"],["DBL08","Driver Office Building"],["DBL09","Garbage Store"],["DBL10","Dangerous Goods Building"],["DBL11","Train Washing Plant"],["DBL12","Stabling Area"],["DBL13","Test Track Area"],["DBL14","Wheel Diagnostic Building"],["DBL15","Guard House"],["DBL16","Train Cleaner 1"],["DBL17","Train Cleaner 2"]]});
+function populateWorkLocationOptions(form, group, selected = '') {
+ const field = form?.elements?.workLocation; if (!field) return;
+ const options = WORK_LOCATIONS_BY_GROUP[normalizeGroup(group)] || [];
+ field.replaceChildren();
+ const placeholder = document.createElement('option'); placeholder.value=''; placeholder.textContent='เลือก Location'; field.appendChild(placeholder);
+ options.forEach(([code, description]) => { const option=document.createElement('option'); option.value=code; option.textContent=code+' — '+description; field.appendChild(option); });
+ field.value=options.some(([code])=>code===selected)?selected:'';
+}
+
 function normalizeGroup(value, fallback = '') {
   const key = String(value ?? '').trim().toUpperCase();
   if (key === 'IBL' || key === 'BL1') return 'IBL';
@@ -698,6 +709,7 @@ function renderOrders() {
     delete form.dataset.editPermitId;
     // Bind the form to the Work Order's group before loading its name list.
     form.dataset.group = fixedGroup || existingPermit?.group || row.group || currentGroup;
+    populateWorkLocationOptions(form, form.dataset.group, existingPermit?.workLocation || '');
     try {
       const profile = JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1') || 'null');
       populateTechnicianNames(form.dataset.group);
@@ -724,6 +736,7 @@ function renderOrders() {
       form.elements.startTime.value = existingPermit.startTime || '';
       form.elements.endTime.value = existingPermit.endTime || '';
       form.elements.notes.value = existingPermit.notes || '';
+      form.elements.workLocation.value = existingPermit.workLocation || '';
       form.querySelectorAll('input[name="workType"]').forEach(field => field.checked = (existingPermit.workTypes || []).includes(field.value));
       form.querySelectorAll('input[name="equipment"]').forEach(field => field.checked = (existingPermit.equipment || []).includes(field.value));
       if (heading) heading.textContent = `อัปเดต Permit – ${groupDisplayLabel(form.dataset.group)}`;
@@ -768,6 +781,7 @@ function renderPermits() {
   const rows = visible.map(p => `<tr>
     <td>${escapeHtml(p.workOrder || '-')}</td>
     <td class="permit-description-cell">${escapeHtml(p.description || '-')}</td>
+    <td>${escapeHtml(p.workLocation || '-')}</td>
     <td>${p.approvalLocked ? `<span class="approval-locked">${escapeHtml(p.approval)}</span>` : `<input class="approval-input" data-approval-id="${escapeHtml(p.id)}" type="text" minlength="13" maxlength="13" autocomplete="off" value="${escapeHtml(p.approval)}" placeholder="13 ตัวอักษร" aria-label="เลขอนุมัติ กรอก 13 ตัวอักษร" ${p.requestNoLocked ? '' : 'disabled'}>`}</td>
     <td>${p.requestNoLocked ? `<span class="request-no-locked">${escapeHtml(p.requestNo)}</span>` : `<input class="request-no-input" data-request-id="${escapeHtml(p.id)}" type="text" minlength="12" maxlength="12" autocomplete="off" value="${escapeHtml(p.requestNo)}" placeholder="12 ตัวอักษร" aria-label="Permit Req. No. กรอก 12 ตัวอักษร">`}</td>
     <td>${dateRange(p.startDate,p.endDate)}</td>
@@ -776,8 +790,8 @@ function renderPermits() {
     <td><span class="status-select ${p.status==='อนุมัติ'?'status--approved':p.status==='รออนุมัติ'?'status--pending':p.status==='ขอไม่ได้'?'status--rejected':p.status==='รอแก้ไข'?'status--revision':'status--empty'}">${p.status || 'รอกรอกเลข Permit Req. No.'}</span></td>
     <td class="permit-row-actions"><button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
   </tr>
-  <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}" hidden><td colspan="9"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>รายละเอียด Permit</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
-  $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table"><table class="permit-table"><thead><tr><th>Work Order</th><th>Description</th><th>เลขอนุมัติ</th><th>Permit Req. No.</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>SAP</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}" hidden><td colspan="10"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>รายละเอียด Permit</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
+  $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table"><table class="permit-table"><thead><tr><th>Work Order</th><th>Description</th><th>Location</th><th>เลขอนุมัติ</th><th>Permit Req. No.</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>SAP</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   document.querySelectorAll('[data-permit-more]').forEach(button => button.addEventListener('click', () => {
     const panel = $('permit-request-detail-' + button.dataset.permitMore);
     if (!panel) return;
@@ -1125,6 +1139,7 @@ $('permit-form').addEventListener('submit',async event=>{
     const startDate=String(data.get('startDate')||''),endDate=String(data.get('endDate')||'');
     const requesterName=String(data.get('requesterName')||'').trim();
     const pic=String(data.get('pic')||'').trim();
+    if(!String(data.get('workLocation')||'')){alert('กรุณาเลือก Location');return;}
     if(!startDate || !endDate){alert('กรุณาระบุวันที่เริ่มและวันที่สิ้นสุด');return;}
     if(endDate<startDate){alert('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มปฏิบัติงาน');return;}
     if(!requesterName || !pic){alert('กรุณากรอกชื่อผู้ขอและ PIC');return;}
@@ -1136,7 +1151,7 @@ $('permit-form').addEventListener('submit',async event=>{
     }
     const previous={...target,workTypes:[...(target.workTypes||[])],equipment:[...(target.equipment||[])]};
     Object.assign(target,{
-      workTypes,equipment,requesterName,pic,location:locationForGroup(target.group),startDate,endDate,
+      workTypes,equipment,requesterName,pic,location:locationForGroup(target.group),workLocation:String(data.get('workLocation')||''),startDate,endDate,
       startTime:String(data.get('startTime')||''),
       endTime:String(data.get('endTime')||''),
       notes:String(data.get('notes')||''),sap:String(data.get('sap')||'').trim(),
@@ -1199,7 +1214,7 @@ $('permit-form').addEventListener('submit',async event=>{
   if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():`device-${Date.now()}-${Math.random().toString(36).slice(2)}`);localStorage.setItem(deviceKey,deviceId);}
   localStorage.setItem(technicianNameStorageKey(group), requesterName);
   localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({pic}));
-  permits.push({id:`permit-${Date.now()}-${permits.length}`,group,location:locationForGroup(group),workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:'',createdAt:new Date().toISOString()});
+  permits.push({id:`permit-${Date.now()}-${permits.length}`,group,location:locationForGroup(group),workLocation:String(data.get('workLocation')||''),workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:'',createdAt:new Date().toISOString()});
   if (!savePermits()) {
     permits.pop();
     alert('ไม่สามารถบันทึก Permit ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของ Browser แล้วลองอีกครั้ง');
