@@ -1340,13 +1340,15 @@ $('permit-form').addEventListener('submit',async event=>{
       notes:String(data.get('notes')||''),
       updatedAt:new Date().toISOString()
     });
-    if(!savePermits()){Object.assign(target,previous);alert('บันทึกการแก้ไขไม่สำเร็จ');return;}
     try {
+      // Persist the edited row locally, then update only this Permit in the
+      // central database. Sending every Permit in the group can make an
+      // unrelated stale row fail the server-side cross-area validation.
+      localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+      clearTimeout(cloudSyncTimers.upsert_permits);
       if (!cloudReady) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ กรุณารอให้ระบบเชื่อมต่อแล้วลองบันทึกอีกครั้ง');
-      // Replace the existing Permit record in the shared database before closing.
-      // Cancel the debounced save scheduled by savePermits and wait for older writes.
       await flushCloudSave('upsert_permits');
-      await cloudApi('upsert_permits', permits.filter(p => p.group === target.group).map(p => ({ id: p.id, group: p.group, data: p })));
+      await cloudApi('upsert_permits', [{ id: target.id, group: target.group, data: target }]);
       cloudSyncStatus('บันทึกข้อมูล Permit ล่าสุดแล้ว');
     } catch (error) {
       Object.assign(target,previous);
