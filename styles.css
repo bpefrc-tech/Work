@@ -1577,3 +1577,24 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
   .permit-premium-stats .permit-stat small{font-size:9px}
   .permit-premium-stats .permit-stat strong{font-size:17px}
 }
+
+
+/* Mobile navigation: keep all four workspace tabs in one horizontal swipe row. */
+@media(max-width:760px){
+  .app-body .work-page-nav{
+    display:flex!important;flex-flow:row nowrap!important;align-items:stretch;justify-content:flex-start;
+    gap:8px!important;width:auto;max-width:none;margin:0 10px!important;padding:9px 10px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity;
+  }
+  .app-body .work-page-nav::-webkit-scrollbar{display:none}
+  .app-body .work-page-nav a{
+    display:flex!important;flex:0 0 clamp(132px,40vw,176px)!important;flex-direction:column!important;
+    align-items:center;justify-content:center;min-width:0!important;width:auto!important;
+    min-height:72px!important;padding:9px 8px!important;gap:5px!important;white-space:nowrap;
+    text-align:center;scroll-snap-align:start;
+  }
+  .app-body .work-page-nav .menu-icon{
+    width:28px!important;height:28px!important;margin:0!important;display:inline-grid;place-items:center;
+  }
+}
