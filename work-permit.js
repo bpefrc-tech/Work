@@ -1296,7 +1296,7 @@ document.addEventListener('change', async event => {
     }
     // Read back from the central database after finalize so the displayed
     // timestamp is sourced from persisted rows, not the browser clock.
-    const confirmedCloud = await cloudApi('load', fixedGroup ? { group: normalizeGroup(fixedGroup) } : {});
+    const confirmedCloud = await cloudApi('load', {});
     updateCentralDatabaseTimestamp(confirmedCloud);
 
     workOrders = canonicalizeWorkOrders(nextOrders);
@@ -1625,7 +1625,7 @@ function queueWorkRealtimeReload() {
     try {
       await flushCloudSave('upsert_work_orders');
       await flushCloudSave('upsert_permits');
-      const cloud = await cloudApi('load', fixedGroup ? { group: normalizeGroup(fixedGroup) } : {});
+      const cloud = await cloudApi('load', {});
       updateCentralDatabaseTimestamp(cloud);
       workOrders = canonicalizeWorkOrders((cloud.workOrders || []).map(record => ({
         ...(record.data || {}), group: groupFromRecord(record), bl: locationForGroup(groupFromRecord(record)),
@@ -1678,7 +1678,7 @@ async function initializeCloudAccess() {
   if (dashboard) dashboard.hidden = true;
   try {
     cloudSyncStatus('กำลังเชื่อมต่อฐานข้อมูลกลาง...');
-    const cloud = await cloudApi('load', fixedGroup ? { group: normalizeGroup(fixedGroup) } : {});
+    const cloud = await cloudApi('load', {});
     updateCentralDatabaseTimestamp(cloud);
     // The central database is authoritative for Work Orders as well as Permits.
     // This prevents stale device-local imports from reappearing on another device.
