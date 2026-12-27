@@ -1402,3 +1402,12 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
 
 /* Keep the saved Permit Description under its own matching column. */
 .permit-single-table .permit-description-cell{min-width:240px;max-width:420px;white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+
+
+/* Complete Work Order source fields shown before Permit creation. */
+.work-order-source-details{margin:14px 0 4px;border:1px solid #dce5ec;border-radius:10px;background:#f8fafc;padding:10px 13px}
+.work-order-source-details>summary{cursor:pointer;color:#24516f;font-weight:600;font-size:13px}
+.work-order-source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:12px}
+.work-order-source-field{min-width:0;border:1px solid #e5ebf0;border-radius:8px;background:#fff;padding:8px 10px}
+.work-order-source-field span{display:block;color:#738394;font-size:10px;margin-bottom:3px;overflow-wrap:anywhere}
+.work-order-source-field strong{display:block;color:#253d50;font-size:12px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
