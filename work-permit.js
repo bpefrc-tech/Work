@@ -10,9 +10,15 @@ function normalizeGroup(value, fallback = '') {
 // BL / Location is the canonical area. Prefer it over legacy group metadata
 // when the two disagree (for example group=BLE but location=BL1).
 function groupFromRecord(record, data = record?.data || record || {}) {
-  // Fail closed: group_key/group/location metadata alone cannot prove the
-  // physical area. Only explicit Concession / BL evidence may classify a row.
-  return explicitConcessionGroup({ data }) || '';
+  // Explicit area evidence always wins. If it is absent, accept the canonical
+  // group stored by the central database (group_key / record.group / data.group).
+  // The API validates IBL=BL1 and BLE=BL2 before writing these records.
+  const explicit = explicitConcessionGroup({ data });
+  if (explicit) return explicit;
+  const canonical = normalizeGroup(record?.group_key) ||
+    normalizeGroup(record?.group) ||
+    normalizeGroup(data?.group);
+  return canonical || '';
 }
 // Excel may label the same two areas as IBL/BLE or BL1/BL2, sometimes
 // embedded in a longer Location / Working Area description.
