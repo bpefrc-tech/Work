@@ -18,7 +18,7 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
 .statusline{font-size:12px;color:#5c718a}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 14px}
 .tabs{display:flex;gap:9px}.tab,.refresh{border:1px solid #cbd9e8;border-radius:12px;background:#fff;color:#31516f;padding:11px 20px;font-weight:700;cursor:pointer;min-height:44px}.tab.active{background:#164f85;border-color:#164f85;color:white;box-shadow:0 5px 14px #164f852b}
 .search{flex:1;min-width:230px;min-height:44px;border:1px solid #d1deeb;border-radius:12px;padding:10px 14px;background:#fff;outline:none}.search:focus{border-color:#3d8bd0;box-shadow:0 0 0 3px #3d8bd01c}.refresh{margin-left:auto}
-.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0}
 .stat{background:#fff;border:1px solid #e0e9f2;border-radius:15px;padding:13px 17px;box-shadow:0 5px 16px #173e6408}.stat small{display:block;color:#6d8298;font-size:12px}.stat strong{display:block;margin-top:2px;color:#163f68;font-size:24px}
 .panel{background:#fff;border:1px solid #e0e8f1;border-radius:18px;box-shadow:0 8px 24px #173e6409;overflow:hidden}
 .panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid #e9eff5}.panelhead h2{margin:0;font-size:18px;color:#173e65}.panelhead span{font-size:12px;color:#71849a}
@@ -39,7 +39,7 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
   <button class="refresh" id="refresh" type="button">↻ รีเฟรชข้อมูล</button>
  </section>
  <section class="stats" aria-label="สรุป Permit อนุมัติและหมดอายุ">
-  <div class="stat"><small>อนุมัติทั้งหมด</small><strong id="total">0</strong></div>
+  
   <div class="stat"><small>หมดอายุทั้งหมด</small><strong id="expiredTotal">0</strong></div>
   <div class="stat"><small>BL1 อนุมัติ</small><strong id="bl1">0</strong></div>
   <div class="stat"><small>BL1 หมดอายุ</small><strong id="bl1Expired">0</strong></div>
@@ -83,7 +83,6 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
  }
  function render(){
   const expired=permits.filter(isExpired);
-  $('total').textContent=permits.length.toLocaleString('th-TH');
   $('expiredTotal').textContent=expired.length.toLocaleString('th-TH');
   $('bl1').textContent=permits.filter(p=>p.group==='BL1').length.toLocaleString('th-TH');
   $('bl1Expired').textContent=permits.filter(p=>p.group==='BL1'&&isExpired(p)).length.toLocaleString('th-TH');
