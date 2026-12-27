@@ -350,7 +350,8 @@ if (pageParams.get('embed') === '1') {
   embedStyle.textContent = `
     .app-header,.welcome-strip,.work-page-nav,.group-switch,
     .panel--orders,.admin-queue-panel { display:none !important; }
-    .panel--permits { margin-top:0 !important; }
+    .dashboard { grid-template-columns:minmax(0,1fr) !important; max-width:none !important; width:100%; }
+    .panel--permits { grid-column:1 / -1; width:100%; margin-top:0 !important; }
     body { padding-top:0 !important; }
   `;
   document.head.appendChild(embedStyle);
