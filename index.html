@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="kanit-font.css?v=20261227-1">
-  <link rel="stylesheet" href="portal.css?v=nav-style1-20261227-1">
+  <link rel="stylesheet" href="portal.css?v=header-columns-20261227-1">
   <link rel="stylesheet" href="app-mode.css?v=app-interactions-20261225-1">\n  <link rel="stylesheet" href="mrt-electrical-unified.css?v=20261227-2">
 </head>
 <body>
@@ -31,9 +31,22 @@
         <span class="brand-name"><strong>WORK PERMIT</strong><small>BPE · MAINTENANCE &amp; ENGINEERING</small></span>
       </a>
       <nav class="header-actions" aria-label="เมนูด้านบน">
-        <a class="header-pill home-pill" href="index.html"><span aria-hidden="true">⌂</span> หน้าหลัก</a>
-        <label class="header-pill import-pill" for="portal-excel-import"><span aria-hidden="true">⇧</span> แนบไฟล์อัพเดทข้อมูล</label><input id="portal-excel-import" type="file" accept=".xlsx,.xls,.csv" hidden>
-        <button class="header-pill install-pill" id="install-app" type="button" hidden>＋ ติดตั้งแอป</button>
+        <a class="header-tool home-pill" href="index.html">
+          <span class="header-tool-icon" aria-hidden="true">⌂</span>
+          <span class="header-tool-copy"><strong>หน้าหลัก</strong><small>HOME PAGE</small></span>
+          <span class="header-tool-arrow" aria-hidden="true">↗</span>
+        </a>
+        <label class="header-tool import-pill" for="portal-excel-import">
+          <span class="header-tool-icon" aria-hidden="true">⇧</span>
+          <span class="header-tool-copy"><strong>แนบไฟล์อัปเดทข้อมูล</strong><small>UPDATE WORK ORDER</small></span>
+          <span class="header-tool-arrow" aria-hidden="true">＋</span>
+        </label>
+        <input id="portal-excel-import" type="file" accept=".xlsx,.xls,.csv" hidden>
+        <button class="header-tool install-pill" id="install-app" type="button" hidden>
+          <span class="header-tool-icon" aria-hidden="true">↓</span>
+          <span class="header-tool-copy"><strong>ติดตั้งแอป</strong><small>INSTALL APP</small></span>
+          <span class="header-tool-arrow" aria-hidden="true">↗</span>
+        </button>
       </nav>
     </header>
     <section id="portal-import-status" class="portal-import-status" data-state="loading" aria-live="polite" role="status" hidden>
