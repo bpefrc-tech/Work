@@ -482,9 +482,24 @@ function sameWorkOrder(a, b) {
     normalizeWorkOrder(a.workOrder) === normalizeWorkOrder(b.workOrder);
 }
 function workOrderStatus(row) {
-  const source = row?.sourceData || row?.legacySource || {};
-  return String(row?.status ?? row?.Status ?? row?.['Work Status'] ?? row?.['Job Status'] ??
-    source?.Status ?? source?.['Work Status'] ?? source?.['Job Status'] ?? '').trim();
+  const sources = [row || {}, row?.sourceData || {}, row?.legacySource || {}];
+  const preferredKeys = ['status', 'Status', 'Work Status', 'WorkStatus', 'Job Status', 'JobStatus',
+    'Assignment Status', 'Assign Status', 'System Status', 'User Status', 'สถานะงาน', 'สถานะ',
+    'สถานะใบสั่งงาน', 'สถานะ Work Order'];
+  for (const source of sources) {
+    for (const key of preferredKeys) {
+      const value = source?.[key];
+      if (value !== null && value !== undefined && String(value).trim()) return String(value).trim();
+    }
+  }
+  // Accept any current or future source column whose header identifies it as a status field.
+  for (const source of sources) {
+    const entry = Object.entries(source).find(([key, value]) =>
+      /status|สถานะ/i.test(String(key)) && value !== null && value !== undefined && String(value).trim()
+    );
+    if (entry) return String(entry[1]).trim();
+  }
+  return '';
 }
 function workOrderConcession(row) {
   const source = row?.sourceData || row?.legacySource || {};
