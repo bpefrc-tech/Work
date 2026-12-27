@@ -7,6 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=central-load-fix-20261227-7">
   <link rel="stylesheet" href="app-mode.css?v=app-interactions-20261225-1">
+  <link rel="stylesheet" href="ibl-electrical.css?v=electrical-ui-20261227-2">
 
 <style>
 .permit-area-switch--search{display:grid;grid-template-columns:minmax(105px,1fr) minmax(220px,2fr) minmax(105px,1fr);align-items:center;gap:18px;margin:0 0 20px}
@@ -14,7 +15,8 @@
 .permit-area-switch--search a{text-align:center}
 @media(max-width:600px){.permit-area-switch--search{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:7px}.permit-area-switch--search a{padding:9px 5px;font-size:11px}.permit-area-switch--search input{font-size:12px;padding:8px;min-height:42px}}
 </style>
-  <link rel="stylesheet" href="mrt-electrical-unified.css?v=20261227-2">\n</head>
+  <link rel="stylesheet" href="mrt-electrical-unified.css?v=20261227-2">
+</head>
 <body class="app-body" data-work-group="BLE">
 <header class="app-header">
   <a class="button button--quiet" href="index.html" aria-label="กลับหน้าแรก">← กลับหน้าแรก</a>
@@ -28,7 +30,7 @@
   <a href="#more" data-page="more"><span class="menu-icon">⚙</span>เพิ่มเติม⌄</a>
 </nav>
 <main class="dashboard">
-  <section class="welcome-strip"><div><span class="welcome-kicker">BPE FIELD WORKSPACE</span><h2>จัดการงานและใบอนุญาต</h2><p>Work request · Review · Permit tracking</p></div><div class="welcome-mark">BPE<span>WORK</span></div></section>
+  <section class="welcome-strip"><div class="electrical-welcome-copy"><span class="welcome-kicker">MRT ELECTRICAL MAINTENANCE · BL2 (BLE)</span><h2>ระบบจัดการงานบำรุงรักษาระบบไฟฟ้า</h2><p>Work Order · Electrical Safety · Permit Tracking</p><span class="electrical-motto">SAFETY FIRST&nbsp; · &nbsp;PREVENTIVE MAINTENANCE</span></div><div class="electrical-visual" aria-hidden="true"><span class="electrical-visual-bolt">ϟ</span><span class="electrical-visual-gear">⚙</span><span class="electrical-visual-shield">✓</span></div><div class="welcome-mark">BL2<span>BLE</span></div></section>
   <nav class="mobile-bottom-nav" aria-label="เมนู Work Permit">
     <button type="button" class="mobile-nav-item is-active" data-mobile-view="orders"><span class="nav-symbol">＋</span><span>รายการ Work Order</span></button>
     <button type="button" class="mobile-nav-item" data-mobile-view="permits"><span class="nav-symbol">▤</span><span>Permit ที่ขอแล้ว</span></button>
