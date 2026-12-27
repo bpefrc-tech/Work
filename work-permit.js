@@ -709,7 +709,6 @@ function renderOrders() {
     delete form.dataset.editPermitId;
     // Bind the form to the Work Order's group before loading its name list.
     form.dataset.group = fixedGroup || existingPermit?.group || row.group || currentGroup;
-    populateWorkLocationOptions(form, form.dataset.group, existingPermit?.workLocation || '');
     try {
       const profile = JSON.parse(localStorage.getItem('bpe-work-technician-profile-v1') || 'null');
       populateTechnicianNames(form.dataset.group);
@@ -736,7 +735,6 @@ function renderOrders() {
       form.elements.startTime.value = existingPermit.startTime || '';
       form.elements.endTime.value = existingPermit.endTime || '';
       form.elements.notes.value = existingPermit.notes || '';
-      form.elements.workLocation.value = existingPermit.workLocation || '';
       form.querySelectorAll('input[name="workType"]').forEach(field => field.checked = (existingPermit.workTypes || []).includes(field.value));
       form.querySelectorAll('input[name="equipment"]').forEach(field => field.checked = (existingPermit.equipment || []).includes(field.value));
       if (heading) heading.textContent = `อัปเดต Permit – ${groupDisplayLabel(form.dataset.group)}`;
@@ -1139,7 +1137,6 @@ $('permit-form').addEventListener('submit',async event=>{
     const startDate=String(data.get('startDate')||''),endDate=String(data.get('endDate')||'');
     const requesterName=String(data.get('requesterName')||'').trim();
     const pic=String(data.get('pic')||'').trim();
-    if(!String(data.get('workLocation')||'')){alert('กรุณาเลือก Location');return;}
     if(!startDate || !endDate){alert('กรุณาระบุวันที่เริ่มและวันที่สิ้นสุด');return;}
     if(endDate<startDate){alert('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มปฏิบัติงาน');return;}
     if(!requesterName || !pic){alert('กรุณากรอกชื่อผู้ขอและ PIC');return;}
@@ -1151,7 +1148,7 @@ $('permit-form').addEventListener('submit',async event=>{
     }
     const previous={...target,workTypes:[...(target.workTypes||[])],equipment:[...(target.equipment||[])]};
     Object.assign(target,{
-      workTypes,equipment,requesterName,pic,location:locationForGroup(target.group),workLocation:String(data.get('workLocation')||''),startDate,endDate,
+      workTypes,equipment,requesterName,pic,location:locationForGroup(target.group),workLocation:target.workLocation || locationForGroup(target.group),startDate,endDate,
       startTime:String(data.get('startTime')||''),
       endTime:String(data.get('endTime')||''),
       notes:String(data.get('notes')||''),sap:String(data.get('sap')||'').trim(),
@@ -1188,7 +1185,6 @@ $('permit-form').addEventListener('submit',async event=>{
     alert('ไม่สามารถบันทึก Permit ได้ เนื่องจากข้อมูล Work Order ต้นทางไม่ครบ: ' + missingSourceFields.join(', ') + ' กรุณาอัปเดต Work Order ก่อน');
     return;
   }
-  if(!String(data.get('workLocation')||'')){alert('กรุณาเลือก Location');return;}
   if(!startDate || !endDate){alert('กรุณาระบุวันที่เริ่มและวันที่สิ้นสุด');return;}
   if(endDate<startDate){alert('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มปฏิบัติงาน');return;}
   const row={group,workOrder};
@@ -1215,7 +1211,7 @@ $('permit-form').addEventListener('submit',async event=>{
   if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():`device-${Date.now()}-${Math.random().toString(36).slice(2)}`);localStorage.setItem(deviceKey,deviceId);}
   localStorage.setItem(technicianNameStorageKey(group), requesterName);
   localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({pic}));
-  permits.push({id:`permit-${Date.now()}-${permits.length}`,group,location:locationForGroup(group),workLocation:String(data.get('workLocation')||''),workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:'',createdAt:new Date().toISOString()});
+  permits.push({id:`permit-${Date.now()}-${permits.length}`,group,location:locationForGroup(group),workLocation:locationForGroup(group),workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:'',createdAt:new Date().toISOString()});
   if (!savePermits()) {
     permits.pop();
     alert('ไม่สามารถบันทึก Permit ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของ Browser แล้วลองอีกครั้ง');
