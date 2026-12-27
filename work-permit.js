@@ -1591,11 +1591,11 @@ function renderRequestViews(){
 }
 function setMobileView(view){
  document.querySelectorAll('.mobile-nav-item').forEach(b=>b.classList.toggle('is-active',b.dataset.mobileView===view));
- const orders=$('.panel--orders'), saved=$('.panel--permits'), mine=$('mobile-my-requests');
+ const orders=$('.panel--orders'), saved=$('.panel--permits');
  if(orders)orders.hidden=view!=='orders';
  if(saved)saved.hidden=true;
- if(mine)mine.hidden=view!=='mine';
- if(view==='calendar'||view==='more'){if(mine){mine.hidden=false;mine.querySelector('.mobile-section-intro h2').textContent=view==='calendar'?'ปฏิทินงาน':'เพิ่มเติม';mine.querySelector('.mobile-section-intro p').textContent=view==='calendar'?'ดูช่วงเวลาของคำขอและงานที่กำลังดำเนินการ':'ข้อมูลการใช้งาน Work Permit';$('mobile-request-list').innerHTML='<p class="empty-note">ส่วนนี้กำลังเตรียมข้อมูล</p>';$('mobile-request-empty').hidden=true;}}
+
+
 }
 document.querySelectorAll('.mobile-nav-item[data-mobile-view]').forEach(b=>b.addEventListener('click',()=>setMobileView(b.dataset.mobileView)));
 $('admin-request-search')?.addEventListener('input',renderRequestViews);
@@ -1741,9 +1741,9 @@ setInterval(() => { const today = localTodayISO(); if (today !== lastRenderedLoc
 
 function setMobileView(view){
  document.querySelectorAll('.mobile-nav-item').forEach(b=>b.classList.toggle('is-active',b.dataset.mobileView===view));
- const panels={orders:'.panel--orders',permits:'.panel--permits',mine:'#mobile-my-requests',calendar:'#mobile-calendar-panel',more:'#mobile-more-panel'};
+ const panels={orders:'.panel--orders',permits:'.panel--permits',calendar:'#mobile-calendar-panel',more:'#mobile-more-panel'};
  Object.entries(panels).forEach(([key,selector])=>{const el=document.querySelector(selector);if(el)el.hidden=key!==view;});
- if(view==='mine'||view==='calendar')renderRequestViews();
+ if(view==='calendar')renderRequestViews();
  if(view==='orders'||view==='permits')renderAll();
 }
 document.querySelectorAll('.mobile-nav-item[data-mobile-view]').forEach(b=>b.onclick=()=>setMobileView(b.dataset.mobileView));
@@ -1751,5 +1751,4 @@ $('more-profile')?.addEventListener('click',()=>{let profile={};try{profile=JSON
 $('more-orders')?.addEventListener('click',()=>setMobileView('orders'));
 $('more-saved')?.addEventListener('click',()=>{if(window.matchMedia('(max-width: 760px)').matches)setMobileView('permits');else setDesktopPage('permits');});
 $('more-calendar')?.addEventListener('click',()=>{if(window.matchMedia('(max-width: 760px)').matches)setMobileView('calendar');else setDesktopPage('calendar');});
-$('more-mine')?.addEventListener('click',()=>setMobileView('mine'));
 if(location.hash==='#more'){if(window.matchMedia('(max-width: 760px)').matches)setMobileView('more');else setDesktopPage('more');}
