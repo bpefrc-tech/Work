@@ -149,6 +149,7 @@ let cloudSyncInFlight = {};
 async function cloudApi(action, payload = {}) {
   const response = await fetch(BPE_WORK_API_URL, {
     method: 'POST',
+    cache: 'no-store',
     headers: {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
@@ -816,7 +817,9 @@ function workOrderSourceDetails(row) {
 }
 function renderOrders() {
   const query = $('order-search').value.trim().toLowerCase(), type = $('type-filter').value;
-  const selectedConcession = currentGroup === 'IBL' ? 'BL1' : 'BL2';
+  // The database group_key has already been validated and normalized by groupFromRecord.
+  // Use that canonical group as the single area filter; a second text-based BL filter
+  // can hide valid current records when legacy column aliases differ.
   const rows = workOrders.filter(row =>
     // Fail closed on incomplete imported records: a row without Work Type or
     // Work Status cannot be validated safely for Permit creation. This also
@@ -825,7 +828,6 @@ function renderOrders() {
     !isFinishedWorkOrder(row) &&
     String(row.type ?? '').trim() !== '' &&
     String(workOrderStatus(row) ?? '').trim() !== '' &&
-    workOrderConcession(row) === selectedConcession &&
     (allGroupsView || row.group === currentGroup) &&
     (type === 'ALL' || row.type === type) &&
     `${row.workOrder} ${row.description} ${row.type}`.toLowerCase().includes(query)
