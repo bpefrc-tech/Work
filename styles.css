@@ -1475,3 +1475,31 @@ dialog input:not([type=checkbox]),dialog select,.app-body textarea{font:400 13px
  .permit-premium-stats .permit-stat strong{font-size:24px}
 }
 @media(prefers-reduced-motion:reduce){.permit-premium-stats .permit-stat,.permit-area-switch a{transition:none}}
+
+
+/* BPE WORK — roomier area buttons and more compact Permit summary cards */
+.permit-area-switch{gap:28px 42px;margin-bottom:20px}
+.permit-area-switch a{min-width:190px;min-height:54px;padding:12px 26px;border-radius:13px;font-size:15px}
+.permit-premium-stats{gap:12px}
+.permit-premium-stats .permit-stat{min-height:92px;padding:12px 14px;gap:10px;border-radius:14px}
+.permit-premium-stats .permit-stat-icon{flex-basis:38px;width:38px;height:38px;border-radius:11px;font-size:21px}
+.permit-premium-stats .permit-stat small{font-size:12px}
+.permit-premium-stats .permit-stat strong{font-size:24px}
+@media(max-width:760px){
+ .permit-area-switch{gap:16px;margin-bottom:16px}
+ .permit-area-switch a{min-width:0;min-height:50px;flex:1 1 42%;padding:10px 12px;font-size:14px}
+ .permit-premium-stats{gap:9px}
+ .permit-premium-stats .permit-stat{min-height:84px;padding:10px 11px;gap:8px}
+ .permit-premium-stats .permit-stat-icon{flex-basis:34px;width:34px;height:34px;font-size:18px}
+ .permit-premium-stats .permit-stat small{font-size:11px}
+ .permit-premium-stats .permit-stat strong{font-size:22px}
+}
+@media(max-width:420px){
+ .permit-area-switch{gap:12px}
+ .permit-area-switch a{font-size:13px;padding:9px 8px}
+ .permit-premium-stats{gap:8px}
+ .permit-premium-stats .permit-stat{min-height:78px;padding:9px 8px;gap:7px}
+ .permit-premium-stats .permit-stat-icon{flex-basis:30px;width:30px;height:30px;font-size:16px}
+ .permit-premium-stats .permit-stat small{font-size:10px}
+ .permit-premium-stats .permit-stat strong{font-size:20px}
+}
