@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="portal.css?v=portal-import-top-right-20261227-1">
+  <link rel="stylesheet" href="portal.css?v=portal-direct-import-20261227-1">
   <link rel="stylesheet" href="app-mode.css?v=app-interactions-20261225-1">
 </head>
 <body>
@@ -36,6 +36,10 @@
         <button class="header-pill install-pill" id="install-app" type="button" hidden>＋ ติดตั้งแอป</button>
       </nav>
     </header>
+    <section id="portal-import-status" class="portal-import-status" aria-live="polite" hidden>
+      <div id="portal-import-message">กำลังเตรียมการนำเข้า...</div>
+      <progress id="portal-import-progress" max="100" value="0" aria-label="ความคืบหน้าการนำเข้า"></progress>
+    </section>
     <section class="main-content" aria-labelledby="page-title">
       <div class="hero">
         <div class="hero-copy">
@@ -93,7 +97,9 @@
       <span class="footer-copy">BPE FRC TECHNOLOGY</span>
     </footer>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="portal-import.js?v=portal-direct-import-20261227-1" defer></script>
   <script src="app-mode.js?v=app-interactions-20261225-1" defer></script>
-  <script src="app.js?v=pwa-20261225-1" defer></script>
+  <script src="app.js?v=portal-direct-import-20261227-1" defer></script>
 </body>
 </html>
