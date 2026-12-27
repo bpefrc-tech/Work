@@ -328,6 +328,16 @@ async function saveImportedDocument(file, group) {
 const WORK_ORDERS_STORAGE_KEY = 'bpe-work-permit-work-orders-v1';
 const pageParams = new URLSearchParams(location.search);
 const viewMode = ['orders','permits','all'].includes(pageParams.get('view')) ? pageParams.get('view') : 'all';
+if (pageParams.get('embed') === '1') {
+  const embedStyle = document.createElement('style');
+  embedStyle.textContent = `
+    .app-header,.welcome-strip,.work-page-nav,.group-switch,
+    .panel--orders,.admin-queue-panel { display:none !important; }
+    .panel--permits { margin-top:0 !important; }
+    body { padding-top:0 !important; }
+  `;
+  document.head.appendChild(embedStyle);
+}
 const fixedGroup = document.body.dataset.workGroup;
 // Keep BL1 / BL2 strictly separate; dedicated pages are additionally hard-scoped.
 const allGroupsView = false;
