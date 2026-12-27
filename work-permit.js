@@ -106,8 +106,7 @@ async function cloudApi(action, payload = {}) {
       'Accept': 'application/json',
       // Supabase Edge Functions require the project's publishable API key
       // even when JWT verification is disabled for this server-side gateway.
-      'apikey': BPE_SUPABASE_PUBLIC_KEY,
-      'Authorization': 'Bearer ' + BPE_SUPABASE_PUBLIC_KEY
+      'apikey': BPE_SUPABASE_PUBLIC_KEY
     },
     body: JSON.stringify({ action, payload })
   });
