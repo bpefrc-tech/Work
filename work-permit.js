@@ -1084,19 +1084,58 @@ function renderPermits() {
       renderAll();
     }
   }));
+  async function savePermitNumberAndLock(input, permit, field, lockedField, value, status) {
+    const previousValue = String(permit[field] || '');
+    const previousStatus = permit.status || '';
+    input.disabled = true;
+    input.dataset.saving = '1';
+    try {
+      if (!cloudReady) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ กรุณาลองใหม่');
+      // Finish any earlier partial-value save before writing the completed number.
+      await flushCloudSave('upsert_permits');
+      permit[field] = value;
+      permit[lockedField] = true;
+      permit.status = status;
+      await cloudApi('upsert_permits', [{ id: permit.id, group: permit.group, data: permit }]);
+      localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+      cloudSyncStatus('บันทึก Permit ลงฐานข้อมูลแล้ว');
+      renderPermits();
+    } catch (error) {
+      permit[field] = previousValue;
+      permit[lockedField] = false;
+      permit.status = previousStatus;
+      localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+      cloudSyncStatus('บันทึกฐานข้อมูลไม่สำเร็จ', true);
+      renderPermits();
+      alert('บันทึกข้อมูลไม่สำเร็จ จึงยังไม่ล็อกช่อง: ' + error.message);
+    }
+  }
   document.querySelectorAll('.request-no-input').forEach(input => input.addEventListener('input', () => {
-    const p = permits.find(x => x.id === input.dataset.requestId); if (!p) return;
-    const chars = Array.from(input.value); if (chars.length > 12) input.value = chars.slice(0,12).join('');
-    p.requestNo = input.value;
-    if (chars.length === 12) { p.requestNoLocked = true; p.status = 'รออนุมัติ'; savePermits(); renderPermits(); }
-    else { p.status = ''; savePermits(); const status = input.closest('tr').querySelector('.status-select'); status.textContent = 'รอกรอกเลข Permit Req. No.'; status.className = 'status-select status--empty'; }
+    const p = permits.find(x => x.id === input.dataset.requestId); if (!p || input.dataset.saving === '1') return;
+    const value = Array.from(input.value).slice(0, 12).join('');
+    input.value = value;
+    p.requestNo = value;
+    if (value.length === 12) {
+      void savePermitNumberAndLock(input, p, 'requestNo', 'requestNoLocked', value, 'รออนุมัติ');
+    } else {
+      p.requestNoLocked = false;
+      p.status = '';
+      savePermits();
+      const status = input.closest('tr')?.querySelector('.status-select');
+      if (status) { status.textContent = 'รอกรอกเลข Permit Req. No.'; status.className = 'status-select status--empty'; }
+    }
   }));
   document.querySelectorAll('.approval-input').forEach(input => input.addEventListener('input', () => {
-    const p = permits.find(x => x.id === input.dataset.approvalId); if (!p) return;
-    const chars = Array.from(input.value); if (chars.length > 13) input.value = chars.slice(0,13).join('');
-    p.approval = input.value;
-    if (chars.length === 13) { p.approvalLocked = true; p.status = 'อนุมัติ'; savePermits(); renderPermits(); }
-    else savePermits();
+    const p = permits.find(x => x.id === input.dataset.approvalId); if (!p || input.dataset.saving === '1') return;
+    const value = Array.from(input.value).slice(0, 13).join('');
+    input.value = value;
+    p.approval = value;
+    if (value.length === 13) {
+      void savePermitNumberAndLock(input, p, 'approval', 'approvalLocked', value, 'อนุมัติ');
+    } else {
+      p.approvalLocked = false;
+      savePermits();
+    }
   }));
 }
 function renderAll(){ renderOrders(); renderPermits(); renderRequestViews(); }
