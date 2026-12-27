@@ -328,22 +328,7 @@ async function saveImportedDocument(file, group) {
 const WORK_ORDERS_STORAGE_KEY = 'bpe-work-permit-work-orders-v1';
 const pageParams = new URLSearchParams(location.search);
 const viewMode = ['orders','permits','all'].includes(pageParams.get('view')) ? pageParams.get('view') : 'all';
-if (viewMode === 'permits' && pageParams.get('embed') !== '1' && fixedGroupForShell()) {
-  // The BL1 Permit URL becomes an area switcher; each iframe still loads its
-  // own dedicated page and its own group-scoped data source.
-  document.body.classList.add('permit-area-shell');
-  const shellStyle = document.createElement('style');
-  shellStyle.textContent = `
-    body.permit-area-shell { min-width:320px; margin:0; padding:0; background:#fff; }
-    body.permit-area-shell > .app-header,
-    body.permit-area-shell > .work-page-nav,
-    body.permit-area-shell > .dashboard,
-    body.permit-area-shell > .work-footer,
-    body.permit-area-shell > dialog { display:none !important; }
-    body.permit-area-shell #permit-area-tabs { display:block !important; }
-  `;
-  document.head.appendChild(shellStyle);
-}
+// Permit view uses the same page frame as the Work Order view.
 function fixedGroupForShell() { return document.body.dataset.workGroup === 'IBL'; }
 if (pageParams.get('embed') === '1') {
   const embedStyle = document.createElement('style');
@@ -385,6 +370,18 @@ if (pageParams.has('view') && (viewMode === 'orders' || viewMode === 'permits'))
   if (welcome) welcome.hidden = true;
   const notice = document.querySelector('.notice');
   if (notice) notice.hidden = true;
+  if (viewMode === 'permits') {
+    document.body.classList.add('permit-page-view');
+    const layoutStyle = document.createElement('style');
+    layoutStyle.id = 'permit-page-view-layout';
+    layoutStyle.textContent = `
+      body.permit-page-view .dashboard { display:grid !important; grid-template-columns:minmax(0,1fr) !important; max-width:1480px; width:calc(100% - 32px); margin:18px auto 28px; }
+      body.permit-page-view .panel--permits { grid-column:1 / -1; width:100%; min-width:0; margin:0; }
+      body.permit-page-view .panel--permits .table-wrap { max-width:100%; }
+      @media(max-width:700px) { body.permit-page-view .dashboard { width:calc(100% - 16px); margin:10px auto 24px; } }
+    `;
+    document.head.appendChild(layoutStyle);
+  }
 } else if (viewMode === 'all') {
   // Keep the BL1 / BL2 selector visible on the main Work Permit page.
   const heading = document.querySelector('.app-header h1');
