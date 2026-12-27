@@ -1,0 +1,21 @@
+/* BPE Work typography standard: Kanit across the Portal and BL1/BL2 workspaces. */
+:root,
+html,
+body {
+  font-family: 'Kanit', sans-serif;
+}
+
+html body,
+html body * {
+  font-family: 'Kanit', sans-serif !important;
+}
+
+/* Keep form controls and dynamically rendered table content on the same font. */
+button,
+input,
+select,
+textarea,
+table,
+option {
+  font-family: 'Kanit', sans-serif !important;
+}
