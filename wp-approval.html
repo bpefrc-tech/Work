@@ -47,15 +47,19 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 @media(max-width:680px){.wp-approval-page .app-header{min-height:88px;padding:13px}.wp-approval-page .bpe-brand{min-width:88px;padding-right:12px}.wp-approval-page .bpe-brand-mark{font-size:27px}.wp-approval-page .app-brand h1{font-size:22px}.wp-approval-page .app-brand p{font-size:12px}.wp-approval-page .work-page-nav{margin:0 8px 13px;border-radius:0 0 12px 12px;overflow-x:auto}.wp-approval-page .work-page-nav a{min-width:118px;font-size:11px}.wp-approval-page .page{padding:0 9px 28px}}
 </style>
 </head>
-<body>
-<main class="page">
- <div class="topline"><a class="back" href="index.html">← กลับหน้าหลัก BPE</a><span class="statusline" id="connection">กำลังเชื่อมต่อฐานข้อมูลกลาง…</span></div>
- <nav class="work-page-nav" aria-label="เมนู Work Permit">
+<body class="app-body wp-approval-page">
+<header class="app-header">
+ <a class="button button--quiet" href="index.html" aria-label="กลับหน้าแรก">← กลับหน้าแรก</a>
+ <a class="bpe-brand" href="index.html" aria-label="BPE หน้าหลัก"><span class="bpe-brand-mark">BPE</span><span class="bpe-brand-caption">Better Solution. Brighter Future.</span></a>
+ <div class="app-brand"><h1>Work Permit</h1><p>ระบบขออนุญาตทำงาน</p></div>
+</header>
+<nav class="work-page-nav" aria-label="เมนู Work Permit">
   <a href="work-permit-ibl.html?view=orders"><span class="menu-icon" aria-hidden="true">⌂</span>รายการ Work Order</a>
   <a href="work-permit-ibl.html?view=permits"><span class="menu-icon" aria-hidden="true">▣</span>Permit ที่ขอแล้ว</a>
   <a href="https://bpefrc-tech.github.io/Work/wp-approval.html" target="_self" class="is-active" aria-current="page"><span class="menu-icon" aria-hidden="true">▦</span>WP Approval</a>
- </nav>
- <header class="hero"><div class="kicker">MRT ELECTRICAL MAINTENANCE · WORK PERMIT</div><h1>ระบบอนุมัติใบอนุญาตทำงาน</h1><p>WP Approval · BL1 (IBL) · BL2 (BLE)</p><span class="hero-motto">SAFETY FIRST · PREVENTIVE MAINTENANCE</span><span class="hero-mark" aria-hidden="true">ϟ</span></header>
+</nav>
+<main class="page">
+ <div class="topline"><span class="statusline" id="connection">กำลังเชื่อมต่อฐานข้อมูลกลาง…</span></div> <header class="hero"><div class="kicker">MRT ELECTRICAL MAINTENANCE · WORK PERMIT</div><h1>ระบบอนุมัติใบอนุญาตทำงาน</h1><p>WP Approval · BL1 (IBL) · BL2 (BLE)</p><span class="hero-motto">SAFETY FIRST · PREVENTIVE MAINTENANCE</span><span class="hero-mark" aria-hidden="true">ϟ</span></header>
  <section class="toolbar" aria-label="ตัวกรองรายการ">
   <div class="tabs" role="tablist" aria-label="เลือกพื้นที่">
    <button class="tab active" data-area="ALL" aria-selected="true">ทั้งหมด</button><button class="tab" data-area="BL1" aria-selected="false">BL1 · IBL</button><button class="tab" data-area="BL2" aria-selected="false">BL2 · BLE</button>
