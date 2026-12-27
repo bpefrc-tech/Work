@@ -909,7 +909,35 @@ function renderOrders() {
     }
     dialog.showModal();
   };
-  document.querySelectorAll('.create-from-order').forEach(button => button.addEventListener('click', () => openPermitForm(button)));
+  document.querySelectorAll('.create-from-order').forEach(button => button.addEventListener('click', async () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    try {
+      if (!(await ensureCloudReady())) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่ได้ กรุณาลองใหม่');
+      await flushCloudSave('upsert_permits');
+      // Refresh all BL groups on every create attempt so a Permit created on
+      // another device immediately changes this Work Order to "มี Permit แล้ว".
+      const latest = await cloudApi('load', {});
+      permits = (latest.permits || []).map(record => {
+        const data = normalizePermitData(record.data || {});
+        const group = groupFromRecord(record, data);
+        return { ...data, id: record.id, group, location: locationForGroup(group) };
+      }).filter(record => record.group);
+      localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+      const row = rows[Number(button.dataset.index)];
+      const active = row && permits.find(p => sameWorkOrderAnywhere(p, row) && !isPermitExpired(p));
+      if (active) {
+        renderAll();
+        alert('Work Order นี้มี Permit ที่ยังไม่หมดอายุแล้ว จึงไม่สามารถสร้าง Permit ซ้ำได้');
+        return;
+      }
+      openPermitForm(button);
+    } catch (error) {
+      alert('ตรวจสอบ Permit ล่าสุดจากฐานข้อมูลกลางไม่สำเร็จ จึงยังไม่อนุญาตให้สร้างคำขอ: ' + error.message);
+    } finally {
+      if (button.isConnected) button.disabled = false;
+    }
+  }));
   document.querySelectorAll('.edit-from-order').forEach(button => button.addEventListener('click', () => {
     const row = rows[Number(button.dataset.index)];
     const existing = row && activePermitForOrder(row);
