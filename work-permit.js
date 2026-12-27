@@ -673,11 +673,10 @@ function sameWorkOrder(a, b) {
     normalizeWorkOrder(a.workOrder) !== '' &&
     normalizeWorkOrder(a.workOrder) === normalizeWorkOrder(b.workOrder);
 }
-// Work Order numbers are globally unique across BL1 / BL2. A Permit recorded
-// against the wrong BL must still block a duplicate request in either area.
+// A Permit may only match a Work Order inside the same canonical BL group.
+// Never let a record in BL1 block, appear in, or be edited from BL2 (or vice versa).
 function sameWorkOrderAnywhere(a, b) {
-  return normalizeWorkOrder(a?.workOrder) !== '' &&
-    normalizeWorkOrder(a?.workOrder) === normalizeWorkOrder(b?.workOrder);
+  return sameWorkOrder(a, b);
 }
 function workOrderStatus(row) {
   // The imported source columns are authoritative. Check them before the
