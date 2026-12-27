@@ -575,7 +575,6 @@ function renderOrders() {
       <div class="work-order-card-head"><div class="work-order-identity"><strong>${escapeHtml(row.workOrder)}</strong></div><div class="work-order-card-badges"><span class="work-order-type">Concession: ${escapeHtml(locationForGroup(row.group))}</span><span class="work-order-type">ประเภท: ${escapeHtml(row.type || 'ไม่ระบุประเภท')}</span><span class="work-order-status ${statusClassName}">สถานะงาน: ${escapeHtml(statusLabel)}</span></div></div>
       <div class="work-order-description"><span>DESCRIPTION</span><p>${escapeHtml(row.description || 'ไม่มีรายละเอียด')}</p></div>
       ${missingRequired.length ? '<p class="import-feedback" style="color:#a33333">ยังสร้าง Permit ไม่ได้ — ข้อมูลจำเป็นขาด: ' + escapeHtml(missingRequired.join(', ')) + '</p>' : ''}
-      <details class="work-order-source-details"><summary>ดูข้อมูล Work Order ทั้งหมดจากไฟล์ต้นทาง</summary>${workOrderSourceDetails(row)}</details>
       <div class="work-order-card-actions">${action}</div>
     </article>`;
   }).join('');
