@@ -1397,14 +1397,28 @@ $('permit-form').addEventListener('submit',async event=>{
   const deviceKey='bpe-work-device-id-v1';
   let deviceId=localStorage.getItem(deviceKey);
   if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():`device-${Date.now()}-${Math.random().toString(36).slice(2)}`);localStorage.setItem(deviceKey,deviceId);}
-  localStorage.setItem(technicianNameStorageKey(group), requesterName);
-  localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({pic}));
-  permits.push({id:`permit-${Date.now()}-${permits.length}`,group,location:locationForGroup(group),workLocation:locationForGroup(group),workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:'',createdAt:new Date().toISOString()});
-  if (!savePermits()) {
-    permits.pop();
-    alert('ไม่สามารถบันทึก Permit ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของ Browser แล้วลองอีกครั้ง');
+  const newPermit = {id:`permit-${Date.now()}-${permits.length}`,group,location:locationForGroup(group),workLocation:locationForGroup(group),workOrder,description:String(data.get('description')||''),requestNo:'',requestNoLocked:false,approval:'',approvalLocked:false,workTypes,equipment,requesterName,pic,ownerDeviceId:deviceId,startDate,endDate,startTime:String(data.get('startTime')||''),endTime:String(data.get('endTime')||''),notes:String(data.get('notes')||''),status:'',createdAt:new Date().toISOString()};
+  try {
+    if (!(await ensureCloudReady())) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่ได้ จึงไม่สามารถสร้าง Permit ได้');
+    // The database trigger is the final atomic duplicate guard across BL1/BL2
+    // and all devices. Confirm the central write before showing success locally.
+    await flushCloudSave('upsert_permits');
+    await cloudApi('upsert_permits', [{ id: newPermit.id, group: newPermit.group, data: newPermit }]);
+  } catch (error) {
+    alert('ไม่สามารถสร้าง Permit ได้: ' + error.message + '\\nระบบยังไม่บันทึกคำขอใหม่ กรุณาตรวจสอบ Permit เดิมหรือรอสักครู่แล้วลองอีกครั้ง');
     return;
   }
+  localStorage.setItem(technicianNameStorageKey(group), requesterName);
+  localStorage.setItem('bpe-work-technician-profile-v1',JSON.stringify({pic}));
+  permits.push(newPermit);
+  try {
+    localStorage.setItem(PERMITS_STORAGE_KEY, JSON.stringify(permits));
+  } catch (error) {
+    // The central database already confirmed the Permit; keep the in-memory
+    // record visible and let the next cloud refresh restore the device cache.
+    console.warn('Permit saved centrally but browser cache could not be updated:', error);
+  }
+  cloudSyncStatus('บันทึก Permit ในฐานข้อมูลกลางสำเร็จ');
   form.reset();form.dataset.changeReview='0';dialog.close();renderAll();
 });
 
