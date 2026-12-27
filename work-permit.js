@@ -685,7 +685,9 @@ $('excel-import').addEventListener('change', async event => {
   if (!file) return;
   const feedback = $('import-feedback');
   try {
-    if (!cloudReady) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ กรุณารอให้ระบบเชื่อมต่อก่อนนำเข้า');
+    feedback.textContent = 'กำลังตรวจสอบการเชื่อมต่อฐานข้อมูลกลาง...';
+    feedback.style.color = '#315b7d';
+    if (!(await ensureCloudReady())) throw new Error('ยังเชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ จึงยังไม่นำเข้าไฟล์ กรุณาลองใหม่');
     if (!window.XLSX) throw new Error('ไม่สามารถโหลดตัวอ่าน Excel ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่');
 
     // Refresh BOTH BL groups before validating an import. Dedicated BL pages
@@ -815,11 +817,22 @@ $('excel-import').addEventListener('change', async event => {
       .filter(row => !groupsToReplace.has(row.group))
       .concat(incomingRecords.map(record => record.data));
 
+    // Commit the imported rows to the central database synchronously.
+    // Do not report success or update the on-screen/local copy until the API confirms.
+    feedback.textContent = 'กำลังอัปเดตข้อมูลเข้า Database กลาง...';
+    feedback.style.color = '#315b7d';
     await flushCloudSave('upsert_work_orders');
-    await cloudApi('upsert_work_orders', incomingRecords);
+    const cloudWrite = await cloudApi('upsert_work_orders', incomingRecords);
+    if (!cloudWrite || Number(cloudWrite.saved) !== incomingRecords.length) {
+      throw new Error('ฐานข้อมูลกลางตอบกลับไม่ครบจำนวนรายการที่นำเข้า ระบบยังไม่ยืนยันความสำเร็จ กรุณาลองใหม่');
+    }
 
     workOrders = canonicalizeWorkOrders(nextOrders);
-    localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
+    try {
+      localStorage.setItem(WORK_ORDERS_STORAGE_KEY, JSON.stringify(workOrders));
+    } catch (cacheError) {
+      console.warn('ข้อมูลถูกบันทึกในฐานข้อมูลกลางแล้ว แต่บันทึกสำเนาในอุปกรณ์ไม่สำเร็จ:', cacheError);
+    }
 
     let sourceFileMessage = '';
     try {
@@ -831,8 +844,9 @@ $('excel-import').addEventListener('change', async event => {
     }
 
     renderAll();
-    feedback.textContent = `อัปเดตข้อมูลสำเร็จ: เพิ่ม ${added}, อัปเดต ${updated}, ข้าม ${skipped} รายการ (ระบบปฏิเสธ Work Order ซ้ำทั้งในไฟล์และข้ามกลุ่ม)${sourceFileMessage}`;
+    feedback.textContent = `บันทึกฐานข้อมูลกลางสำเร็จทันที: เพิ่ม ${added}, อัปเดต ${updated}, ข้าม ${skipped} รายการ (ระบบปฏิเสธ Work Order ซ้ำทั้งในไฟล์และข้ามกลุ่ม)${sourceFileMessage}`;
     feedback.style.color = '#247447';
+    cloudSyncStatus('อัปเดตฐานข้อมูลกลางแล้ว');
   } catch (error) {
     feedback.textContent = `นำเข้าไม่สำเร็จ: ${error.message}`;
     feedback.style.color = '#a33333';
