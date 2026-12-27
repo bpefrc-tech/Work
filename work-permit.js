@@ -844,7 +844,7 @@ $('excel-import').addEventListener('change', async event => {
     }
 
     renderAll();
-    feedback.textContent = `บันทึกฐานข้อมูลกลางสำเร็จทันที: เพิ่ม ${added}, อัปเดต ${updated}, ข้าม ${skipped} รายการ (ระบบปฏิเสธ Work Order ซ้ำทั้งในไฟล์และข้ามกลุ่ม)${sourceFileMessage}`;
+    feedback.textContent = `บันทึกฐานข้อมูลกลางสำเร็จทันที: แทนที่ข้อมูล Work Order เดิมของ ${[...groupsToReplace].map(groupDisplayLabel).join(' และ ')} ด้วยข้อมูลจากไฟล์ล่าสุด ${incomingRecords.length.toLocaleString('en-US')} รายการ (ข้าม ${skipped} รายการ)${sourceFileMessage}`;
     feedback.style.color = '#247447';
     cloudSyncStatus('อัปเดตฐานข้อมูลกลางแล้ว');
   } catch (error) {
