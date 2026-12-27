@@ -56,6 +56,28 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 @media(max-width:760px){.wp-approval-page .work-page-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;margin:0 10px 14px!important;padding:0!important;overflow:visible!important}.wp-approval-page .work-page-nav a{min-height:126px!important;padding:14px 12px!important;border-radius:14px!important;font-size:14px!important}.wp-approval-page .work-page-nav a:after{right:9px;width:48px;height:48px;border-width:2px;font-size:23px}.wp-approval-page .work-page-nav a .menu-icon{width:30px!important;height:30px!important;border-radius:9px;font-size:16px!important}}
 @media(max-width:390px){.wp-approval-page .work-page-nav{grid-template-columns:1fr}.wp-approval-page .work-page-nav a{min-height:86px!important;flex-direction:row!important;align-items:center!important;gap:12px!important}.wp-approval-page .work-page-nav a:after{width:42px;height:42px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){.wp-approval-page .work-page-nav a{transition:none!important}}
+
+/* Reuse the exact BL1/BL2 portal workspace-card design on WP Approval. */
+.wp-approval-page .wp-approval-workspace-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin:0 clamp(12px,3.4%,52px) 24px;padding:0}
+.wp-approval-page .wp-approval-workspace-cards .workspace-card{--accent:#fff;position:relative;isolation:isolate;min-width:0;min-height:250px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:24px clamp(18px,2.4vw,34px);overflow:hidden;border:2px solid #fff;border-radius:20px;background:linear-gradient(105deg,rgba(0,54,145,.97),rgba(0,83,183,.86)),url('assets/mrt-maintenance.webp') center/cover;box-shadow:0 10px 24px #183c7730;transition:transform .2s,box-shadow .2s;text-decoration:none;color:#fff}
+.wp-approval-page .wp-approval-workspace-cards .workspace-card:before{content:"";position:absolute;z-index:-1;right:-20px;bottom:-70px;width:280px;height:230px;background:url('assets/mrt-maintenance.webp') center/cover;opacity:.2;mix-blend-mode:screen;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.wp-approval-page .wp-approval-workspace-cards .workspace-card:after{content:"Ⓜ";position:absolute;right:24px;top:50%;transform:translateY(-50%);width:94px;height:94px;border:4px solid rgba(255,255,255,.58);border-radius:50%;display:grid;place-items:center;color:#fff;font-size:48px;opacity:.9;pointer-events:none}
+.wp-approval-page .wp-approval-workspace-cards .workspace-card.ble{background:linear-gradient(105deg,rgba(173,101,0,.97),rgba(224,153,20,.86)),url('assets/mrt-maintenance.webp') center/cover;border-color:#fff0c4}
+.wp-approval-page .wp-approval-workspace-cards .workspace-card.ble:before{opacity:.22;mix-blend-mode:soft-light}
+.wp-approval-page .wp-approval-workspace-cards .workspace-card .workspace-index{position:absolute;right:18px;top:14px;color:#ffffffb8;font:600 11px Kanit,sans-serif;letter-spacing:1px}
+.wp-approval-page .wp-approval-workspace-cards .workspace-symbol{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;margin-bottom:8px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff20;color:#fff;font-size:21px}
+.wp-approval-page .wp-approval-workspace-cards .workspace-mark{position:relative;z-index:1;color:#fff;font:800 clamp(2rem,3vw,3rem)/1 Kanit,sans-serif;letter-spacing:.2px}
+.wp-approval-page .wp-approval-workspace-cards .workspace-area{position:relative;z-index:1;margin-top:4px;color:#ffd13f;font:700 1.05rem Kanit,sans-serif}
+.wp-approval-page .wp-approval-workspace-cards .workspace-name{position:relative;z-index:1;margin-top:6px;color:#fff;font:600 11px Kanit,sans-serif;letter-spacing:.7px}
+.wp-approval-page .wp-approval-workspace-cards .workspace-desc{position:relative;z-index:1;margin-top:8px;max-width:88%;color:#fff;font:400 13px Kanit,sans-serif;line-height:1.45;text-shadow:0 1px 5px #0006}
+.wp-approval-page .wp-approval-workspace-cards .workspace-action{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-top:13px;padding:8px 22px;border:1px solid #ffe18a;border-radius:30px;background:linear-gradient(110deg,#ffdc64,#f6b92f);color:#132c51;font:700 14px Kanit,sans-serif;box-shadow:0 3px 10px #0002;transition:transform .2s}
+.wp-approval-page .wp-approval-workspace-cards .workspace-card.ble .workspace-action{background:#fff;color:#704000;border-color:#fff}
+.wp-approval-page .wp-approval-workspace-cards .workspace-action b{font-size:1.2rem}
+.wp-approval-page .wp-approval-workspace-cards .workspace-card:hover,.wp-approval-page .wp-approval-workspace-cards .workspace-card:focus-visible{transform:translateY(-4px);box-shadow:0 16px 32px #183c7740;outline:3px solid #f1c34e;outline-offset:2px}
+.wp-approval-page .wp-approval-workspace-cards .workspace-card.is-current{outline:3px solid #f1c34e;outline-offset:2px}
+@media(max-width:900px){.wp-approval-page .wp-approval-workspace-cards{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 14px 18px}}
+@media(max-width:600px){.wp-approval-page .wp-approval-workspace-cards{gap:10px;margin:0 10px 16px}.wp-approval-page .wp-approval-workspace-cards .workspace-card{min-height:205px;padding:18px 14px;border-radius:13px}.wp-approval-page .wp-approval-workspace-cards .workspace-card:after{right:10px;top:26px;transform:none;width:46px;height:46px;font-size:23px;border-width:2px}.wp-approval-page .wp-approval-workspace-cards .workspace-index{right:9px;top:78px;font-size:8px}.wp-approval-page .wp-approval-workspace-cards .workspace-mark{font-size:2rem}.wp-approval-page .wp-approval-workspace-cards .workspace-area{font-size:.9rem}.wp-approval-page .wp-approval-workspace-cards .workspace-name{font-size:8px;letter-spacing:.3px}.wp-approval-page .wp-approval-workspace-cards .workspace-desc{font-size:.7rem;max-width:95%}.wp-approval-page .wp-approval-workspace-cards .workspace-action{margin-top:10px;padding:7px 12px;font-size:.72rem;gap:6px}}
+@media(max-width:390px){.wp-approval-page .wp-approval-workspace-cards{grid-template-columns:1fr}.wp-approval-page .wp-approval-workspace-cards .workspace-card{min-height:170px}.wp-approval-page .wp-approval-workspace-cards .workspace-card:after{right:22px;top:50%;transform:translateY(-50%);width:74px;height:74px;font-size:38px}.wp-approval-page .wp-approval-workspace-cards .workspace-index{right:12px;top:12px}.wp-approval-page .wp-approval-workspace-cards .workspace-mark{font-size:2.8rem}}
 </style>
 </head>
 <body class="app-body wp-approval-page">
@@ -64,10 +86,34 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
  <a class="bpe-brand" href="index.html" aria-label="BPE หน้าหลัก"><span class="bpe-brand-mark">BPE</span><span class="bpe-brand-caption">Better Solution. Brighter Future.</span></a>
  <div class="app-brand"><h1>Work Permit</h1><p>ระบบขออนุญาตทำงาน</p></div>
 </header>
-<nav class="work-page-nav" aria-label="เมนู Work Permit">
-  <a href="work-permit-ibl.html?view=orders"><span class="menu-icon" aria-hidden="true">⌂</span>รายการ Work Order</a>
-  <a href="work-permit-ibl.html?view=permits"><span class="menu-icon" aria-hidden="true">▣</span>Permit ที่ขอแล้ว</a>
-  <a href="https://bpefrc-tech.github.io/Work/wp-approval.html" target="_self" class="is-active" aria-current="page"><span class="menu-icon" aria-hidden="true">▦</span>WP Approval</a>
+<nav class="workspace-grid wp-approval-workspace-cards" aria-label="เมนู Work Permit">
+  <a class="workspace-card ibl" href="work-permit-ibl.html?view=orders" aria-label="เปิดรายการ Work Order">
+    <span class="workspace-index">01</span>
+    <span class="workspace-symbol" aria-hidden="true">⌂</span>
+    <span class="workspace-mark">WO</span>
+    <span class="workspace-area">รายการ Work Order</span>
+    <span class="workspace-name">WORK ORDER MANAGEMENT</span>
+    <span class="workspace-desc">เลือกและตรวจสอบรายการงานเพื่อดำเนินการขออนุญาต</span>
+    <span class="workspace-action">เปิดรายการ <b aria-hidden="true">→</b></span>
+  </a>
+  <a class="workspace-card ble" href="work-permit-ibl.html?view=permits" aria-label="เปิด Permit ที่ขอแล้ว">
+    <span class="workspace-index">02</span>
+    <span class="workspace-symbol" aria-hidden="true">▣</span>
+    <span class="workspace-mark">PERMIT</span>
+    <span class="workspace-area">Permit ที่ขอแล้ว</span>
+    <span class="workspace-name">SAVED WORK PERMITS</span>
+    <span class="workspace-desc">ตรวจสอบรายการ Permit และสถานะคำขอที่บันทึกไว้</span>
+    <span class="workspace-action">เปิดรายการ <b aria-hidden="true">→</b></span>
+  </a>
+  <a class="workspace-card ibl is-current" href="https://bpefrc-tech.github.io/Work/wp-approval.html" target="_self" aria-current="page" aria-label="WP Approval หน้าปัจจุบัน">
+    <span class="workspace-index">03</span>
+    <span class="workspace-symbol" aria-hidden="true">▦</span>
+    <span class="workspace-mark">WP</span>
+    <span class="workspace-area">WP Approval</span>
+    <span class="workspace-name">WORK PERMIT APPROVAL</span>
+    <span class="workspace-desc">ระบบตรวจสอบและอนุมัติใบอนุญาตปฏิบัติงาน</span>
+    <span class="workspace-action">หน้าปัจจุบัน <b aria-hidden="true">✓</b></span>
+  </a>
 </nav>
 <main class="page">
  <div class="topline"><span class="statusline" id="connection">กำลังเชื่อมต่อฐานข้อมูลกลาง…</span></div> <header class="hero"><div class="kicker">MRT ELECTRICAL MAINTENANCE · WORK PERMIT</div><h1>ระบบอนุมัติใบอนุญาตทำงาน</h1><p>WP Approval · BL1 (IBL) · BL2 (BLE)</p><span class="hero-motto">SAFETY FIRST · PREVENTIVE MAINTENANCE</span><span class="hero-mark" aria-hidden="true">ϟ</span></header>
