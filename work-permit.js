@@ -481,9 +481,18 @@ function sameWorkOrder(a, b) {
     normalizeWorkOrder(a.workOrder) !== '' &&
     normalizeWorkOrder(a.workOrder) === normalizeWorkOrder(b.workOrder);
 }
+function workOrderStatus(row) {
+  const source = row?.sourceData || row?.legacySource || {};
+  return String(row?.status ?? row?.Status ?? row?.['Work Status'] ?? row?.['Job Status'] ??
+    source?.Status ?? source?.['Work Status'] ?? source?.['Job Status'] ?? '').trim();
+}
+function workOrderConcession(row) {
+  const source = row?.sourceData || row?.legacySource || {};
+  return String(row?.concession ?? row?.Concession ?? row?.bl ?? row?.BL ??
+    source?.Concession ?? source?.concession ?? '').trim().toUpperCase();
+}
 function isFinishedWorkOrder(row) {
-  // These Work Order statuses must never be offered for Permit creation.
-  const status = String(row?.status ?? '').trim().toUpperCase().replace(/\s+/g, '');
+  const status = workOrderStatus(row).toUpperCase().replace(/\s+/g, '');
   return ['COMPLETE', 'FINISH', 'WDVMMNGAPPR'].includes(status);
 }
 function activePermitForOrder(row) {
@@ -538,8 +547,10 @@ function workOrderSourceDetails(row) {
 }
 function renderOrders() {
   const query = $('order-search').value.trim().toLowerCase(), type = $('type-filter').value;
+  const selectedConcession = currentGroup === 'IBL' ? 'BL1' : 'BL2';
   const rows = workOrders.filter(row =>
     !isFinishedWorkOrder(row) &&
+    workOrderConcession(row) === selectedConcession &&
     (allGroupsView || row.group === currentGroup) &&
     (type === 'ALL' || row.type === type) &&
     `${row.workOrder} ${row.description} ${row.type}`.toLowerCase().includes(query)
@@ -548,7 +559,7 @@ function renderOrders() {
   $('orders-empty').hidden = rows.length > 0;
   $('orders-body').innerHTML = rows.map((row,i) => {
     const activePermit = activePermitForOrder(row);
-    const workStatus = String(row.status ?? '').trim();
+    const workStatus = workOrderStatus(row);
     const statusLabel = workStatus || 'ไม่ระบุสถานะงาน';
     const statusClassName = /assign/i.test(workStatus) ? 'work-order-status--assigned' : /complete|closed|เสร็จ|ปิดงาน/i.test(workStatus) ? 'work-order-status--complete' : /cancel|ยกเลิก/i.test(workStatus) ? 'work-order-status--cancelled' : 'work-order-status--default';
     const missingRequired = workOrderMissingRequiredFields(row);
