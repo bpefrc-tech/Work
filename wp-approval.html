@@ -29,7 +29,7 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
 <body>
 <main class="page">
  <div class="topline"><a class="back" href="index.html">← กลับหน้าหลัก BPE</a><span class="statusline" id="connection">กำลังเชื่อมต่อฐานข้อมูลกลาง…</span></div>
- <header class="hero"><div class="kicker">BPE · WORK PERMIT MANAGEMENT</div><h1>WP Approval</h1><p>รายการ Work Permit ที่ได้รับการอนุมัติแล้วเท่านั้น</p></header>
+ <header class="hero"><div class="kicker">BPE · WORK PERMIT MANAGEMENT</div><h1>WP Approval</h1><p>รวมคำขอจาก BL1 · IBL และ BL2 · BLE โดยแสดงเฉพาะรายการที่สถานะเป็น “อนุมัติ”</p></header>
  <section class="toolbar" aria-label="ตัวกรองรายการ">
   <div class="tabs" role="tablist" aria-label="เลือกพื้นที่">
    <button class="tab active" data-area="ALL" aria-selected="true">ทั้งหมด</button><button class="tab" data-area="BL1" aria-selected="false">BL1 · IBL</button><button class="tab" data-area="BL2" aria-selected="false">BL2 · BLE</button>
@@ -58,7 +58,7 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
  let permits=[],area='ALL';
  const clean=v=>String(v??'').trim();
  const normArea=v=>{const s=clean(v).toUpperCase();if(['BL1','IBL'].includes(s))return'BL1';if(['BL2','BLE'].includes(s))return'BL2';return''};
- const approved=p=>['อนุมัติ','APPROVED'].includes(clean(p.status).toUpperCase()==='APPROVED'?'APPROVED':clean(p.status));
+ const approved=p=>clean(p.status)==='อนุมัติ';
  const date=v=>{if(!v)return'—';const d=new Date(v+'T00:00:00');return Number.isNaN(d.getTime())?v:d.toLocaleDateString('th-TH',{day:'2-digit',month:'short',year:'numeric'})};
  const esc=v=>clean(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function load(){
@@ -68,7 +68,7 @@ button,input{font:inherit}.page{max-width:1600px;margin:auto;padding:26px clamp(
   try{
    const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','apikey':KEY},body:JSON.stringify({action:'load',payload:{}})});
    const result=await response.json();if(!response.ok)throw new Error(result.message||result.error||'เชื่อมต่อฐานข้อมูลไม่สำเร็จ');
-   permits=(result.permits||[]).map(r=>{const d=r.data||{};return {...d,id:r.id||d.id,group:normArea(d.bl||d.BL||d.location||r.group_key||r.group||d.group),workOrder:d.workOrder||d.wo||d['Work Order']||'',description:d.description||d.desc||d.Description||'',sap:d.sap||d.SAP||'',approval:d.approval||d.wpApproval||d['WP Approval']||'',startDate:d.startDate||d.start||'',endDate:d.endDate||d.end||'',startTime:d.startTime||d.timeStart||'',endTime:d.endTime||d.timeEnd||'',workTypes:d.workTypes||d.special||d.type||'',requesterName:d.requesterName||d.req||'',pic:d.pic||''};}).filter(p=>p.group&&approved(p));
+   permits=(result.permits||[]).map(r=>{const d=r.data||{};return {...d,id:r.id||d.id,group:normArea(d.concession||d.Concession||d.bl||d.BL||d.location||r.group_key||r.group||d.group),workOrder:d.workOrder||d.wo||d['Work Order']||'',description:d.description||d.desc||d.Description||'',sap:d.sap||d.SAP||'',approval:d.approval||d.wpApproval||d['WP Approval']||'',startDate:d.startDate||d.start||'',endDate:d.endDate||d.end||'',startTime:d.startTime||d.timeStart||'',endTime:d.endTime||d.timeEnd||'',workTypes:d.workTypes||d.special||d.type||'',requesterName:d.requesterName||d.requester||d.req||d['ผู้ขอ']||'',pic:d.pic||d.PIC||'',requestNo:d.requestNo||d.requestNo||d['Permit Req. No.']||'',equipment:d.equipment||d.Equipment||[]};}).filter(p=>p.group&&approved(p));
    $('connection').textContent='เชื่อมต่อฐานข้อมูลกลางแล้ว · อัปเดต '+new Date().toLocaleTimeString('th-TH');
    render();
   }catch(e){$('connection').textContent='โหลดข้อมูลไม่สำเร็จ: '+e.message;$('connection').classList.add('error');$('rows').innerHTML='<tr><td colspan="11" class="empty error">ไม่สามารถดึงข้อมูลได้ กรุณากดรีเฟรชอีกครั้ง</td></tr>';}
