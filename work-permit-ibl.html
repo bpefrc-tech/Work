@@ -8,20 +8,24 @@
   <link rel="stylesheet" href="styles.css?v=work-order-complete-20261227-1">
   <link rel="stylesheet" href="app-mode.css?v=app-interactions-20261225-1">
 <style>
-#permit-area-tabs{min-height:100vh;background:linear-gradient(180deg,#f2f6fb 0%,#ffffff 260px);padding:24px clamp(12px,3vw,32px);box-sizing:border-box}
-.permit-area-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px;margin:0 auto 18px}
-.permit-area-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;flex:1;min-height:86px;padding:14px 20px 14px 82px;border:1px solid #d9e4ef;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#f8fbff 100%);color:#244866;text-align:left;font:700 17px 'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(22,56,92,.07);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
-.permit-area-tab::before{content:attr(data-number);position:absolute;left:20px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#e8f1fa;color:#285a83;font:700 14px 'Prompt',sans-serif;letter-spacing:.3px}
-.permit-area-tab::after{display:block;color:#71869a;font:500 12px 'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;content:'พื้นที่ IBL · รายการ Permit ที่ขอแล้ว'}
-.permit-area-tab[data-area="BL2"]::after{content:'พื้นที่ BLE · รายการ Permit ที่ขอแล้ว'}
-.permit-area-tab:hover{transform:translateY(-2px);border-color:#8eafce;box-shadow:0 9px 22px rgba(22,56,92,.12)}
-.permit-area-tab:focus-visible{outline:3px solid #8fc4ef;outline-offset:3px}
-.permit-area-tab.is-active{border-color:#163f65;background:linear-gradient(120deg,#123453 0%,#1d5a83 100%);color:#fff;box-shadow:0 8px 22px rgba(16,55,87,.22)}
-.permit-area-tab.is-active::before{background:rgba(255,255,255,.16);color:#fff}
-.permit-area-tab.is-active::after{color:#d7e9f8}
-#permit-area-frame{display:block;width:100%;height:calc(100vh - 132px);min-height:560px;border:1px solid #e1e9f1;border-radius:14px;background:#fff;box-shadow:0 5px 20px rgba(22,56,92,.06)}
-@media(max-width:600px){#permit-area-tabs{padding:14px 10px}.permit-area-tabs{gap:9px;margin-bottom:12px}.permit-area-tab{min-height:78px;padding:11px 10px 11px 62px;border-radius:13px;font-size:14px}.permit-area-tab::before{left:11px;width:40px;height:40px;border-radius:12px;font-size:12px}.permit-area-tab::after{font-size:10px}#permit-area-frame{height:calc(100dvh - 112px);min-height:480px;border-radius:10px}}
-@media(max-width:390px){.permit-area-tabs{grid-template-columns:1fr}.permit-area-tab{min-height:70px}}
+#permit-area-tabs{min-height:100vh;background:radial-gradient(circle at 85% 5%,rgba(47,139,226,.22),transparent 28%),linear-gradient(180deg,#eaf3ff 0%,#f7faff 42%,#fff 100%);padding:26px clamp(12px,3vw,36px);box-sizing:border-box}
+.permit-shell-heading{max-width:1480px;margin:0 auto 22px;padding:26px 30px;border-radius:26px;color:#fff;background:linear-gradient(112deg,#082e66 0%,#0759ad 56%,#2d91e8 100%);box-shadow:0 18px 42px rgba(12,75,145,.22);position:relative;overflow:hidden}
+.permit-shell-heading:after{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(255,255,255,.17);border-radius:50%;right:-70px;top:-220px;box-shadow:0 0 0 28px rgba(255,255,255,.04),0 0 0 58px rgba(255,255,255,.035)}
+.permit-shell-kicker{font-size:11px;letter-spacing:2px;color:#b9dcff;font-weight:700}
+.permit-shell-heading h1{font-size:clamp(24px,3vw,36px);margin:5px 0 3px;font-weight:800}
+.permit-shell-heading p{margin:0;color:#d7eaff;font-size:14px}
+.permit-area-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1000px;margin:0 auto 20px}
+.permit-area-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:100px;padding:16px 22px 16px 92px;border:1px solid #d4e3f5;border-radius:22px;background:rgba(255,255,255,.88);color:#173b68;text-align:left;font:800 21px 'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;cursor:pointer;box-shadow:0 9px 24px rgba(25,74,130,.09);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.permit-area-tab:before{content:attr(data-number);position:absolute;left:22px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:52px;height:52px;border-radius:17px;background:#e7f1ff;color:#1263bb;font-size:16px;font-weight:900}
+.permit-area-tab:after{display:block;color:#6b83a2;font:500 12px 'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;content:'พื้นที่ IBL · รายการ Permit ที่ขอแล้ว'}
+.permit-area-tab[data-area="BL2"]:after{content:'พื้นที่ BLE · รายการ Permit ที่ขอแล้ว'}
+.permit-area-tab:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(25,74,130,.15)}
+.permit-area-tab.is-active{border:2px solid #39b8ff;background:linear-gradient(120deg,#063c91 0%,#0875d7 100%);color:#fff;box-shadow:0 0 0 4px rgba(44,167,255,.13),0 12px 30px rgba(0,77,167,.3)}
+.permit-area-tab.is-active:before{background:rgba(255,255,255,.18);color:#fff}
+.permit-area-tab.is-active:after{color:#d6ecff}
+#permit-area-frame{display:block;width:100%;height:calc(100vh - 300px);min-height:660px;border:1px solid #dce8f7;border-radius:24px;background:#fff;box-shadow:0 14px 38px rgba(20,64,116,.1)}
+@media(max-width:700px){#permit-area-tabs{padding:14px 9px}.permit-shell-heading{padding:20px;border-radius:18px;margin-bottom:14px}.permit-area-tabs{gap:9px;margin-bottom:12px}.permit-area-tab{min-height:78px;padding:11px 8px 11px 61px;border-radius:15px;font-size:15px}.permit-area-tab:before{left:10px;width:40px;height:40px;border-radius:12px;font-size:12px}#permit-area-frame{height:calc(100dvh - 245px);min-height:600px;border-radius:14px}}
+@media(max-width:390px){.permit-area-tabs{grid-template-columns:1fr}.permit-area-tab{min-height:68px}}
 @media(prefers-reduced-motion:reduce){.permit-area-tab{transition:none}}
 </style>
 <script>
@@ -39,9 +43,10 @@ document.addEventListener('DOMContentLoaded',()=>{
 </head>
 <body class="app-body" data-work-group="IBL">
 <section id="permit-area-tabs" hidden aria-label="เลือกพื้นที่ Permit">
+  <div class="permit-shell-heading"><div class="permit-shell-kicker">BPE FIELD WORKSPACE</div><h1>Permit ที่ขอแล้ว</h1><p>WORK PERMIT MANAGEMENT · SAFETY FIRST · WORK SMART</p></div>
   <nav class="permit-area-tabs" role="tablist" aria-label="พื้นที่ Permit">
-    <button type="button" class="permit-area-tab is-active" role="tab" aria-selected="true" data-area="BL1">BL1 (IBL)</button>
-    <button type="button" class="permit-area-tab" role="tab" aria-selected="false" data-area="BL2">BL2 (BLE)</button>
+    <button type="button" class="permit-area-tab is-active" role="tab" aria-selected="true" data-area="BL1" data-number="BL1">BL1 (IBL)</button>
+    <button type="button" class="permit-area-tab" role="tab" aria-selected="false" data-area="BL2" data-number="BL2">BL2 (BLE)</button>
   </nav>
   <iframe id="permit-area-frame" title="รายการ Permit ตามพื้นที่" src="work-permit-ibl.html?view=permits&amp;embed=1"></iframe>
 </section>
@@ -73,7 +78,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   </section>
   <section class="panel panel--permits" id="permits">
     <div class="mobile-section-intro"><span class="section-chip">02 / MY REQUESTS</span><h2>ติดตามคำขอของฉัน</h2><p>ตรวจสอบสถานะและหมายเหตุจากผู้ดูแล</p></div>
-    <div class="panel-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>Permit ที่ขอแล้ว</h2></div><span class="count" id="permit-count">0 รายการ</span></div>
+    <div class="permit-premium-hero"><div><span class="permit-premium-kicker">BPE WORK · WORK PERMIT MANAGEMENT</span><h2>Permit ที่ขอแล้ว</h2><p>ตรวจสอบรายการคำขอและติดตามสถานะ Permit ของพื้นที่นี้</p></div><span class="permit-premium-shield" aria-hidden="true">✓</span></div>
+    <div class="permit-premium-stats" aria-label="สรุปสถานะ Permit">
+      <div class="permit-stat permit-stat--all"><span class="permit-stat-icon">▤</span><div><small>ทั้งหมด</small><strong id="permit-stat-total">0</strong></div></div>
+      <div class="permit-stat permit-stat--approved"><span class="permit-stat-icon">✓</span><div><small>อนุมัติ</small><strong id="permit-stat-approved">0</strong></div></div>
+      <div class="permit-stat permit-stat--pending"><span class="permit-stat-icon">◷</span><div><small>รออนุมัติ</small><strong id="permit-stat-pending">0</strong></div></div>
+      <div class="permit-stat permit-stat--other"><span class="permit-stat-icon">×</span><div><small>สถานะอื่น</small><strong id="permit-stat-other">0</strong></div></div>
+    </div>
+    <div class="panel-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>รายการ Permit</h2></div><span class="count" id="permit-count">0 รายการ</span></div>
     <div class="toolbar"><input id="permit-search" type="search" placeholder="ค้นหาเลข WO หรือ WP Approval" aria-label="ค้นหา Permit"><select id="permit-month-filter" aria-label="เลือกดู Permit ตามเดือน"><option value="ALL">ทุกเดือน</option></select></div>
     <div id="permits-month-groups"></div>
     <p class="empty-note" id="permits-empty">ยังไม่มี Permit ที่บันทึกไว้</p>
@@ -97,6 +109,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="dialog-actions"><button class="button button--quiet" type="button" id="cancel-dialog">ยกเลิก</button><button class="button button--primary" type="submit">บันทึก Permit</button></div>
 </form>
 </dialog>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="work-permit.js?v=permit-area-tabs-20261227-2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="work-permit.js?v=permit-premium-20261227-3"></script>
 <script src="app-mode.js?v=app-interactions-20261225-1"></script>
 </body></html>
