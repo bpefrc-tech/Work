@@ -1356,7 +1356,7 @@ async function initializeCloudAccess() {
     cloudSyncStatus('เชื่อมต่อฐานข้อมูลกลางแล้ว');
     renderAll();
     startWorkRealtime();
-    if (location.hash === '#import-data') setTimeout(() => $('excel-import').click(), 250);
+    if (location.hash === '#import-data') document.getElementById('import-data')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch (error) {
     console.error('Cloud initialization failed:', error);
     if (dashboard) dashboard.hidden = false;
