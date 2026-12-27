@@ -234,3 +234,21 @@ body:has(> .page) th{background:#eaf1f5!important;border-bottom:2px solid #d5e0e
   .portal .header-tool-icon{display:none!important}
   .portal .header-tool-copy strong{font-size:8px!important}
 }
+
+
+/* Desktop-first portal header. Mobile layout will be handled separately later. */
+@media(max-width:1100px){
+  .portal .header{
+    flex-direction:row!important;flex-wrap:nowrap!important;
+    align-items:center!important;justify-content:space-between!important;
+    gap:14px!important;padding:9px 18px!important;
+  }
+  .portal .brand{width:auto!important;min-width:210px!important;flex:0 0 auto!important}
+  .portal .header-actions{
+    width:auto!important;min-width:520px!important;flex:1 1 620px!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  .portal .header-actions:has(.install-pill[hidden]){
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
