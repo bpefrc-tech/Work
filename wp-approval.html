@@ -3,7 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+  <meta name="theme-color" content="#102f50">
+  <title>WP Approval | BPE WORK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{font-family:'IBM Plex Sans Thai',sans-serif;color:#20364b;background:#f2f5f9;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}
+    body{margin:0;min-width:320px;background:linear-gradient(180deg,#eaf0f6 0,#f4f6f9 230px,#f4f6f9 100%)}
+    .topbar{background:linear-gradient(115deg,#0d2946 0%,#163e63 58%,#245b7d 100%);color:#fff;padding:18px clamp(14px,3vw,38px);box-shadow:0 6px 22px #102f5026}
+    .topbar-inner{max-width:1800px;margin:auto;display:flex;align-items:center;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid #d5b66a;border-radius:13px;color:#f3d58b;font:700 16px Arial,sans-serif;letter-spacing:1px;background:#ffffff0d;box-shadow:inset 0 0 0 3px #ffffff08}
+    .brand-copy h1{font:700 clamp(19px,2.5vw,26px) 'IBM Plex Sans Thai',sans-serif;margin:0;letter-spacing:.1px}
+    .brand-copy p{margin:2px 0 0;color:#d7e5f1;font-size:12px}
+    .top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+    .back{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid #ffffff45;border-radius:9px;color:#fff;text-decoration:none;font-size:12px;background:#ffffff0d}
+    .back:hover{background:#ffffff1c}
+    main{max-width:1800px;margin:auto;padding:22px clamp(10px,2.5vw,34px) 28px}
+    .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 2px 16px}
+    .eyebrow{margin:0 0 4px;color:#9b762d;font-size:10px;font-weight:700;letter-spacing:1.7px}
+    .intro h2{margin:0;color:#173a5a;font-size:clamp(20px,2.5vw,27px);font-weight:700}
+    .intro p{margin:4px 0 0;color:#64778a;font-size:12px}
+    .separation-note{flex:none;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #e4d4ae;border-radius:999px;background:#fffaf0;color:#806126;font-size:11px;font-weight:600}
+    .tabs-shell{padding:8px;border:1px solid #dce4ec;border-radius:15px;background:#fff;box-shadow:0 8px 28px #173a5a0c}
+    .tabs{display:flex;gap:8px}
+    .tab{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-height:52px;padding:10px 16px;border:1px solid #dce5ed;border-radius:10px;background:#f6f8fa;color:#49627a;font:600 14px 'IBM Plex Sans Thai',sans-serif;cursor:pointer;transition:.18s ease}
+    .tab:hover{border-color:#b7c8d7;background:#eef4f8}
+    .tab[aria-selected="true"]{border-color:#173e60;background:linear-gradient(110deg,#123453,#1d5278);color:#fff;box-shadow:0 4px 12px #153d5e25}
+    .tab-code{display:inline-grid;place-items:center;min-width:42px;height:27px;padding:0 7px;border-radius:7px;background:#dce8f1;color:#173e60;font:700 11px Arial,sans-serif;letter-spacing:.4px}
+    .tab[aria-selected="true"] .tab-code{background:#d8bd7b;color:#24384b}
+    .frame-card{margin-top:12px;overflow:hidden;border:1px solid #dce4ec;border-radius:13px;background:#fff;box-shadow:0 8px 28px #173a5a0c}
+    .frame-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid #e8edf2;background:#fbfcfd}
+    .frame-label{display:flex;align-items:center;gap:8px;color:#23445f;font-size:12px;font-weight:700}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:#279765;box-shadow:0 0 0 3px #2797651a}
+    .frame-hint{color:#8190a0;font-size:10px}
+    .page-frame{display:block;width:100%;height:calc(100vh - 245px);min-height:760px;border:0;background:#f3f6fa}
+    .page-frame[hidden]{display:none}
+    footer{text-align:center;padding:4px 12px 20px;color:#8a98a7;font-size:10px}
+    footer strong{color:#526c83;letter-spacing:1px}
+    @media(max-width:640px){
+      .topbar{padding:13px 12px}.topbar-inner{gap:10px}.brand-mark{width:40px;height:40px;border-radius:10px;font-size:13px}.brand-copy h1{font-size:18px}.brand-copy p{font-size:10px}.back{font-size:11px;padding:7px 9px;min-height:38px}
+      main{padding:16px 8px 20px}.intro{display:block;margin:0 4px 12px}.separation-note{display:inline-flex;margin-top:10px}
+      .tabs-shell{padding:6px;border-radius:12px}.tabs{gap:6px}.tab{min-height:50px;padding:8px 6px;gap:5px;flex-direction:column;font-size:12px}.tab-code{height:22px;min-width:38px;font-size:10px}
+      .frame-card{margin-top:9px;border-radius:10px}.frame-head{padding:9px 10px}.frame-hint{font-size:9px}.page-frame{height:calc(100vh - 220px);min-height:760px}
+    }
+  </style>
 </head>
-<body></body>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">BPE</div>
+        <div class="brand-copy"><h1>WP Approval</h1><p>WORK PERMIT MANAGEMENT SYSTEM</p></div>
+      </div>
+      <div class="top-actions"><a class="back" href="index.html">← หน้าหลัก</a></div>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">BPE WORKSPACE / CONSOLIDATED VIEW</p><h2>Work Permit Center</h2><p>รวมหน้าจัดการ Work Permit ของทั้งสองพื้นที่ไว้ในหน้าเดียว</p></div>
+      <div class="separation-note"><span aria-hidden="true">◆</span> แยกข้อมูล BL1 / BL2 ตามพื้นที่</div>
+    </section>
+    <section class="tabs-shell" aria-label="เลือกพื้นที่ Work Permit">
+      <div class="tabs" role="tablist" aria-label="พื้นที่ปฏิบัติงาน">
+        <button class="tab" id="tab-bl1" type="button" role="tab" aria-selected="true" aria-controls="frame-bl1" data-group="bl1"><span class="tab-code">BL1</span><span>IBL</span></button>
+        <button class="tab" id="tab-bl2" type="button" role="tab" aria-selected="false" aria-controls="frame-bl2" data-group="bl2"><span class="tab-code">BL2</span><span>BLE</span></button>
+      </div>
+    </section>
+    <section class="frame-card">
+      <div class="frame-head"><div class="frame-label"><span class="live-dot"></span><span id="active-label">Work Permit BL1 (IBL)</span></div><span class="frame-hint">เปลี่ยนพื้นที่ได้จากแท็บด้านบน</span></div>
+      <iframe class="page-frame" id="frame-bl1" title="Work Permit BL1 IBL" src="work-permit-ibl.html"></iframe>
+      <iframe class="page-frame" id="frame-bl2" title="Work Permit BL2 BLE" src="work-permit-ble.html" hidden></iframe>
+    </section>
+  </main>
+  <footer><strong>BPE WORK</strong> &nbsp;·&nbsp; Safety First · Work Smart · Together</footer>
+  <script>
+    (() => {
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const frames = { bl1: document.getElementById('frame-bl1'), bl2: document.getElementById('frame-bl2') };
+      const label = document.getElementById('active-label');
+      function activate(group, focus = false) {
+        const isBl1 = group === 'bl1';
+        tabs.forEach(tab => {
+          const active = tab.dataset.group === group;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          if (active && focus) tab.focus();
+        });
+        frames.bl1.hidden = !isBl1;
+        frames.bl2.hidden = isBl1;
+        label.textContent = isBl1 ? 'Work Permit BL1 (IBL)' : 'Work Permit BL2 (BLE)';
+        try { history.replaceState(null, '', isBl1 ? '#BL1' : '#BL2'); } catch (_) {}
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activate(tab.dataset.group));
+        tab.addEventListener('keydown', event => {
+          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault();
+            activate(tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].dataset.group, true);
+          }
+        });
+      });
+      activate(location.hash.toUpperCase() === '#BL2' ? 'bl2' : 'bl1');
+    })();
+  </script>
+</body>
 </html>
