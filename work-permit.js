@@ -103,6 +103,32 @@ async function ensureCloudReady() {
   // before refusing an edit; initializeCloudAccess reloads authoritative rows.
   if (!cloudReady) {
     cloudInitializationPromise = initializeCloudAccess();
+if (new URLSearchParams(location.search).get('portalImport') === '1') {
+  cloudInitializationPromise.then(async () => {
+    try {
+      const db = await openImportedDocumentsDB();
+      const item = await new Promise((resolve, reject) => {
+        const tx = db.transaction(IMPORTED_DOCUMENTS_STORE, 'readonly');
+        const req = tx.objectStore(IMPORTED_DOCUMENTS_STORE).get('portal-pending-import');
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      db.close();
+      if (!item || !item.blob) throw new Error('ไม่พบไฟล์แนบ กรุณาเลือกไฟล์อีกครั้ง');
+      const input = document.getElementById('excel-import');
+      if (!input) throw new Error('ไม่พบช่องรับไฟล์ในหน้า Work Permit');
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([item.blob], item.name, { type: item.type, lastModified: item.lastModified || Date.now() }));
+      input.files = transfer.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    } catch (error) {
+      const feedback = document.getElementById('import-feedback');
+      if (feedback) { feedback.textContent = 'แนบไฟล์ไม่สำเร็จ: ' + (error && error.message || 'กรุณาลองใหม่'); feedback.style.color = '#a33333'; }
+      else alert('แนบไฟล์ไม่สำเร็จ: ' + (error && error.message || 'กรุณาลองใหม่'));
+    }
+  });
+}
+
     await cloudInitializationPromise;
   }
   return cloudReady;
