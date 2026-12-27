@@ -234,9 +234,9 @@ function normalizePermitData(source = {}) {
     workTypes: list(pick('workTypes', 'workType', 'ประเภทงาน', 'ประเภท', 'special')).map(String),
     equipment: list(pick('equipment', 'Equipment', 'อุปกรณ์ที่ใช้')).map(String),
     startDate: String(pick('startDate', 'Start Date', 'วันที่เริ่ม', 'วันที่เริ่มปฏิบัติงาน', 'start')).trim(),
-    endDate: String(pick('endDate', 'End Date', 'วันที่สิ้นสุด', 'วันที่สิ้นสุดการปฏิบัติงาน', 'end')).trim(),
+    endDate: String(pick('endDate', 'End Date', 'วันที่สิ้นสุด', 'วันที่สิ้นสุดการปฏิบัติงาน', 'Target Finish', 'target_finish', 'dateEnd', 'end_date', 'end')).trim(),
     startTime: String(pick('startTime', 'Start Time', 'เวลาเริ่ม', 'เวลาเข้าทำงาน', 'timeStart')).trim(),
-    endTime: String(pick('endTime', 'End Time', 'เวลาสิ้นสุด', 'timeEnd')).trim(),
+    endTime: String(pick('endTime', 'End Time', 'เวลาสิ้นสุด', 'เวลาสิ้นสุดการปฏิบัติงาน', 'timeEnd', 'time_end')).trim(),
     status: String(pick('status', 'Status', 'สถานะ')).trim()
   };
 }
@@ -764,7 +764,7 @@ function isExpiryReRequestRule() {
 }
 function activePermitForOrder(row) {
   if (isExpiryReRequestRule()) {
-    // Any existing BL1 Permit blocks a new request until its exact end date/time
+    // Any existing BL1/BL2 Permit blocks a new request until its exact end date/time
     // has passed, regardless of request / approval number or displayed status.
     return permits.find(p => sameWorkOrderAnywhere(p, row) && !isPermitExpired(p));
   }
