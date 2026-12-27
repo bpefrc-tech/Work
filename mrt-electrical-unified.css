@@ -123,7 +123,7 @@ body:has(> .page) .stat:before{background:var(--mrt-gold)!important}
 body:has(> .page) .panelhead{background:linear-gradient(90deg,#f5f8fa,#fff)!important}
 body:has(> .page) th{background:#eaf1f5!important;border-bottom:2px solid #d5e0e7!important}
 @media(max-width:760px){
-  body.app-body .work-page-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  body.app-body .work-page-nav{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:7px!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}body.app-body .work-page-nav::-webkit-scrollbar{display:none}body.app-body .work-page-nav a{flex:0 0 auto!important;white-space:nowrap!important}
   body.app-body .work-page-nav a{min-height:42px;padding:8px 6px!important;font-size:11px!important}
   body.app-body .app-header{gap:10px!important;padding:14px!important;flex-wrap:wrap}
   body.app-body .app-brand{margin-left:auto}
