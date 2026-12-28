@@ -7,40 +7,53 @@
 <meta name="description" content="BPE Work Permit mobile navigation">
 <title>BPE Work · Mobile</title>
 <style>
-:root{--red:#b20f32;--navy:#153a60;--ink:#252a31;--muted:#777c84;--line:#eadde1;--rose:#fff0f2;--paper:#fffafb}
+:root{--navy:#102d4d;--navy2:#17466f;--blue:#2e75a8;--gold:#e3b84f;--ink:#172b40;--muted:#748293;--line:#e6edf3;--paper:#f4f7fa;--red:#b31b3a}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:Kanit,"Noto Sans Thai",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper)}
-body{min-height:100svh;background:radial-gradient(ellipse at 85% 35%,rgba(255,203,212,.42),transparent 42%),radial-gradient(ellipse at 15% 85%,rgba(255,220,225,.5),transparent 38%),linear-gradient(150deg,#fff 0%,#fff9fa 54%,#ffedf0 100%);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;gap:12px;padding:22px 20px 16px}
-.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#173e69,#071e40);border:2px solid #4eb9b5;color:white;font-size:16px;font-weight:900;box-shadow:0 4px 14px #173e692b}
-.brand{min-width:0}.brand strong{display:block;color:#153a60;font-size:18px;font-weight:800;line-height:1.2}.brand span{display:block;color:#66798c;font-size:10px;font-weight:600;letter-spacing:.6px;margin-top:3px}
-main{max-width:620px;margin:0 auto;padding:8px 20px 22px}
-.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#b48739}
-h1{font-size:25px;line-height:1.25;color:#173b60;margin:6px 0 7px;font-weight:800}
-.intro{font-size:13px;color:#717983;line-height:1.65;margin:0}
-.rule{height:1px;background:linear-gradient(90deg,transparent,#e7cbd1,transparent);margin:22px 0}
-.shortcut-title{font-size:12px;font-weight:700;color:#8a5963;margin:0 0 10px}
+body{min-height:100svh;padding-bottom:calc(105px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#102d4d 0,#153e64 290px,#f3f6f9 290px,#f3f6f9 100%)}
+.top{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:18px 19px 15px;color:#fff}
+.logo{width:46px;height:46px;display:grid;place-items:center;flex:0 0 46px;border-radius:50%;background:#fff;color:var(--navy);border:2px solid #55c2bd;font-size:15px;font-weight:950;box-shadow:0 4px 15px #071b304d}
+.brand{min-width:0}.brand strong{display:block;color:#fff;font-size:16px;font-weight:800;line-height:1.2}.brand span{display:block;color:#c5d7e7;font-size:9px;font-weight:650;letter-spacing:.75px;margin-top:4px}
+main{max-width:620px;margin:0 auto;padding:7px 17px 24px}
+.hero{position:relative;overflow:hidden;min-height:184px;padding:22px 20px 20px;border:1px solid #ffffff2b;border-radius:23px;background:linear-gradient(115deg,#0d2744f5 0%,#164b78ed 62%,#236c96e8 100%);color:#fff;box-shadow:0 14px 30px #0d29472b}
+.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid #a9d6ed24;border-radius:50%;width:245px;height:245px;right:-95px;top:-95px;box-shadow:0 0 0 22px #a9d6ed0b,0 0 0 48px #a9d6ed09,0 0 0 78px #a9d6ed07}
+.hero:after{width:7px;height:7px;right:48px;top:42px;background:#e3b84f;border:0;box-shadow:-73px 70px 0 1px #a9d6ed, -130px 23px 0 0 #a9d6ed, -44px 128px 0 1px #a9d6ed}
+.hero-content{position:relative;z-index:1;max-width:85%}
+.eyebrow{font-size:9px;letter-spacing:1.7px;font-weight:800;color:#f0ca70}
+h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
+.intro{font-size:11px;color:#d6e4f0;line-height:1.7;margin:0;max-width:280px}
+.hero-foot{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:6px 10px;border:1px solid #ffffff36;border-radius:30px;background:#ffffff12;color:#f8e7b8;font-size:9px;font-weight:700}
+.hero-foot:before{content:"";width:6px;height:6px;border-radius:50%;background:#55d39b;box-shadow:0 0 0 3px #55d39b22}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:23px 2px 11px}
+.section-head strong{font-size:13px;color:#193c5c;font-weight:800}
+.section-head small{font-size:9px;color:#8794a1}
 .shortcut{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{display:flex;align-items:center;gap:11px;min-height:78px;padding:13px;border:1px solid #f0dfe3;border-radius:17px;background:#ffffffd9;color:var(--ink);text-decoration:none;box-shadow:0 6px 18px #8d42500d}
-.tile:active{transform:scale(.985)}
-.tile-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:13px;background:#fbe3e8;color:var(--red);font-size:19px;font-weight:800}
-.tile strong{display:block;font-size:12px;color:#27394b;line-height:1.35}.tile small{display:block;font-size:9px;color:#89919a;margin-top:3px;line-height:1.35}
-.note{margin-top:18px;padding:13px 15px;border:1px solid #f0e2e5;border-radius:15px;background:#ffffffa8;color:#7a6870;font-size:10px;line-height:1.6}
-.bottom-nav{position:fixed;z-index:10;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:7px;border:1px solid #e4c7ce;border-radius:28px;background:rgba(255,250,251,.94);box-shadow:0 8px 28px #71374620;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.nav-item{min-width:0;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:22px;background:transparent;color:#252a31;text-decoration:none;font:600 10px/1.2 inherit;cursor:pointer;padding:5px 2px}
-.nav-item .ico{font-size:22px;line-height:1.1;font-weight:800}
-.nav-item.active{background:linear-gradient(145deg,#f9dce2,#f4cbd4);color:var(--red)}
-.nav-item:focus-visible,.tile:focus-visible,.more-link:focus-visible{outline:3px solid #d99aa8;outline-offset:2px}
-.sheet-backdrop{position:fixed;inset:0;z-index:20;background:#17263866;display:none;align-items:flex-end;padding:14px}
+.tile{display:flex;align-items:center;gap:10px;min-height:82px;padding:12px 11px;border:1px solid #e5ebf0;border-radius:17px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 5px 16px #173d5c0b;transition:transform .15s,box-shadow .15s}
+.tile:active{transform:scale(.98);box-shadow:0 2px 7px #173d5c15}
+.tile-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:#eaf2f8;color:#174b75;font-size:15px;font-weight:850}
+.tile:nth-child(2) .tile-icon{background:#edf0fb;color:#5b58a2}
+.tile:nth-child(3) .tile-icon,.tile:nth-child(4) .tile-icon{background:#fbf3df;color:#9a7425}
+.tile strong{display:block;font-size:11px;color:#213a52;line-height:1.35;font-weight:800}
+.tile small{display:block;font-size:9px;color:#8794a1;margin-top:4px;line-height:1.35}
+.info-strip{display:flex;align-items:center;gap:10px;margin-top:15px;padding:12px 13px;border:1px solid #e3eaf0;border-radius:14px;background:#ffffffb8}
+.info-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:10px;background:#e8f2f8;color:#1e638f;font-size:15px}
+.info-strip strong{display:block;font-size:10px;color:#30485e}.info-strip small{display:block;font-size:9px;color:#85919d;margin-top:2px;line-height:1.45}
+.bottom-nav{position:fixed;z-index:10;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:6px;border:1px solid #dce5ed;border-radius:23px;background:rgba(255,255,255,.96);box-shadow:0 8px 28px #132f4b24;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav-item{min-width:0;min-height:61px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;border-radius:17px;background:transparent;color:#596b7d;text-decoration:none;font-family:inherit;font-size:9px;font-weight:700;line-height:1.15;cursor:pointer;padding:5px 1px}
+.nav-item .ico{font-size:20px;line-height:1.1;font-weight:800}
+.nav-item.active{background:#eaf1f7;color:#16466f}
+.nav-item:focus-visible,.tile:focus-visible,.more-link:focus-visible{outline:3px solid #e3b84f;outline-offset:2px}
+.sheet-backdrop{position:fixed;inset:0;z-index:20;background:#10243b80;display:none;align-items:flex-end;padding:12px}
 .sheet-backdrop.open{display:flex}
-.sheet{width:100%;max-width:620px;margin:0 auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border:1px solid #f2dfe4;border-radius:24px;background:#fffafb;box-shadow:0 15px 50px #152c4633}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.sheet-head strong{font-size:17px;color:#173b60}
-.close{width:34px;height:34px;border:0;border-radius:50%;background:#f6e5e9;color:#843c4b;font-size:20px}
+.sheet{width:100%;max-width:620px;margin:0 auto;padding:18px 15px calc(17px + env(safe-area-inset-bottom));border:1px solid #e1e8ee;border-radius:23px;background:#f9fbfd;box-shadow:0 15px 50px #071d35a3}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.sheet-head strong{font-size:16px;color:#173b5c}
+.close{width:34px;height:34px;border:0;border-radius:50%;background:#eaf0f5;color:#254b6c;font-size:20px}
 .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.more-link{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px;border:1px solid #eee0e4;border-radius:13px;background:#fff;color:#34495d;text-decoration:none;font-size:11px;font-weight:650}
-.more-link span:first-child{font-size:19px;color:var(--red)}
-@media(min-width:700px){body{max-width:480px;margin:20px auto;min-height:calc(100svh - 40px);border:1px solid #eadde1;border-radius:30px;overflow:hidden;box-shadow:0 16px 60px #263c551c}.bottom-nav{left:50%;right:auto;width:456px;transform:translateX(-50%)}}
+.more-link{display:flex;align-items:center;gap:9px;min-height:57px;padding:10px;border:1px solid #e3eaf0;border-radius:13px;background:#fff;color:#34495d;text-decoration:none;font-size:10px;font-weight:700}
+.more-link span:first-child{font-size:17px;color:#1d5b85}
+@media(max-width:360px){.top{padding-left:14px;padding-right:14px}.brand strong{font-size:14px}main{padding-left:12px;padding-right:12px}.hero{padding:19px 16px;min-height:172px}h1{font-size:22px}.tile{gap:7px;padding:10px 8px}.tile-icon{width:34px;height:34px;flex-basis:34px}.tile strong{font-size:10px}.nav-item{font-size:8px}}
+@media(min-width:700px){body{max-width:480px;margin:20px auto;min-height:calc(100svh - 40px);border:1px solid #dce5ed;border-radius:28px;overflow:hidden;box-shadow:0 16px 60px #263c5520}.bottom-nav{left:50%;right:auto;width:456px;transform:translateX(-50%)}}
 </style>
 </head>
 <body>
@@ -49,18 +62,22 @@ h1{font-size:25px;line-height:1.25;color:#173b60;margin:6px 0 7px;font-weight:80
  <div class="brand"><strong>BPE MRT Operations Hub</strong><span>WORK PERMIT MANAGEMENT SYSTEM</span></div>
 </header>
 <main>
- <div class="eyebrow">MOBILE WORKSPACE</div>
- <h1>ศูนย์รวมเมนูปฏิบัติงาน</h1>
- <p class="intro">เลือกเมนูจากแถบด้านล่างเพื่อเปิดระบบเดิมโดยตรง ข้อมูลและการเชื่อมต่อฐานข้อมูลยังใช้ระบบ BPE Work ชุดเดิม</p>
- <div class="rule"></div>
- <p class="shortcut-title">ทางลัดพื้นที่ปฏิบัติงาน</p>
+ <section class="hero" aria-label="BPE Work Permit">
+  <div class="hero-content">
+   <div class="eyebrow">MRT ELECTRICAL MAINTENANCE</div>
+   <h1>WORK PERMIT<br>MANAGEMENT SYSTEM</h1>
+   <p class="intro">ศูนย์กลางบริหารจัดการ Work Order และใบอนุญาตปฏิบัติงาน</p>
+   <div class="hero-foot">BPE WORKSPACE · ระบบปฏิบัติงาน</div>
+  </div>
+ </section>
+ <div class="section-head"><strong>ทางลัดพื้นที่ปฏิบัติงาน</strong><small>QUICK ACCESS</small></div>
  <div class="shortcut">
   <a class="tile" href="work-permit-ibl.html?view=orders#orders"><span class="tile-icon">BL1</span><span><strong>Work Order · BL1</strong><small>พื้นที่ IBL</small></span></a>
   <a class="tile" href="work-permit-ble.html?view=orders#orders"><span class="tile-icon">BL2</span><span><strong>Work Order · BL2</strong><small>พื้นที่ BLE</small></span></a>
   <a class="tile" href="work-permit-ibl.html?view=permits#permits"><span class="tile-icon">▤</span><span><strong>Permit · BL1</strong><small>รายการที่ขอแล้ว</small></span></a>
   <a class="tile" href="work-permit-ble.html?view=permits#permits"><span class="tile-icon">▤</span><span><strong>Permit · BL2</strong><small>รายการที่ขอแล้ว</small></span></a>
  </div>
- <div class="note">หน้าโทรศัพท์นี้เป็นเพียงหน้ารวมทางลัด ไม่ได้คัดลอกหรือย้ายข้อมูล การเปิดแต่ละเมนูจะเข้าสู่หน้าระบบเดิมโดยตรง</div>
+ <div class="info-strip"><span class="info-icon">↗</span><span><strong>เชื่อมต่อระบบข้อมูลเดิม</strong><small>เปิดเมนูแล้วเข้าสู่หน้าระบบ BPE Work เดิม ข้อมูลและประวัติ Permit ไม่ถูกย้ายหรือทำสำเนา</small></span></div>
 </main>
 <nav class="bottom-nav" aria-label="เมนูหลักโทรศัพท์">
  <a class="nav-item active" href="work-permit-ibl.html?view=orders#orders"><span class="ico">⌂</span><span>รายการ Work Order</span></a>
