@@ -334,6 +334,59 @@
     }
   </style>
 
+
+  <style id="homepage-distinct-card-colors-20261228">
+    /* Homepage only: distinguish each workspace and shortcut at a glance. */
+    .portal .workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;max-width:1000px!important}
+    .portal .workspace-card,.portal .workspace-card.ibl,.portal .workspace-card.ble{
+      min-height:178px!important;border:1px solid rgba(255,255,255,.5)!important;
+      box-shadow:0 9px 22px rgba(15,42,66,.16)!important;
+    }
+    .portal .workspace-card.ibl{
+      background-image:linear-gradient(115deg,rgba(8,55,116,.97),rgba(24,116,190,.88)),url('assets/mrt-maintenance.webp')!important;
+      border-color:#8dc7f2!important;
+    }
+    .portal .workspace-card.ble{
+      background-image:linear-gradient(115deg,rgba(8,103,91,.97),rgba(26,153,132,.88)),url('assets/mrt-maintenance.webp')!important;
+      border-color:#8ed9c9!important;
+    }
+    .portal .workspace-card.ibl .workspace-area,.portal .workspace-card.ibl .workspace-name,
+    .portal .workspace-card.ble .workspace-area,.portal .workspace-card.ble .workspace-name{color:#fff!important}
+    .portal .quick-access-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important}
+    .portal .quick-access-card{
+      min-height:104px!important;padding:15px!important;gap:11px!important;
+      border-radius:14px!important;box-shadow:0 6px 17px rgba(16,46,73,.09)!important;
+    }
+    .portal .quick-access-card.request:nth-child(1){
+      background:linear-gradient(135deg,#eaf4ff,#d8eaff)!important;border-color:#a9cbed!important;
+    }
+    .portal .quick-access-card.request:nth-child(2){
+      background:linear-gradient(135deg,#e6f8f3,#ccefe5)!important;border-color:#9bd8c9!important;
+    }
+    .portal .quick-access-card.approval{
+      background:linear-gradient(135deg,#fff5df,#ffe7b5)!important;border-color:#e9c77d!important;
+    }
+    .portal .quick-access-card.request:nth-child(1) .quick-access-icon{background:#c9e2fa!important;color:#155a96!important}
+    .portal .quick-access-card.request:nth-child(2) .quick-access-icon{background:#bde8dc!important;color:#087264!important}
+    .portal .quick-access-card.approval .quick-access-icon{background:#f8dda0!important;color:#875d12!important}
+    .portal .quick-access-card.request:nth-child(1) .quick-access-copy strong{color:#174f80!important}
+    .portal .quick-access-card.request:nth-child(2) .quick-access-copy strong{color:#12685e!important}
+    .portal .quick-access-card.approval .quick-access-copy strong{color:#805812!important}
+    .portal .quick-access-card:hover,.portal .quick-access-card:focus-visible{
+      transform:translateY(-3px)!important;box-shadow:0 11px 24px rgba(16,46,73,.14)!important
+    }
+    @media(max-width:900px){
+      .portal .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      .portal .quick-access-card.approval{grid-column:1/-1!important}
+    }
+    @media(max-width:760px){
+      .portal .workspace-grid{grid-template-columns:1fr!important;gap:10px!important}
+      .portal .workspace-card,.portal .workspace-card.ibl,.portal .workspace-card.ble{min-height:112px!important}
+      .portal .quick-access-grid{grid-template-columns:1fr!important;gap:9px!important}
+      .portal .quick-access-card,.portal .quick-access-card.approval{grid-column:auto!important;min-height:78px!important}
+    }
+  </style>
+
 </head>
 <body>
   <main class="portal">
