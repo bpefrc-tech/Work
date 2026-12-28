@@ -90,5 +90,26 @@ h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
   <a class="tile" href="work-permit.html#orders"><span class="tile-icon">⌂</span><span><strong>Work Permit กลาง</strong><small>หน้าระบบ Work Permit</small></span></a>
  </div>
 </section>
+
+<nav class="bottom-nav" aria-label="เมนูหลักสำหรับโทรศัพท์">
+ <a class="nav-item" href="work-permit-ibl.html?view=orders#orders"><span class="ico">⌂</span><span>รายการ Work Order</span></a>
+ <a class="nav-item" href="work-permit-ibl.html?view=permits#permits"><span class="ico">▤</span><span>Permit ที่ขอแล้ว</span></a>
+ <a class="nav-item" href="wp-approval.html"><span class="ico">▦</span><span>WP Approval</span></a>
+ <button class="nav-item" type="button" id="mobile-more-toggle" aria-expanded="false"><span class="ico">•••</span><span>เพิ่มเติม⌄</span></button>
+</nav>
+<div class="sheet-backdrop" id="mobile-more-sheet" role="dialog" aria-modal="true" aria-label="เมนูเพิ่มเติม">
+ <section class="sheet">
+  <div class="sheet-head"><strong>เพิ่มเติม</strong><button class="close" type="button" id="mobile-more-close" aria-label="ปิด">×</button></div>
+  <div class="more-grid">
+   <a class="more-link" href="work-permit-ble.html?view=orders#orders"><span>BL2</span> Work Order · BL2</a>
+   <a class="more-link" href="work-permit-ble.html?view=permits#permits"><span>▤</span> Permit · BL2</a>
+   <a class="more-link" href="work-permit.html#orders"><span>⌂</span> Work Permit กลาง</a>
+   <a class="more-link" href="index.html"><span>⌂</span> หน้าหลัก Browser</a>
+  </div>
+ </section>
+</div>
+<script>
+(()=>{const sheet=document.getElementById('mobile-more-sheet'),toggle=document.getElementById('mobile-more-toggle'),close=document.getElementById('mobile-more-close');if(!sheet||!toggle||!close)return;const set=open=>{sheet.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));};toggle.addEventListener('click',()=>set(!sheet.classList.contains('open')));close.addEventListener('click',()=>set(false));sheet.addEventListener('click',e=>{if(e.target===sheet)set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
+</script>
 </body>
 </html>
