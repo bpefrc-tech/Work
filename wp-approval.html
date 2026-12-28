@@ -193,9 +193,7 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 @media(max-width:380px){.mobile-nav-item,.nav-item,#wp-mobile-bottom-nav .wp-mobile-item{font-size:8px!important}}
 </style>
 
-<style id="bpe-mobile-hide-duplicate-top-nav">
-@media(max-width:760px){html body nav.work-page-nav,html body.wp-approval-page nav.work-page-nav{display:none!important;visibility:hidden!important;max-height:0!important;min-height:0!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important}}
-</style>
+
 <style id="bpe-wp-approval-card-layout">
 
 /* WP Approval: color-coded summary tiles and compact approval record cards on phones. */
@@ -248,6 +246,13 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 }
 
 </style>
+<style id="bpe-global-nav-unified">
+.bpe-global-nav{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:10px clamp(10px,3vw,36px);min-height:54px;background:#fff;border:0;border-bottom:1px solid #d7e2e9;box-shadow:0 5px 16px #0a2b4510;box-sizing:border-box}
+.bpe-global-nav a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:9px 17px;border:1px solid transparent;border-radius:10px;color:#34566e;background:transparent;font:700 14px Kanit,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:none}
+.bpe-global-nav a:hover,.bpe-global-nav a:focus-visible{background:#eef5f8;color:#082b4b;outline-offset:2px}
+.bpe-global-nav a[aria-current="page"]{color:#082b4b;background:#fff5d9;border-color:#e8c66f;box-shadow:inset 0 -3px #e4b13a}
+@media(max-width:760px){.bpe-global-nav{justify-content:flex-start;gap:5px;padding:7px 8px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.bpe-global-nav a{flex:0 0 auto;min-height:42px;padding:8px 11px;font-size:11px}}
+</style>
 </head>
 <body class="app-body wp-approval-page">
 <header class="app-header">
@@ -255,10 +260,10 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
  <a class="bpe-brand" href="index.html" aria-label="BPE หน้าหลัก"><span class="bpe-brand-mark">BPE</span><span class="bpe-brand-caption">Better Solution. Brighter Future.</span></a>
  <div class="app-brand"><h1>WP Approval</h1><p>ระบบขออนุญาตทำงาน</p></div>
 </header>
-<nav class="work-page-nav" aria-label="เมนู Work Permit">
+<nav class="work-page-nav bpe-global-nav" aria-label="เมนูหลัก BPE Work">
   <a href="work-permit-ibl.html?view=orders"><span class="menu-icon">⌂</span>รายการ Work Order</a>
   <a href="work-permit-ibl.html?view=permits"><span class="menu-icon">▣</span>Permit ที่ขอแล้ว</a>
-  <a href="wp-approval.html" class="is-active" aria-current="page"><span class="menu-icon">▦</span>WP Approval</a>
+  <a href="wp-approval.html"><span class="menu-icon">▦</span aria-current="page">WP Approval</a>
   <a href="wp-balance.html"><span class="menu-icon">▤</span>WP คงเหลือ</a>
   <a href="index.html"><span class="menu-icon">⌂</span>หน้าหลัก</a>
 </nav>
