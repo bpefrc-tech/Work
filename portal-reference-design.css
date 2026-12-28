@@ -144,3 +144,53 @@ html,body{background:var(--paper)!important;font-family:'Kanit',sans-serif!impor
  .portal .safety-strip{grid-template-columns:1fr!important}
 }
 @media(prefers-reduced-motion:reduce){.portal *,.portal *:before,.portal *:after{transition:none!important;animation:none!important}}
+
+/* Compact Update Work Order control — preserve original file input and import handler. */
+@media (min-width:761px) {
+  .portal>.header { justify-content:flex-start!important; }
+  .portal>.header>.header-actions {
+    margin-left:auto!important;
+    flex:0 0 auto!important;
+    justify-content:flex-end!important;
+    gap:8px!important;
+  }
+  .portal .header-tool.import-pill {
+    min-width:0!important;
+    width:auto!important;
+    min-height:32px!important;
+    height:32px!important;
+    padding:4px 9px!important;
+    gap:6px!important;
+    border:1px solid #ffffff36!important;
+    border-bottom:1px solid #ffffff36!important;
+    border-radius:7px!important;
+    background:#ffffff12!important;
+    color:#e7f1fb!important;
+    box-shadow:none!important;
+    opacity:.88!important;
+  }
+  .portal .header-tool.import-pill .header-tool-icon {
+    width:20px!important;height:20px!important;flex:0 0 20px!important;
+    border-radius:5px!important;background:#ffffff18!important;
+    font-size:13px!important;
+  }
+  .portal .header-tool.import-pill .header-tool-copy strong {
+    color:#e7f1fb!important;font-size:9px!important;font-weight:600!important;
+  }
+  .portal .header-tool.import-pill .header-tool-copy small {display:none!important}
+  .portal .header-tool.import-pill:hover,
+  .portal .header-tool.import-pill:focus-visible {
+    background:#ffffff24!important;opacity:1!important;transform:translateY(-1px)!important;
+  }
+}
+@media (max-width:760px) {
+  .portal>.header>.header-actions {margin-left:auto!important}
+  .portal .header-tool.import-pill {
+    min-width:0!important;min-height:32px!important;height:32px!important;
+    padding:4px 8px!important;background:#ffffff12!important;
+    border:1px solid #ffffff40!important;border-bottom:1px solid #ffffff40!important;
+    box-shadow:none!important;color:#e7f1fb!important;
+  }
+  .portal .header-tool.import-pill .header-tool-copy strong {font-size:9px!important;color:#e7f1fb!important}
+  .portal .header-tool.import-pill .header-tool-copy small {display:none!important}
+}
