@@ -248,7 +248,7 @@ const PERMITS_STORAGE_KEY = 'bpe-work-permit-permits-v1';
 function normalizePermitData(source = {}) {
   const pick = (...keys) => { for (const key of keys) { const value = source?.[key]; if (value !== undefined && value !== null && value !== '') return value; } return ''; };
   const list = value => Array.isArray(value) ? value : String(value || '').split(/[,;|]/).map(v => v.trim()).filter(Boolean);
-  const approval = String(pick('approval', 'WP Approval', 'WP_Approval', 'เลขอนุมัติ')).trim();
+  const approval = String(pick('approval', 'WP Approval', 'WP_Approval', 'WP Approval')).trim();
   const requestNo = String(pick('requestNo', 'Permit Req. No.', 'Permit Req No', 'Permit Request No.', 'req')).trim();
   return {
     ...source,
@@ -1049,7 +1049,7 @@ function renderPermits() {
     <td>${escapeHtml(p.workOrder || '-')}</td>
     <td class="permit-description-cell">${escapeHtml(p.description || '-')}</td>
     <td>${escapeHtml(p.workLocation || '-')}</td>
-    <td>${p.approvalLocked ? `<span class="approval-locked">${escapeHtml(p.approval)}</span>` : `<input class="approval-input" data-approval-id="${escapeHtml(p.id)}" type="text" minlength="13" maxlength="13" autocomplete="off" value="${escapeHtml(p.approval)}" placeholder="13 ตัวอักษร" aria-label="เลขอนุมัติ กรอก 13 ตัวอักษร">`}</td>
+    <td>${p.approvalLocked ? `<span class="approval-locked">${escapeHtml(p.approval)}</span>` : `<input class="approval-input" data-approval-id="${escapeHtml(p.id)}" type="text" minlength="13" maxlength="13" autocomplete="off" value="${escapeHtml(p.approval)}" placeholder="13 ตัวอักษร" aria-label="WP Approval กรอก 13 ตัวอักษร">`}</td>
     <td>${p.requestNoLocked ? `<span class="request-no-locked">${escapeHtml(p.requestNo)}</span>` : `<input class="request-no-input" data-request-id="${escapeHtml(p.id)}" type="text" minlength="12" maxlength="12" autocomplete="off" value="${escapeHtml(p.requestNo)}" placeholder="12 ตัวอักษร" aria-label="Permit Req. No. กรอก 12 ตัวอักษร">`}</td>
     <td>${dateRange(p.startDate,p.endDate)}</td>
     <td>${escapeHtml(thaiTime(p.startTime))}-${escapeHtml(thaiTime(p.endTime))}</td>
@@ -1064,7 +1064,7 @@ function renderPermits() {
     style.textContent = '.permit-mobile-detail-only .permit-table thead,.permit-mobile-detail-only .permit-table tbody>tr:not(.permit-request-detail-row){display:none!important}.permit-mobile-detail-only .permit-table,.permit-mobile-detail-only .permit-table tbody{display:block;width:100%}.permit-mobile-detail-only .permit-table .permit-request-detail-row{display:block!important}.permit-mobile-detail-only .permit-table .permit-request-detail-row>td{display:block;width:100%;padding:0;border:0}.permit-mobile-detail-only .permit-request-detail-wrap{padding:10px;border:0}.permit-mobile-detail-only .request-card{margin:0}.mobile-permit-numbers input{width:100%;min-width:0;padding:10px;border:1px solid #d7e0e8;border-radius:9px;font:inherit}.mobile-permit-numbers .admin-actions{margin-top:12px}.mobile-permit-reference{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}.mobile-permit-reference>div{min-width:0;padding:10px 11px;border:1px solid #e2eaf2;border-radius:11px;background:#f7f9fc}.mobile-permit-reference small{display:block;margin-bottom:4px;color:#6b7d90;font-size:11px;font-weight:600}.mobile-permit-reference strong{display:block;overflow-wrap:anywhere;color:#173b68;font-size:13px;line-height:1.45}.mobile-permit-reference .is-wide{grid-column:1/-1}.mobile-permit-detail-card{border-radius:16px;overflow:hidden}.mobile-permit-detail-card .review-section{padding:13px 14px}.mobile-permit-detail-card .review-section h4{margin-bottom:9px}.mobile-permit-detail-card .review-facts{gap:9px}.mobile-permit-detail-card .request-description{overflow-wrap:anywhere}';
     document.head.appendChild(style);
   }
-  $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table ${alwaysShowPermitDetails ? 'permit-mobile-detail-only' : ''}"><table class="permit-table"><thead><tr><th>Work Order</th><th>Description</th><th>Location</th><th>เลขอนุมัติ</th><th>Permit Req. No.</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>SAP</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table ${alwaysShowPermitDetails ? 'permit-mobile-detail-only' : ''}"><table class="permit-table"><thead><tr><th>Work Order</th><th>Description</th><th>Location</th><th>WP Approval</th><th>Permit Req. No.</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>SAP</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   document.querySelectorAll('[data-permit-more]').forEach(button => button.addEventListener('click', () => {
     const panel = $('permit-request-detail-' + button.dataset.permitMore);
     if (!panel) return;
