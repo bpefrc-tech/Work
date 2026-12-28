@@ -1058,7 +1058,7 @@ function renderPermits() {
     <td class="permit-row-actions">${alwaysShowPermitDetails ? "" : `<button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button>`}<button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
   </tr>
   <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}"${alwaysShowPermitDetails ? "" : " hidden"}><td colspan="10"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>รายละเอียด Permit</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
-  $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table"><table class="permit-table"><thead><tr><th>Work Order</th><th>Description</th><th>Location</th><th>เลขอนุมัติ</th><th>Permit Req. No.</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>SAP</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table ${alwaysShowPermitDetails ? 'permit-mobile-detail-only' : ''}"><table class="permit-table"><style>.permit-mobile-detail-only{}@media(max-width:760px){.permit-mobile-detail-only .permit-table thead,.permit-mobile-detail-only .permit-table tbody>tr:not(.permit-request-detail-row){display:none!important}.permit-mobile-detail-only .permit-table,.permit-mobile-detail-only .permit-table tbody{display:block;width:100%}.permit-mobile-detail-only .permit-table .permit-request-detail-row{display:block!important}.permit-mobile-detail-only .permit-table .permit-request-detail-row>td{display:block;width:100%;padding:0;border:0}.permit-mobile-detail-only .permit-request-detail-wrap{padding:10px;border:0}.permit-mobile-detail-only .request-card{margin:0}.mobile-permit-numbers input{width:100%;min-width:0;padding:10px;border:1px solid #d7e0e8;border-radius:9px;font:inherit}.mobile-permit-numbers .admin-actions{margin-top:12px}}</style><thead><tr><th>Work Order</th><th>Description</th><th>Location</th><th>เลขอนุมัติ</th><th>Permit Req. No.</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>SAP</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   document.querySelectorAll('[data-permit-more]').forEach(button => button.addEventListener('click', () => {
     const panel = $('permit-request-detail-' + button.dataset.permitMore);
     if (!panel) return;
@@ -1131,7 +1131,7 @@ function renderPermits() {
       p.requestNoLocked = false;
       p.status = '';
       savePermits();
-      const status = input.closest('tr')?.querySelector('.status-select');
+      const status = input.closest('tr')?.querySelector('.status-select, .request-status');
       if (status) { status.textContent = 'รอกรอกเลข Permit Req. No.'; status.className = 'status-select status--empty'; }
     }
   }));
@@ -1575,6 +1575,14 @@ function renderRequestCard(p,admin=false,owner=false){
  const equipment=(p.equipment||[]).join(', ')||'ไม่ระบุ';
  return `<article class="request-card request-card--review">
   <div class="request-card-top"><div><span class="request-group">${escapeHtml(groupDisplayLabel(p.group)||'-')}</span></div><span class="request-status ${statusClass(status)}">${escapeHtml(status)}</span></div>
+  ${admin && window.matchMedia('(max-width: 760px)').matches ? `<section class="review-section mobile-permit-numbers">
+   <h4>ข้อมูล Permit</h4>
+   <div class="review-facts">
+    <div><small>Permit Req. No.</small>${p.requestNoLocked ? `<strong>${escapeHtml(p.requestNo||'-')}</strong>` : `<input class="request-no-input" data-request-id="${escapeHtml(p.id)}" type="text" minlength="12" maxlength="12" autocomplete="off" value="${escapeHtml(p.requestNo||'')}" placeholder="กรอก 12 ตัวอักษร" aria-label="Permit Req. No. กรอก 12 ตัวอักษร">`}</div>
+    <div><small>WP Approval</small>${p.approvalLocked ? `<strong>${escapeHtml(p.approval||'-')}</strong>` : `<input class="approval-input" data-approval-id="${escapeHtml(p.id)}" type="text" minlength="13" maxlength="13" autocomplete="off" value="${escapeHtml(p.approval||'')}" placeholder="กรอก 13 ตัวอักษร" aria-label="WP Approval กรอก 13 ตัวอักษร">`}</div>
+   </div>
+   <div class="admin-actions"><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ Permit</button></div>
+  </section>` : ''}
   <section class="review-section review-section--work">
    <h4>รายละเอียดงาน</h4>
    <p class="request-description">${escapeHtml(p.description||'ไม่มีรายละเอียดงาน')}</p>
