@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>WP คงเหลือ | BPE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kanit-font.css?v=20261227-1">
+<link rel="stylesheet" href="styles.css?v=wp-approval-shared-layout-20261227-1">
+<link rel="stylesheet" href="mrt-electrical-unified.css?v=20261227-2">
+<style>
+:root{font-family:Kanit,sans-serif;color:#17344d;background:#edf3f6}
+*{box-sizing:border-box}body{margin:0;min-width:320px;background-color:#edf3f6;background-image:linear-gradient(#0d426008 1px,transparent 1px),linear-gradient(90deg,#0d426008 1px,transparent 1px);background-size:28px 28px;font-family:Kanit,sans-serif}
+.app-header{min-height:104px;padding:17px clamp(18px,4vw,44px);background:linear-gradient(112deg,#061f3b 0%,#0b3558 62%,#155579 100%);border-bottom:5px solid #e8b943;box-shadow:0 8px 24px #082b4b26;display:flex;align-items:center;gap:22px;color:#fff}
+.bpe-brand{min-width:164px;padding-right:22px;border-right:1px solid #ffffff55;text-decoration:none;color:#fff}.bpe-brand-mark{display:block;font:700 34px Kanit,sans-serif;letter-spacing:-1px}.bpe-brand-caption{display:block;font-size:9px;color:#d9e7ef}
+.app-brand h1{margin:0;font:700 clamp(24px,2.5vw,32px) Kanit,sans-serif;color:#fff}.app-brand p{margin:2px 0 0;font:500 14px Kanit,sans-serif;color:#dcecf8}
+.work-page-nav{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:10px clamp(10px,3vw,36px);min-height:54px;background:#fff;border:0;border-bottom:1px solid #d7e2e9;box-shadow:0 5px 16px #0a2b4510;overflow-x:auto}
+.work-page-nav a{display:inline-flex;align-items:center;gap:8px;min-height:43px;padding:9px 15px;border:1px solid transparent;border-radius:10px;color:#34566e;background:transparent;font:700 13px Kanit,sans-serif;text-decoration:none;white-space:nowrap}
+.work-page-nav a:hover{background:#eef5f8;color:#082b4b}.work-page-nav a.is-active{color:#082b4b;background:#fff5d9;border-color:#e8c66f;box-shadow:inset 0 -3px #e4b13a}
+.dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:1720px;margin:0 auto;padding:22px clamp(12px,2.8vw,40px) 34px}
+.welcome-strip{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:20px;min-height:174px;padding:25px clamp(18px,3vw,36px);border:1px solid #275574;border-bottom:5px solid #f2bd3d;border-radius:18px;color:#fff;background:linear-gradient(108deg,#062541 0%,#0c4166 62%,#145e7d 100%);box-shadow:0 12px 28px #0a2b4526}
+.welcome-strip:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.25;background:repeating-linear-gradient(135deg,transparent 0 22px,#b7d8e71b 23px 24px,transparent 25px 48px)}
+.welcome-copy{min-width:0;flex:1}.welcome-kicker{font-size:11px;font-weight:700;letter-spacing:2px;color:#f2cf83}.welcome-strip h2{margin:6px 0;font-size:clamp(23px,3vw,34px);font-weight:700}.welcome-strip p{margin:0;color:#dcecf8;font-size:14px}.welcome-mark{font-size:40px;font-weight:800;color:#fff}.welcome-mark span{display:block;font-size:10px;letter-spacing:3px;text-align:center;color:#f2cf83}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.72fr);gap:18px}
+.panel{background:#fff;border:1px solid #dfe8ef;border-radius:17px;box-shadow:0 8px 24px #173e6409;overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid #e9eff5}.panel-head h2{margin:0;color:#173e65;font-size:18px}.panel-head p{margin:3px 0 0;color:#71849a;font-size:12px}
+.panel-body{padding:20px}
+.upload-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;padding:24px;border:2px dashed #b9cddd;border-radius:15px;background:linear-gradient(180deg,#f8fbfd,#f1f6fa);text-align:center}
+.upload-icon{display:grid;place-items:center;width:58px;height:58px;margin-bottom:12px;border-radius:17px;background:#e4eff6;color:#1d6485;font-size:27px}
+.upload-zone h3{margin:0 0 5px;color:#183f5e;font-size:18px}.upload-zone p{max-width:480px;margin:0 0 15px;color:#71849a;font-size:13px}
+.file-button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:9px 18px;border:1px solid #d7b45e;border-radius:11px;background:linear-gradient(110deg,#fff6df,#ffedc2);color:#624914;font:700 13px Kanit,sans-serif;cursor:pointer}
+.file-name{margin-top:10px;color:#315d77;font-size:12px;overflow-wrap:anywhere}.file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.notice{margin-top:14px;padding:12px 14px;border-left:4px solid #d9b65d;border-radius:8px;background:#fff9eb;color:#725a28;font-size:12px;line-height:1.7}
+.stat-list{display:grid;gap:10px}.stat{padding:14px 15px;border:1px solid #e4ebf1;border-radius:12px;background:#fbfdfe}.stat small{display:block;color:#71849a;font-size:12px}.stat strong{display:block;margin-top:2px;color:#17476b;font-size:25px}
+.empty-panel{padding:35px 16px;text-align:center;color:#8293a3}.empty-panel strong{display:block;margin-bottom:5px;color:#48647b;font-size:15px}.empty-panel span{font-size:12px}
+.table-panel{margin-top:18px}.table-placeholder{min-height:150px;display:grid;place-items:center;padding:25px;text-align:center;color:#8293a3;font-size:13px}
+.work-footer{display:flex;justify-content:center;gap:12px;padding:20px;color:#71849a;font-size:12px}.work-footer strong{color:#1d5878}
+@media(max-width:760px){.app-header{min-height:88px;padding:13px;gap:12px}.bpe-brand{min-width:88px;padding-right:12px}.bpe-brand-mark{font-size:27px}.app-brand h1{font-size:22px}.app-brand p{font-size:12px}.work-page-nav{justify-content:flex-start;padding:8px 9px}.work-page-nav a{min-width:max-content;font-size:11px;padding:8px 11px}.dashboard{padding:14px 9px 25px;gap:13px}.welcome-strip{min-height:145px;padding:19px 16px}.welcome-mark{font-size:30px}.content-grid{grid-template-columns:1fr;gap:13px}.panel-body{padding:14px}.panel-head{padding:15px}.upload-zone{min-height:205px}}
+</style>
+</head>
+<body>
+<header class="app-header">
+<a class="bpe-brand" href="index.html" aria-label="BPE หน้าหลัก"><span class="bpe-brand-mark">BPE</span><span class="bpe-brand-caption">Better Solution. Brighter Future.</span></a>
+<div class="app-brand"><h1>WP คงเหลือ</h1><p>ระบบจัดเก็บและติดตามข้อมูล WP คงเหลือ</p></div>
+</header>
+<nav class="work-page-nav" aria-label="เมนูหลัก">
+<a href="work-permit-ibl.html?view=orders"><span>⌂</span>รายการ Work Order</a>
+<a href="work-permit-ibl.html?view=permits"><span>▣</span>Permit ที่ขอแล้ว</a>
+<a href="wp-approval.html"><span>▦</span>WP Approval</a>
+<a href="wp-balance.html" class="is-active" aria-current="page"><span>▤</span>WP คงเหลือ</a>
+<a href="index.html"><span>⌂</span>หน้าหลัก</a>
+</nav>
+<main class="dashboard">
+<section class="welcome-strip"><div class="welcome-copy"><span class="welcome-kicker">BPE FIELD WORKSPACE · INDEPENDENT DATA</span><h2>WP คงเหลือ</h2><p>พื้นที่เตรียมข้อมูลสำหรับนำเข้าและติดตาม WP คงเหลือโดยเฉพาะ</p></div><div class="welcome-mark">WP<span>BALANCE</span></div></section>
+<div class="content-grid">
+<section class="panel">
+<div class="panel-head"><div><h2>นำเข้าข้อมูล WP คงเหลือ</h2><p>อัปโหลดไฟล์ข้อมูลสำหรับหน้านี้โดยเฉพาะ</p></div></div>
+<div class="panel-body">
+<div class="upload-zone"><div class="upload-icon" aria-hidden="true">⇧</div><h3>เตรียมไฟล์ข้อมูลของคุณ</h3><p>รองรับพื้นที่เลือกไฟล์ Excel (.xlsx, .xls) สำหรับเตรียมนำเข้าข้อมูลในขั้นตอนถัดไป</p><label class="file-button" for="balance-file">เลือกไฟล์ Excel</label><input class="file-input" id="balance-file" type="file" accept=".xlsx,.xls"><div class="file-name" id="file-name" aria-live="polite">ยังไม่ได้เลือกไฟล์</div></div>
+<div class="notice"><strong>หมายเหตุ:</strong> หน้านี้ยังอยู่ในขั้นตอนเตรียมระบบ ยังไม่มีการอ่านไฟล์ บันทึกข้อมูล หรือเชื่อมต่อฐานข้อมูล การกำหนดรูปแบบ Excel และฐานข้อมูลเฉพาะหน้านี้จะทำในขั้นตอนถัดไป</div>
+</div>
+</section>
+<aside class="panel">
+<div class="panel-head"><div><h2>สถานะข้อมูล</h2><p>ข้อมูลภายในหน้านี้เท่านั้น</p></div></div>
+<div class="panel-body"><div class="stat-list"><div class="stat"><small>จำนวนรายการ WP</small><strong>—</strong></div><div class="stat"><small>ไฟล์ข้อมูลล่าสุด</small><strong style="font-size:15px">ยังไม่มีข้อมูล</strong></div><div class="stat"><small>อัปเดตข้อมูลล่าสุด</small><strong style="font-size:15px">—</strong></div></div><div class="empty-panel"><strong>พร้อมสำหรับเริ่มต้น</strong><span>รอกำหนดโครงสร้างข้อมูลและฐานข้อมูลเฉพาะหน้านี้</span></div></div>
+</aside>
+</div>
+<section class="panel table-panel"><div class="panel-head"><div><h2>รายการ WP คงเหลือ</h2><p>ตารางจะแสดงข้อมูลหลังจากกำหนดรูปแบบไฟล์และระบบนำเข้าแล้ว</p></div><span style="font-size:12px;color:#8293a3">0 รายการ</span></div><div class="table-placeholder">ยังไม่มีข้อมูลสำหรับแสดงผล</div></section>
+</main>
+<footer class="work-footer"><strong>BPE</strong><span>Safety First · Work Smart</span></footer>
+<script>
+document.getElementById('balance-file').addEventListener('change',event=>{
+ const file=event.target.files&&event.target.files[0];
+ document.getElementById('file-name').textContent=file?('เลือกไฟล์แล้ว: '+file.name):'ยังไม่ได้เลือกไฟล์';
+});
+</script>
+</body>
+</html>
