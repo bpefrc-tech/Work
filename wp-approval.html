@@ -305,4 +305,5 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 <script>
 (()=>{const sheet=document.getElementById('wp-mobile-more-sheet'),toggle=document.getElementById('wp-mobile-more-toggle'),close=document.getElementById('wp-mobile-more-close');if(!sheet||!toggle||!close)return;const set=open=>{sheet.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));};toggle.addEventListener('click',()=>set(!sheet.classList.contains('open')));close.addEventListener('click',()=>set(false));sheet.addEventListener('click',e=>{if(e.target===sheet)set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
 </script>
+<script src="mobile-nav-fix.js?v=20261228-1"></script>
 </body></html>
