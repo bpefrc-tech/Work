@@ -20,7 +20,17 @@
     const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
       realtime: { params: { eventsPerSecond: 5 } }
     });
-    const sessionKey = 'bpe-' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2));
+    let visitorKey = '';
+    try {
+      visitorKey = localStorage.getItem('bpe-work-online-visitor');
+      if (!visitorKey) {
+        visitorKey = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2);
+        localStorage.setItem('bpe-work-online-visitor', visitorKey);
+      }
+    } catch (_) {
+      visitorKey = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2);
+    }
+    const sessionKey = 'bpe-' + visitorKey;
     const channel = client.channel(TOPIC, { config: { presence: { key: sessionKey } } });
     channel.on('presence', { event: 'sync' }, () => {
       const state = channel.presenceState();
