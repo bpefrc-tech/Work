@@ -1,0 +1,18 @@
+{
+  "id": "./mobile.html",
+  "name": "BPE Work Mobile",
+  "short_name": "BPE Mobile",
+  "description": "BPE Work mobile workspace for BL1 IBL, BL2 BLE and WP Approval",
+  "lang": "th",
+  "start_url": "./mobile.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f3f6f9",
+  "theme_color": "#102d4d",
+  "icons": [
+    {"src":"assets/bpe-work-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},
+    {"src":"assets/bpe-work-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"maskable"}
+  ]
+}
