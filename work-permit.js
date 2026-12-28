@@ -1077,6 +1077,10 @@ function renderPermits() {
     const permitId = button.dataset.deletePermit;
     const target = permits.find(p => p.id === permitId);
     if (!target) return;
+    if (target.approvalLocked === true || Array.from(String(target.approval || '').trim()).length >= 13) {
+      alert('WP ถูกอนุมัติไปแล้ว ไม่สามารถลบ Permit รายการนี้ได้');
+      return;
+    }
     const confirmed = window.confirm('ยืนยันลบ Permit รายการนี้หรือไม่?\\nWork Order: ' + target.workOrder + '\\nช่วงวันที่: ' + dateRange(target.startDate, target.endDate) + '\\n\\nการลบจะไม่สามารถย้อนกลับได้');
     if (!confirmed) return;
     const previousPermits = permits;
