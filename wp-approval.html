@@ -144,6 +144,25 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 @media(max-width:760px){.wp-approval-page .work-page-nav{justify-content:flex-start;gap:5px;padding:7px 8px;overflow-x:auto}.wp-approval-page .work-page-nav a{flex:none;min-height:40px;padding:8px 11px;font-size:11px;white-space:nowrap}.wp-approval-page .dashboard{padding:12px 9px 90px;gap:13px}.wp-approval-page .welcome-strip{min-height:150px;gap:9px;padding:17px 13px;border-radius:13px}.wp-approval-page .welcome-strip h2{font-size:19px}.wp-approval-page .welcome-strip p{font-size:11px}.wp-approval-page .welcome-kicker{font-size:8px;letter-spacing:1px}.wp-approval-page .electrical-motto{margin-top:9px;padding:6px 7px;font-size:8px}.wp-approval-page .electrical-visual{gap:5px;padding:4px 7px}.wp-approval-page .electrical-visual span{width:31px;height:31px;border-radius:8px}.wp-approval-page .electrical-visual-bolt{font-size:23px}.wp-approval-page .electrical-visual-gear,.wp-approval-page .electrical-visual-shield{font-size:17px}.wp-approval-page .welcome-mark{width:55px;height:55px;border-width:1px;font-size:16px;box-shadow:0 0 0 4px #ffffff0b}.wp-approval-page .welcome-mark span{font-size:8px;letter-spacing:1px}.wp-approval-page .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wp-approval-page .topline{align-items:flex-start;flex-direction:column;gap:8px}}
 
 </style>
+
+<style>
+#wp-mobile-bottom-nav{display:none}
+#wp-mobile-more-sheet{display:none}
+@media(max-width:760px){
+ body.wp-approval-page{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ #wp-mobile-bottom-nav{position:fixed;z-index:40;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:6px;border:1px solid #dce5ed;border-radius:23px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px #132f4b24;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ #wp-mobile-bottom-nav .wp-mobile-item{min-width:0;min-height:61px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;border-radius:17px;background:transparent;color:#596b7d;text-decoration:none;font:700 9px/1.15 Kanit,sans-serif;padding:5px 1px}
+ #wp-mobile-bottom-nav .wp-mobile-item .wp-nav-icon{font:800 20px/1.1 sans-serif}
+ #wp-mobile-bottom-nav .wp-mobile-item.is-active{background:#eaf1f7;color:#16466f}
+ #wp-mobile-more-sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;padding:12px;background:#10243b80}
+ #wp-mobile-more-sheet.open{display:flex}
+ #wp-mobile-more-sheet .wp-more-panel{width:100%;max-width:620px;margin:0 auto;padding:18px 15px calc(17px + env(safe-area-inset-bottom));border:1px solid #e1e8ee;border-radius:23px;background:#f9fbfd;box-shadow:0 15px 50px #071d35a3}
+ #wp-mobile-more-sheet .wp-more-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;color:#173b5c;font:700 16px Kanit,sans-serif}
+ #wp-mobile-more-sheet .wp-more-close{width:34px;height:34px;border:0;border-radius:50%;background:#eaf0f5;color:#254b6c;font-size:20px}
+ #wp-mobile-more-sheet .wp-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #wp-mobile-more-sheet .wp-more-link{display:flex;align-items:center;gap:9px;min-height:57px;padding:10px;border:1px solid #e3eaf0;border-radius:13px;background:#fff;color:#34495d;text-decoration:none;font:700 10px Kanit,sans-serif}
+}
+</style>
 </head>
 <body class="app-body wp-approval-page">
 <header class="app-header">
@@ -233,5 +252,24 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
  document.querySelectorAll('[data-area]').forEach(btn=>btn.addEventListener('click',()=>{area=btn.dataset.area;document.querySelectorAll('[data-area]').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});render();}));
  $('monthFilter').addEventListener('change',render);$('workSearch').addEventListener('input',render);$('refresh').addEventListener('click',load);load();setInterval(load,60000);
 })();
+</script>
+
+<nav id="wp-mobile-bottom-nav" aria-label="เมนูหลักสำหรับโทรศัพท์">
+ <a class="wp-mobile-item" href="work-permit-ibl.html?view=orders#orders"><span class="wp-nav-icon">⌂</span><span>รายการ Work Order</span></a>
+ <a class="wp-mobile-item" href="work-permit-ibl.html?view=permits#permits"><span class="wp-nav-icon">▤</span><span>Permit ที่ขอแล้ว</span></a>
+ <a class="wp-mobile-item is-active" href="wp-approval.html" aria-current="page"><span class="wp-nav-icon">▦</span><span>WP Approval</span></a>
+ <button class="wp-mobile-item" type="button" id="wp-mobile-more-toggle" aria-expanded="false"><span class="wp-nav-icon">•••</span><span>เพิ่มเติม⌄</span></button>
+</nav>
+<div id="wp-mobile-more-sheet" role="dialog" aria-modal="true" aria-label="เมนูเพิ่มเติม">
+ <section class="wp-more-panel"><div class="wp-more-head"><strong>เพิ่มเติม</strong><button class="wp-more-close" type="button" id="wp-mobile-more-close" aria-label="ปิด">×</button></div>
+ <div class="wp-more-grid">
+  <a class="wp-more-link" href="work-permit-ble.html?view=orders#orders">BL2 · Work Order</a>
+  <a class="wp-more-link" href="work-permit-ble.html?view=permits#permits">BL2 · Permit ที่ขอแล้ว</a>
+  <a class="wp-more-link" href="work-permit.html#orders">Work Permit กลาง</a>
+  <a class="wp-more-link" href="index.html">หน้าหลัก Browser</a>
+ </div></section>
+</div>
+<script>
+(()=>{const sheet=document.getElementById('wp-mobile-more-sheet'),toggle=document.getElementById('wp-mobile-more-toggle'),close=document.getElementById('wp-mobile-more-close');if(!sheet||!toggle||!close)return;const set=open=>{sheet.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));};toggle.addEventListener('click',()=>set(!sheet.classList.contains('open')));close.addEventListener('click',()=>set(false));sheet.addEventListener('click',e=>{if(e.target===sheet)set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
 </script>
 </body></html>
