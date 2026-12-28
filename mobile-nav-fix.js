@@ -2,6 +2,8 @@
   'use strict';
 
   const media = window.matchMedia('(max-width: 760px)');
+  const standaloneQuery = window.matchMedia('(display-mode: standalone)');
+  const isStandalone = () => standaloneQuery.matches || window.navigator.standalone === true;
   const navSelector = 'body.wp-approval-page #wp-mobile-bottom-nav, body #wp-mobile-bottom-nav, body .mobile-bottom-nav, body .bottom-nav';
   let nav = null;
   let originalParent = null;
@@ -10,7 +12,7 @@
   const style = document.createElement('style');
   style.id = 'bpe-mobile-nav-persistent-fix';
   style.textContent = `
-    @media (max-width: 760px) {
+    @media (max-width: 760px), (display-mode: standalone) {
       body > .mobile-bottom-nav,
       body > .bottom-nav,
       body > #wp-mobile-bottom-nav {
@@ -19,6 +21,7 @@
         visibility: visible !important;
         opacity: 1 !important;
         pointer-events: auto !important;
+        z-index: 9999 !important;
         left: max(8px, env(safe-area-inset-left)) !important;
         right: max(8px, env(safe-area-inset-right)) !important;
         bottom: calc(8px + env(safe-area-inset-bottom)) !important;
@@ -52,11 +55,25 @@
         padding-bottom: calc(100px + env(safe-area-inset-bottom)) !important;
       }
     }
+    @media (display-mode: standalone) {
+      html, body {
+        min-height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+      }
+      body {
+        max-width: none !important;
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+      }
+    }
   `;
   document.head.appendChild(style);
 
   function apply() {
-    if (!media.matches) {
+    const shouldFix = media.matches || isStandalone();
+    if (!shouldFix) {
       if (nav && originalParent && nav.parentElement === document.body) {
         if (originalNext && originalNext.parentNode === originalParent) {
           originalParent.insertBefore(nav, originalNext);
@@ -67,9 +84,11 @@
       nav = null;
       originalParent = null;
       originalNext = null;
+      document.body.classList.remove('bpe-pwa-standalone');
       return;
     }
 
+    document.body.classList.toggle('bpe-pwa-standalone', isStandalone());
     nav = document.querySelector(navSelector);
     if (!nav) return;
 
@@ -95,4 +114,6 @@
   window.addEventListener('orientationchange', apply, { passive: true });
   if (media.addEventListener) media.addEventListener('change', apply);
   else if (media.addListener) media.addListener(apply);
+  if (standaloneQuery.addEventListener) standaloneQuery.addEventListener('change', apply);
+
 })();
