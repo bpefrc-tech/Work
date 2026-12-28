@@ -273,9 +273,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 }
 </style>
 
-<style id="bpe-mobile-hide-duplicate-top-nav">
-@media(max-width:760px){html body nav.work-page-nav,html body.wp-approval-page nav.work-page-nav{display:none!important;visibility:hidden!important;max-height:0!important;min-height:0!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important}}
-</style>
+
 <style id="bpe-permit-card-clarity-bl1">
 
 /* BL1 Permit cards: clear hierarchy, readable sizing and distinct information groups. */
@@ -305,17 +303,24 @@ body[data-work-group="IBL"] #permits .review-section h4{color:#155b94}
 }
 
 </style>
+<style id="bpe-global-nav-unified">
+.bpe-global-nav{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:10px clamp(10px,3vw,36px);min-height:54px;background:#fff;border:0;border-bottom:1px solid #d7e2e9;box-shadow:0 5px 16px #0a2b4510;box-sizing:border-box}
+.bpe-global-nav a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:9px 17px;border:1px solid transparent;border-radius:10px;color:#34566e;background:transparent;font:700 14px Kanit,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:none}
+.bpe-global-nav a:hover,.bpe-global-nav a:focus-visible{background:#eef5f8;color:#082b4b;outline-offset:2px}
+.bpe-global-nav a[aria-current="page"]{color:#082b4b;background:#fff5d9;border-color:#e8c66f;box-shadow:inset 0 -3px #e4b13a}
+@media(max-width:760px){.bpe-global-nav{justify-content:flex-start;gap:5px;padding:7px 8px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.bpe-global-nav a{flex:0 0 auto;min-height:42px;padding:8px 11px;font-size:11px}}
+</style>
 </head>
 <body class="app-body" data-work-group="IBL">
 <section id="permit-area-tabs" hidden aria-label="เลือกพื้นที่ Permit">
   <div class="permit-shell-heading"><div class="permit-shell-kicker">BPE FIELD WORKSPACE</div><h1>Permit ที่ขอแล้ว</h1><p>WORK PERMIT MANAGEMENT · SAFETY FIRST · WORK SMART</p></div>
-  <nav class="permit-shell-nav" aria-label="เมนูนำทาง Permit">
-    <a href="work-permit-ibl.html?view=orders">รายการ Work Order BL1</a>
-    <a href="work-permit-ble.html?view=orders">รายการ Work Order BL2</a>
-    <a href="https://bpefrc-tech.github.io/Work/wp-approval.html" target="_self">WP Approval</a>
-    <a href="wp-balance.html">WP คงเหลือ</a>
-    <a href="index.html">กลับหน้าหลัก</a>
-  </nav>
+  <nav class="work-page-nav bpe-global-nav" aria-label="เมนูหลัก BPE Work">
+  <a href="work-permit-ibl.html?view=orders"><span class="menu-icon">⌂</span>รายการ Work Order</a>
+  <a href="work-permit-ibl.html?view=permits"><span class="menu-icon">▣</span>Permit ที่ขอแล้ว</a>
+  <a href="wp-approval.html"><span class="menu-icon">▦</span>WP Approval</a>
+  <a href="wp-balance.html"><span class="menu-icon">▤</span>WP คงเหลือ</a>
+  <a href="index.html"><span class="menu-icon">⌂</span>หน้าหลัก</a>
+</nav>
   <nav class="permit-area-tabs" role="tablist" aria-label="พื้นที่ Permit">
     <button type="button" class="permit-area-tab is-active" role="tab" aria-selected="true" data-area="BL1" data-number="BL1">BL1 (IBL)</button>
     <button type="button" class="permit-area-tab" role="tab" aria-selected="false" data-area="BL2" data-number="BL2">BL2 (BLE)</button>
@@ -327,11 +332,12 @@ body[data-work-group="IBL"] #permits .review-section h4{color:#155b94}
   <a class="bpe-brand" href="index.html" aria-label="BPE หน้าหลัก"><span class="bpe-brand-mark">BPE</span><span class="bpe-brand-caption">Better Solution. Brighter Future.</span></a>
   <div class="app-brand"><h1>Work Permit</h1><p>ระบบขออนุญาตทำงาน</p></div>
 </header>
-<nav class="work-page-nav" aria-label="เมนู Work Permit">
-  <a href="#orders" data-page="orders" class="is-active"><span class="menu-icon">⌂</span>รายการ Work Order</a>
-  <a href="#permits" data-page="permits"><span class="menu-icon">▣</span>Permit ที่ขอแล้ว</a>
-  <a href="https://bpefrc-tech.github.io/Work/wp-approval.html" target="_self"><span class="menu-icon">▦</span>WP Approval</a>
-  <a href="#more" data-page="more"><span class="menu-icon">⚙</span>เพิ่มเติม⌄</a>
+<nav class="work-page-nav bpe-global-nav" aria-label="เมนูหลัก BPE Work">
+  <a href="work-permit-ibl.html?view=orders"><span class="menu-icon">⌂</span>รายการ Work Order</a>
+  <a href="work-permit-ibl.html?view=permits"><span class="menu-icon">▣</span>Permit ที่ขอแล้ว</a>
+  <a href="wp-approval.html"><span class="menu-icon">▦</span>WP Approval</a>
+  <a href="wp-balance.html"><span class="menu-icon">▤</span>WP คงเหลือ</a>
+  <a href="index.html"><span class="menu-icon">⌂</span>หน้าหลัก</a>
 </nav>
 <main class="dashboard">
   <section class="welcome-strip"><div class="electrical-welcome-copy"><span class="welcome-kicker">MRT ELECTRICAL MAINTENANCE · BL1 (IBL)</span><h2>ระบบจัดการงานบำรุงรักษาระบบไฟฟ้า</h2><p>Work Order · Electrical Safety · Permit Tracking</p><span class="electrical-motto">SAFETY FIRST&nbsp; · &nbsp;PREVENTIVE MAINTENANCE</span></div><div class="electrical-visual" aria-hidden="true"><span class="electrical-visual-bolt">ϟ</span><span class="electrical-visual-gear">⚙</span><span class="electrical-visual-shield">✓</span></div><div class="welcome-mark">BL1<span>IBL</span></div></section>
