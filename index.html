@@ -387,7 +387,7 @@
     }
   </style>
 
-</head>
+  <style id="bpe-online-indicator-style">.portal .bpe-online-indicator{display:flex;align-items:center;gap:6px;white-space:nowrap}.portal .bpe-online-indicator b{min-width:20px;text-align:center}.portal .bpe-online-indicator small{font:500 9px Kanit,sans-serif;color:#71889b}@media(max-width:760px){.portal .portal-user-tools{margin-left:auto}}</style>\n</head>
 <body>
   <main class="portal">
     <div class="portal-photo" aria-hidden="true"></div>
@@ -410,7 +410,7 @@
         </button>
       </nav>
       <div class="portal-user-tools" aria-label="การแจ้งเตือน">
-        <span class="portal-notification" aria-label="การแจ้งเตือน">🔔<b>3</b></span>
+        <span class="portal-notification bpe-online-indicator" aria-label="จำนวนผู้ใช้งานออนไลน์">🔔<b data-bpe-online-count>—</b><small>ออนไลน์</small></span>
       </div>
     </header>
     <section id="portal-import-status" class="portal-import-status" data-state="loading" aria-live="polite" role="status" hidden>
@@ -482,6 +482,6 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
   <script src="portal-import.js?v=progress-toast-20261227-1" defer></script>
   <script src="app-mode.js?v=app-interactions-20261225-1" defer></script>
-  <script src="app.js?v=portal-direct-import-20261227-1" defer></script>
+  <script src="app.js?v=portal-direct-import-20261227-1" defer></script>\n  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>\n  <script src="online-presence.js?v=20261228-1" defer></script>
 </body>
 </html>
