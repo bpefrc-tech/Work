@@ -270,6 +270,70 @@
   </style>
 
   <link rel="stylesheet" href="portal-reference-design.css?v=20261228-6">
+
+  <style id="homepage-card-organization-20261228">
+    /* Browser homepage only: restore clear section hierarchy and card grouping. */
+    .portal .main-content{
+      display:flex!important;flex-direction:column!important;align-items:stretch!important;
+      gap:0!important;width:min(100%,1320px)!important;margin:0 auto!important;
+      padding:0 clamp(20px,4vw,56px) 32px!important;
+    }
+    .portal .hero{width:calc(100% + 2 * clamp(20px,4vw,56px))!important;margin-left:calc(clamp(20px,4vw,56px)*-1)!important;margin-right:calc(clamp(20px,4vw,56px)*-1)!important}
+    .portal .workspaces,.portal .quick-access{display:block!important;width:100%!important;margin-top:26px!important}
+    .portal .section-heading,.portal .quick-access-heading{display:block!important;margin:0 0 13px!important}
+    .portal .section-heading h2,.portal .quick-access-heading h2{margin:2px 0 3px!important;font-size:clamp(19px,2vw,24px)!important}
+    .portal .section-heading p{margin:0!important;font-size:12px!important}
+    .portal .workspace-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;max-width:980px!important}
+    .portal .workspace-card,.portal .workspace-card.ibl,.portal .workspace-card.ble{
+      grid-column:auto!important;min-height:166px!important;padding:20px 24px 18px 88px!important;
+      border-radius:16px!important;justify-content:center!important;
+    }
+    .portal .workspace-card:after{left:22px!important;right:auto!important;width:48px!important;height:48px!important;font-size:25px!important}
+    .portal .workspace-mark{font-size:clamp(26px,3vw,36px)!important}
+    .portal .workspace-area{font-size:12px!important}
+    .portal .workspace-name{font-size:11px!important}
+    .portal .workspace-desc{font-size:12px!important}
+    .portal .workspace-action{display:inline-flex!important;align-items:center!important;gap:8px!important;margin-top:12px!important}
+    .portal .quick-access-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+    .portal .quick-access-card{
+      grid-column:auto!important;min-height:88px!important;padding:15px 17px!important;
+      border:1px solid #d7e2eb!important;border-radius:13px!important;
+      background:#fff!important;color:#1b405b!important;box-shadow:0 4px 13px rgba(16,46,73,.07)!important;
+    }
+    .portal .quick-access-card.request{background:linear-gradient(110deg,#f4f8fb,#fff)!important}
+    .portal .quick-access-card.approval{background:linear-gradient(110deg,#fff8e9,#fff)!important;border-color:#ead9b4!important}
+    .portal .quick-access-icon,.portal .quick-access-card.approval .quick-access-icon{
+      width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:11px!important;
+      background:#e7f0f6!important;color:#245b7b!important;font-size:22px!important;
+    }
+    .portal .quick-access-card.approval .quick-access-icon{background:#f8e9c8!important;color:#8a641f!important}
+    .portal .quick-access-copy strong{font-size:13px!important;color:#1c405b!important}
+    .portal .quick-access-copy small{font-size:10px!important;color:#718597!important}
+    .portal .quick-access-arrow{color:#52748b!important}
+    .portal .quick-access-card:hover,.portal .quick-access-card:focus-visible{
+      transform:translateY(-2px)!important;border-color:#a8c3d4!important;
+      box-shadow:0 9px 20px rgba(16,46,73,.12)!important;
+    }
+    .portal .safety-strip{margin-top:20px!important}
+    @media(max-width:760px){
+      .portal .main-content{display:flex!important;padding:0 12px 24px!important;gap:0!important}
+      .portal .hero{width:calc(100% + 24px)!important;margin-left:-12px!important;margin-right:-12px!important}
+      .portal .workspaces,.portal .quick-access{margin-top:20px!important}
+      .portal .workspace-grid,.portal .quick-access-grid{grid-template-columns:1fr!important;gap:10px!important}
+      .portal .workspace-card,.portal .workspace-card.ibl,.portal .workspace-card.ble{
+        min-height:112px!important;padding:14px 12px 14px 62px!important;
+      }
+      .portal .workspace-card:after{left:10px!important;width:38px!important;height:38px!important;font-size:20px!important}
+      .portal .workspace-mark{font-size:24px!important}
+      .portal .workspace-name{font-size:9px!important}
+      .portal .workspace-desc{font-size:10px!important}
+      .portal .workspace-action{margin-top:7px!important;min-height:28px!important;padding:4px 10px!important}
+      .portal .quick-access-card{min-height:74px!important;padding:11px 13px!important}
+      .portal .quick-access-icon,.portal .quick-access-card.approval .quick-access-icon{width:40px!important;height:40px!important;flex-basis:40px!important}
+      .portal .section-heading h2,.portal .quick-access-heading h2{font-size:18px!important}
+    }
+  </style>
+
 </head>
 <body>
   <main class="portal">
