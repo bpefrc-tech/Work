@@ -210,6 +210,65 @@
 
 
 
+
+  <style id="realistic-mrt-operations-hub-refresh">
+    /* Homepage-only visual refresh inspired by the user's MRT Operations Hub reference. */
+    .portal{background:#edf3f8!important;color:#18334b!important}
+    .portal .header{min-height:70px!important;padding:8px clamp(18px,3vw,42px)!important;background:rgba(255,255,255,.98)!important;border-bottom:1px solid #d7e1ea!important;box-shadow:0 3px 14px rgba(18,48,72,.12)!important}
+    .portal .brand{gap:12px!important}
+    .portal .brand-symbol{width:42px!important;height:42px!important;border-radius:9px!important;background:linear-gradient(145deg,#173e63,#0a2948)!important;color:#fff!important;font:800 18px 'Kanit',sans-serif!important;letter-spacing:0!important;box-shadow:0 2px 8px #0b29452b!important}
+    .portal .brand-divider{display:block!important;height:36px!important;width:1px!important;background:#cbd8e2!important}
+    .portal .brand-name strong{font:700 clamp(15px,1.8vw,22px)/1.15 'Kanit',sans-serif!important;letter-spacing:0!important;color:#173b59!important}
+    .portal .brand-name small{display:block!important;margin-top:2px!important;color:#6d8294!important;font:500 9px 'Kanit',sans-serif!important;letter-spacing:.55px!important}
+    .portal .header-actions{flex:0 1 570px!important;gap:8px!important}
+    .portal .header-tool,.portal .header-tool.home-pill,.portal .header-tool.import-pill,.portal .header-tool.install-pill{min-height:44px!important;height:44px!important;padding:5px 10px!important;border-radius:9px!important;border:1px solid #d6e1e9!important;border-bottom:3px solid #b8cbd8!important;box-shadow:0 2px 7px #173b5912!important}
+    .portal .header-tool.home-pill{background:linear-gradient(135deg,#f8fbfd,#eaf2f7)!important}
+    .portal .header-tool.import-pill{background:linear-gradient(135deg,#fff5d9,#f3d58b)!important;border-color:#e8c66f!important;border-bottom-color:#c99e3d!important}
+    .portal .header-tool.install-pill{background:linear-gradient(135deg,#edf6ff,#d9eafa)!important;border-color:#c2d9ed!important;border-bottom-color:#8eb4d5!important}
+    .portal .main-content{width:min(100%,1500px)!important;padding:0 clamp(18px,3vw,42px) 24px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px!important;align-content:start!important}
+    .portal .portal-photo{top:70px!important;height:clamp(245px,31vw,350px)!important;background-position:center 45%!important;filter:saturate(1.12) contrast(1.08)!important}
+    .portal .portal-shade{top:70px!important;height:clamp(245px,31vw,350px)!important;background:linear-gradient(90deg,rgba(3,24,48,.88),rgba(5,39,68,.62) 47%,rgba(5,39,68,.08) 100%),linear-gradient(0deg,rgba(5,26,48,.42),transparent 72%)!important}
+    .portal .hero{grid-column:1/-1!important;min-height:clamp(245px,31vw,350px)!important;margin:0 calc(clamp(18px,3vw,42px)*-1) 5px!important;padding:26px clamp(24px,4vw,58px)!important;border:0!important;border-bottom:3px solid #d7b568!important;align-items:center!important}
+    .portal .hero-copy{max-width:700px!important;padding:0!important}
+    .portal .hero-kicker{margin:0 0 7px!important;color:#fff!important;font:700 clamp(2rem,4vw,3.4rem)/1.12 'Kanit',sans-serif!important;letter-spacing:0!important;text-shadow:0 3px 12px #001a32!important}
+    .portal .hero-main-title{max-width:720px!important;font:600 clamp(1rem,1.7vw,1.45rem)/1.55 'Kanit',sans-serif!important;letter-spacing:0!important;color:#fff!important;text-shadow:0 2px 9px #001a32!important}
+    .portal .hero-tagline{margin-top:9px!important;font:italic 500 clamp(.82rem,1.25vw,1rem)/1.5 'Kanit',sans-serif!important;color:#f4dfae!important}
+    .portal .workspaces,.portal .quick-access{display:contents!important}
+    .portal .section-heading,.portal .quick-access-heading{display:none!important}
+    .portal .workspace-grid,.portal .quick-access-grid{display:contents!important}
+    .portal .workspace-card,.portal .workspace-card.ibl,.portal .workspace-card.ble{grid-column:span 1!important;min-height:92px!important;height:auto!important;padding:13px 14px 13px 66px!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:12px!important;box-shadow:0 5px 14px rgba(10,39,64,.18)!important;justify-content:center!important;background-image:linear-gradient(110deg,rgba(7,53,105,.96),rgba(18,104,178,.91)),url('assets/mrt-maintenance.webp')!important}
+    .portal .workspace-card.ble{background-image:linear-gradient(110deg,rgba(75,42,151,.97),rgba(120,73,204,.91)),url('assets/mrt-maintenance.webp')!important}
+    .portal .workspace-card:before{display:none!important}
+    .portal .workspace-card:after{left:13px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;width:42px!important;height:42px!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.17)!important;color:#fff!important;font-size:23px!important}
+    .portal .workspace-index{display:none!important}
+    .portal .workspace-mark{font:700 23px/1 'Kanit',sans-serif!important;letter-spacing:0!important}
+    .portal .workspace-area{font:600 10px 'Kanit',sans-serif!important}
+    .portal .workspace-name{margin-top:2px!important;font:500 9px 'Kanit',sans-serif!important;letter-spacing:.2px!important;color:#fff!important}
+    .portal .workspace-desc{margin-top:3px!important;font:400 9px 'Kanit',sans-serif!important;color:#f0f5fa!important}
+    .portal .workspace-action{display:none!important}
+    .portal .quick-access-card{grid-column:span 1!important;min-height:92px!important;padding:13px!important;gap:10px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:12px!important;background:linear-gradient(110deg,#15965d,#087b4b)!important;box-shadow:0 5px 14px rgba(10,39,64,.16)!important}
+    .portal .quick-access-card.approval{background:linear-gradient(110deg,#ed8a24,#d75c12)!important}
+    .portal .quick-access-icon,.portal .quick-access-card.approval .quick-access-icon{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:8px!important;background:rgba(255,255,255,.18)!important;color:#fff!important;font-size:24px!important}
+    .portal .quick-access-copy strong{font:600 12px 'Kanit',sans-serif!important;color:#fff!important}
+    .portal .quick-access-copy small{font:400 9px/1.4 'Kanit',sans-serif!important;color:#fff!important;opacity:.9!important}
+    .portal .quick-access-arrow{color:#fff!important;font-size:20px!important}
+    .portal .safety-strip{grid-column:1/-1!important;margin-top:2px!important;padding:10px 14px!important;background:rgba(255,255,255,.88)!important;border:1px solid #d9e3eb!important;border-radius:10px!important;box-shadow:0 3px 10px #153d5c0d!important}
+    .portal .footer{margin-top:auto!important;background:#102e49!important;border-top:2px solid #d5b36a!important}
+    @media(max-width:760px){
+      .portal .header{flex-wrap:wrap!important;padding:9px 12px!important}
+      .portal .header-actions{flex:1 1 100%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+      .portal .main-content{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:0 12px 20px!important;gap:9px!important}
+      .portal .hero{margin:0 -12px 4px!important;min-height:245px!important;padding:22px 18px!important}
+      .portal .portal-photo,.portal .portal-shade{height:245px!important}
+      .portal .workspace-card,.portal .workspace-card.ibl,.portal .workspace-card.ble,.portal .quick-access-card{min-height:82px!important;padding:10px!important}
+      .portal .workspace-card,.portal .workspace-card.ibl,.portal .workspace-card.ble{padding-left:54px!important}
+      .portal .workspace-card:after{left:8px!important;width:36px!important;height:36px!important;font-size:20px!important}
+      .portal .workspace-mark{font-size:20px!important}
+      .portal .safety-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    }
+    @media(max-width:390px){.portal .main-content{grid-template-columns:1fr!important}.portal .workspace-card,.portal .workspace-card.ibl,.portal .workspace-card.ble,.portal .quick-access-card{min-height:72px!important}}
+  </style>
+
 </head>
 <body>
   <main class="portal">
@@ -219,7 +278,7 @@
       <a class="brand" href="index.html" aria-label="BPE WORK PERMIT">
         <span class="brand-symbol">BPE</span>
         <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-name"><strong>WORK PERMIT</strong><small>BPE · MAINTENANCE &amp; ENGINEERING</small></span>
+        <span class="brand-name"><strong>BPE MRT Operations Hub</strong><small>WORK PERMIT MANAGEMENT SYSTEM</small></span>
       </a>
       <nav class="header-actions" aria-label="เมนูด้านบน">
         <a class="header-tool home-pill" href="index.html">
@@ -247,9 +306,9 @@
     <section class="main-content" aria-labelledby="page-title">
       <div class="hero">
         <div class="hero-copy">
-          <p class="hero-kicker">BPE · MRT ELECTRICAL MAINTENANCE</p>
-          <h1 id="page-title" class="hero-main-title">BINARY<br>WORK PERMIT</h1>
-          <p class="hero-tagline">WORK PERMIT MANAGEMENT SYSTEM</p>
+          <p class="hero-kicker">MRT Operations Hub</p>
+          <h1 id="page-title" class="hero-main-title">ศูนย์กลางบริหารจัดการงานซ่อมบำรุง<br>และใบอนุญาตปฏิบัติงาน (Work Permit)</h1>
+          <p class="hero-tagline">“Safe Operation · Reliable Service · Sustainable Future”</p>
         </div>
       </div>
       <section class="workspaces" aria-labelledby="workspace-title">
