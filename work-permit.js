@@ -254,7 +254,6 @@ function normalizePermitData(source = {}) {
     ...source,
     workOrder: String(pick('workOrder', 'Work Order', 'WORK ORDER', 'wo')).trim(),
     description: String(pick('description', 'Description', 'DESCRIPTION', 'desc')).trim(),
-    sap: String(pick('sap', 'SAP', 'Sap', 'SAP No.', 'SAP Number', 'SAP PM Order', 'SAP PM Order No.', 'SAP Order')).trim(),
     approval,
     approvalLocked: approval.length >= 13,
     requestNo,
@@ -1579,8 +1578,11 @@ function permitDisplayStatus(p){
  const raw=String(p?.status||'').trim();
  const approval=Array.from(String(p?.approval||'').trim()).length;
  const requestNo=Array.from(String(p?.requestNo||'').trim()).length;
- if(approval>=13)return 'อนุมัติ';
+ // Explicit negative/closed decisions must never be relabelled by number length.
  if(['ขอไม่ได้','รอแก้ไข','ปิดงาน','ยกเลิก'].includes(raw))return raw;
+ // A completed 13-character WP Approval is authoritative; otherwise retain
+ // an explicit administrator approval even when the request number is present.
+ if(approval>=13||raw==='อนุมัติ')return 'อนุมัติ';
  if(requestNo>=12)return 'รออนุมัติ';
  return raw||'รอกรอกเลข Permit Req. No.';
 }
