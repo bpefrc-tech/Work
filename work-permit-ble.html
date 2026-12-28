@@ -73,6 +73,15 @@
  body[data-work-group="BLE"] #permits .permit-area-switch--search>a{display:none!important}
  body[data-work-group="BLE"] #permits .permit-area-switch--search input{grid-column:1/-1;width:100%!important}
 }
+
+<style id="bpe-mobile-permit-standalone-ble">
+@media(max-width:760px){
+ body[data-work-group="BLE"] #permits .permit-area-switch--search{display:block!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;margin:0 0 14px!important}
+ body[data-work-group="BLE"] #permits .permit-area-switch--search>a{display:none!important}
+ body[data-work-group="BLE"] #permits .permit-area-switch--search input{display:block!important;width:100%!important;max-width:none!important;margin:0!important}
+ body[data-work-group="BLE"] #permits .panel-heading h2:after{content:" · BL2";color:#17675e}
+}
+</style>
 </head>
 <body class="app-body" data-work-group="BLE">
 <header class="app-header">
@@ -103,7 +112,7 @@
   </section>
   <section class="panel panel--permits" id="permits">
     <div class="mobile-section-intro"><span class="section-chip">02 / MY REQUESTS</span><h2>ติดตามคำขอของฉัน</h2><p>ตรวจสอบสถานะและหมายเหตุจากผู้ดูแล</p></div>
-    <nav class="permit-area-switch permit-area-switch--search" aria-label="เลือกพื้นที่และค้นหา Permit"><a href="work-permit-ibl.html?view=permits">BL1 · IBL</a><input id="permit-search" type="search" placeholder="ค้นหา Work Order / Description / WP Approval" aria-label="ค้นหา Work Order, Description หรือ WP Approval"><a href="work-permit-ble.html?view=permits" class="is-active" aria-current="page">BL2 · BLE</a></nav>
+    <nav class="permit-area-switch permit-area-switch--search" aria-label="ค้นหา Permit ของ BL2"><a href="work-permit-ibl.html?view=permits">BL1 · IBL</a><input id="permit-search" type="search" placeholder="ค้นหา Work Order / Description / WP Approval" aria-label="ค้นหา Work Order, Description หรือ WP Approval"><a href="work-permit-ble.html?view=permits" class="is-active" aria-current="page">BL2 · BLE</a></nav>
     <div class="permit-premium-stats" aria-label="สรุปสถานะ Permit">
       <div class="permit-stat permit-stat--all"><span class="permit-stat-icon">▤</span><div><small>ทั้งหมด</small><strong id="permit-stat-total">0</strong></div></div>
       <div class="permit-stat permit-stat--approved"><span class="permit-stat-icon">✓</span><div><small>อนุมัติ</small><strong id="permit-stat-approved">0</strong></div></div>
