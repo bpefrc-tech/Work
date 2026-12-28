@@ -248,7 +248,7 @@ const PERMITS_STORAGE_KEY = 'bpe-work-permit-permits-v1';
 function normalizePermitData(source = {}) {
   const pick = (...keys) => { for (const key of keys) { const value = source?.[key]; if (value !== undefined && value !== null && value !== '') return value; } return ''; };
   const list = value => Array.isArray(value) ? value : String(value || '').split(/[,;|]/).map(v => v.trim()).filter(Boolean);
-  const approval = String(pick('approval', 'WP Approval', 'WP_Approval', 'WP Approval')).trim();
+  const approval = String(pick('approval', 'WP Approval', 'WP_Approval', 'เลขอนุมัติ')).trim();
   const requestNo = String(pick('requestNo', 'Permit Req. No.', 'Permit Req No', 'Permit Request No.', 'req')).trim();
   return {
     ...source,
