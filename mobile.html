@@ -19,7 +19,7 @@ html,body{margin:0;min-height:100%;font-family:Kanit,"Noto Sans Thai",system-ui,
 body{min-height:100svh;padding-bottom:calc(105px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#102d4d 0,#153e64 290px,#f3f6f9 290px,#f3f6f9 100%)}
 .top{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:18px 19px 15px;color:#fff}
 .logo{width:46px;height:46px;display:grid;place-items:center;flex:0 0 46px;border-radius:50%;background:#fff;color:var(--navy);border:2px solid #55c2bd;font-size:15px;font-weight:950;box-shadow:0 4px 15px #071b304d}
-.brand{min-width:0}.brand strong{display:block;color:#fff;font-size:16px;font-weight:800;line-height:1.2}.brand span{display:block;color:#c5d7e7;font-size:9px;font-weight:650;letter-spacing:.75px;margin-top:4px}
+.brand{min-width:0;flex:1}.brand strong{display:block;color:#fff;font-size:16px;font-weight:800;line-height:1.2}.brand span{display:block;color:#c5d7e7;font-size:9px;font-weight:650;letter-spacing:.75px;margin-top:4px}.online-indicator{display:flex;align-items:center;gap:5px;flex:none;padding:7px 9px;border:1px solid #ffffff35;border-radius:12px;background:#ffffff12;color:#fff;font-size:11px;font-weight:800}.online-indicator b{min-width:15px;text-align:center;color:#f4d27f}.online-indicator small{font-size:8px;color:#d3e3ef;font-weight:600}
 main{max-width:620px;margin:0 auto;padding:7px 17px 24px}
 .hero{position:relative;overflow:hidden;min-height:184px;padding:22px 20px 20px;border:1px solid #ffffff2b;border-radius:23px;background:linear-gradient(115deg,#0d2744f5 0%,#164b78ed 62%,#236c96e8 100%);color:#fff;box-shadow:0 14px 30px #0d29472b}
 .hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid #a9d6ed24;border-radius:50%;width:245px;height:245px;right:-95px;top:-95px;box-shadow:0 0 0 22px #a9d6ed0b,0 0 0 48px #a9d6ed09,0 0 0 78px #a9d6ed07}
@@ -104,7 +104,7 @@ h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
 <body>
 <header class="top">
  <div class="logo" aria-label="BPE">BPE</div>
- <div class="brand"><strong>BPE MRT Operations Hub</strong><span>WORK PERMIT MANAGEMENT SYSTEM</span></div>
+ <div class="brand"><strong>BPE MRT Operations Hub</strong><span>WORK PERMIT MANAGEMENT SYSTEM</span></div>\n <div class="online-indicator" aria-label="จำนวนผู้ใช้งานออนไลน์">🔔 <b data-bpe-online-count>—</b><small>ออนไลน์</small></div>
 </header>
 <main>
  <section class="hero" aria-label="BPE Work Permit">
@@ -157,7 +157,7 @@ h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
 <script>
 (()=>{const sheet=document.getElementById('mobile-more-sheet'),toggle=document.getElementById('mobile-more-toggle'),close=document.getElementById('mobile-more-close');if(!sheet||!toggle||!close)return;const set=open=>{sheet.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));};toggle.addEventListener('click',()=>set(!sheet.classList.contains('open')));close.addEventListener('click',()=>set(false));sheet.addEventListener('click',e=>{if(e.target===sheet)set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
 </script>
-<script src="app.js?v=mobile-pwa-install-20261228-1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n<script src="online-presence.js?v=20261228-1"></script>\n<script src="app.js?v=mobile-pwa-install-20261228-1"></script>
 <script src="mobile-nav-fix.js?v=20261228-2"></script>
 </body>
 </html>
