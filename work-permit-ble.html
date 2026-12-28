@@ -61,6 +61,18 @@
  body[data-work-group="BLE"] #permits .request-card--review .mobile-permit-reference{background:#fff9eb!important;border:1px solid #f0e3c5!important;border-radius:12px;padding:10px!important}
 }
 </style>
+<style id="bpe-mobile-permit-only-ble">
+@media(max-width:760px){
+ body[data-work-group="BLE"] #permits .mobile-section-intro .section-chip{font-size:0!important}
+ body[data-work-group="BLE"] #permits .mobile-section-intro .section-chip:after{content:"BL2 · BLE";font:700 10px/1.2 Kanit,sans-serif;letter-spacing:1px}
+ body[data-work-group="BLE"] #permits .mobile-section-intro h2{font-size:0!important}
+ body[data-work-group="BLE"] #permits .mobile-section-intro h2:after{content:"รายการ Permit · BL2";font:800 21px/1.35 Kanit,sans-serif}
+ body[data-work-group="BLE"] #permits .mobile-section-intro p{font-size:0!important}
+ body[data-work-group="BLE"] #permits .mobile-section-intro p:after{content:"แสดงเฉพาะรายการ Permit ของ BL2 เท่านั้น";font:400 11px/1.5 Kanit,sans-serif}
+ body[data-work-group="BLE"] #permits .permit-area-switch--search{grid-template-columns:minmax(0,1fr)!important}
+ body[data-work-group="BLE"] #permits .permit-area-switch--search>a{display:none!important}
+ body[data-work-group="BLE"] #permits .permit-area-switch--search input{grid-column:1/-1;width:100%!important}
+}
 </head>
 <body class="app-body" data-work-group="BLE">
 <header class="app-header">
