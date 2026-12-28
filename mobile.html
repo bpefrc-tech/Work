@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7f8">
+<meta name="description" content="BPE Work Permit mobile navigation">
+<title>BPE Work · Mobile</title>
+<style>
+:root{--red:#b20f32;--navy:#153a60;--ink:#252a31;--muted:#777c84;--line:#eadde1;--rose:#fff0f2;--paper:#fffafb}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Kanit,"Noto Sans Thai",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper)}
+body{min-height:100svh;background:radial-gradient(ellipse at 85% 35%,rgba(255,203,212,.42),transparent 42%),radial-gradient(ellipse at 15% 85%,rgba(255,220,225,.5),transparent 38%),linear-gradient(150deg,#fff 0%,#fff9fa 54%,#ffedf0 100%);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:12px;padding:22px 20px 16px}
+.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#173e69,#071e40);border:2px solid #4eb9b5;color:white;font-size:16px;font-weight:900;box-shadow:0 4px 14px #173e692b}
+.brand{min-width:0}.brand strong{display:block;color:#153a60;font-size:18px;font-weight:800;line-height:1.2}.brand span{display:block;color:#66798c;font-size:10px;font-weight:600;letter-spacing:.6px;margin-top:3px}
+main{max-width:620px;margin:0 auto;padding:8px 20px 22px}
+.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#b48739}
+h1{font-size:25px;line-height:1.25;color:#173b60;margin:6px 0 7px;font-weight:800}
+.intro{font-size:13px;color:#717983;line-height:1.65;margin:0}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#e7cbd1,transparent);margin:22px 0}
+.shortcut-title{font-size:12px;font-weight:700;color:#8a5963;margin:0 0 10px}
+.shortcut{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;align-items:center;gap:11px;min-height:78px;padding:13px;border:1px solid #f0dfe3;border-radius:17px;background:#ffffffd9;color:var(--ink);text-decoration:none;box-shadow:0 6px 18px #8d42500d}
+.tile:active{transform:scale(.985)}
+.tile-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:13px;background:#fbe3e8;color:var(--red);font-size:19px;font-weight:800}
+.tile strong{display:block;font-size:12px;color:#27394b;line-height:1.35}.tile small{display:block;font-size:9px;color:#89919a;margin-top:3px;line-height:1.35}
+.note{margin-top:18px;padding:13px 15px;border:1px solid #f0e2e5;border-radius:15px;background:#ffffffa8;color:#7a6870;font-size:10px;line-height:1.6}
+.bottom-nav{position:fixed;z-index:10;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:7px;border:1px solid #e4c7ce;border-radius:28px;background:rgba(255,250,251,.94);box-shadow:0 8px 28px #71374620;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav-item{min-width:0;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:22px;background:transparent;color:#252a31;text-decoration:none;font:600 10px/1.2 inherit;cursor:pointer;padding:5px 2px}
+.nav-item .ico{font-size:22px;line-height:1.1;font-weight:800}
+.nav-item.active{background:linear-gradient(145deg,#f9dce2,#f4cbd4);color:var(--red)}
+.nav-item:focus-visible,.tile:focus-visible,.more-link:focus-visible{outline:3px solid #d99aa8;outline-offset:2px}
+.sheet-backdrop{position:fixed;inset:0;z-index:20;background:#17263866;display:none;align-items:flex-end;padding:14px}
+.sheet-backdrop.open{display:flex}
+.sheet{width:100%;max-width:620px;margin:0 auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border:1px solid #f2dfe4;border-radius:24px;background:#fffafb;box-shadow:0 15px 50px #152c4633}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sheet-head strong{font-size:17px;color:#173b60}
+.close{width:34px;height:34px;border:0;border-radius:50%;background:#f6e5e9;color:#843c4b;font-size:20px}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.more-link{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px;border:1px solid #eee0e4;border-radius:13px;background:#fff;color:#34495d;text-decoration:none;font-size:11px;font-weight:650}
+.more-link span:first-child{font-size:19px;color:var(--red)}
+@media(min-width:700px){body{max-width:480px;margin:20px auto;min-height:calc(100svh - 40px);border:1px solid #eadde1;border-radius:30px;overflow:hidden;box-shadow:0 16px 60px #263c551c}.bottom-nav{left:50%;right:auto;width:456px;transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="logo" aria-label="BPE">BPE</div>
+ <div class="brand"><strong>BPE MRT Operations Hub</strong><span>WORK PERMIT MANAGEMENT SYSTEM</span></div>
+</header>
+<main>
+ <div class="eyebrow">MOBILE WORKSPACE</div>
+ <h1>ศูนย์รวมเมนูปฏิบัติงาน</h1>
+ <p class="intro">เลือกเมนูจากแถบด้านล่างเพื่อเปิดระบบเดิมโดยตรง ข้อมูลและการเชื่อมต่อฐานข้อมูลยังใช้ระบบ BPE Work ชุดเดิม</p>
+ <div class="rule"></div>
+ <p class="shortcut-title">ทางลัดพื้นที่ปฏิบัติงาน</p>
+ <div class="shortcut">
+  <a class="tile" href="work-permit-ibl.html#orders"><span class="tile-icon">BL1</span><span><strong>Work Order · BL1</strong><small>พื้นที่ IBL</small></span></a>
+  <a class="tile" href="work-permit-ble.html#orders"><span class="tile-icon">BL2</span><span><strong>Work Order · BL2</strong><small>พื้นที่ BLE</small></span></a>
+  <a class="tile" href="work-permit-ibl.html#permits"><span class="tile-icon">▤</span><span><strong>Permit · BL1</strong><small>รายการที่ขอแล้ว</small></span></a>
+  <a class="tile" href="work-permit-ble.html#permits"><span class="tile-icon">▤</span><span><strong>Permit · BL2</strong><small>รายการที่ขอแล้ว</small></span></a>
+ </div>
+ <div class="note">หน้าโทรศัพท์นี้เป็นเพียงหน้ารวมทางลัด ไม่ได้คัดลอกหรือย้ายข้อมูล การเปิดแต่ละเมนูจะเข้าสู่หน้าระบบเดิมโดยตรง</div>
+</main>
+<nav class="bottom-nav" aria-label="เมนูหลักโทรศัพท์">
+ <a class="nav-item active" href="work-permit-ibl.html#orders"><span class="ico">⌂</span><span>รายการ Work Order</span></a>
+ <a class="nav-item" href="work-permit-ibl.html#permits"><span class="ico">▣</span><span>Permit ที่ขอแล้ว</span></a>
+ <a class="nav-item" href="wp-approval.html"><span class="ico">▦</span><span>WP Approval</span></a>
+ <button class="nav-item" id="moreButton" type="button" aria-haspopup="dialog" aria-expanded="false"><span class="ico">⚙</span><span>เพิ่มเติม⌄</span></button>
+</nav>
+<div class="sheet-backdrop" id="moreSheet" role="dialog" aria-modal="true" aria-labelledby="moreTitle">
+ <section class="sheet">
+  <div class="sheet-head"><strong id="moreTitle">เพิ่มเติม</strong><button class="close" id="closeMore" type="button" aria-label="ปิด">×</button></div>
+  <div class="more-grid">
+   <a class="more-link" href="work-permit-ble.html#orders"><span>BL2</span><span>Work Order · BL2</span></a>
+   <a class="more-link" href="work-permit-ble.html#permits"><span>▤</span><span>Permit ที่ขอแล้ว · BL2</span></a>
+   <a class="more-link" href="work-permit.html#orders"><span>⌂</span><span>Work Permit กลาง</span></a>
+   <a class="more-link" href="index.html"><span>⇧</span><span>Update Work Order / นำเข้า Excel</span></a>
+   <a class="more-link" href="index.html"><span>↓</span><span>Install App</span></a>
+   <a class="more-link" href="index.html"><span>⌂</span><span>หน้าหลัก BPE</span></a>
+  </div>
+ </section>
+</div>
+<script>
+(()=>{const sheet=document.getElementById('moreSheet'),open=document.getElementById('moreButton'),close=document.getElementById('closeMore');function show(){sheet.classList.add('open');open.setAttribute('aria-expanded','true');close.focus()}function hide(){sheet.classList.remove('open');open.setAttribute('aria-expanded','false');open.focus()}open.addEventListener('click',show);close.addEventListener('click',hide);sheet.addEventListener('click',e=>{if(e.target===sheet)hide()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))hide()})})();
+</script>
+</body>
+</html>
