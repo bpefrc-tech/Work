@@ -15,7 +15,10 @@
     @media (max-width: 760px), (display-mode: standalone) {
       body > .mobile-bottom-nav,
       body > .bottom-nav,
-      body > #wp-mobile-bottom-nav {
+      body > #wp-mobile-bottom-nav,
+      html.app-mode body > .mobile-bottom-nav,
+      html.app-mode body > .bottom-nav,
+      html.app-mode body > #wp-mobile-bottom-nav {
         position: fixed !important;
         display: grid !important;
         visibility: visible !important;
@@ -34,7 +37,9 @@
         gap: 4px !important;
       }
       body > .mobile-bottom-nav,
-      body > #wp-mobile-bottom-nav {
+      body > #wp-mobile-bottom-nav,
+      html.app-mode body > .mobile-bottom-nav,
+      html.app-mode body > #wp-mobile-bottom-nav {
         padding: 6px !important;
         border: 1px solid #d7b85f !important;
         border-radius: 22px !important;
@@ -45,7 +50,10 @@
       }
       body > .mobile-bottom-nav > *,
       body > .bottom-nav > *,
-      body > #wp-mobile-bottom-nav > * {
+      body > #wp-mobile-bottom-nav > *,
+      html.app-mode body > .mobile-bottom-nav > *,
+      html.app-mode body > .bottom-nav > *,
+      html.app-mode body > #wp-mobile-bottom-nav > * {
         min-width: 0 !important;
         visibility: visible !important;
         opacity: 1 !important;
