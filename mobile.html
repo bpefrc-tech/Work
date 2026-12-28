@@ -97,14 +97,13 @@ h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
 }
 @media(max-width:380px){.mobile-nav-item,.nav-item,#wp-mobile-bottom-nav .wp-mobile-item{font-size:8px!important}}
 </style>
-<style id="bpe-mobile-app-install-style">
-.install-app-card{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:13px;border:1px solid #d9e5ed;border-radius:15px;background:#fff;box-shadow:0 5px 16px #173d5c0b}.install-app-copy{min-width:0}.install-app-copy strong{display:block;font-size:11px;color:#1d3d5b}.install-app-copy small{display:block;margin-top:3px;font-size:9px;line-height:1.4;color:#788898}.install-app-button{flex:none;min-height:39px;padding:8px 13px;border:1px solid #d9b44c;border-radius:11px;background:linear-gradient(135deg,#f8df91,#e8b83e);color:#102d4d;font:800 10px Kanit,system-ui,sans-serif;cursor:pointer}.install-app-button[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top">
  <div class="logo" aria-label="BPE">BPE</div>
- <div class="brand"><strong>BPE MRT Operations Hub</strong><span>WORK PERMIT MANAGEMENT SYSTEM</span></div>\n <div class="online-indicator" aria-label="จำนวนผู้ใช้งานออนไลน์">🔔 <b data-bpe-online-count>—</b><small>ออนไลน์</small></div>
+ <div class="brand"><strong>BPE MRT Operations Hub</strong><span>WORK PERMIT MANAGEMENT SYSTEM</span></div>
+ <div class="online-indicator" aria-label="จำนวนผู้ใช้งานออนไลน์">🔔 <b data-bpe-online-count>—</b><small>ออนไลน์</small></div>
 </header>
 <main>
  <section class="hero" aria-label="BPE Work Permit">
@@ -122,19 +121,9 @@ h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
   <a class="tile" href="work-permit-ibl.html?view=permits#permits"><span class="tile-icon">▤</span><span><strong>Permit · BL1</strong><small>รายการที่ขอแล้ว</small></span></a>
   <a class="tile" href="work-permit-ble.html?view=permits#permits"><span class="tile-icon">▤</span><span><strong>Permit · BL2</strong><small>รายการที่ขอแล้ว</small></span></a>
  </div>
- <div class="info-strip"><span class="info-icon">↗</span><span><strong>เชื่อมต่อระบบข้อมูลเดิม</strong><small>เปิดเมนูแล้วเข้าสู่หน้าระบบ BPE Work เดิม ข้อมูลและประวัติ Permit ไม่ถูกย้ายหรือทำสำเนา</small></span></div>
- <section class="install-app-card" aria-label="ติดตั้งแอป BPE Work Mobile"><span class="install-app-copy"><strong>ติดตั้ง BPE Work Mobile</strong><small>เพิ่มไอคอนไว้บนหน้าจอโทรศัพท์ เพื่อเปิดใช้งานเหมือนแอป</small></span><button class="install-app-button" id="install-app" type="button" hidden>ติดตั้งแอป</button></section>
+</div>
+</section>
 </main>
-<section class="mobile-all-links" aria-label="เมนูระบบ BPE Work">
- <div class="section-head"><strong>เมนูระบบทั้งหมด</strong><small>ALL WORKSPACES</small></div>
- <div class="shortcut">
-  <a class="tile" href="work-permit-ibl.html?view=orders#orders"><span class="tile-icon">BL1</span><span><strong>รายการ Work Order · BL1</strong><small>พื้นที่ IBL</small></span></a>
-  <a class="tile" href="work-permit-ble.html?view=orders#orders"><span class="tile-icon">BL2</span><span><strong>รายการ Work Order · BL2</strong><small>พื้นที่ BLE</small></span></a>
-  <a class="tile" href="work-permit-ibl.html?view=permits#permits"><span class="tile-icon">▣</span><span><strong>Permit ที่ขอแล้ว · BL1</strong><small>รายการ Permit IBL</small></span></a>
-  <a class="tile" href="work-permit-ble.html?view=permits#permits"><span class="tile-icon">▣</span><span><strong>Permit ที่ขอแล้ว · BL2</strong><small>รายการ Permit BLE</small></span></a>
-  <a class="tile" href="wp-approval.html"><span class="tile-icon">▦</span><span><strong>WP Approval</strong><small>รายการอนุมัติใบอนุญาต</small></span></a>
-  <a class="tile" href="work-permit.html#orders"><span class="tile-icon">⌂</span><span><strong>Work Permit กลาง</strong><small>หน้าระบบ Work Permit</small></span></a>
- </div>
 </section>
 
 <nav class="bottom-nav" aria-label="เมนูหลักสำหรับโทรศัพท์">
@@ -157,7 +146,9 @@ h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
 <script>
 (()=>{const sheet=document.getElementById('mobile-more-sheet'),toggle=document.getElementById('mobile-more-toggle'),close=document.getElementById('mobile-more-close');if(!sheet||!toggle||!close)return;const set=open=>{sheet.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));};toggle.addEventListener('click',()=>set(!sheet.classList.contains('open')));close.addEventListener('click',()=>set(false));sheet.addEventListener('click',e=>{if(e.target===sheet)set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n<script src="online-presence.js?v=20261228-2"></script>\n<script src="app.js?v=mobile-pwa-install-20261228-1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="online-presence.js?v=20261228-2"></script>
+<script src="app.js?v=mobile-pwa-install-20261228-1"></script>
 <script src="mobile-nav-fix.js?v=20261228-2"></script>
 </body>
 </html>
