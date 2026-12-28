@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="portal.css?v=header-columns-20261227-1">
   <link rel="stylesheet" href="app-mode.css?v=app-interactions-20261225-1">
   <link rel="stylesheet" href="mrt-electrical-unified.css?v=portal-tool-menu-20261227-2">
+  <link rel="stylesheet" href="portal-reference-design.css?v=20261228-1">
 
   <style id="index-page-design-refresh">
     :root{font-family:'Kanit',sans-serif;color:#18344d;background:#eef3f8}
@@ -298,6 +299,11 @@
           <span class="header-tool-arrow" aria-hidden="true">↗</span>
         </button>
       </nav>
+      <div class="portal-user-tools" aria-label="สถานะผู้ใช้งาน">
+        <span class="portal-notification" aria-label="การแจ้งเตือน">♧<b>3</b></span>
+        <span class="portal-user-divider" aria-hidden="true"></span>
+        <span class="portal-supervisor"><span class="portal-avatar" aria-hidden="true">●</span><span><strong>Welcome,</strong><small>Supervisor</small></span><span class="portal-chevron">⌄</span></span>
+      </div>
     </header>
     <section id="portal-import-status" class="portal-import-status" data-state="loading" aria-live="polite" role="status" hidden>
       <div class="portal-import-title"><span id="portal-import-spinner" class="portal-import-spinner" aria-hidden="true"></span><strong id="portal-import-message">กำลังประมวลผล</strong><strong id="portal-import-percent" class="portal-import-percent">0%</strong></div>
@@ -348,6 +354,15 @@
             <span class="quick-access-icon" aria-hidden="true">✓</span><span class="quick-access-copy"><strong>รายการ Permit ทั้งหมด</strong><small>ตรวจสอบรายการ Permit และสถานะการอนุมัติใน WP Approval</small></span><span class="quick-access-arrow" aria-hidden="true">→</span>
           </a>
         </div>
+      </section>
+      <section class="portal-utility-row" aria-label="เครื่องมือระบบ">
+        <label class="portal-utility-card portal-update-card" for="portal-excel-import">
+          <span class="portal-utility-icon" aria-hidden="true">↻</span><span class="portal-utility-copy"><strong>Update Work Order</strong><small>แนบไฟล์และอัปเดทข้อมูล</small></span><span class="portal-utility-arrow" aria-hidden="true">›</span>
+        </label>
+        <button class="portal-utility-card portal-install-card" id="install-app-shortcut" type="button" hidden onclick="document.getElementById('install-app')?.click()">
+          <span class="portal-utility-icon" aria-hidden="true">↓</span><span class="portal-utility-copy"><strong>Install App</strong><small>ติดตั้งระบบเป็นแอปพลิเคชัน</small></span><span class="portal-utility-arrow" aria-hidden="true">›</span>
+        </button>
+        <div class="portal-better-mrt"><strong>“Together for a<br>Better MRT”</strong><span aria-hidden="true">▥ ▥ ▥</span></div>
       </section>
       <section class="safety-strip" aria-label="แนวคิดการทำงานและความปลอดภัย">
         <div class="safety-item"><span class="safety-icon" aria-hidden="true">✓</span><span><strong>Safety First</strong><small>ปลอดภัยไว้ก่อน</small></span></div>
