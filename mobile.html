@@ -55,6 +55,35 @@ h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
 @media(max-width:360px){.top{padding-left:14px;padding-right:14px}.brand strong{font-size:14px}main{padding-left:12px;padding-right:12px}.hero{padding:19px 16px;min-height:172px}h1{font-size:22px}.tile{gap:7px;padding:10px 8px}.tile-icon{width:34px;height:34px;flex-basis:34px}.tile strong{font-size:10px}.nav-item{font-size:8px}}
 @media(min-width:700px){body{max-width:480px;margin:20px auto;min-height:calc(100svh - 40px);border:1px solid #dce5ed;border-radius:28px;overflow:hidden;box-shadow:0 16px 60px #263c5520}.bottom-nav{left:50%;right:auto;width:456px;transform:translateX(-50%)}}
 </style>
+<style id="bpe-mobile-unified-button-theme">
+@media(max-width:760px){
+ .mobile-bottom-nav,.bottom-nav,#wp-mobile-bottom-nav{
+  position:fixed!important;z-index:60!important;left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  width:auto!important;max-width:560px!important;margin:0 auto!important;transform:none!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;
+  padding:6px!important;border:1px solid #d7b85f!important;border-radius:22px!important;
+  background:linear-gradient(135deg,#062541 0%,#0b4165 65%,#125778 100%)!important;
+  box-shadow:0 9px 28px #071d35a8!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
+ }
+ .mobile-nav-item,.nav-item,#wp-mobile-bottom-nav .wp-mobile-item{
+  min-width:0!important;min-height:58px!important;padding:5px 2px!important;border:0!important;border-radius:15px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+  background:transparent!important;color:#d8e7f0!important;text-decoration:none!important;
+  font:700 9px/1.2 Kanit,'IBM Plex Sans Thai',sans-serif!important;text-align:center!important;white-space:normal!important;
+ }
+ .mobile-nav-item .nav-symbol,.nav-item .ico,#wp-mobile-bottom-nav .wp-nav-icon{
+  display:grid!important;place-items:center!important;min-width:27px!important;min-height:25px!important;
+  font:800 19px/1 sans-serif!important;color:#f2c34d!important;
+ }
+ .mobile-nav-item.is-active,.nav-item.is-active,#wp-mobile-bottom-nav .wp-mobile-item.is-active{
+  color:#092d4d!important;background:linear-gradient(145deg,#f8df91,#e8b83e)!important;
+  box-shadow:inset 0 0 0 1px #fff3c5!important;
+ }
+ .mobile-nav-item.is-active .nav-symbol,.nav-item.is-active .ico,#wp-mobile-bottom-nav .wp-mobile-item.is-active .wp-nav-icon{color:#092d4d!important}
+ body.app-body,body.wp-approval-page{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:380px){.mobile-nav-item,.nav-item,#wp-mobile-bottom-nav .wp-mobile-item{font-size:8px!important}}
+</style>
 </head>
 <body>
 <header class="top">
