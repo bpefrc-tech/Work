@@ -1025,11 +1025,11 @@ function renderPermits() {
     if (monthSelect.value !== 'ALL' && monthInfo(p.startDate).key !== monthSelect.value) return false;
     if (dateFrom && String(p.endDate || p.startDate || '') < dateFrom) return false;
     if (dateTo && String(p.startDate || '') > dateTo) return false;
-    const status = String(p.status || '').trim();
+    const status = permitDisplayStatus(p);
     if (statusFilter === 'APPROVED' && status !== 'อนุมัติ') return false;
-    if (statusFilter === 'PENDING' && status !== 'รออนุมัติ' && status) return false;
-    if (statusFilter === 'OTHER' && (status === 'อนุมัติ' || status === 'รออนุมัติ' || !status)) return false;
-    const searchable = [p.workOrder, p.description, p.sap, p.approval, p.requestNo, p.pic]
+    if (statusFilter === 'PENDING' && status !== 'รออนุมัติ') return false;
+    if (statusFilter === 'OTHER' && ['อนุมัติ','รออนุมัติ','รอกรอกเลข Permit Req. No.'].includes(status)) return false;
+    const searchable = [p.workOrder, p.description, p.approval, p.requestNo, p.pic]
       .map(value => String(value ?? '').normalize('NFKC').trim())
       .join(' ')
       .toLocaleLowerCase();
@@ -1037,8 +1037,8 @@ function renderPermits() {
     // this keeps filtering available after the 13-character field is locked.
     return searchable.includes(query);
   }).sort((a,b) => (b.startDate || '').localeCompare(a.startDate || ''));
-  const approvedCount = visible.filter(p => p.status === 'อนุมัติ').length;
-  const pendingCount = visible.filter(p => p.status === 'รออนุมัติ' || !p.status).length;
+  const approvedCount = visible.filter(p => permitDisplayStatus(p) === 'อนุมัติ').length;
+  const pendingCount = visible.filter(p => permitDisplayStatus(p) === 'รออนุมัติ').length;
   const otherCount = Math.max(0, visible.length - approvedCount - pendingCount);
   const statValues = {'permit-stat-total':visible.length,'permit-stat-approved':approvedCount,'permit-stat-pending':pendingCount,'permit-stat-other':otherCount};
   Object.entries(statValues).forEach(([id,value]) => { const node=$(id); if(node) node.textContent=Number(value).toLocaleString('th-TH'); });
@@ -1053,18 +1053,17 @@ function renderPermits() {
     <td>${p.requestNoLocked ? `<span class="request-no-locked">${escapeHtml(p.requestNo)}</span>` : `<input class="request-no-input" data-request-id="${escapeHtml(p.id)}" type="text" minlength="12" maxlength="12" autocomplete="off" value="${escapeHtml(p.requestNo)}" placeholder="12 ตัวอักษร" aria-label="Permit Req. No. กรอก 12 ตัวอักษร">`}</td>
     <td>${dateRange(p.startDate,p.endDate)}</td>
     <td>${escapeHtml(thaiTime(p.startTime))}-${escapeHtml(thaiTime(p.endTime))}</td>
-    <td>${escapeHtml(p.sap || '-')}</td>
-    <td><span class="status-select ${p.status==='อนุมัติ'?'status--approved':p.status==='รออนุมัติ'?'status--pending':p.status==='ขอไม่ได้'?'status--rejected':p.status==='รอแก้ไข'?'status--revision':'status--empty'}">${p.status || 'รอกรอกเลข Permit Req. No.'}</span></td>
+    <td><span class="status-select ${permitDisplayStatus(p)==='อนุมัติ'?'status--approved':permitDisplayStatus(p)==='รออนุมัติ'?'status--pending':permitDisplayStatus(p)==='ขอไม่ได้'?'status--rejected':permitDisplayStatus(p)==='รอแก้ไข'?'status--revision':'status--empty'}">${escapeHtml(permitDisplayStatus(p))}</span></td>
     <td class="permit-row-actions">${alwaysShowPermitDetails ? "" : `<button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button>`}<button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
   </tr>
-  <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}"${alwaysShowPermitDetails ? "" : " hidden"}><td colspan="10"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>รายละเอียด Permit</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
+  <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}"${alwaysShowPermitDetails ? "" : " hidden"}><td colspan="9"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>รายละเอียด Permit</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
   if (alwaysShowPermitDetails && !document.getElementById('mobile-permit-detail-only-style')) {
     const style = document.createElement('style');
     style.id = 'mobile-permit-detail-only-style';
     style.textContent = '.permit-mobile-detail-only .permit-table thead,.permit-mobile-detail-only .permit-table tbody>tr:not(.permit-request-detail-row){display:none!important}.permit-mobile-detail-only .permit-table,.permit-mobile-detail-only .permit-table tbody{display:block;width:100%}.permit-mobile-detail-only .permit-table .permit-request-detail-row{display:block!important}.permit-mobile-detail-only .permit-table .permit-request-detail-row>td{display:block;width:100%;padding:0;border:0}.permit-mobile-detail-only .permit-request-detail-wrap{padding:10px;border:0}.permit-mobile-detail-only .request-card{margin:0}.mobile-permit-numbers input{width:100%;min-width:0;padding:10px;border:1px solid #d7e0e8;border-radius:9px;font:inherit}.mobile-permit-numbers .admin-actions{margin-top:12px}.mobile-permit-reference{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}.mobile-permit-reference>div{min-width:0;padding:10px 11px;border:1px solid #e2eaf2;border-radius:11px;background:#f7f9fc}.mobile-permit-reference small{display:block;margin-bottom:4px;color:#6b7d90;font-size:11px;font-weight:600}.mobile-permit-reference strong{display:block;overflow-wrap:anywhere;color:#173b68;font-size:13px;line-height:1.45}.mobile-permit-reference .is-wide{grid-column:1/-1}.mobile-permit-detail-card{border-radius:16px;overflow:hidden}.mobile-permit-detail-card .review-section{padding:13px 14px}.mobile-permit-detail-card .review-section h4{margin-bottom:9px}.mobile-permit-detail-card .review-facts{gap:9px}.mobile-permit-detail-card .request-description{overflow-wrap:anywhere}';
     document.head.appendChild(style);
   }
-  $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table ${alwaysShowPermitDetails ? 'permit-mobile-detail-only' : ''}"><table class="permit-table"><thead><tr><th>Work Order</th><th>Description</th><th>Location</th><th>WP Approval</th><th>Permit Req. No.</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>SAP</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table ${alwaysShowPermitDetails ? 'permit-mobile-detail-only' : ''}"><table class="permit-table"><thead><tr><th>Work Order</th><th>Description</th><th>Location</th><th>WP Approval</th><th>Permit Req. No.</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   document.querySelectorAll('[data-permit-more]').forEach(button => button.addEventListener('click', () => {
     const panel = $('permit-request-detail-' + button.dataset.permitMore);
     if (!panel) return;
@@ -1576,9 +1575,18 @@ $('permit-form').addEventListener('submit',async event=>{
 
 
 function currentDeviceId(){return localStorage.getItem('bpe-work-device-id-v1')||'';}
+function permitDisplayStatus(p){
+ const raw=String(p?.status||'').trim();
+ const approval=Array.from(String(p?.approval||'').trim()).length;
+ const requestNo=Array.from(String(p?.requestNo||'').trim()).length;
+ if(approval>=13)return 'อนุมัติ';
+ if(['ขอไม่ได้','รอแก้ไข','ปิดงาน','ยกเลิก'].includes(raw))return raw;
+ if(requestNo>=12)return 'รออนุมัติ';
+ return raw||'รอกรอกเลข Permit Req. No.';
+}
 function statusClass(status){return status==='อนุมัติ'?'approved':status==='ขอไม่ได้'?'rejected':status==='รอแก้ไข'?'revision':status==='ปิดงาน'?'closed':'pending';}
 function renderRequestCard(p,admin=false,owner=false){
- const status=p.status||'รออนุมัติ';
+ const status=permitDisplayStatus(p);
  const requester=p.requesterName||'ไม่ระบุชื่อผู้ขอ';
  const pic=p.pic?(/^(BPE[- ]?)/i.test(p.pic)?p.pic:'BPE-'+p.pic):'ไม่ระบุ PIC';
  const types=(p.workTypes||[]).join(', ')||'ไม่ระบุ';
@@ -1589,8 +1597,7 @@ function renderRequestCard(p,admin=false,owner=false){
    <div class="is-wide"><small>Work Order</small><strong>${escapeHtml(p.workOrder||'-')}</strong></div>
    <div><small>พื้นที่</small><strong>${escapeHtml(groupDisplayLabel(p.group)||'-')}</strong></div>
    <div><small>Location</small><strong>${escapeHtml(p.workLocation||'-')}</strong></div>
-   <div class="is-wide"><small>SAP / SAP PM Order</small><strong>${escapeHtml(p.sap||'-')}</strong></div>
-  </div><section class="review-section mobile-permit-numbers">
+   </div><section class="review-section mobile-permit-numbers">
    <h4>ข้อมูล Permit</h4>
    <div class="review-facts">
     <div><small>Permit Req. No.</small>${p.requestNoLocked ? `<strong>${escapeHtml(p.requestNo||'-')}</strong>` : `<input class="request-no-input" data-request-id="${escapeHtml(p.id)}" type="text" minlength="12" maxlength="12" autocomplete="off" value="${escapeHtml(p.requestNo||'')}" placeholder="กรอก 12 ตัวอักษร" aria-label="Permit Req. No. กรอก 12 ตัวอักษร">`}</div>
@@ -1659,7 +1666,7 @@ function renderRequestViews(){
  }));
  const q=($('admin-request-search')?.value||'').trim().toLowerCase();
  const status=$('admin-status-filter')?.value||'ALL';
- const all=permits.filter(p=>p.group===(fixedGroup||currentGroup)&&(status==='ALL'||(p.status||'รออนุมัติ')===status)&&[p.workOrder,p.requesterName,p.pic,p.group,p.description].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+ const all=permits.filter(p=>p.group===(fixedGroup||currentGroup)&&(status==='ALL'||permitDisplayStatus(p)===status)&&[p.workOrder,p.requesterName,p.pic,p.group,p.description].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
  const list=$('admin-request-list');
  if(list){list.innerHTML=all.map(p=>renderRequestCard(p,true)).join('');$('admin-queue-count').textContent=all.length+' คำขอ';$('admin-queue-empty').hidden=all.length>0;}
 }
