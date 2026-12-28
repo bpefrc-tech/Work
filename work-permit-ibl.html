@@ -276,6 +276,35 @@ document.addEventListener('DOMContentLoaded',()=>{
 <style id="bpe-mobile-hide-duplicate-top-nav">
 @media(max-width:760px){html body nav.work-page-nav,html body.wp-approval-page nav.work-page-nav{display:none!important;visibility:hidden!important;max-height:0!important;min-height:0!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important}}
 </style>
+<style id="bpe-permit-card-clarity-bl1">
+
+/* BL1 Permit cards: clear hierarchy, readable sizing and distinct information groups. */
+body[data-work-group="IBL"] #permits .request-card--review,
+body[data-work-group="IBL"] #permits .permit-mobile-detail-only .request-card{
+  max-width:1180px;margin:0 auto 14px!important;padding:16px!important;
+  border:1px solid #b8d7f4!important;border-left:6px solid #176fc1!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#fff 0%,#f4f9ff 100%)!important;
+  box-shadow:0 7px 20px rgba(17,76,132,.10)!important;
+}
+body[data-work-group="IBL"] #permits .request-card-top{align-items:center;gap:10px!important;padding-bottom:10px;border-bottom:1px solid #d9e9f8}
+body[data-work-group="IBL"] #permits .request-group{background:#dceeff!important;color:#07549a!important;border:1px solid #b8d9f5}
+body[data-work-group="IBL"] #permits .request-status{background:#e8f6ed;color:#17653b;border:1px solid #bce4ca}
+body[data-work-group="IBL"] #permits .mobile-permit-reference>div,
+body[data-work-group="IBL"] #permits .review-facts>div,
+body[data-work-group="IBL"] #permits .request-person{
+  background:#edf6ff!important;border:1px solid #d4e7f8!important;border-radius:10px!important;padding:9px!important;
+}
+body[data-work-group="IBL"] #permits .review-section{background:#f8fbff;border:1px solid #dceaf7;border-radius:11px;padding:11px!important}
+body[data-work-group="IBL"] #permits .review-section h4{color:#155b94}
+@media(max-width:760px){
+ body[data-work-group="IBL"] #permits .request-card--review,
+ body[data-work-group="IBL"] #permits .permit-mobile-detail-only .request-card{padding:10px!important;margin-bottom:9px!important;border-radius:13px!important}
+ body[data-work-group="IBL"] #permits .mobile-permit-reference>div,
+ body[data-work-group="IBL"] #permits .review-facts>div,
+ body[data-work-group="IBL"] #permits .request-person{padding:7px!important}
+}
+
+</style>
 </head>
 <body class="app-body" data-work-group="IBL">
 <section id="permit-area-tabs" hidden aria-label="เลือกพื้นที่ Permit">
