@@ -247,11 +247,12 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 
 </style>
 <style id="bpe-global-nav-unified">
-.bpe-global-nav{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:10px clamp(10px,3vw,36px);min-height:54px;background:#fff;border:0;border-bottom:1px solid #d7e2e9;box-shadow:0 5px 16px #0a2b4510;box-sizing:border-box}
-.bpe-global-nav a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:9px 17px;border:1px solid transparent;border-radius:10px;color:#34566e;background:transparent;font:700 14px Kanit,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:none}
+.bpe-global-nav{position:relative;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:6px;width:100%;margin:0;padding:8px clamp(8px,2.5vw,28px);min-height:58px;background:#fff;border:0;border-bottom:1px solid #d7e2e9;box-shadow:0 5px 16px #0a2b4510;box-sizing:border-box}
+.bpe-global-nav a{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 5px;border:1px solid transparent;border-radius:10px;color:#34566e;background:transparent;font:700 13px/1.2 Kanit,sans-serif;text-decoration:none;text-align:center;white-space:normal;overflow-wrap:anywhere;box-shadow:none;box-sizing:border-box}
+.bpe-global-nav a .menu-icon{flex:none;font:800 16px/1 sans-serif}
 .bpe-global-nav a:hover,.bpe-global-nav a:focus-visible{background:#eef5f8;color:#082b4b;outline-offset:2px}
 .bpe-global-nav a[aria-current="page"]{color:#082b4b;background:#fff5d9;border-color:#e8c66f;box-shadow:inset 0 -3px #e4b13a}
-@media(max-width:760px){.bpe-global-nav{justify-content:flex-start;gap:5px;padding:7px 8px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.bpe-global-nav a{flex:0 0 auto;min-height:42px;padding:8px 11px;font-size:11px}}
+@media(max-width:760px){.bpe-global-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:6px 5px;min-height:60px;overflow:hidden}.bpe-global-nav a{min-height:48px;flex-direction:column;gap:3px;padding:5px 2px;border-radius:8px;font-size:clamp(8px,2.25vw,10px);line-height:1.12}.bpe-global-nav a .menu-icon{font-size:15px}}
 </style>
 </head>
 <body class="app-body wp-approval-page">
