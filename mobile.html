@@ -60,6 +60,13 @@ h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
 .more-link span:first-child{font-size:17px;color:#1d5b85}
 @media(max-width:360px){.top{padding-left:14px;padding-right:14px}.brand strong{font-size:14px}main{padding-left:12px;padding-right:12px}.hero{padding:19px 16px;min-height:172px}h1{font-size:22px}.tile{gap:7px;padding:10px 8px}.tile-icon{width:34px;height:34px;flex-basis:34px}.tile strong{font-size:10px}.nav-item{font-size:8px}}
 @media(min-width:700px){body{max-width:480px;margin:20px auto;min-height:calc(100svh - 40px);border:1px solid #dce5ed;border-radius:28px;overflow:hidden;box-shadow:0 16px 60px #263c5520}.bottom-nav{left:50%;right:auto;width:456px;transform:translateX(-50%)}}
+
+/* iOS Home Screen standalone layout: prevent the fixed navigation being clipped. */
+@media(display-mode:standalone){
+ html,body{min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+ body{max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;min-height:100svh!important;overflow:visible!important}
+ body>.bottom-nav{left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:560px!important;transform:none!important;z-index:9999!important}
+}
 </style>
 <style id="bpe-mobile-unified-button-theme">
 @media(max-width:760px){
