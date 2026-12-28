@@ -1044,6 +1044,7 @@ function renderPermits() {
   Object.entries(statValues).forEach(([id,value]) => { const node=$(id); if(node) node.textContent=Number(value).toLocaleString('th-TH'); });
   $('permit-count').textContent = `${visible.length} รายการ`;
   $('permits-empty').hidden = visible.length > 0;
+  const alwaysShowPermitDetails = window.matchMedia('(max-width: 760px)').matches;
   const rows = visible.map(p => `<tr>
     <td>${escapeHtml(p.workOrder || '-')}</td>
     <td class="permit-description-cell">${escapeHtml(p.description || '-')}</td>
@@ -1054,9 +1055,9 @@ function renderPermits() {
     <td>${escapeHtml(thaiTime(p.startTime))}-${escapeHtml(thaiTime(p.endTime))}</td>
     <td>${escapeHtml(p.sap || '-')}</td>
     <td><span class="status-select ${p.status==='อนุมัติ'?'status--approved':p.status==='รออนุมัติ'?'status--pending':p.status==='ขอไม่ได้'?'status--rejected':p.status==='รอแก้ไข'?'status--revision':'status--empty'}">${p.status || 'รอกรอกเลข Permit Req. No.'}</span></td>
-    <td class="permit-row-actions"><button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
+    <td class="permit-row-actions">${alwaysShowPermitDetails ? "" : `<button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button>`}<button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
   </tr>
-  <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}" hidden><td colspan="10"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>รายละเอียด Permit</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
+  <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}"${alwaysShowPermitDetails ? "" : " hidden"}><td colspan="10"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>รายละเอียด Permit</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
   $('permits-month-groups').innerHTML = `<div class="table-wrap permit-single-table"><table class="permit-table"><thead><tr><th>Work Order</th><th>Description</th><th>Location</th><th>เลขอนุมัติ</th><th>Permit Req. No.</th><th>วันที่เริ่ม – สิ้นสุด</th><th>เวลา</th><th>SAP</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   document.querySelectorAll('[data-permit-more]').forEach(button => button.addEventListener('click', () => {
     const panel = $('permit-request-detail-' + button.dataset.permitMore);
