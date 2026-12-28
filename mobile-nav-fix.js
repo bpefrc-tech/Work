@@ -19,7 +19,6 @@
         visibility: visible !important;
         opacity: 1 !important;
         pointer-events: auto !important;
-        z-index: 2147483000 !important;
         left: max(8px, env(safe-area-inset-left)) !important;
         right: max(8px, env(safe-area-inset-right)) !important;
         bottom: calc(8px + env(safe-area-inset-bottom)) !important;
