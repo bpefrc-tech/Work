@@ -126,6 +126,17 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 #balance-filename{overflow-wrap:anywhere}
 @media(max-width:760px){.balance-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}.balance-filters label{min-width:0}.balance-filters button{grid-column:1/-1}.balance-table{min-width:680px}.balance-table th,.balance-table td{padding:10px;font-size:11px}}
 
+/* รวมส่วนอัปโหลดและสถานะไว้ในการ์ดเดียว */
+.wp-approval-page .balance-import-card{min-width:0}
+.wp-approval-page .balance-import-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:stretch;gap:20px}
+.wp-approval-page .balance-upload-section,.wp-approval-page .balance-status-section{min-width:0}
+.wp-approval-page .balance-status-section{padding:16px;border:1px solid #dbe5eb;border-radius:14px;background:linear-gradient(145deg,#fbfdfe,#f3f7fa)}
+.wp-approval-page .balance-status-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px;padding:0 0 11px;border-bottom:1px solid #dfe8ee}
+.wp-approval-page .balance-status-heading h3{margin:0;color:#173e65;font:700 17px Kanit,sans-serif}
+.wp-approval-page .balance-status-heading span{color:#71849a;font-size:11px}
+.wp-approval-page .balance-status-section .stat-list{grid-template-columns:1fr;gap:9px}
+.wp-approval-page .balance-status-section .stat{min-height:70px;padding:10px 13px;background:#fff}
+.wp-approval-page .balance-status-section .empty-panel{padding:14px 8px}
 /* ปรับสัดส่วนการ์ดและตาราง WP คงเหลือให้สมดุล */
 .wp-approval-page .content-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
 .wp-approval-page .content-grid>.panel{min-width:0;height:100%;display:flex;flex-direction:column}
@@ -148,11 +159,16 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 .balance-table th{font-size:12px;padding:11px 10px}
 .balance-table td{font-size:12px;padding:10px}
 @media(max-width:900px){
+ .wp-approval-page .balance-import-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .wp-approval-page .balance-status-section .stat-list{grid-template-columns:repeat(3,minmax(0,1fr))}
  .wp-approval-page .content-grid{gap:13px}
  .wp-approval-page .stat-list{grid-template-columns:1fr}
  .wp-approval-page .stat{min-height:70px}
 }
 @media(max-width:760px){
+ .wp-approval-page .balance-import-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .wp-approval-page .balance-status-section{padding:12px}
+ .wp-approval-page .balance-status-section .stat-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  .wp-approval-page .content-grid{grid-template-columns:minmax(0,1fr);gap:13px}
  .wp-approval-page .stat-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  .wp-approval-page .stat{min-height:92px;padding:9px 7px}
@@ -185,19 +201,24 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
   <div class="electrical-visual" aria-hidden="true">ϟ　⚙　✓</div>
   <div class="welcome-mark">WP<span>BALANCE</span></div>
  </section>
- <div class="content-grid">
-  <section class="panel">
-   <div class="panelhead"><h2>นำเข้าข้อมูล WP คงเหลือ</h2><span>เตรียมข้อมูล</span></div>
-   <div class="panelbody">
+ <section class="panel balance-import-card">
+  <div class="panelhead"><h2>นำเข้าข้อมูล WP คงเหลือ</h2><span>เตรียมข้อมูลและสถานะข้อมูล</span></div>
+  <div class="panelbody balance-import-layout">
+   <div class="balance-upload-section">
     <div class="upload-zone"><div class="upload-icon" aria-hidden="true">⇧</div><h3>เตรียมไฟล์ข้อมูลของคุณ</h3><p>เลือกไฟล์ Excel เพื่ออ่านข้อมูล Work Order, Description, Scheduled Start, Status และ PIC No สำหรับแสดงในหน้านี้เท่านั้น</p><label class="file-button" for="balance-file">เลือกไฟล์ Excel</label><input class="file-input" id="balance-file" type="file" accept=".xlsx,.xls"><div class="file-name" id="file-name" aria-live="polite">ยังไม่ได้เลือกไฟล์</div></div>
     <div class="notice" id="import-feedback" role="status" aria-live="polite"><strong>หมายเหตุ:</strong> ข้อมูลที่นำเข้าจะแสดงและจัดเก็บในพื้นที่ของหน้า WP คงเหลือนี้เท่านั้น ไม่เปลี่ยนแปลง Work Order, Permit หรือฐานข้อมูลส่วนอื่น</div>
    </div>
-  </section>
-  <aside class="panel">
-   <div class="panelhead"><h2>สถานะข้อมูล</h2><span>ข้อมูลภายในหน้านี้</span></div>
-   <div class="panelbody"><div class="stat-list"><div class="stat"><small>จำนวนรายการ WP</small><strong id="balance-count">—</strong></div><div class="stat"><small>ไฟล์ข้อมูลล่าสุด</small><strong id="balance-filename" style="font-size:15px">ยังไม่มีข้อมูล</strong></div><div class="stat"><small>อัปเดตข้อมูลล่าสุด</small><strong id="balance-updated" style="font-size:15px">—</strong></div></div><div class="empty-panel" id="balance-empty"><strong>พร้อมสำหรับเริ่มต้น</strong><span>เลือกไฟล์ Excel เพื่อเริ่มนำเข้าข้อมูล</span></div></div>
-  </aside>
- </div>
+   <section class="balance-status-section" aria-labelledby="balance-status-title">
+    <div class="balance-status-heading"><h3 id="balance-status-title">สถานะข้อมูล</h3><span>ข้อมูลภายในหน้านี้</span></div>
+    <div class="stat-list">
+     <div class="stat"><small>จำนวนรายการ WP10</small><strong id="balance-count">—</strong></div>
+     <div class="stat"><small>ไฟล์ข้อมูลล่าสุด</small><strong id="balance-filename" style="font-size:15px">ยังไม่มีข้อมูล</strong></div>
+     <div class="stat"><small>อัปเดตข้อมูลล่าสุด</small><strong id="balance-updated" style="font-size:15px">—</strong></div>
+    </div>
+    <div class="empty-panel" id="balance-empty"><strong>พร้อมสำหรับเริ่มต้น</strong><span>เลือกไฟล์ Excel เพื่อเริ่มนำเข้าข้อมูล</span></div>
+   </section>
+  </div>
+ </section>
  <section class="panel table-panel">
   <div class="panelhead"><h2>รายการ WP คงเหลือ</h2><span id="balance-visible-count">0 รายการ</span></div>
   <div class="panelbody">
