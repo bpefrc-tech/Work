@@ -99,22 +99,33 @@ h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
 </style>
 </style>
 
-<style id="bpe-mobile-home-hide-bottom-nav">
-body.bpe-mobile-home-page{padding-bottom:24px!important}
-body.bpe-mobile-home-page .bottom-nav,
-body.bpe-mobile-home-page .mobile-bottom-nav,
-body.bpe-mobile-home-page #wp-mobile-bottom-nav,
-body.bpe-mobile-home-page [data-bpe-mobile-nav-fixed],
-body.bpe-mobile-home-page nav[aria-label*="เมนูหลัก"],
-body.bpe-mobile-home-page nav[aria-label*="navigation"]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+
+<style id="bpe-mobile-live-database-and-install">
+.install-app{flex:none;min-height:34px;padding:0 10px;border:1px solid #e3b84f;border-radius:11px;background:linear-gradient(180deg,#ffe18b,#e5b53d);color:#102d4d;font:800 10px Kanit,'Noto Sans Thai',sans-serif;white-space:nowrap;cursor:pointer}
+.install-app[hidden]{display:none!important}
+.central-status{max-width:620px;margin:0 auto;padding:0 17px}
+.central-status-card{display:flex;align-items:center;gap:9px;min-height:48px;padding:8px 11px;border:1px solid #d7e5eb;border-radius:13px;background:#ffffffed;box-shadow:0 4px 14px #0b2d4610}
+.central-status-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#d39a2d;box-shadow:0 0 0 3px #d39a2d20}
+.central-status-dot.is-ok{background:#15945a;box-shadow:0 0 0 3px #15945a20}
+.central-status-dot.is-error{background:#c43d3d;box-shadow:0 0 0 3px #c43d3d20}
+.central-status-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.central-status-copy strong{font-size:10px;color:#24445d;line-height:1.3}
+.central-status-copy small{font-size:9px;color:#7a8b98;line-height:1.3}
+#central-status-refresh{width:30px;height:30px;flex:none;border:1px solid #d9e4ea;border-radius:9px;background:#f3f7fa;color:#1c557b;font-size:18px}
+@media(max-width:380px){.top{gap:7px}.install-app{padding:0 7px;font-size:9px}.online-indicator{padding:6px 7px}.central-status{padding:0 12px}}
+@media(display-mode:standalone){.top{padding-top:calc(18px + env(safe-area-inset-top))}}
 </style>
+
 </head>
 <body class="bpe-mobile-home-page">
 <header class="top">
  <div class="logo" aria-label="BPE">BPE</div>
  <div class="brand"><strong>BPE MRT Operations Hub</strong><span>WORK PERMIT MANAGEMENT SYSTEM</span></div>
+ <button id="install-app" class="install-app" type="button">＋ ติดตั้งแอป</button>
  <div class="online-indicator" aria-label="จำนวนผู้ใช้งานออนไลน์">🔔 <b data-bpe-online-count>—</b><small>ออนไลน์</small></div>
 </header>
+<div class="central-status" role="status" aria-live="polite"><div class="central-status-card"><span id="central-status-dot" class="central-status-dot"></span><span class="central-status-copy"><strong id="central-status-text">กำลังตรวจสอบฐานข้อมูลกลาง…</strong><small id="central-status-time">กำลังเชื่อมต่อ</small></span><button id="central-status-refresh" type="button" aria-label="ตรวจสอบฐานข้อมูลอีกครั้ง">↻</button></div></div>
 <main>
  <section class="hero" aria-label="BPE Work Permit">
   <div class="hero-content">
@@ -136,17 +147,10 @@ body.bpe-mobile-home-page nav[aria-label*="navigation"]{display:none!important;v
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="online-presence.js?v=20261228-2"></script>
-<script src="app.js?v=mobile-pwa-install-20261228-1"></script>
+<script src="mobile-data-status.js?v=mobile-db-central-20261229-1"></script>
+<script src="mobile-app.js?v=mobile-app-central-20261229-1"></script>
 <script src="mobile-nav-fix.js?v=mobile-nav-area-route-20261229-1"></script>
 
-<script>
-(()=> {
- const removeMobileBottomNav = () => {
-  document.querySelectorAll('body.bpe-mobile-home-page .bottom-nav,body.bpe-mobile-home-page .mobile-bottom-nav,body.bpe-mobile-home-page #wp-mobile-bottom-nav,body.bpe-mobile-home-page [data-bpe-mobile-nav-fixed],body.bpe-mobile-home-page nav[aria-label*="เมนูหลัก"],body.bpe-mobile-home-page nav[aria-label*="navigation"]').forEach(el=>el.remove());
- };
- removeMobileBottomNav();
- new MutationObserver(removeMobileBottomNav).observe(document.documentElement,{childList:true,subtree:true});
-})();
-</script>
+
 </body>
 </html>
