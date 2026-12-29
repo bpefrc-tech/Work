@@ -98,8 +98,18 @@ h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
 @media(max-width:380px){.mobile-nav-item,.nav-item,#wp-mobile-bottom-nav .wp-mobile-item{font-size:8px!important}}
 </style>
 </style>
+
+<style id="bpe-mobile-home-hide-bottom-nav">
+body.bpe-mobile-home-page{padding-bottom:24px!important}
+body.bpe-mobile-home-page .bottom-nav,
+body.bpe-mobile-home-page .mobile-bottom-nav,
+body.bpe-mobile-home-page #wp-mobile-bottom-nav,
+body.bpe-mobile-home-page [data-bpe-mobile-nav-fixed],
+body.bpe-mobile-home-page nav[aria-label*="เมนูหลัก"],
+body.bpe-mobile-home-page nav[aria-label*="navigation"]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
 </head>
-<body>
+<body class="bpe-mobile-home-page">
 <header class="top">
  <div class="logo" aria-label="BPE">BPE</div>
  <div class="brand"><strong>BPE MRT Operations Hub</strong><span>WORK PERMIT MANAGEMENT SYSTEM</span></div>
@@ -130,5 +140,15 @@ h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
 <script src="online-presence.js?v=20261228-2"></script>
 <script src="app.js?v=mobile-pwa-install-20261228-1"></script>
 <script src="mobile-nav-fix.js?v=20261228-2"></script>
+
+<script>
+(()=> {
+ const removeMobileBottomNav = () => {
+  document.querySelectorAll('body.bpe-mobile-home-page .bottom-nav,body.bpe-mobile-home-page .mobile-bottom-nav,body.bpe-mobile-home-page #wp-mobile-bottom-nav,body.bpe-mobile-home-page [data-bpe-mobile-nav-fixed],body.bpe-mobile-home-page nav[aria-label*="เมนูหลัก"],body.bpe-mobile-home-page nav[aria-label*="navigation"]').forEach(el=>el.remove());
+ };
+ removeMobileBottomNav();
+ new MutationObserver(removeMobileBottomNav).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
