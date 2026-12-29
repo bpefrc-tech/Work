@@ -33,7 +33,7 @@
         margin-left: auto !important;
         margin-right: auto !important;
         transform: none !important;
-        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
         gap: 4px !important;
       }
       body > .mobile-bottom-nav,
@@ -123,7 +123,7 @@
         right:max(8px,env(safe-area-inset-right))!important;
         bottom:calc(8px + env(safe-area-inset-bottom))!important;
         width:auto!important;max-width:560px!important;margin:0 auto!important;
-        display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+        display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
         gap:3px!important;padding:6px 4px!important;
         border:1px solid #d7b85f!important;border-radius:20px!important;
         background:linear-gradient(135deg,#062541 0%,#0b4165 65%,#125778 100%)!important;
@@ -175,6 +175,7 @@
         { href: 'work-permit-ibl.html?view=permits', icon: '▣', label: 'Permit ที่ขอแล้ว', active: () => /work-permit-(ibl|ble)\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('view') === 'permits' },
         { href: 'wp-approval.html', icon: '▦', label: 'WP Approval', active: () => /wp-approval\.html$/.test(location.pathname) },
         { href: 'wp-balance.html', icon: '▤', label: 'WP คงเหลือ', active: () => /wp-balance\.html$/.test(location.pathname) },
+        { href: 'mobile.html', icon: '⌂', label: 'หน้าหลัก', active: () => /mobile\.html$/.test(location.pathname) },
       ];
       items.forEach(item => {
         const a = document.createElement('a');
