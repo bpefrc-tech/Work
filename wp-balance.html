@@ -261,6 +261,87 @@ body.wp-approval-page textarea:focus{
 }
 </style>
 
+<style id="wp-balance-compact-import-card">
+/* จัดการ์ดนำเข้า: แสดงสถานะทางซ้าย และปุ่มเลือกไฟล์ขนาดเล็กทางขวา */
+.wp-approval-page .balance-import-layout{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:18px!important;
+}
+.wp-approval-page .balance-status-section{
+  order:1!important;
+  padding:12px 14px!important;
+}
+.wp-approval-page .balance-upload-section{
+  order:2!important;
+  width:auto!important;
+  min-width:0!important;
+}
+.wp-approval-page .balance-status-heading{margin-bottom:10px!important}
+.wp-approval-page .balance-status-section .stat-list{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(150px,1fr))!important;
+  gap:9px!important;
+}
+.wp-approval-page .balance-status-section .stat:nth-child(2){display:none!important}
+.wp-approval-page .balance-status-section .stat{
+  min-height:66px!important;
+  padding:9px 12px!important;
+}
+.wp-approval-page .balance-status-section .stat strong{font-size:20px!important}
+.wp-approval-page .balance-upload-section .upload-zone{
+  min-height:0!important;
+  min-width:0!important;
+  padding:8px!important;
+  border:0!important;
+  background:transparent!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+}
+.wp-approval-page .balance-upload-section .upload-icon,
+.wp-approval-page .balance-upload-section .upload-zone h3,
+.wp-approval-page .balance-upload-section .upload-zone p,
+.wp-approval-page .balance-upload-section .file-name,
+.wp-approval-page .balance-upload-section .notice{display:none!important}
+.wp-approval-page .balance-upload-section .file-button{
+  min-height:34px!important;
+  padding:6px 11px!important;
+  border:1px solid #d9c58d!important;
+  border-radius:8px!important;
+  background:#f7f3e8!important;
+  color:#536477!important;
+  box-shadow:none!important;
+  font-size:11px!important;
+  font-weight:500!important;
+  white-space:nowrap!important;
+}
+.wp-approval-page .balance-upload-section .file-button:hover{
+  background:#fff5d9!important;
+  border-color:#d5ad4e!important;
+}
+@media(max-width:760px){
+  .wp-approval-page .balance-import-layout{
+    grid-template-columns:minmax(0,1fr) auto!important;
+    gap:6px!important;
+  }
+  .wp-approval-page .balance-status-section{padding:9px!important}
+  .wp-approval-page .balance-status-section .stat-list{
+    grid-template-columns:1fr!important;
+    gap:5px!important;
+  }
+  .wp-approval-page .balance-status-section .stat{
+    min-height:56px!important;
+    padding:7px 9px!important;
+  }
+  .wp-approval-page .balance-status-section .stat strong{font-size:17px!important}
+  .wp-approval-page .balance-upload-section .file-button{
+    min-height:32px!important;padding:5px 8px!important;font-size:10px!important;
+  }
+}
+</style>
+
 </head>
 <body class="app-body wp-approval-page">
 <header class="app-header">
@@ -291,7 +372,7 @@ body.wp-approval-page textarea:focus{
    <section class="balance-status-section" aria-labelledby="balance-status-title">
     <div class="balance-status-heading"><h3 id="balance-status-title">สถานะข้อมูล</h3><span>ข้อมูลภายในหน้านี้</span></div>
     <div class="stat-list">
-     <div class="stat"><small>จำนวนรายการ WP10</small><strong id="balance-count">—</strong></div>
+     <div class="stat"><small>จำนวนรายการ WP1010</small><strong id="balance-count">—</strong></div>
      <div class="stat"><small>ไฟล์ข้อมูลล่าสุด</small><strong id="balance-filename" style="font-size:15px">ยังไม่มีข้อมูล</strong></div>
      <div class="stat"><small>อัปเดตข้อมูลล่าสุด</small><strong id="balance-updated" style="font-size:15px">—</strong></div>
     </div>
