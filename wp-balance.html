@@ -181,6 +181,7 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- BPE WP Balance: shared typography and MRT navy/gold visual identity; homepage is intentionally untouched. -->
 <style id="wp-balance-shared-page-theme">
@@ -404,7 +405,7 @@ body.wp-approval-page textarea:focus{
   <div class="panelbody balance-import-layout">
    <div class="balance-upload-section">
     <div class="upload-zone"><div class="upload-icon" aria-hidden="true">⇧</div><h3>เตรียมไฟล์ข้อมูลของคุณ</h3><p>เลือกไฟล์ Excel เพื่ออ่านข้อมูล Work Order, Description, Scheduled Start และ Status สำหรับแสดงในหน้านี้เท่านั้น</p><label class="file-button" for="balance-file">เลือกไฟล์ Excel</label><input class="file-input" id="balance-file" type="file" accept=".xlsx,.xls"><div class="file-name" id="file-name" aria-live="polite">ยังไม่ได้เลือกไฟล์</div></div>
-    <div class="notice" id="import-feedback" role="status" aria-live="polite"><strong>หมายเหตุ:</strong> ข้อมูลที่นำเข้าจะแสดงและจัดเก็บในพื้นที่ของหน้า WP คงเหลือนี้เท่านั้น ไม่เปลี่ยนแปลง Work Order, Permit หรือฐานข้อมูลส่วนอื่น</div>
+    <div class="notice" id="import-feedback" role="status" aria-live="polite"><strong>หมายเหตุ:</strong> ข้อมูลที่นำเข้าจะบันทึกลงฐานข้อมูลกลางเฉพาะหน้า WP คงเหลือนี้ทันที ไม่เปลี่ยนแปลง Work Order, Permit หรือฐานข้อมูลส่วนอื่น</div>
    </div>
    <section class="balance-status-section" aria-labelledby="balance-status-title">
     <div class="balance-status-heading"><h3 id="balance-status-title">สถานะข้อมูล</h3><span>ข้อมูลภายในหน้านี้</span></div>
@@ -432,7 +433,12 @@ body.wp-approval-page textarea:focus{
 <footer class="work-footer"><strong>BPE</strong><span>Safety First · Work Smart</span></footer>
 <script>
 (()=> {
- const STORAGE_KEY='bpe-wp-balance-import-v1';
+
+ const SUPABASE_URL='https://sztagqafqplarggxhvny.supabase.co';
+ const SUPABASE_KEY='sb_publishable_52lRxkVugE1MWbhteXCG4A_vt7k7TUb';
+ const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+ let currentImportId=null;
+
  const $=id=>document.getElementById(id);
  let rows=[];
  const normalizeHeader=value=>String(value??'').toLowerCase().replace(/[\s._-]+/g,'').replace(/[^a-z0-9ก-๙]/g,'');
@@ -499,20 +505,47 @@ body.wp-approval-page textarea:focus{
 
    })).filter(r=>r.workOrder||r.description||r.scheduledStart||r.status);
    if(!imported.length)throw new Error('ไม่พบแถวข้อมูลที่นำเข้าได้');
+   if(!db)throw new Error('เชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ กรุณาโหลดหน้าใหม่');
+   $('import-feedback').textContent='กำลังบันทึกข้อมูลลงฐานข้อมูลกลาง…';
+   const {data:saved,error:saveError}=await db.from('wp_balance_imports').insert({
+    file_name:file.name,
+    record_count:imported.length,
+    rows_data:imported
+   }).select('id,imported_at').single();
+   if(saveError)throw saveError;
    rows=imported;
-   const importedAt=new Date().toISOString();
-   localStorage.setItem(STORAGE_KEY,JSON.stringify({rows,fileName:file.name,updatedAt:importedAt}));
+   currentImportId=saved.id;
+   const importedAt=saved.imported_at;
    $('file-name').textContent='นำเข้าสำเร็จ: '+file.name;
-   $('import-feedback').textContent='นำเข้าสำเร็จ '+rows.length.toLocaleString('th-TH')+' รายการ · แสดง 4 คอลัมน์จาก Excel และสถานะ CMMS';
+   $('import-feedback').textContent='อัปเดตฐานข้อมูลกลางสำเร็จทันที · '+rows.length.toLocaleString('th-TH')+' รายการ · ผู้ใช้ทุกคนจะเห็นข้อมูลชุดใหม่นี้';
    updateStatus(file.name,importedAt);fillFilters();render();
   }catch(error){
    $('import-feedback').textContent='นำเข้าไม่สำเร็จ: '+(error.message||'ไม่สามารถอ่านไฟล์ได้');
    $('file-name').textContent='ไฟล์ไม่ถูกนำเข้า: '+file.name;
   }
  }
- function restore(){
-  try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved&&Array.isArray(saved.rows)){rows=saved.rows;updateStatus(saved.fileName,saved.updatedAt);$('file-name').textContent='ไฟล์ข้อมูลล่าสุด: '+saved.fileName;fillFilters();render();$('import-feedback').textContent='โหลดข้อมูล WP คงเหลือที่นำเข้าล่าสุดแล้ว';}}
-  catch(e){console.warn('ไม่สามารถโหลดข้อมูล WP คงเหลือ',e);}
+ async function restore(silent=false){
+  if(!db){$('import-feedback').textContent='ไม่สามารถเชื่อมต่อฐานข้อมูลกลางได้';return;}
+  try{
+   const {data,error}=await db.from('wp_balance_imports')
+    .select('id,file_name,record_count,rows_data,imported_at')
+    .eq('is_current',true).maybeSingle();
+   if(error)throw error;
+   if(!data){
+    rows=[];updateStatus('',null);fillFilters();render();
+    if(!silent)$('import-feedback').textContent='ยังไม่มีข้อมูลในฐานข้อมูลกลาง · สามารถนำเข้า Excel เพื่อเริ่มต้นได้';
+    return;
+   }
+   if(data.id===currentImportId&&silent)return;
+   currentImportId=data.id;rows=Array.isArray(data.rows_data)?data.rows_data:[];
+   updateStatus(data.file_name,data.imported_at);
+   $('file-name').textContent='ไฟล์ข้อมูลล่าสุด: '+data.file_name;
+   fillFilters();render();
+   if(!silent)$('import-feedback').textContent='เชื่อมต่อฐานข้อมูลกลางปกติ · ข้อมูลล่าสุดจากทุกผู้ใช้';
+  }catch(e){
+   console.error('โหลด WP Balance จากฐานข้อมูลกลางไม่สำเร็จ',e);
+   if(!silent)$('import-feedback').textContent='โหลดข้อมูลกลางไม่สำเร็จ: '+(e.message||'กรุณาลองใหม่');
+  }
  }
  $('balance-file').addEventListener('change',e=>importFile(e.target.files&&e.target.files[0]));
  $('balance-month').addEventListener('change',render);$('balance-year').addEventListener('change',render);
