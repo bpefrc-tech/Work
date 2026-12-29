@@ -170,9 +170,11 @@
       primary.id = 'bpe-mobile-primary-nav';
       primary.setAttribute('role', 'navigation');
       primary.setAttribute('aria-label', 'BPE Work');
+      const isBlePage = /work-permit-ble\.html$/.test(location.pathname);
+      const permitPage = isBlePage ? 'work-permit-ble.html?view=permits' : 'work-permit-ibl.html?view=permits';
       const items = [
         { href: 'work-permit-ibl.html?view=orders', icon: '⌂', label: 'รายการ Work Order', active: () => /work-permit-(ibl|ble)\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('view') !== 'permits' },
-        { href: 'work-permit-ibl.html?view=permits', icon: '▣', label: 'Permit ที่ขอแล้ว', active: () => /work-permit-(ibl|ble)\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('view') === 'permits' },
+        { href: permitPage, icon: '▣', label: 'Permit ที่ขอแล้ว', active: () => /work-permit-(ibl|ble)\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('view') === 'permits' },
         { href: 'wp-approval.html', icon: '▦', label: 'WP Approval', active: () => /wp-approval\.html$/.test(location.pathname) },
         { href: 'wp-balance.html', icon: '▤', label: 'WP คงเหลือ', active: () => /wp-balance\.html$/.test(location.pathname) },
         { href: 'mobile.html', icon: '⌂', label: 'หน้าหลัก', active: () => /mobile\.html$/.test(location.pathname) },
