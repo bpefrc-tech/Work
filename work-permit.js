@@ -1043,7 +1043,7 @@ function renderPermits() {
   Object.entries(statValues).forEach(([id,value]) => { const node=$(id); if(node) node.textContent=Number(value).toLocaleString('th-TH'); });
   $('permit-count').textContent = `${visible.length} รายการ`;
   $('permits-empty').hidden = visible.length > 0;
-  const alwaysShowPermitDetails = window.matchMedia('(max-width: 760px)').matches;
+  const alwaysShowPermitDetails = Boolean(fixedGroup) || window.matchMedia('(max-width: 760px)').matches;
   const rows = visible.map(p => `<tr>
     <td>${escapeHtml(p.workOrder || '-')}</td>
     <td class="permit-description-cell">${escapeHtml(p.description || '-')}</td>
@@ -1624,7 +1624,7 @@ function renderRequestCard(p,admin=false,owner=false){
  const equipment=(p.equipment||[]).join(', ')||'ไม่ระบุ';
  return `<article class="request-card request-card--review">
   <div class="request-card-top"><div><span class="request-group">${escapeHtml(groupDisplayLabel(p.group)||'-')}</span></div><span class="request-status ${statusClass(status)}">${escapeHtml(status)}</span></div>
-  ${admin && window.matchMedia('(max-width: 760px)').matches ? `<div class="mobile-permit-reference" aria-label="ข้อมูลอ้างอิง Permit">
+  ${admin && Boolean(fixedGroup) ? `<div class="mobile-permit-reference" aria-label="ข้อมูลอ้างอิง Permit">
    <div><small>Work Order</small><strong>${escapeHtml(p.workOrder||'-')}</strong></div>
    <div><small>Description</small><strong>${escapeHtml(p.description||'ไม่มีรายละเอียดงาน')}</strong></div>
    <div><small>พื้นที่</small><strong>${escapeHtml(groupDisplayLabel(p.group)||'-')}</strong></div>
@@ -1651,12 +1651,12 @@ function renderRequestCard(p,admin=false,owner=false){
   </section>
   <section class="review-section">
    <h4>กำหนดการปฏิบัติงาน</h4>
-   ${admin && window.matchMedia('(max-width: 760px)').matches ? '<div class="review-facts review-facts--schedule"><div><small>วันที่เริ่มปฏิบัติงาน</small><strong>'+escapeHtml(thaiDate(p.startDate)||'-')+'</strong></div><div><small>วันที่สิ้นสุด</small><strong>'+escapeHtml(thaiDate(p.endDate)||'-')+'</strong></div><div><small>เวลาเริ่ม</small><strong>'+escapeHtml(p.startTime||'-')+'</strong></div><div><small>เวลาสิ้นสุด</small><strong>'+escapeHtml(p.endTime||'-')+'</strong></div></div>' : '<div class="review-facts review-facts--schedule"><div><small>วันที่ปฏิบัติงาน</small><strong>'+escapeHtml(thaiDate(p.startDate)||'-')+' – '+escapeHtml(thaiDate(p.endDate)||'-')+'</strong></div><div><small>เวลา</small><strong>'+escapeHtml(p.startTime||'-')+' – '+escapeHtml(p.endTime||'-')+'</strong></div></div>'}
+   ${admin && Boolean(fixedGroup) ? '<div class="review-facts review-facts--schedule"><div><small>วันที่เริ่มปฏิบัติงาน</small><strong>'+escapeHtml(thaiDate(p.startDate)||'-')+'</strong></div><div><small>วันที่สิ้นสุด</small><strong>'+escapeHtml(thaiDate(p.endDate)||'-')+'</strong></div><div><small>เวลาเริ่ม</small><strong>'+escapeHtml(p.startTime||'-')+'</strong></div><div><small>เวลาสิ้นสุด</small><strong>'+escapeHtml(p.endTime||'-')+'</strong></div></div>' : '<div class="review-facts review-facts--schedule"><div><small>วันที่ปฏิบัติงาน</small><strong>'+escapeHtml(thaiDate(p.startDate)||'-')+' – '+escapeHtml(thaiDate(p.endDate)||'-')+'</strong></div><div><small>เวลา</small><strong>'+escapeHtml(p.startTime||'-')+' – '+escapeHtml(p.endTime||'-')+'</strong></div></div>'}
   </section>
   ${p.notes?'<section class="review-section review-note"><h4>หมายเหตุจากผู้ขอ</h4><p>'+escapeHtml(p.notes)+'</p></section>':''}
   ${p.adminNote?'<section class="review-section review-note review-note--admin"><h4>การตอบกลับจากผู้ดูแล</h4><p>'+escapeHtml(p.adminNote)+'</p></section>':''}
   ${owner && ['รออนุมัติ','รอแก้ไข',''].includes(p.status||'') ? '<div class="admin-actions"><button type="button" data-edit-my-request="'+escapeHtml(p.id)+'">แก้ไข / อัปเดตคำขอ</button></div>' : ''}
-  ${admin?'<div class="admin-actions">'+(window.matchMedia('(max-width: 760px)').matches?'':'<button data-request-action="close" data-id="'+escapeHtml(p.id)+'">ปิดงาน</button>')+'<button data-request-action="approve" data-id="'+escapeHtml(p.id)+'">อนุมัติ</button><button data-request-action="reject" data-id="'+escapeHtml(p.id)+'">ขอไม่ได้</button><button data-request-action="revise" data-id="'+escapeHtml(p.id)+'">ขอข้อมูลเพิ่ม</button></div>':''}
+  ${admin?'<div class="admin-actions">'+(fixedGroup?'':(window.matchMedia('(max-width: 760px)').matches?'':'<button data-request-action="close" data-id="'+escapeHtml(p.id)+'">ปิดงาน</button>'))+'<button data-request-action="approve" data-id="'+escapeHtml(p.id)+'">อนุมัติ</button><button data-request-action="reject" data-id="'+escapeHtml(p.id)+'">ขอไม่ได้</button><button data-request-action="revise" data-id="'+escapeHtml(p.id)+'">ขอข้อมูลเพิ่ม</button></div>':''}
  </article>`;
 }
 function renderRequestViews(){
