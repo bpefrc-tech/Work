@@ -125,6 +125,43 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 .balance-table .balance-no-data{text-align:center;padding:35px 12px;color:#8293a3}
 #balance-filename{overflow-wrap:anywhere}
 @media(max-width:760px){.balance-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}.balance-filters label{min-width:0}.balance-filters button{grid-column:1/-1}.balance-table{min-width:680px}.balance-table th,.balance-table td{padding:10px;font-size:11px}}
+
+/* ปรับสัดส่วนการ์ดและตาราง WP คงเหลือให้สมดุล */
+.wp-approval-page .content-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
+.wp-approval-page .content-grid>.panel{min-width:0;height:100%;display:flex;flex-direction:column}
+.wp-approval-page .content-grid>.panel>.panelbody{flex:1;min-width:0}
+.wp-approval-page .upload-zone{min-height:205px;padding:20px}
+.wp-approval-page .upload-zone p{max-width:430px}
+.wp-approval-page .stat-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.wp-approval-page .stat{min-width:0;min-height:104px;padding:12px 11px;display:flex;flex-direction:column;justify-content:center}
+.wp-approval-page .stat small{font-size:11px;line-height:1.45}
+.wp-approval-page .stat strong{font-size:21px;line-height:1.35;overflow-wrap:anywhere;word-break:break-word}
+.wp-approval-page #balance-filename,.wp-approval-page #balance-updated{font-size:12px!important;line-height:1.45}
+.wp-approval-page .empty-panel{padding:20px 12px}
+.balance-table{table-layout:fixed;min-width:0;width:100%}
+.balance-table th,.balance-table td{overflow-wrap:anywhere;word-break:break-word}
+.balance-table th:nth-child(1),.balance-table td:nth-child(1){width:18%}
+.balance-table th:nth-child(2),.balance-table td:nth-child(2){width:34%}
+.balance-table th:nth-child(3),.balance-table td:nth-child(3){width:19%}
+.balance-table th:nth-child(4),.balance-table td:nth-child(4){width:15%}
+.balance-table th:nth-child(5),.balance-table td:nth-child(5){width:14%}
+.balance-table th{font-size:12px;padding:11px 10px}
+.balance-table td{font-size:12px;padding:10px}
+@media(max-width:900px){
+ .wp-approval-page .content-grid{gap:13px}
+ .wp-approval-page .stat-list{grid-template-columns:1fr}
+ .wp-approval-page .stat{min-height:70px}
+}
+@media(max-width:760px){
+ .wp-approval-page .content-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+ .wp-approval-page .stat-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .wp-approval-page .stat{min-height:92px;padding:9px 7px}
+ .wp-approval-page .stat small{font-size:10px}
+ .wp-approval-page .stat strong{font-size:17px}
+ .wp-approval-page #balance-filename,.wp-approval-page #balance-updated{font-size:10px!important}
+ .balance-table{min-width:680px;table-layout:auto}
+ .balance-table th,.balance-table td{font-size:11px;padding:9px 8px}
+}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
