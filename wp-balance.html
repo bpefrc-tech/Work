@@ -48,6 +48,8 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 .wp-approval-page .file-name{margin-top:10px;color:#315d77;font-size:12px;overflow-wrap:anywhere}
 .wp-approval-page .file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .wp-approval-page .notice{margin-top:14px;padding:12px 14px;border-left:4px solid #d9b65d;border-radius:8px;background:#fff9eb;color:#725a28;font-size:12px;line-height:1.7}
+.wp-approval-page .notice.is-success{border-left-color:#218653;background:#eaf7ef;color:#17643c;font-weight:600}
+.wp-approval-page .notice.is-error{border-left-color:#c43d3d;background:#fff0f0;color:#982c2c;font-weight:600}
 .wp-approval-page .content-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.72fr);gap:18px}
 .wp-approval-page .stat-list{display:grid;gap:10px}
 .wp-approval-page .stat{padding:14px 15px;border:1px solid #e4ebf1;border-radius:12px;background:#fbfdfe}
@@ -484,7 +486,8 @@ body.wp-approval-page textarea:focus{
  async function importFile(file){
   if(!file)return;
   $('file-name').textContent='กำลังอ่านไฟล์: '+file.name;
-  $('import-feedback').textContent='กำลังประมวลผลไฟล์ Excel…';
+  $('import-feedback').classList.remove('is-success','is-error');
+   $('import-feedback').textContent='กำลังประมวลผลไฟล์ Excel…';
   try{
    if(!window.XLSX)throw new Error('โหลดเครื่องมืออ่าน Excel ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่');
    const data=await file.arrayBuffer();
@@ -506,6 +509,7 @@ body.wp-approval-page textarea:focus{
    })).filter(r=>r.workOrder||r.description||r.scheduledStart||r.status);
    if(!imported.length)throw new Error('ไม่พบแถวข้อมูลที่นำเข้าได้');
    if(!db)throw new Error('เชื่อมต่อฐานข้อมูลกลางไม่สำเร็จ กรุณาโหลดหน้าใหม่');
+   $('import-feedback').classList.remove('is-success','is-error');
    $('import-feedback').textContent='กำลังบันทึกข้อมูลลงฐานข้อมูลกลาง…';
    const {data:saved,error:saveError}=await db.from('wp_balance_imports').insert({
     file_name:file.name,
@@ -517,9 +521,11 @@ body.wp-approval-page textarea:focus{
    currentImportId=saved.id;
    const importedAt=saved.imported_at;
    $('file-name').textContent='นำเข้าสำเร็จ: '+file.name;
-   $('import-feedback').textContent='อัปเดตฐานข้อมูลกลางสำเร็จทันที · '+rows.length.toLocaleString('th-TH')+' รายการ · ผู้ใช้ทุกคนจะเห็นข้อมูลชุดใหม่นี้';
+   $('import-feedback').classList.remove('is-error');$('import-feedback').classList.add('is-success');
+   $('import-feedback').textContent='บันทึกลงฐานข้อมูลกลางหน้านี้แล้ว และอัปเดตข้อมูลเรียบร้อย · '+rows.length.toLocaleString('th-TH')+' รายการ · ผู้ใช้ทุกคนจะเห็นข้อมูลชุดใหม่นี้';
    updateStatus(file.name,importedAt);fillFilters();render();
   }catch(error){
+   $('import-feedback').classList.remove('is-success');$('import-feedback').classList.add('is-error');
    $('import-feedback').textContent='นำเข้าไม่สำเร็จ: '+(error.message||'ไม่สามารถอ่านไฟล์ได้');
    $('file-name').textContent='ไฟล์ไม่ถูกนำเข้า: '+file.name;
   }
