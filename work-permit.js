@@ -1081,6 +1081,7 @@ function renderPermits() {
 .permit-mobile-detail-only .review-facts--schedule strong{font-size:12px}
 .permit-mobile-detail-only .review-note p{overflow-wrap:anywhere;white-space:pre-wrap}
 .permit-mobile-detail-only .admin-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.permit-mobile-detail-only .mobile-permit-primary-actions{margin-top:10px}
 .permit-mobile-detail-only .admin-actions button{width:100%;min-width:0;margin:0}
 .permit-mobile-detail-only .admin-actions [data-delete-permit]{order:1}
 .permit-mobile-detail-only .admin-actions [data-request-action="close"]{order:2}
@@ -1634,7 +1635,7 @@ function renderRequestCard(p,admin=false,owner=false){
     <div><small>WP Approval</small>${p.approvalLocked ? `<strong>${escapeHtml(p.approval||'-')}</strong>` : `<input class="approval-input" data-approval-id="${escapeHtml(p.id)}" type="text" minlength="13" maxlength="13" autocomplete="off" value="${escapeHtml(p.approval||'')}" placeholder="กรอก 13 ตัวอักษร" aria-label="WP Approval กรอก 13 ตัวอักษร">`}</div>
     <div><small>สถานะ Permit</small><span class="mobile-permit-status">${escapeHtml(status)}</span></div>
    </div>
-  
+   <div class="admin-actions mobile-permit-primary-actions"><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ Permit</button><button data-request-action="close" data-id="${escapeHtml(p.id)}">ปิดงาน</button></div>
   </section>` : ''}
   <section class="review-section review-section--work">
    <h4>รายละเอียดงาน</h4>
@@ -1650,12 +1651,12 @@ function renderRequestCard(p,admin=false,owner=false){
   </section>
   <section class="review-section">
    <h4>กำหนดการปฏิบัติงาน</h4>
-   <div class="review-facts review-facts--schedule"><div><small>วันที่เริ่มปฏิบัติงาน</small><strong>${escapeHtml(thaiDate(p.startDate)||'-')}</strong></div><div><small>วันที่สิ้นสุด</small><strong>${escapeHtml(thaiDate(p.endDate)||'-')}</strong></div><div><small>เวลาเริ่ม</small><strong>${escapeHtml(p.startTime||'-')}</strong></div><div><small>เวลาสิ้นสุด</small><strong>${escapeHtml(p.endTime||'-')}</strong></div></div>
+   ${admin && window.matchMedia('(max-width: 760px)').matches ? '<div class="review-facts review-facts--schedule"><div><small>วันที่เริ่มปฏิบัติงาน</small><strong>'+escapeHtml(thaiDate(p.startDate)||'-')+'</strong></div><div><small>วันที่สิ้นสุด</small><strong>'+escapeHtml(thaiDate(p.endDate)||'-')+'</strong></div><div><small>เวลาเริ่ม</small><strong>'+escapeHtml(p.startTime||'-')+'</strong></div><div><small>เวลาสิ้นสุด</small><strong>'+escapeHtml(p.endTime||'-')+'</strong></div></div>' : '<div class="review-facts review-facts--schedule"><div><small>วันที่ปฏิบัติงาน</small><strong>'+escapeHtml(thaiDate(p.startDate)||'-')+' – '+escapeHtml(thaiDate(p.endDate)||'-')+'</strong></div><div><small>เวลา</small><strong>'+escapeHtml(p.startTime||'-')+' – '+escapeHtml(p.endTime||'-')+'</strong></div></div>'}
   </section>
   ${p.notes?'<section class="review-section review-note"><h4>หมายเหตุจากผู้ขอ</h4><p>'+escapeHtml(p.notes)+'</p></section>':''}
   ${p.adminNote?'<section class="review-section review-note review-note--admin"><h4>การตอบกลับจากผู้ดูแล</h4><p>'+escapeHtml(p.adminNote)+'</p></section>':''}
   ${owner && ['รออนุมัติ','รอแก้ไข',''].includes(p.status||'') ? '<div class="admin-actions"><button type="button" data-edit-my-request="'+escapeHtml(p.id)+'">แก้ไข / อัปเดตคำขอ</button></div>' : ''}
-  ${admin?'<div class="admin-actions"><button type="button" class="button button--delete" data-delete-permit="'+escapeHtml(p.id)+'">ลบ Permit</button><button data-request-action="close" data-id="'+escapeHtml(p.id)+'">ปิดงาน</button><button data-request-action="approve" data-id="'+escapeHtml(p.id)+'">อนุมัติ</button><button data-request-action="reject" data-id="'+escapeHtml(p.id)+'">ขอไม่ได้</button><button data-request-action="revise" data-id="'+escapeHtml(p.id)+'">ขอข้อมูลเพิ่ม</button></div>':''}
+  ${admin?'<div class="admin-actions">'+(window.matchMedia('(max-width: 760px)').matches?'':'<button data-request-action="close" data-id="'+escapeHtml(p.id)+'">ปิดงาน</button>')+'<button data-request-action="approve" data-id="'+escapeHtml(p.id)+'">อนุมัติ</button><button data-request-action="reject" data-id="'+escapeHtml(p.id)+'">ขอไม่ได้</button><button data-request-action="revise" data-id="'+escapeHtml(p.id)+'">ขอข้อมูลเพิ่ม</button></div>':''}
  </article>`;
 }
 function renderRequestViews(){
