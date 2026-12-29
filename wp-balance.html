@@ -48,6 +48,7 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 .wp-approval-page .file-name{margin-top:10px;color:#315d77;font-size:12px;overflow-wrap:anywhere}
 .wp-approval-page .file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .wp-approval-page .notice{margin-top:14px;padding:12px 14px;border-left:4px solid #d9b65d;border-radius:8px;background:#fff9eb;color:#725a28;font-size:12px;line-height:1.7}
+.wp-approval-page .notice.is-processing{border-left-color:#2476b8;background:#eaf4ff;color:#174f7d;font-weight:600}
 .wp-approval-page .notice.is-success{border-left-color:#218653;background:#eaf7ef;color:#17643c;font-weight:600}
 .wp-approval-page .notice.is-error{border-left-color:#c43d3d;background:#fff0f0;color:#982c2c;font-weight:600}
 .wp-approval-page .content-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.72fr);gap:18px}
@@ -486,8 +487,9 @@ body.wp-approval-page textarea:focus{
  async function importFile(file){
   if(!file)return;
   $('file-name').textContent='กำลังอ่านไฟล์: '+file.name;
-  $('import-feedback').classList.remove('is-success','is-error');
-   $('import-feedback').textContent='กำลังประมวลผลไฟล์ Excel…';
+  $('import-feedback').classList.remove('is-processing','is-success','is-error');
+  $('import-feedback').classList.add('is-processing');
+  $('import-feedback').innerHTML='<strong>กำลังประมวลผลไฟล์ Excel</strong><br>กำลังตรวจสอบข้อมูลและเตรียมบันทึกลงฐานข้อมูลกลาง';
   try{
    if(!window.XLSX)throw new Error('โหลดเครื่องมืออ่าน Excel ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่');
    const data=await file.arrayBuffer();
