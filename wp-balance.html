@@ -551,6 +551,9 @@ body.wp-approval-page textarea:focus{
  $('balance-month').addEventListener('change',render);$('balance-year').addEventListener('change',render);
  $('balance-clear-filter').addEventListener('click',()=>{$('balance-month').value='';$('balance-year').value='';render();});
  restore();
+ // ตรวจสอบชุดข้อมูลปัจจุบันเป็นระยะ ให้ผู้ใช้ทุกคนเห็นข้อมูลล่าสุด
+ setInterval(()=>restore(true),30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)restore(true);});
 })();
 </script>
 </body>
