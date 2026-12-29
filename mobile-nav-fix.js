@@ -115,8 +115,81 @@
         body.wp-approval-page .tablewrap tbody td.empty::before { content: none !important; }
         body.wp-approval-page .tablewrap .desc { max-width: none; min-width: 0; }
       }
+
+    @media (max-width: 760px), (display-mode: standalone) {
+      #bpe-mobile-primary-nav {
+        position:fixed!important;z-index:10000!important;
+        left:max(8px,env(safe-area-inset-left))!important;
+        right:max(8px,env(safe-area-inset-right))!important;
+        bottom:calc(8px + env(safe-area-inset-bottom))!important;
+        width:auto!important;max-width:560px!important;margin:0 auto!important;
+        display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+        gap:3px!important;padding:6px 4px!important;
+        border:1px solid #d7b85f!important;border-radius:20px!important;
+        background:linear-gradient(135deg,#062541 0%,#0b4165 65%,#125778 100%)!important;
+        box-shadow:0 9px 28px #071d35a8!important;
+        -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+      }
+      #bpe-mobile-primary-nav a {
+        min-width:0!important;min-height:57px!important;padding:5px 1px!important;
+        display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+        gap:4px!important;border:0!important;border-radius:13px!important;
+        color:#d8e7f0!important;background:transparent!important;text-decoration:none!important;
+        font:700 8px/1.2 Kanit,'IBM Plex Sans Thai',sans-serif!important;text-align:center!important;
+        white-space:normal!important;overflow-wrap:anywhere!important;
+      }
+      #bpe-mobile-primary-nav a .bpe-nav-icon {
+        display:block!important;color:#f2c34d!important;font:800 17px/1 sans-serif!important;
+      }
+      #bpe-mobile-primary-nav a[aria-current="page"] {
+        color:#092d4d!important;background:linear-gradient(145deg,#f8df91,#e8b83e)!important;
+        box-shadow:inset 0 0 0 1px #fff3c5!important;
+      }
+      #bpe-mobile-primary-nav a[aria-current="page"] .bpe-nav-icon {color:#092d4d!important}
+      body {padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+      body.bpe-mobile-home-page {padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+    }
+    @media (max-width:360px) {
+      #bpe-mobile-primary-nav a {font-size:7px!important;min-height:54px!important}
+      #bpe-mobile-primary-nav a .bpe-nav-icon {font-size:16px!important}
+    }
   `;
   document.head.appendChild(style);
+
+
+  function removeLegacyNav() {
+    document.querySelectorAll('body .bottom-nav,body .mobile-bottom-nav,body #wp-mobile-bottom-nav,body [data-bpe-mobile-nav-fixed],body nav[aria-label*="เมนูหลัก"],body nav[aria-label*="navigation"]').forEach(el => {
+      if (el.id !== 'bpe-mobile-primary-nav') el.remove();
+    });
+  }
+
+  function ensurePrimaryNav() {
+    let primary = document.getElementById('bpe-mobile-primary-nav');
+    if (!primary) {
+      primary = document.createElement('div');
+      primary.id = 'bpe-mobile-primary-nav';
+      primary.setAttribute('role', 'navigation');
+      primary.setAttribute('aria-label', 'BPE Work');
+      const items = [
+        { href: 'work-permit-ibl.html?view=orders', icon: '⌂', label: 'รายการ Work Order', active: () => /work-permit-(ibl|ble)\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('view') !== 'permits' },
+        { href: 'work-permit-ibl.html?view=permits', icon: '▣', label: 'Permit ที่ขอแล้ว', active: () => /work-permit-(ibl|ble)\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('view') === 'permits' },
+        { href: 'wp-approval.html', icon: '▦', label: 'WP Approval', active: () => /wp-approval\.html$/.test(location.pathname) },
+        { href: 'wp-balance.html', icon: '▤', label: 'WP คงเหลือ', active: () => /wp-balance\.html$/.test(location.pathname) },
+        { href: 'index.html', icon: '⌂', label: 'หน้าหลัก', active: () => /(?:index\.html)?$/.test(location.pathname) || /mobile\.html$/.test(location.pathname) }
+      ];
+      items.forEach(item => {
+        const a = document.createElement('a');
+        a.href = item.href;
+        a.innerHTML = '<span class="bpe-nav-icon" aria-hidden="true"></span><span></span>';
+        a.querySelector('.bpe-nav-icon').textContent = item.icon;
+        a.querySelector('span:last-child').textContent = item.label;
+        if (item.active()) a.setAttribute('aria-current', 'page');
+        primary.appendChild(a);
+      });
+      document.body.appendChild(primary);
+    }
+    return primary;
+  }
 
   function apply() {
     const shouldFix = media.matches || isStandalone();
@@ -132,10 +205,14 @@
       originalParent = null;
       originalNext = null;
       document.body.classList.remove('bpe-pwa-standalone');
+      const primary = document.getElementById('bpe-mobile-primary-nav');
+      if (primary) primary.remove();
       return;
     }
 
     document.body.classList.toggle('bpe-pwa-standalone', isStandalone());
+    removeLegacyNav();
+    ensurePrimaryNav();
     nav = document.querySelector(navSelector);
     if (!nav) return;
 
@@ -155,6 +232,14 @@
   } else {
     apply();
   }
+
+  const navObserver = new MutationObserver(() => {
+    if (media.matches || isStandalone()) {
+      removeLegacyNav();
+      ensurePrimaryNav();
+    }
+  });
+  navObserver.observe(document.documentElement, { childList: true, subtree: true });
 
   window.addEventListener('pageshow', apply);
   window.addEventListener('resize', apply, { passive: true });
