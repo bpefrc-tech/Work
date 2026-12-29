@@ -112,7 +112,21 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 .wp-approval-page .stat strong{color:#0b3554}
 @media(max-width:760px){.wp-approval-page .app-header{min-height:88px;padding:13px;gap:12px}.wp-approval-page .bpe-brand{min-width:88px;padding-right:12px}.wp-approval-page .bpe-brand-mark{font-size:27px}.wp-approval-page .app-brand h1{font-size:22px}.wp-approval-page .app-brand p{font-size:12px}.wp-approval-page .welcome-strip{min-height:150px;gap:9px;padding:17px 13px;border-radius:13px}.wp-approval-page .welcome-strip h2{font-size:19px}.wp-approval-page .welcome-strip p{font-size:11px}.wp-approval-page .welcome-kicker{font-size:8px;letter-spacing:1px}.wp-approval-page .electrical-visual{display:none}.wp-approval-page .welcome-mark{width:55px;height:55px;border-width:1px;font-size:16px;box-shadow:0 0 0 4px #ffffff0b}.wp-approval-page .welcome-mark span{font-size:8px;letter-spacing:1px}}
 </style>
-</head>
+
+<style id="wp-balance-import-styles">
+.balance-filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.balance-filters label{display:grid;gap:5px;color:#34566e;font-size:12px;font-weight:700;min-width:145px}
+.balance-filters select{min-height:42px;padding:8px 12px;border:1px solid #cbd9e8;border-radius:9px;background:#fff;color:#173e65;font:500 13px Kanit,sans-serif}
+.balance-table-wrap{width:100%;overflow-x:auto;border:1px solid #dbe5eb;border-radius:12px}
+.balance-table{width:100%;min-width:760px;border-collapse:collapse;background:#fff;font-size:13px}
+.balance-table th{padding:12px 13px;text-align:left;background:#0b3558;color:#fff;font-weight:700;white-space:nowrap}
+.balance-table td{padding:11px 13px;border-top:1px solid #e7edf2;color:#29465d;vertical-align:top}
+.balance-table tbody tr:nth-child(even){background:#f7fafc}
+.balance-table .balance-no-data{text-align:center;padding:35px 12px;color:#8293a3}
+#balance-filename{overflow-wrap:anywhere}
+@media(max-width:760px){.balance-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}.balance-filters label{min-width:0}.balance-filters button{grid-column:1/-1}.balance-table{min-width:680px}.balance-table th,.balance-table td{padding:10px;font-size:11px}}
+</style>
+\n<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"><\/script>\n</head>
 <body class="app-body wp-approval-page">
 <header class="app-header">
  <a class="button button--quiet" href="index.html" aria-label="กลับหน้าแรก">← กลับหน้าแรก</a>
@@ -136,23 +150,117 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
   <section class="panel">
    <div class="panelhead"><h2>นำเข้าข้อมูล WP คงเหลือ</h2><span>เตรียมข้อมูล</span></div>
    <div class="panelbody">
-    <div class="upload-zone"><div class="upload-icon" aria-hidden="true">⇧</div><h3>เตรียมไฟล์ข้อมูลของคุณ</h3><p>รองรับพื้นที่เลือกไฟล์ Excel (.xlsx, .xls) สำหรับเตรียมนำเข้าข้อมูลในขั้นตอนถัดไป</p><label class="file-button" for="balance-file">เลือกไฟล์ Excel</label><input class="file-input" id="balance-file" type="file" accept=".xlsx,.xls"><div class="file-name" id="file-name" aria-live="polite">ยังไม่ได้เลือกไฟล์</div></div>
-    <div class="notice"><strong>หมายเหตุ:</strong> หน้านี้ยังอยู่ในขั้นตอนเตรียมระบบ ยังไม่มีการอ่านไฟล์ บันทึกข้อมูล หรือเชื่อมต่อฐานข้อมูล การกำหนดรูปแบบ Excel และฐานข้อมูลเฉพาะหน้านี้จะทำในขั้นตอนถัดไป</div>
+    <div class="upload-zone"><div class="upload-icon" aria-hidden="true">⇧</div><h3>เตรียมไฟล์ข้อมูลของคุณ</h3><p>เลือกไฟล์ Excel เพื่ออ่านข้อมูล Work Order, Description, Scheduled Start, Status และ PIC No สำหรับแสดงในหน้านี้เท่านั้น</p><label class="file-button" for="balance-file">เลือกไฟล์ Excel</label><input class="file-input" id="balance-file" type="file" accept=".xlsx,.xls"><div class="file-name" id="file-name" aria-live="polite">ยังไม่ได้เลือกไฟล์</div></div>
+    <div class="notice" id="import-feedback" role="status" aria-live="polite"><strong>หมายเหตุ:</strong> ข้อมูลที่นำเข้าจะแสดงและจัดเก็บในพื้นที่ของหน้า WP คงเหลือนี้เท่านั้น ไม่เปลี่ยนแปลง Work Order, Permit หรือฐานข้อมูลส่วนอื่น</div>
    </div>
   </section>
   <aside class="panel">
    <div class="panelhead"><h2>สถานะข้อมูล</h2><span>ข้อมูลภายในหน้านี้</span></div>
-   <div class="panelbody"><div class="stat-list"><div class="stat"><small>จำนวนรายการ WP</small><strong>—</strong></div><div class="stat"><small>ไฟล์ข้อมูลล่าสุด</small><strong style="font-size:15px">ยังไม่มีข้อมูล</strong></div><div class="stat"><small>อัปเดตข้อมูลล่าสุด</small><strong style="font-size:15px">—</strong></div></div><div class="empty-panel"><strong>พร้อมสำหรับเริ่มต้น</strong><span>รอกำหนดโครงสร้างข้อมูลและฐานข้อมูลเฉพาะหน้านี้</span></div></div>
+   <div class="panelbody"><div class="stat-list"><div class="stat"><small>จำนวนรายการ WP</small><strong id="balance-count">—</strong></div><div class="stat"><small>ไฟล์ข้อมูลล่าสุด</small><strong id="balance-filename" style="font-size:15px">ยังไม่มีข้อมูล</strong></div><div class="stat"><small>อัปเดตข้อมูลล่าสุด</small><strong id="balance-updated" style="font-size:15px">—</strong></div></div><div class="empty-panel" id="balance-empty"><strong>พร้อมสำหรับเริ่มต้น</strong><span>เลือกไฟล์ Excel เพื่อเริ่มนำเข้าข้อมูล</span></div></div>
   </aside>
  </div>
- <section class="panel table-panel"><div class="panelhead"><h2>รายการ WP คงเหลือ</h2><span>0 รายการ</span></div><div class="table-placeholder">ยังไม่มีข้อมูลสำหรับแสดงผล</div></section>
+ <section class="panel table-panel">
+  <div class="panelhead"><h2>รายการ WP คงเหลือ</h2><span id="balance-visible-count">0 รายการ</span></div>
+  <div class="panelbody">
+   <div class="balance-filters">
+    <label>เดือน <select id="balance-month"><option value="">ทุกเดือน</option></select></label>
+    <label>ปี <select id="balance-year"><option value="">ทุกปี</option></select></label>
+    <button type="button" class="file-button" id="balance-clear-filter">ล้างตัวกรอง</button>
+   </div>
+   <div class="balance-table-wrap"><table class="balance-table"><thead><tr><th>Work Order</th><th>Description</th><th>Scheduled Start</th><th>Status</th><th>PIC No</th></tr></thead><tbody id="balance-rows"><tr><td colspan="5" class="balance-no-data">ยังไม่มีข้อมูลสำหรับแสดงผล</td></tr></tbody></table></div>
+  </div>
+ </section>
 </main>
 <footer class="work-footer"><strong>BPE</strong><span>Safety First · Work Smart</span></footer>
 <script>
-document.getElementById('balance-file').addEventListener('change',event=>{
- const file=event.target.files&&event.target.files[0];
- document.getElementById('file-name').textContent=file?('เลือกไฟล์แล้ว: '+file.name):'ยังไม่ได้เลือกไฟล์';
-});
+(()=> {
+ const STORAGE_KEY='bpe-wp-balance-import-v1';
+ const $=id=>document.getElementById(id);
+ let rows=[];
+ const normalizeHeader=value=>String(value??'').toLowerCase().replace(/[\\s._-]+/g,'').replace(/[^a-z0-9ก-๙]/g,'');
+ const aliases={
+  workOrder:['workorder','wo','เลขที่workorder'],
+  description:['description','รายละเอียด'],
+  scheduledStart:['scheduledstart','scheduledstartdate','schedule start','วันที่เริ่มตามแผน'],
+  status:['status','สถานะ'],
+  picNo:['picno','picnumber','pic','เลขpic']
+ };
+ function findColumn(headers,key){return headers.findIndex(h=>aliases[key].includes(normalizeHeader(h)));}
+ function dateToISO(value){
+  if(value instanceof Date&&!isNaN(value)) return [value.getFullYear(),String(value.getMonth()+1).padStart(2,'0'),String(value.getDate()).padStart(2,'0')].join('-');
+  if(typeof value==='number'&&window.XLSX&&XLSX.SSF){const d=XLSX.SSF.parse_date_code(value);if(d)return [d.y,String(d.m).padStart(2,'0'),String(d.d).padStart(2,'0')].join('-');}
+  const s=String(value??'').trim();if(!s)return '';
+  let m=s.match(/^(\\d{1,2})[\\/-](\\d{1,2})[\\/-](\\d{4})$/);
+  if(m){let y=Number(m[3]);if(y>2400)y-=543;return [y,String(Number(m[2])).padStart(2,'0'),String(Number(m[1])).padStart(2,'0')].join('-');}
+  m=s.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})/);
+  if(m){let y=Number(m[1]);if(y>2400)y-=543;return [y,String(Number(m[2])).padStart(2,'0'),String(Number(m[3])).padStart(2,'0')].join('-');}
+  const d=new Date(s);if(!isNaN(d))return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  return s;
+ }
+ function displayDate(v){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return v||'—';const [y,m,d]=v.split('-');return d+'/'+m+'/'+(Number(y)+543);}
+ function updateStatus(fileName,updatedAt){
+  $('balance-count').textContent=rows.length.toLocaleString('th-TH');
+  $('balance-filename').textContent=fileName||'ยังไม่มีข้อมูล';
+  $('balance-updated').textContent=updatedAt?new Date(updatedAt).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'—';
+  $('balance-empty').hidden=rows.length>0;
+ }
+ function fillFilters(){
+  const months=[...new Set(rows.map(r=>r.scheduledStart.slice(5,7)).filter(v=>/^\\d{2}$/.test(v)))].sort();
+  const years=[...new Set(rows.map(r=>r.scheduledStart.slice(0,4)).filter(v=>/^\\d{4}$/.test(v)))].sort();
+  $('balance-month').innerHTML='<option value="">ทุกเดือน</option>'+months.map(m=>'<option value="'+m+'">'+new Date(2000,Number(m)-1,1).toLocaleString('th-TH',{month:'long'})+'</option>').join('');
+  $('balance-year').innerHTML='<option value="">ทุกปี</option>'+years.map(y=>'<option value="'+y+'">'+(Number(y)+543)+'</option>').join('');
+ }
+ function render(){
+  const month=$('balance-month').value,year=$('balance-year').value;
+  const filtered=rows.filter(r=>(!month||r.scheduledStart.slice(5,7)===month)&&(!year||r.scheduledStart.slice(0,4)===year));
+  $('balance-visible-count').textContent=filtered.length.toLocaleString('th-TH')+' รายการ';
+  $('balance-rows').innerHTML=filtered.length?filtered.map(r=>'<tr><td>'+esc(r.workOrder)+'</td><td>'+esc(r.description)+'</td><td>'+esc(displayDate(r.scheduledStart))+'</td><td>'+esc(r.status)+'</td><td>'+esc(r.picNo)+'</td></tr>').join(''):'<tr><td colspan="5" class="balance-no-data">ไม่พบข้อมูลตามตัวกรองที่เลือก</td></tr>';
+ }
+ function esc(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ async function importFile(file){
+  if(!file)return;
+  $('file-name').textContent='กำลังอ่านไฟล์: '+file.name;
+  $('import-feedback').textContent='กำลังประมวลผลไฟล์ Excel…';
+  try{
+   if(!window.XLSX)throw new Error('โหลดเครื่องมืออ่าน Excel ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่');
+   const data=await file.arrayBuffer();
+   const workbook=XLSX.read(data,{type:'array',cellDates:true});
+   const sheet=workbook.Sheets[workbook.SheetNames[0]];
+   if(!sheet)throw new Error('ไม่พบแผ่นงานในไฟล์ Excel');
+   const matrix=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:true});
+   if(!matrix.length)throw new Error('ไฟล์ Excel ไม่มีข้อมูล');
+   const headers=matrix[0].map(String);
+   const columns={};for(const key of Object.keys(aliases))columns[key]=findColumn(headers,key);
+   const missing=Object.entries(columns).filter(([,i])=>i<0).map(([k])=>({workOrder:'Work Order',description:'Description',scheduledStart:'Scheduled Start',status:'Status',picNo:'PIC No'}[k]));
+   if(missing.length)throw new Error('ไม่พบคอลัมน์: '+missing.join(', '));
+   const imported=matrix.slice(1).map(line=>({
+    workOrder:String(line[columns.workOrder]??'').trim(),
+    description:String(line[columns.description]??'').trim(),
+    scheduledStart:dateToISO(line[columns.scheduledStart]),
+    status:String(line[columns.status]??'').trim(),
+    picNo:String(line[columns.picNo]??'').trim()
+   })).filter(r=>r.workOrder||r.description||r.scheduledStart||r.status||r.picNo);
+   if(!imported.length)throw new Error('ไม่พบแถวข้อมูลที่นำเข้าได้');
+   rows=imported;
+   const importedAt=new Date().toISOString();
+   localStorage.setItem(STORAGE_KEY,JSON.stringify({rows,fileName:file.name,updatedAt:importedAt}));
+   $('file-name').textContent='นำเข้าสำเร็จ: '+file.name;
+   $('import-feedback').textContent='นำเข้าสำเร็จ '+rows.length.toLocaleString('th-TH')+' รายการ · แสดงเฉพาะ 5 คอลัมน์ที่กำหนด';
+   updateStatus(file.name,importedAt);fillFilters();render();
+  }catch(error){
+   $('import-feedback').textContent='นำเข้าไม่สำเร็จ: '+(error.message||'ไม่สามารถอ่านไฟล์ได้');
+   $('file-name').textContent='ไฟล์ไม่ถูกนำเข้า: '+file.name;
+  }
+ }
+ function restore(){
+  try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved&&Array.isArray(saved.rows)){rows=saved.rows;updateStatus(saved.fileName,saved.updatedAt);$('file-name').textContent='ไฟล์ข้อมูลล่าสุด: '+saved.fileName;fillFilters();render();$('import-feedback').textContent='โหลดข้อมูล WP คงเหลือที่นำเข้าล่าสุดแล้ว';}}
+  catch(e){console.warn('ไม่สามารถโหลดข้อมูล WP คงเหลือ',e);}
+ }
+ $('balance-file').addEventListener('change',e=>importFile(e.target.files&&e.target.files[0]));
+ $('balance-month').addEventListener('change',render);$('balance-year').addEventListener('change',render);
+ $('balance-clear-filter').addEventListener('click',()=>{$('balance-month').value='';$('balance-year').value='';render();});
+ restore();
+})();
 </script>
 </body>
 </html>
