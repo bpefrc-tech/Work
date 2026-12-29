@@ -342,6 +342,41 @@ body.wp-approval-page textarea:focus{
 }
 </style>
 
+<style id="wp-balance-record-cards">
+/* แสดงข้อมูล WP เป็นการ์ดครบ 5 ช่อง โดยไม่ต้องเลื่อนแนวนอน */
+.balance-cards{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;width:100%;min-width:0;align-items:stretch;
+}
+.balance-record-card{
+ min-width:0;padding:13px 14px;border:1px solid #dbe5eb;border-radius:13px;
+ background:linear-gradient(145deg,#fff,#f5f8fa);
+ box-shadow:0 4px 13px #0b2d460b;display:flex;flex-direction:column;gap:10px;
+}
+.balance-record-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ padding-bottom:8px;border-bottom:2px solid #e8bd55;min-width:0;
+}
+.balance-record-label{flex:none;color:#9a7627;font-size:9px;font-weight:700;letter-spacing:.8px}
+.balance-record-heading strong{min-width:0;color:#0b3558;font-size:14px;font-weight:700;overflow-wrap:anywhere;text-align:right}
+.balance-record-description{min-width:0;display:grid;gap:3px}
+.balance-record-description span,.balance-record-details span{color:#71849a;font-size:10px;font-weight:500}
+.balance-record-description strong{color:#29465d;font-size:12px;line-height:1.45;font-weight:500;overflow-wrap:anywhere}
+.balance-record-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:8px;border-top:1px solid #e7edf2}
+.balance-record-details>div{min-width:0;display:grid;gap:3px;align-content:start}
+.balance-record-details strong{color:#173e65;font-size:11px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.balance-record-details>div:last-child strong{color:#9a7627}
+.balance-cards .balance-no-data{grid-column:1/-1;padding:32px 12px;text-align:center;color:#8293a3;border:1px dashed #cbd9e8;border-radius:12px;background:#f8fafc}
+@media(max-width:1100px){.balance-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .balance-cards{grid-template-columns:minmax(0,1fr);gap:9px}
+ .balance-record-card{padding:11px 12px;gap:8px}
+ .balance-record-heading strong{font-size:13px}
+ .balance-record-details span,.balance-record-description span{font-size:10px}
+ .balance-record-details strong{font-size:11px}
+}
+</style>
+
 </head>
 <body class="app-body wp-approval-page">
 <header class="app-header">
@@ -388,7 +423,7 @@ body.wp-approval-page textarea:focus{
     <label>ปี <select id="balance-year"><option value="">ทุกปี</option></select></label>
     <button type="button" class="file-button" id="balance-clear-filter">ล้างตัวกรอง</button>
    </div>
-   <div class="balance-table-wrap"><table class="balance-table"><thead><tr><th>Work Order</th><th>Description</th><th>Scheduled Start</th><th>Status</th><th>สถานะในระบบ CMMS</th></tr></thead><tbody id="balance-rows"><tr><td colspan="5" class="balance-no-data">ยังไม่มีข้อมูลสำหรับแสดงผล</td></tr></tbody></table></div>
+   <div class="balance-cards" id="balance-rows" aria-live="polite"><div class="balance-no-data">ยังไม่มีข้อมูลสำหรับแสดงผล</div></div>
   </div>
  </section>
 </main>
@@ -435,7 +470,7 @@ body.wp-approval-page textarea:focus{
   const month=$('balance-month').value,year=$('balance-year').value;
   const filtered=rows.filter(r=>(!month||r.scheduledStart.slice(5,7)===month)&&(!year||r.scheduledStart.slice(0,4)===year));
   $('balance-visible-count').textContent=filtered.length.toLocaleString('th-TH')+' รายการ';
-  $('balance-rows').innerHTML=filtered.length?filtered.map(r=>'<tr><td>'+esc(r.workOrder)+'</td><td>'+esc(r.description)+'</td><td>'+esc(displayDate(r.scheduledStart))+'</td><td>'+esc(r.status)+'</td><td>ยังไม่เปิดในระบบ CMMS</td></tr>').join(''):'<tr><td colspan="5" class="balance-no-data">ไม่พบข้อมูลตามตัวกรองที่เลือก</td></tr>';
+  $('balance-rows').innerHTML=filtered.length?filtered.map(r=>'<article class="balance-record-card"><div class="balance-record-heading"><span class="balance-record-label">WORK ORDER</span><strong>'+esc(r.workOrder)+'</strong></div><div class="balance-record-description"><span>รายละเอียด (Description)</span><strong>'+esc(r.description)+'</strong></div><div class="balance-record-details"><div><span>Scheduled Start</span><strong>'+esc(displayDate(r.scheduledStart))+'</strong></div><div><span>Status</span><strong>'+esc(r.status)+'</strong></div><div><span>PIC No.</span><strong>'+esc(r.picNo)+'</strong></div></div></article>').join(''):'<div class="balance-no-data">ไม่พบข้อมูลตามตัวกรองที่เลือก</div>';
  }
  function esc(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  async function importFile(file){
