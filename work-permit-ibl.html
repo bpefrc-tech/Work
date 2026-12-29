@@ -422,6 +422,120 @@ body[data-work-group="IBL"] #permits .review-section h4{color:#155b94}
 }
 </style>
 
+
+<style id="bpe-permit-detail-responsive-cards">
+/* รายละเอียด Permit: จัดเป็นการ์ดเต็มพื้นที่ อ่านข้อมูลได้ครบโดยไม่เลื่อนแนวนอน */
+body[data-work-group] #permits .permit-request-detail-wrap{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  padding:12px!important;box-sizing:border-box!important;overflow:visible!important;
+  border:1px solid #dbe5eb!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#fff,#f5f8fa)!important;
+}
+body[data-work-group] #permits .permit-request-detail-heading{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  justify-content:space-between!important;gap:6px 12px!important;margin:0 0 10px!important;
+  color:#0b3558!important;
+}
+body[data-work-group] #permits .request-card--review{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:10px!important;box-sizing:border-box!important;
+  border:1px solid #dbe5eb!important;border-left:4px solid #d9a92f!important;
+  border-radius:12px!important;background:#fff!important;
+  box-shadow:0 4px 13px rgba(11,45,70,.07)!important;
+}
+body[data-work-group] #permits .request-card--review>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+body[data-work-group] #permits .request-card-top,
+body[data-work-group] #permits .mobile-permit-reference,
+body[data-work-group] #permits .mobile-permit-numbers,
+body[data-work-group] #permits .review-section--work,
+body[data-work-group] #permits .request-card--review>.admin-actions{
+  grid-column:1/-1!important;
+}
+body[data-work-group] #permits .request-card--review .review-section{
+  min-width:0!important;padding:10px!important;margin:0!important;
+  border:1px solid #dbe5eb!important;border-radius:10px!important;
+  background:linear-gradient(145deg,#fff,#f7f9fb)!important;
+}
+body[data-work-group] #permits .request-card--review .review-section h4{
+  margin:0 0 7px!important;padding-bottom:5px!important;
+  border-bottom:1px solid #e8bd55!important;color:#0b3558!important;
+  font:700 12px/1.35 Kanit,sans-serif!important;
+}
+body[data-work-group] #permits .request-card--review .request-description{
+  margin:0 0 8px!important;color:#29465d!important;
+  font:400 12px/1.5 Kanit,sans-serif!important;overflow-wrap:anywhere!important;
+}
+body[data-work-group] #permits .request-card--review .review-facts,
+body[data-work-group] #permits .request-card--review .request-people{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:7px!important;width:100%!important;min-width:0!important;
+}
+body[data-work-group] #permits .request-card--review .review-facts>div,
+body[data-work-group] #permits .request-card--review .request-person,
+body[data-work-group] #permits .mobile-permit-reference>div{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:3px!important;min-width:0!important;
+  padding:8px!important;border:1px solid #dbe5eb!important;border-radius:8px!important;
+  background:#f4f8fa!important;box-sizing:border-box!important;
+}
+body[data-work-group] #permits .request-card--review small,
+body[data-work-group] #permits .request-card--review .review-facts small,
+body[data-work-group] #permits .request-card--review .request-person small,
+body[data-work-group] #permits .mobile-permit-reference small{
+  color:#71849a!important;font:500 10px/1.3 Kanit,sans-serif!important;
+}
+body[data-work-group] #permits .request-card--review strong,
+body[data-work-group] #permits .request-card--review .review-facts strong,
+body[data-work-group] #permits .request-card--review .request-person strong,
+body[data-work-group] #permits .mobile-permit-reference strong{
+  display:block!important;min-width:0!important;max-width:100%!important;
+  color:#173e65!important;font:600 11px/1.4 Kanit,sans-serif!important;
+  overflow-wrap:anywhere!important;word-break:break-word!important;
+}
+body[data-work-group] #permits .request-card--review .person-icon{flex:none!important}
+body[data-work-group] #permits .mobile-permit-reference{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:7px!important;margin:0!important;
+}
+body[data-work-group] #permits .mobile-permit-reference .is-wide{grid-column:auto!important}
+body[data-work-group] #permits .mobile-permit-numbers .review-facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body[data-work-group] #permits .mobile-permit-numbers input{
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  min-height:36px!important;padding:6px 8px!important;box-sizing:border-box!important;
+  border:1px solid #cbd9e8!important;border-radius:7px!important;
+  background:#fff!important;color:#173b68!important;font:500 11px Kanit,sans-serif!important;
+}
+body[data-work-group] #permits .request-card--review .review-note,
+body[data-work-group] #permits .request-card--review>.admin-actions{grid-column:1/-1!important}
+body[data-work-group] #permits .request-card--review .review-note p{margin:0!important;overflow-wrap:anywhere!important}
+body[data-work-group] #permits .permit-request-detail-row,
+body[data-work-group] #permits .permit-request-detail-row>td,
+body[data-work-group] #permits .permit-request-detail-wrap{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+@media(max-width:760px){
+ body[data-work-group] #permits .permit-request-detail-wrap{padding:7px!important;border-radius:10px!important}
+ body[data-work-group] #permits .request-card--review{grid-template-columns:minmax(0,1fr)!important;gap:6px!important;padding:7px!important}
+ body[data-work-group] #permits .request-card--review>*{grid-column:1/-1!important}
+ body[data-work-group] #permits .request-card--review .review-section{padding:8px!important}
+ body[data-work-group] #permits .request-card--review .review-facts,
+ body[data-work-group] #permits .request-card--review .request-people{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ body[data-work-group] #permits .mobile-permit-reference{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ body[data-work-group] #permits .mobile-permit-reference .is-wide{grid-column:1/-1!important}
+ body[data-work-group] #permits .request-card--review .review-facts>div,
+ body[data-work-group] #permits .request-card--review .request-person,
+ body[data-work-group] #permits .mobile-permit-reference>div{padding:6px!important}
+ body[data-work-group] #permits .request-card--review strong,
+ body[data-work-group] #permits .request-card--review .review-facts strong,
+ body[data-work-group] #permits .request-card--review .request-person strong,
+ body[data-work-group] #permits .mobile-permit-reference strong{font-size:10px!important}
+}
+@media(max-width:360px){
+ body[data-work-group] #permits .request-card--review .review-facts,
+ body[data-work-group] #permits .request-card--review .request-people,
+ body[data-work-group] #permits .mobile-permit-reference{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
+
 </head>
 <body class="app-body" data-work-group="IBL">
 <section id="permit-area-tabs" hidden aria-label="เลือกพื้นที่ Permit">
