@@ -227,7 +227,7 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
     <label>ปี <select id="balance-year"><option value="">ทุกปี</option></select></label>
     <button type="button" class="file-button" id="balance-clear-filter">ล้างตัวกรอง</button>
    </div>
-   <div class="balance-table-wrap"><table class="balance-table"><thead><tr><th>Work Order</th><th>Description</th><th>Scheduled Start</th><th>Status</th><th>ยังไม่เปิดในระบบ CMMS</th></tr></thead><tbody id="balance-rows"><tr><td colspan="5" class="balance-no-data">ยังไม่มีข้อมูลสำหรับแสดงผล</td></tr></tbody></table></div>
+   <div class="balance-table-wrap"><table class="balance-table"><thead><tr><th>Work Order</th><th>Description</th><th>Scheduled Start</th><th>Status</th><th>สถานะในระบบ CMMS</th></tr></thead><tbody id="balance-rows"><tr><td colspan="5" class="balance-no-data">ยังไม่มีข้อมูลสำหรับแสดงผล</td></tr></tbody></table></div>
   </div>
  </section>
 </main>
@@ -274,7 +274,7 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
   const month=$('balance-month').value,year=$('balance-year').value;
   const filtered=rows.filter(r=>(!month||r.scheduledStart.slice(5,7)===month)&&(!year||r.scheduledStart.slice(0,4)===year));
   $('balance-visible-count').textContent=filtered.length.toLocaleString('th-TH')+' รายการ';
-  $('balance-rows').innerHTML=filtered.length?filtered.map(r=>'<tr><td>'+esc(r.workOrder)+'</td><td>'+esc(r.description)+'</td><td>'+esc(displayDate(r.scheduledStart))+'</td><td>'+esc(r.status)+'</td><td>'+esc(r.picNo)+'</td></tr>').join(''):'<tr><td colspan="5" class="balance-no-data">ไม่พบข้อมูลตามตัวกรองที่เลือก</td></tr>';
+  $('balance-rows').innerHTML=filtered.length?filtered.map(r=>'<tr><td>'+esc(r.workOrder)+'</td><td>'+esc(r.description)+'</td><td>'+esc(displayDate(r.scheduledStart))+'</td><td>'+esc(r.status)+'</td><td>ยังไม่เปิดในระบบ CMMS</td></tr>').join(''):'<tr><td colspan="5" class="balance-no-data">ไม่พบข้อมูลตามตัวกรองที่เลือก</td></tr>';
  }
  function esc(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  async function importFile(file){
