@@ -1059,7 +1059,7 @@ function renderPermits() {
   if (alwaysShowPermitDetails && !document.getElementById('mobile-permit-detail-only-style')) {
     const style = document.createElement('style');
     style.id = 'mobile-permit-detail-only-style';
-    style.textContent = '.permit-mobile-detail-only .permit-table thead,.permit-mobile-detail-only .permit-table tbody>tr:not(.permit-request-detail-row){display:none!important}.permit-mobile-detail-only .permit-table,.permit-mobile-detail-only .permit-table tbody{display:block;width:100%}.permit-mobile-detail-only .permit-table .permit-request-detail-row{display:block!important}.permit-mobile-detail-only .permit-table .permit-request-detail-row>td{display:block;width:100%;padding:0;border:0}.permit-mobile-detail-only .permit-request-detail-wrap{padding:10px;border:0}.permit-mobile-detail-only .request-card{margin:0}.mobile-permit-numbers input{width:100%;min-width:0;padding:10px;border:1px solid #d7e0e8;border-radius:9px;font:inherit}.mobile-permit-numbers .admin-actions{margin-top:12px}.mobile-permit-reference{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}.mobile-permit-reference>div{min-width:0;padding:10px 11px;border:1px solid #e2eaf2;border-radius:11px;background:#f7f9fc}.mobile-permit-reference small{display:block;margin-bottom:4px;color:#6b7d90;font-size:11px;font-weight:600}.mobile-permit-reference strong{display:block;overflow-wrap:anywhere;color:#173b68;font-size:13px;line-height:1.45}.mobile-permit-reference .is-wide{grid-column:1/-1}.mobile-permit-detail-card{border-radius:16px;overflow:hidden}.mobile-permit-detail-card .review-section{padding:13px 14px}.mobile-permit-detail-card .review-section h4{margin-bottom:9px}.mobile-permit-detail-card .review-facts{gap:9px}.mobile-permit-detail-card .request-description{overflow-wrap:anywhere}
+    style.textContent = '.permit-mobile-detail-only .permit-table thead,.permit-mobile-detail-only .permit-table tbody>tr:not(.permit-request-detail-row){display:none!important}.permit-mobile-detail-only .permit-table,.permit-mobile-detail-only .permit-table tbody{display:block;width:100%}.permit-mobile-detail-only .permit-table .permit-request-detail-row{display:block!important}.permit-mobile-detail-only .permit-table .permit-request-detail-row>td{display:block;width:100%;padding:0;border:0}.permit-mobile-detail-only .permit-request-detail-wrap{padding:10px;border:0}.permit-mobile-detail-only .request-card{margin:0}.mobile-permit-numbers input{width:100%;min-width:0;padding:10px;border:1px solid #d7e0e8;border-radius:9px;font:inherit}.mobile-permit-numbers .admin-actions{margin-top:12px}.mobile-permit-reference{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}.mobile-permit-reference>div{min-width:0;padding:10px 11px;border:1px solid #e2eaf2;border-radius:11px;background:#f7f9fc}.mobile-permit-reference small{display:block;margin-bottom:4px;color:#6b7d90;font-size:11px;font-weight:600}.mobile-permit-reference strong{display:block;overflow-wrap:anywhere;color:#173b68;font-size:13px;line-height:1.45}.mobile-permit-reference .is-wide{grid-column:1/-1}.mobile-permit-detail-card{border-radius:16px;overflow:hidden}.mobile-permit-detail-card .review-section{padding:13px 14px}.mobile-permit-detail-card .review-section h4{margin-bottom:9px}.mobile-permit-detail-card .review-facts{gap:9px}.mobile-permit-detail-card .request-description{overflow-wrap:anywhere} .mobile-permit-detail-card .mobile-permit-reference{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-permit-detail-card .mobile-permit-reference>div{min-width:0}.mobile-permit-detail-card .review-note{width:100%;box-sizing:border-box}.mobile-permit-detail-card .review-note p{white-space:pre-wrap;overflow-wrap:anywhere}.mobile-permit-detail-card .mobile-permit-primary-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mobile-permit-detail-card .mobile-permit-primary-actions button{width:100%;min-width:0;margin:0}
 @media(max-width:760px){
 .permit-mobile-detail-only .request-card{width:100%;min-width:0;box-sizing:border-box}
 .permit-mobile-detail-only .request-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -1622,6 +1622,36 @@ function renderRequestCard(p,admin=false,owner=false){
  const pic=p.pic?(/^(BPE[- ]?)/i.test(p.pic)?p.pic:'BPE-'+p.pic):'ไม่ระบุ PIC';
  const types=(p.workTypes||[]).join(', ')||'ไม่ระบุ';
  const equipment=(p.equipment||[]).join(', ')||'ไม่ระบุ';
+ if(admin && Boolean(fixedGroup) && viewMode === 'permits'){
+  return `<article class="request-card request-card--review mobile-permit-detail-card">
+   <div class="request-card-top"><span class="request-group">${escapeHtml(groupDisplayLabel(p.group)||'-')}</span><span class="request-status ${statusClass(status)}">${escapeHtml(status)}</span></div>
+   <div class="mobile-permit-reference" aria-label="ข้อมูล Work Order">
+    <div><small>Work Order</small><strong>${escapeHtml(p.workOrder||'-')}</strong></div>
+    <div><small>Description</small><strong>${escapeHtml(p.description||'ไม่มีรายละเอียดงาน')}</strong></div>
+   </div>
+   <section class="review-section mobile-permit-numbers"><h4>ข้อมูล Permit</h4><div class="review-facts">
+    <div><small>Permit Req. No.</small>${p.requestNoLocked ? `<strong>${escapeHtml(p.requestNo||'-')}</strong>` : `<input class="request-no-input" data-request-id="${escapeHtml(p.id)}" type="text" minlength="12" maxlength="12" autocomplete="off" value="${escapeHtml(p.requestNo||'')}" placeholder="กรอก 12 ตัวอักษร" aria-label="Permit Req. No. กรอก 12 ตัวอักษร">`}</div>
+    <div><small>WP Approval</small>${p.approvalLocked ? `<strong>${escapeHtml(p.approval||'-')}</strong>` : `<input class="approval-input" data-approval-id="${escapeHtml(p.id)}" type="text" minlength="13" maxlength="13" autocomplete="off" value="${escapeHtml(p.approval||'')}" placeholder="กรอก 13 ตัวอักษร" aria-label="WP Approval กรอก 13 ตัวอักษร">`}</div>
+    <div><small>สถานะ Permit</small><span class="mobile-permit-status">${escapeHtml(status)}</span></div>
+   </div></section>
+   <section class="review-section"><h4>ประเภทงานและอุปกรณ์ที่ใช้</h4><div class="review-facts">
+    <div><small>ประเภทงาน</small><strong>${escapeHtml(types)}</strong></div><div><small>อุปกรณ์ที่ใช้</small><strong>${escapeHtml(equipment)}</strong></div>
+   </div></section>
+   <section class="review-section"><h4>ผู้ขอและผู้รับผิดชอบ</h4><div class="request-people">
+    <div class="request-person request-person--requester"><span class="person-icon">ผข</span><div><small>ผู้ขอ / ช่าง</small><strong>${escapeHtml(requester)}</strong></div></div>
+    <div class="request-person request-person--pic"><span class="person-icon">PIC</span><div><small>ผู้รับผิดชอบ (PIC)</small><strong>${escapeHtml(pic)}</strong></div></div>
+   </div></section>
+   <section class="review-section"><h4>วันที่ปฏิบัติงาน</h4><div class="review-facts review-facts--schedule">
+    <div><small>วันที่เริ่ม</small><strong>${escapeHtml(thaiDate(p.startDate)||'-')}</strong></div><div><small>วันที่สิ้นสุด</small><strong>${escapeHtml(thaiDate(p.endDate)||'-')}</strong></div>
+   </div></section>
+   <section class="review-section"><h4>เวลาปฏิบัติงาน</h4><div class="review-facts review-facts--schedule">
+    <div><small>เวลาเริ่ม</small><strong>${escapeHtml(p.startTime||'-')}</strong></div><div><small>เวลาสิ้นสุด</small><strong>${escapeHtml(p.endTime||'-')}</strong></div>
+   </div></section>
+   <section class="review-section review-note"><h4>หมายเหตุจากผู้ขอ</h4><p>${escapeHtml(p.notes||'ไม่มีหมายเหตุ')}</p></section>
+   ${p.adminNote?'<section class="review-section review-note review-note--admin"><h4>การตอบกลับจากผู้ดูแล</h4><p>'+escapeHtml(p.adminNote)+'</p></section>':''}
+   <div class="admin-actions mobile-permit-primary-actions"><button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ Permit</button><button type="button" data-request-action="close" data-id="${escapeHtml(p.id)}">ปิดงาน</button></div>
+  </article>`;
+ }
  return `<article class="request-card request-card--review">
   <div class="request-card-top"><div><span class="request-group">${escapeHtml(groupDisplayLabel(p.group)||'-')}</span></div><span class="request-status ${statusClass(status)}">${escapeHtml(status)}</span></div>
   ${admin && Boolean(fixedGroup) ? `<div class="mobile-permit-reference" aria-label="ข้อมูลอ้างอิง Permit">
