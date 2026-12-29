@@ -16,7 +16,7 @@
 :root{--navy:#102d4d;--navy2:#17466f;--blue:#2e75a8;--gold:#e3b84f;--ink:#172b40;--muted:#748293;--line:#e6edf3;--paper:#f4f7fa;--red:#b31b3a}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:Kanit,"Noto Sans Thai",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper)}
-body{min-height:100svh;padding-bottom:calc(105px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#102d4d 0,#153e64 290px,#f3f6f9 290px,#f3f6f9 100%)}
+body{min-height:100svh;padding-bottom:24px;background:linear-gradient(180deg,#102d4d 0,#153e64 290px,#f3f6f9 290px,#f3f6f9 100%)}
 .top{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:18px 19px 15px;color:#fff}
 .logo{width:46px;height:46px;display:grid;place-items:center;flex:0 0 46px;border-radius:50%;background:#fff;color:var(--navy);border:2px solid #55c2bd;font-size:15px;font-weight:950;box-shadow:0 4px 15px #071b304d}
 .brand{min-width:0;flex:1}.brand strong{display:block;color:#fff;font-size:16px;font-weight:800;line-height:1.2}.brand span{display:block;color:#c5d7e7;font-size:9px;font-weight:650;letter-spacing:.75px;margin-top:4px}.online-indicator{display:flex;align-items:center;gap:5px;flex:none;padding:7px 9px;border:1px solid #ffffff35;border-radius:12px;background:#ffffff12;color:#fff;font-size:11px;font-weight:800}.online-indicator b{min-width:15px;text-align:center;color:#f4d27f}.online-indicator small{font-size:8px;color:#d3e3ef;font-weight:600}
@@ -126,26 +126,6 @@ h1{font-size:25px;line-height:1.2;color:#fff;margin:8px 0 8px;font-weight:850}
 </main>
 </section>
 
-<nav class="bottom-nav" aria-label="เมนูหลักสำหรับโทรศัพท์">
- <a class="nav-item" href="work-permit-ibl.html?view=orders#orders"><span class="ico">⌂</span><span>รายการ Work Order</span></a>
- <a class="nav-item" href="work-permit-ibl.html?view=permits#permits"><span class="ico">▤</span><span>Permit ที่ขอแล้ว</span></a>
- <a class="nav-item" href="wp-approval.html"><span class="ico">▦</span><span>WP Approval</span></a>
- <button class="nav-item" type="button" id="mobile-more-toggle" aria-expanded="false"><span class="ico">•••</span><span>เพิ่มเติม⌄</span></button>
-</nav>
-<div class="sheet-backdrop" id="mobile-more-sheet" role="dialog" aria-modal="true" aria-label="เมนูเพิ่มเติม">
- <section class="sheet">
-  <div class="sheet-head"><strong>เพิ่มเติม</strong><button class="close" type="button" id="mobile-more-close" aria-label="ปิด">×</button></div>
-  <div class="more-grid">
-   <a class="more-link" href="work-permit-ble.html?view=orders#orders"><span>BL2</span> Work Order · BL2</a>
-   <a class="more-link" href="work-permit-ble.html?view=permits#permits"><span>▤</span> Permit · BL2</a>
-   <a class="more-link" href="wp-balance.html"><span>▤</span> WP คงเหลือ</a>\n   <a class="more-link" href="work-permit.html#orders"><span>⌂</span> Work Permit กลาง</a>
-   <a class="more-link" href="index.html"><span>⌂</span> หน้าหลัก Browser</a>
-  </div>
- </section>
-</div>
-<script>
-(()=>{const sheet=document.getElementById('mobile-more-sheet'),toggle=document.getElementById('mobile-more-toggle'),close=document.getElementById('mobile-more-close');if(!sheet||!toggle||!close)return;const set=open=>{sheet.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));};toggle.addEventListener('click',()=>set(!sheet.classList.contains('open')));close.addEventListener('click',()=>set(false));sheet.addEventListener('click',e=>{if(e.target===sheet)set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
-</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="online-presence.js?v=20261228-2"></script>
 <script src="app.js?v=mobile-pwa-install-20261228-1"></script>
