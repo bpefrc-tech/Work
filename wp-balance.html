@@ -343,7 +343,7 @@ body.wp-approval-page textarea:focus{
 </style>
 
 <style id="wp-balance-record-cards">
-/* แสดงข้อมูล WP เป็นการ์ดครบ 5 ช่อง โดยไม่ต้องเลื่อนแนวนอน */
+/* แสดงข้อมูล WP เป็นการ์ด 4 ฟิลด์จาก Excel พร้อมข้อความสถานะ CMMS คงที่ */
 .balance-cards{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
  gap:12px;width:100%;min-width:0;align-items:stretch;
@@ -362,10 +362,12 @@ body.wp-approval-page textarea:focus{
 .balance-record-description{min-width:0;display:grid;gap:3px}
 .balance-record-description span,.balance-record-details span{color:#71849a;font-size:10px;font-weight:500}
 .balance-record-description strong{color:#29465d;font-size:12px;line-height:1.45;font-weight:500;overflow-wrap:anywhere}
-.balance-record-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:8px;border-top:1px solid #e7edf2}
+.balance-record-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:8px;border-top:1px solid #e7edf2}
 .balance-record-details>div{min-width:0;display:grid;gap:3px;align-content:start}
 .balance-record-details strong{color:#173e65;font-size:11px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 .balance-record-details>div:last-child strong{color:#9a7627}
+.balance-record-details .cmms-status{grid-column:1/-1;padding:8px 10px;border:1px solid #e8c66f;border-radius:9px;background:#fff8e5}
+.balance-record-details .cmms-status strong{color:#8a6416;font-weight:700}
 .balance-cards .balance-no-data{grid-column:1/-1;padding:32px 12px;text-align:center;color:#8293a3;border:1px dashed #cbd9e8;border-radius:12px;background:#f8fafc}
 @media(max-width:1100px){.balance-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
@@ -401,7 +403,7 @@ body.wp-approval-page textarea:focus{
   <div class="panelhead"><h2>นำเข้าข้อมูล WP คงเหลือ</h2><span>เตรียมข้อมูลและสถานะข้อมูล</span></div>
   <div class="panelbody balance-import-layout">
    <div class="balance-upload-section">
-    <div class="upload-zone"><div class="upload-icon" aria-hidden="true">⇧</div><h3>เตรียมไฟล์ข้อมูลของคุณ</h3><p>เลือกไฟล์ Excel เพื่ออ่านข้อมูล Work Order, Description, Scheduled Start, Status และ PIC No สำหรับแสดงในหน้านี้เท่านั้น</p><label class="file-button" for="balance-file">เลือกไฟล์ Excel</label><input class="file-input" id="balance-file" type="file" accept=".xlsx,.xls"><div class="file-name" id="file-name" aria-live="polite">ยังไม่ได้เลือกไฟล์</div></div>
+    <div class="upload-zone"><div class="upload-icon" aria-hidden="true">⇧</div><h3>เตรียมไฟล์ข้อมูลของคุณ</h3><p>เลือกไฟล์ Excel เพื่ออ่านข้อมูล Work Order, Description, Scheduled Start และ Status สำหรับแสดงในหน้านี้เท่านั้น</p><label class="file-button" for="balance-file">เลือกไฟล์ Excel</label><input class="file-input" id="balance-file" type="file" accept=".xlsx,.xls"><div class="file-name" id="file-name" aria-live="polite">ยังไม่ได้เลือกไฟล์</div></div>
     <div class="notice" id="import-feedback" role="status" aria-live="polite"><strong>หมายเหตุ:</strong> ข้อมูลที่นำเข้าจะแสดงและจัดเก็บในพื้นที่ของหน้า WP คงเหลือนี้เท่านั้น ไม่เปลี่ยนแปลง Work Order, Permit หรือฐานข้อมูลส่วนอื่น</div>
    </div>
    <section class="balance-status-section" aria-labelledby="balance-status-title">
@@ -439,7 +441,7 @@ body.wp-approval-page textarea:focus{
   description:['description','รายละเอียด'],
   scheduledStart:['scheduledstart','scheduledstartdate','schedule start','วันที่เริ่มตามแผน'],
   status:['status','สถานะ'],
-  picNo:['picno','picnumber','pic','เลขpic']
+
  };
  function findColumn(headers,key){const accepted=aliases[key].map(normalizeHeader);return headers.findIndex(h=>accepted.includes(normalizeHeader(h)));}
  function dateToISO(value){
@@ -470,7 +472,7 @@ body.wp-approval-page textarea:focus{
   const month=$('balance-month').value,year=$('balance-year').value;
   const filtered=rows.filter(r=>(!month||r.scheduledStart.slice(5,7)===month)&&(!year||r.scheduledStart.slice(0,4)===year));
   $('balance-visible-count').textContent=filtered.length.toLocaleString('th-TH')+' รายการ';
-  $('balance-rows').innerHTML=filtered.length?filtered.map(r=>'<article class="balance-record-card"><div class="balance-record-heading"><span class="balance-record-label">WORK ORDER</span><strong>'+esc(r.workOrder)+'</strong></div><div class="balance-record-description"><span>รายละเอียด (Description)</span><strong>'+esc(r.description)+'</strong></div><div class="balance-record-details"><div><span>Scheduled Start</span><strong>'+esc(displayDate(r.scheduledStart))+'</strong></div><div><span>Status</span><strong>'+esc(r.status)+'</strong></div><div><span>PIC No.</span><strong>'+esc(r.picNo)+'</strong></div></div></article>').join(''):'<div class="balance-no-data">ไม่พบข้อมูลตามตัวกรองที่เลือก</div>';
+  $('balance-rows').innerHTML=filtered.length?filtered.map(r=>'<article class="balance-record-card"><div class="balance-record-heading"><span class="balance-record-label">WORK ORDER</span><strong>'+esc(r.workOrder)+'</strong></div><div class="balance-record-description"><span>รายละเอียด (Description)</span><strong>'+esc(r.description)+'</strong></div><div class="balance-record-details"><div><span>Scheduled Start</span><strong>'+esc(displayDate(r.scheduledStart))+'</strong></div><div><span>Status</span><strong>'+esc(r.status)+'</strong></div><div class="cmms-status"><span>สถานะ CMMS</span><strong>ยังไม่ปิดในระบบ CMMS</strong></div></div></article>').join(''):'<div class="balance-no-data">ไม่พบข้อมูลตามตัวกรองที่เลือก</div>';
  }
  function esc(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  async function importFile(file){
@@ -487,21 +489,21 @@ body.wp-approval-page textarea:focus{
    if(!matrix.length)throw new Error('ไฟล์ Excel ไม่มีข้อมูล');
    const headers=matrix[0].map(String);
    const columns={};for(const key of Object.keys(aliases))columns[key]=findColumn(headers,key);
-   const missing=Object.entries(columns).filter(([,i])=>i<0).map(([k])=>({workOrder:'Work Order',description:'Description',scheduledStart:'Scheduled Start',status:'Status',picNo:'PIC No'}[k]));
+   const missing=Object.entries(columns).filter(([,i])=>i<0).map(([k])=>({workOrder:'Work Order',description:'Description',scheduledStart:'Scheduled Start',status:'Status'}[k]));
    if(missing.length)throw new Error('ไม่พบคอลัมน์: '+missing.join(', '));
    const imported=matrix.slice(1).map(line=>({
     workOrder:String(line[columns.workOrder]??'').trim(),
     description:String(line[columns.description]??'').trim(),
     scheduledStart:dateToISO(line[columns.scheduledStart]),
     status:String(line[columns.status]??'').trim(),
-    picNo:String(line[columns.picNo]??'').trim()
-   })).filter(r=>r.workOrder||r.description||r.scheduledStart||r.status||r.picNo);
+
+   })).filter(r=>r.workOrder||r.description||r.scheduledStart||r.status);
    if(!imported.length)throw new Error('ไม่พบแถวข้อมูลที่นำเข้าได้');
    rows=imported;
    const importedAt=new Date().toISOString();
    localStorage.setItem(STORAGE_KEY,JSON.stringify({rows,fileName:file.name,updatedAt:importedAt}));
    $('file-name').textContent='นำเข้าสำเร็จ: '+file.name;
-   $('import-feedback').textContent='นำเข้าสำเร็จ '+rows.length.toLocaleString('th-TH')+' รายการ · แสดงเฉพาะ 5 คอลัมน์ที่กำหนด';
+   $('import-feedback').textContent='นำเข้าสำเร็จ '+rows.length.toLocaleString('th-TH')+' รายการ · แสดง 4 คอลัมน์จาก Excel และสถานะ CMMS';
    updateStatus(file.name,importedAt);fillFilters();render();
   }catch(error){
    $('import-feedback').textContent='นำเข้าไม่สำเร็จ: '+(error.message||'ไม่สามารถอ่านไฟล์ได้');
