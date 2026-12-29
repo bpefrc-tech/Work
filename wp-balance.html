@@ -181,6 +181,86 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<!-- BPE WP Balance: shared typography and MRT navy/gold visual identity; homepage is intentionally untouched. -->
+<style id="wp-balance-shared-page-theme">
+/* WP คงเหลือ: ใช้ Kanit และธีม MRT Electrical Maintenance ให้สอดคล้องกับหน้าภายในระบบ
+   จำกัดผลเฉพาะหน้านี้ ไม่กระทบหน้าหลักหรือหน้าอื่น */
+html body.wp-approval-page,
+html body.wp-approval-page *{
+  font-family:'Kanit',sans-serif!important;
+}
+html body.wp-approval-page{
+  color:#17364d!important;
+  background-color:#edf3f6!important;
+  background-image:linear-gradient(#0d426008 1px,transparent 1px),linear-gradient(90deg,#0d426008 1px,transparent 1px)!important;
+  background-size:28px 28px!important;
+}
+body.wp-approval-page .app-header{
+  background:linear-gradient(108deg,#061f3b 0%,#0b3558 62%,#155579 100%)!important;
+  border-bottom:5px solid #e8b943!important;
+}
+body.wp-approval-page .work-page-nav,
+body.wp-approval-page .bpe-global-nav{
+  background:#fff!important;
+  border-bottom:1px solid #d7e2e9!important;
+}
+body.wp-approval-page .work-page-nav a[aria-current="page"],
+body.wp-approval-page .bpe-global-nav a[aria-current="page"]{
+  color:#082b4b!important;background:#fff5d9!important;
+  border-color:#e8c66f!important;box-shadow:inset 0 -3px #e4b13a!important;
+}
+body.wp-approval-page .welcome-strip{
+  background:linear-gradient(108deg,#062541 0%,#0c4166 62%,#145e7d 100%)!important;
+  border:1px solid #275574!important;border-bottom:5px solid #f2bd3d!important;
+  color:#fff!important;
+}
+body.wp-approval-page .welcome-kicker,
+body.wp-approval-page .welcome-mark span{color:#ffd66c!important}
+body.wp-approval-page .panel,
+body.wp-approval-page .balance-status-section{
+  border-color:#dbe5eb!important;
+  box-shadow:0 8px 24px #0b2d4610!important;
+}
+body.wp-approval-page .panelhead{
+  background:linear-gradient(100deg,#092c4b,#145579)!important;
+  border-bottom:3px solid #e9b83e!important;
+}
+body.wp-approval-page .panelhead h2,
+body.wp-approval-page .panelhead span{color:#fff!important}
+body.wp-approval-page .stat{
+  border-color:#dbe5ea!important;
+  background:linear-gradient(145deg,#fff,#f4f8fa)!important;
+}
+body.wp-approval-page .stat:before{background:#d9a92f!important}
+body.wp-approval-page .stat strong{color:#0b3554!important}
+body.wp-approval-page .upload-zone{
+  border-color:#cbd9e8!important;background:#f7fafc!important;
+}
+body.wp-approval-page .upload-icon{
+  background:#eaf2fb!important;color:#164f85!important;
+}
+body.wp-approval-page .file-button{
+  background:linear-gradient(180deg,#ffdc79,#eeb638)!important;
+  border-color:#c3952d!important;color:#102f49!important;
+}
+body.wp-approval-page .balance-table th{
+  background:#0b3558!important;color:#fff!important;
+  border-bottom:2px solid #e8b943!important;
+}
+body.wp-approval-page .balance-table td{color:#29465d!important}
+body.wp-approval-page .work-footer{
+  background:#061f3b!important;border-top:4px solid #e8b943!important;
+  color:#d9e7ef!important;
+}
+body.wp-approval-page input:focus,
+body.wp-approval-page select:focus,
+body.wp-approval-page textarea:focus{
+  outline:none!important;border-color:#b88a27!important;
+  box-shadow:0 0 0 3px #f2bd3d35!important;
+}
+</style>
+
 </head>
 <body class="app-body wp-approval-page">
 <header class="app-header">
