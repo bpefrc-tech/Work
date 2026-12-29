@@ -177,7 +177,7 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
  const STORAGE_KEY='bpe-wp-balance-import-v1';
  const $=id=>document.getElementById(id);
  let rows=[];
- const normalizeHeader=value=>String(value??'').toLowerCase().replace(/[\\s._-]+/g,'').replace(/[^a-z0-9ก-๙]/g,'');
+ const normalizeHeader=value=>String(value??'').toLowerCase().replace(/[\s._-]+/g,'').replace(/[^a-z0-9ก-๙]/g,'');
  const aliases={
   workOrder:['workorder','wo','เลขที่workorder'],
   description:['description','รายละเอียด'],
@@ -190,14 +190,14 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
   if(value instanceof Date&&!isNaN(value)) return [value.getFullYear(),String(value.getMonth()+1).padStart(2,'0'),String(value.getDate()).padStart(2,'0')].join('-');
   if(typeof value==='number'&&window.XLSX&&XLSX.SSF){const d=XLSX.SSF.parse_date_code(value);if(d)return [d.y,String(d.m).padStart(2,'0'),String(d.d).padStart(2,'0')].join('-');}
   const s=String(value??'').trim();if(!s)return '';
-  let m=s.match(/^(\\d{1,2})[\\/-](\\d{1,2})[\\/-](\\d{4})$/);
+  let m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
   if(m){let y=Number(m[3]);if(y>2400)y-=543;return [y,String(Number(m[2])).padStart(2,'0'),String(Number(m[1])).padStart(2,'0')].join('-');}
-  m=s.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})/);
+  m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
   if(m){let y=Number(m[1]);if(y>2400)y-=543;return [y,String(Number(m[2])).padStart(2,'0'),String(Number(m[3])).padStart(2,'0')].join('-');}
   const d=new Date(s);if(!isNaN(d))return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
   return s;
  }
- function displayDate(v){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return v||'—';const [y,m,d]=v.split('-');return d+'/'+m+'/'+(Number(y)+543);}
+ function displayDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return v||'—';const [y,m,d]=v.split('-');return d+'/'+m+'/'+(Number(y)+543);}
  function updateStatus(fileName,updatedAt){
   $('balance-count').textContent=rows.length.toLocaleString('th-TH');
   $('balance-filename').textContent=fileName||'ยังไม่มีข้อมูล';
@@ -205,8 +205,8 @@ body.wp-approval-page{min-height:100vh;background-color:#edf3f6;background-image
   $('balance-empty').hidden=rows.length>0;
  }
  function fillFilters(){
-  const months=[...new Set(rows.map(r=>r.scheduledStart.slice(5,7)).filter(v=>/^\\d{2}$/.test(v)))].sort();
-  const years=[...new Set(rows.map(r=>r.scheduledStart.slice(0,4)).filter(v=>/^\\d{4}$/.test(v)))].sort();
+  const months=[...new Set(rows.map(r=>r.scheduledStart.slice(5,7)).filter(v=>/^\d{2}$/.test(v)))].sort();
+  const years=[...new Set(rows.map(r=>r.scheduledStart.slice(0,4)).filter(v=>/^\d{4}$/.test(v)))].sort();
   $('balance-month').innerHTML='<option value="">ทุกเดือน</option>'+months.map(m=>'<option value="'+m+'">'+new Date(2000,Number(m)-1,1).toLocaleString('th-TH',{month:'long'})+'</option>').join('');
   $('balance-year').innerHTML='<option value="">ทุกปี</option>'+years.map(y=>'<option value="'+y+'">'+(Number(y)+543)+'</option>').join('');
  }
