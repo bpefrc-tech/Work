@@ -903,23 +903,29 @@
 </style>
 
 <style id="target-work-permit-information-card-photo-20261230">
-  /* Target only the information card containing the Work Permit headline and slogan. */
+  /* Navy-and-gold color treatment, limited to the Work Permit information card. */
   .portal .main-content .hero:has(.hero-main-title){
-    background: url("assets/mrt-maintenance.webp") center 46% / cover no-repeat!important;
-    background-color:transparent!important;
+    background-image:
+      linear-gradient(105deg,rgba(5,20,42,.94) 0%,rgba(9,35,65,.86) 58%,rgba(10,42,70,.68) 100%),
+      url("assets/mrt-maintenance.webp")!important;
+    background-position:center,center 46%!important;
+    background-size:cover,cover!important;
+    background-repeat:no-repeat,no-repeat!important;
+    background-color:#071a33!important;
+    border:1px solid rgba(216,180,93,.55)!important;
     border-bottom:3px solid #d8b45d!important;
-    box-shadow:none!important;
+    box-shadow:inset 0 0 35px rgba(2,12,28,.25)!important;
   }
   .portal .main-content .hero:has(.hero-main-title) .hero-main-title{
     color:#fff!important;
-    text-shadow:0 2px 6px rgba(0,0,0,.95),0 0 18px rgba(0,0,0,.7)!important;
+    text-shadow:0 2px 6px rgba(0,0,0,.75)!important;
   }
   .portal .main-content .hero:has(.hero-main-title) .hero-tagline{
-    color:#ffdc78!important;
-    text-shadow:0 2px 5px rgba(0,0,0,.95)!important;
+    color:#f4d27a!important;
+    text-shadow:0 2px 5px rgba(0,0,0,.8)!important;
   }
   @media(max-width:760px){
-    .portal .main-content .hero:has(.hero-main-title){background-position:60% center!important}
+    .portal .main-content .hero:has(.hero-main-title){background-position:center,60% center!important}
   }
 </style>
 
