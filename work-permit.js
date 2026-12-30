@@ -1053,7 +1053,7 @@ function renderPermits() {
     <td>${dateRange(p.startDate,p.endDate)}</td>
     <td>${escapeHtml(thaiTime(p.startTime))}-${escapeHtml(thaiTime(p.endTime))}</td>
     <td><span class="status-select ${permitDisplayStatus(p)==='อนุมัติ'?'status--approved':permitDisplayStatus(p)==='รออนุมัติ'?'status--pending':permitDisplayStatus(p)==='ขอไม่ได้'?'status--rejected':permitDisplayStatus(p)==='รอแก้ไข'?'status--revision':'status--empty'}">${escapeHtml(permitDisplayStatus(p))}</span></td>
-    <td class="permit-row-actions">${alwaysShowPermitDetails ? "" : `<button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">เพิ่มเติม ＋</button>`}<button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
+    <td class="permit-row-actions">${alwaysShowPermitDetails ? "" : `<button type="button" class="button button--quiet" data-permit-more="${escapeHtml(p.id)}" aria-expanded="false">รายละเอียด ＋</button>`}<button type="button" class="button button--delete" data-delete-permit="${escapeHtml(p.id)}">ลบ</button></td>
   </tr>
   <tr class="permit-request-detail-row" id="permit-request-detail-${escapeHtml(p.id)}"${alwaysShowPermitDetails ? "" : " hidden"}><td colspan="9"><div class="permit-request-detail-wrap"><div class="permit-request-detail-heading"><strong>รายละเอียด Permit</strong><span>เฉพาะ Work Order ${escapeHtml(p.workOrder)}</span></div>${renderRequestCard(p,true)}</div></td></tr>`).join('');
   if (alwaysShowPermitDetails && !document.getElementById('mobile-permit-detail-only-style')) {
@@ -1096,7 +1096,7 @@ function renderPermits() {
     const opening = panel.hidden;
     panel.hidden = !opening;
     button.setAttribute('aria-expanded', String(opening));
-    button.textContent = opening ? 'ซ่อน −' : 'เพิ่มเติม ＋';
+    button.textContent = opening ? 'ซ่อน −' : 'รายละเอียด ＋';
   }));
   document.querySelectorAll('.button--delete[data-delete-permit]').forEach(button => button.addEventListener('click', async () => {
     const permitId = button.dataset.deletePermit;
