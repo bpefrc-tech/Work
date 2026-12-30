@@ -731,6 +731,30 @@
 }
 </style>
 
+
+<style id="homepage-header-cleanup-online-count-20261230">
+/* Browser homepage: remove the two requested header actions and show live online count. */
+@media (min-width:761px){
+  .portal .header-actions{display:none!important}
+  .portal .portal-user-tools{margin-left:auto!important;display:flex!important;align-items:center!important}
+  .portal .bpe-online-indicator{
+    display:flex!important;align-items:center!important;gap:9px!important;
+    font-size:13px!important;white-space:nowrap!important;
+  }
+  .portal .bpe-online-indicator b{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    min-width:26px!important;height:26px!important;padding:0 7px!important;
+    border-radius:14px!important;background:rgba(255,255,255,.14)!important;
+    color:#75f29a!important;font:700 14px/1 'Kanit',sans-serif!important;
+    text-align:center!important;
+  }
+  .portal .bpe-online-indicator small{
+    display:inline!important;color:#fff!important;
+    font:500 13px/1.2 'Kanit',sans-serif!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <main class="portal">
