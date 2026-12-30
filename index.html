@@ -777,6 +777,37 @@
 }
 </style>
 
+
+  <style id="homepage-import-card-refresh-20261230">
+    /* Browser homepage: refreshed Excel import action card; keep the existing label/input behavior. */
+    .portal .header-tool.import-pill{
+      position:relative!important;isolation:isolate!important;overflow:hidden!important;
+      min-height:58px!important;padding:8px 18px 8px 11px!important;gap:12px!important;
+      border:1px solid rgba(224,190,111,.92)!important;border-bottom:3px solid #b98b35!important;
+      border-radius:15px!important;background:linear-gradient(132deg,#102f4b 0%,#174b68 58%,#23677a 100%)!important;
+      box-shadow:0 7px 18px rgba(12,43,67,.2),inset 0 1px 0 rgba(255,255,255,.16)!important;
+      cursor:pointer!important;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important;
+    }
+    .portal .header-tool.import-pill:before{content:"";position:absolute;z-index:-1;right:-22px;top:-34px;width:112px;height:112px;border:1px solid rgba(239,207,139,.22);border-radius:24px;transform:rotate(35deg);box-shadow:0 0 0 12px rgba(239,207,139,.045),0 0 0 25px rgba(239,207,139,.035)}
+    .portal .header-tool.import-pill .header-tool-icon.import-brand-mark{
+      width:42px!important;height:42px!important;flex:0 0 42px!important;display:grid!important;place-items:center!important;
+      border:1px solid rgba(255,239,198,.85)!important;border-radius:12px!important;
+      background:linear-gradient(145deg,#f8e4b0,#dcb45d)!important;color:#153b56!important;
+      box-shadow:0 4px 10px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.65)!important;
+    }
+    .portal .header-tool.import-pill .import-brand-mark svg{display:block!important;width:29px!important;height:29px!important}
+    .portal .header-tool.import-pill .header-tool-copy{position:relative;z-index:1;gap:3px!important}
+    .portal .header-tool.import-pill .header-tool-copy strong{font:700 12px/1.3 'Kanit',sans-serif!important;color:#fff!important;letter-spacing:.1px!important}
+    .portal .header-tool.import-pill .header-tool-copy small{font:500 9px/1.2 'Kanit',sans-serif!important;color:#f1d99f!important;letter-spacing:.55px!important}
+    .portal .header-tool.import-pill:hover,.portal .header-tool.import-pill:focus-visible{transform:translateY(-3px)!important;filter:brightness(1.08)!important;border-color:#f3d58b!important;box-shadow:0 12px 24px rgba(12,43,67,.27),0 0 0 3px rgba(221,183,100,.18)!important;outline:2px solid #e5c477!important;outline-offset:2px!important}
+    @media(max-width:760px){
+      .portal .header-tool.import-pill{min-height:48px!important;padding:5px 7px!important;gap:6px!important;border-radius:11px!important}
+      .portal .header-tool.import-pill .header-tool-icon.import-brand-mark{width:30px!important;height:30px!important;flex-basis:30px!important;border-radius:9px!important}
+      .portal .header-tool.import-pill .import-brand-mark svg{width:22px!important;height:22px!important}
+      .portal .header-tool.import-pill .header-tool-copy strong{font-size:10px!important}
+      .portal .header-tool.import-pill .header-tool-copy small{font-size:7px!important}
+    }
+  </style>
 </head>
 <body>
   <main class="portal">
@@ -790,7 +821,7 @@
       </a>
       <nav class="header-actions" aria-label="เครื่องมือด้านบน">
         <label class="header-tool import-pill" for="portal-excel-import">
-          <span class="header-tool-icon" aria-hidden="true">⇧</span>
+          <span class="header-tool-icon import-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M13 5.5h15l8 8V39a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V8.5a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M28 5.5v9h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 34V21m-5 5 5-5 5 5" fill="none" stroke="#D7A94B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 37h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
           <span class="header-tool-copy"><strong>แนบไฟล์อัพเดทข้อมูล</strong><small>Update Work Order</small></span>
         </label>
         <input id="portal-excel-import" type="file" accept=".xlsx,.xls,.csv" hidden>
