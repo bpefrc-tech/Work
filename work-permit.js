@@ -1043,7 +1043,7 @@ function renderPermits() {
   Object.entries(statValues).forEach(([id,value]) => { const node=$(id); if(node) node.textContent=Number(value).toLocaleString('th-TH'); });
   $('permit-count').textContent = `${visible.length} รายการ`;
   $('permits-empty').hidden = visible.length > 0;
-  const alwaysShowPermitDetails = Boolean(fixedGroup) || window.matchMedia('(max-width: 760px)').matches;
+  const alwaysShowPermitDetails = window.matchMedia('(max-width: 760px)').matches;
   const rows = visible.map(p => `<tr>
     <td>${escapeHtml(p.workOrder || '-')}</td>
     <td class="permit-description-cell">${escapeHtml(p.description || '-')}</td>
