@@ -664,6 +664,73 @@
     }
   </style>
 
+
+<style id="homepage-text-overflow-fix-20261230">
+/* Desktop browser: prevent oversized headings and labels from escaping their panels. */
+@media (min-width:761px){
+  .portal,.portal *{box-sizing:border-box}
+  .portal .hero{
+    min-height:clamp(205px,24vh,260px)!important;
+    height:clamp(205px,24vh,260px)!important;
+    overflow:hidden!important;
+    padding:22px clamp(24px,6vw,88px)!important;
+  }
+  .portal .hero-copy{
+    width:min(100%,760px)!important;
+    max-width:760px!important;
+    min-width:0!important;
+    overflow:hidden!important;
+  }
+  .portal .hero-kicker{
+    max-width:100%!important;
+    font-size:clamp(18px,1.65vw,25px)!important;
+    line-height:1.25!important;
+    overflow-wrap:break-word!important;
+    text-shadow:0 2px 10px rgba(0,18,35,.6)!important;
+  }
+  .portal .hero-main-title{
+    display:block!important;
+    width:100%!important;
+    max-width:760px!important;
+    font-size:clamp(20px,2.05vw,32px)!important;
+    line-height:1.28!important;
+    letter-spacing:0!important;
+    white-space:normal!important;
+    overflow-wrap:break-word!important;
+    word-break:normal!important;
+    text-wrap:pretty!important;
+    text-shadow:0 2px 10px rgba(0,18,35,.6)!important;
+  }
+  .portal .hero-tagline{
+    max-width:100%!important;
+    font-size:clamp(12px,1.05vw,16px)!important;
+    line-height:1.35!important;
+    overflow-wrap:break-word!important;
+  }
+  .portal .header,.portal .header-actions,.portal .brand,
+  .portal .header-tool,.portal .header-tool-copy,
+  .portal .workspace-card,.portal .quick-access-card,
+  .portal .quick-access-copy,.portal .safety-item,.portal .footer{
+    min-width:0!important;
+  }
+  .portal .brand-name strong,.portal .brand-name small,
+  .portal .header-tool-copy strong,.portal .header-tool-copy small,
+  .portal .workspace-area,.portal .workspace-name,.portal .workspace-desc,
+  .portal .workspace-action,.portal .quick-access-copy strong,
+  .portal .quick-access-copy small,.portal .safety-item strong,
+  .portal .safety-item small,.portal .footer-brand span{
+    max-width:100%!important;
+    overflow-wrap:break-word!important;
+    word-break:normal!important;
+    white-space:normal!important;
+  }
+  .portal .workspace-card,.portal .workspace-card.ibl,.portal .workspace-card.ble{
+    overflow:hidden!important;
+  }
+  .portal .quick-access-card{overflow:hidden!important}
+}
+</style>
+
 </head>
 <body>
   <main class="portal">
