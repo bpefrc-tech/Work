@@ -949,16 +949,14 @@
 
 
 
-<style id="bl1-ibl-card-navy-background-20261230">
-  /* Change only the BL1 (IBL) entry card to navy; leave BL2 and other cards untouched. */
-  .portal .workspace-card.ibl{
-    background-image:linear-gradient(110deg,rgba(4,25,55,.98),rgba(12,50,88,.94))!important;
-    background-color:#071b3a!important;
-    border-color:rgba(226,197,128,.9)!important;
-  }
-  .portal .workspace-card.ibl:hover,
-  .portal .workspace-card.ibl:focus-visible{
-    background-image:linear-gradient(110deg,rgba(3,19,43,.99),rgba(10,43,78,.97))!important;
+
+
+
+<style id="bl1-ibl-link-text-navy-20261230">
+  /* Navy text only for the BL1 (IBL) label and entry action. Preserve original card background. */
+  .portal .workspace-card.ibl .workspace-mark,
+  .portal .workspace-card.ibl .workspace-action{
+    color:#071b3a!important;
   }
 </style>
 
