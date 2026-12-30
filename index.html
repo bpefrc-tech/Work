@@ -808,6 +808,34 @@
       .portal .header-tool.import-pill .header-tool-copy small{font-size:7px!important}
     }
   </style>
+
+<style id="homepage-header-hero-layout-final-20261230">
+  @media(min-width:761px){
+    .portal .header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important;min-height:88px!important}
+    .portal .brand{flex:0 1 auto!important}
+    .portal .portal-user-tools{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;margin-left:auto!important;position:relative!important;z-index:1005!important;flex:0 0 auto!important}
+    .portal .header-tool.import-pill{min-height:58px!important;max-width:300px!important}
+    .portal .bpe-online-indicator{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:58px!important;padding:8px 13px!important;border:1px solid #d9b45d!important;border-bottom:3px solid #a97c23!important;border-radius:14px!important;background:linear-gradient(145deg,#173b68,#0a2448)!important;color:#f7d477!important;box-shadow:0 6px 16px rgba(0,0,0,.2)!important;cursor:default!important;white-space:nowrap!important}
+    .portal .bpe-online-indicator .online-bell-icon{width:25px!important;height:25px!important;flex:0 0 25px!important;color:#f3cf72!important}
+    .portal .bpe-online-indicator .online-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:30px!important;height:30px!important;padding:0 8px!important;border-radius:16px!important;background:#e6b94e!important;color:#102b4e!important;font:800 16px/1 'Kanit',sans-serif!important;box-shadow:0 2px 7px #0004!important}
+    .portal .bpe-online-indicator .online-label{font:600 11px/1.2 'Kanit',sans-serif!important;color:#fff!important}
+    .portal .hero{justify-content:center!important;align-items:center!important;min-height:clamp(290px,38vh,390px)!important;padding:34px clamp(28px,5vw,76px)!important}
+    .portal .hero-copy{width:100%!important;max-width:1180px!important}
+    .portal .hero .hero-kicker{display:none!important}
+    .portal .hero .hero-main-title{position:static!important;inset:auto!important;display:block!important;width:100%!important;max-width:1180px!important;margin:0!important;padding:0!important;font:800 clamp(2.1rem,4.3vw,4.25rem)/1.18 'Kanit',sans-serif!important;letter-spacing:0!important;text-align:left!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;color:#fff!important;text-shadow:0 4px 22px rgba(0,18,35,.55)!important}
+    .portal .hero .hero-main-title em{color:#f0cd79!important}
+    .portal .hero .hero-main-title br{display:block!important}
+    .portal .hero-tagline{margin-top:16px!important}
+  }
+  @media(max-width:760px){
+    .portal .portal-user-tools{display:flex!important;align-items:center!important;gap:6px!important;width:100%!important}
+    .portal .header-tool.import-pill{flex:1 1 auto!important}
+    .portal .bpe-online-indicator{display:flex!important;align-items:center!important;gap:5px!important;min-height:42px!important;padding:5px 8px!important;border:1px solid #d9b45d!important;border-radius:10px!important;background:#102e53!important;color:#f5d078!important}
+    .portal .bpe-online-indicator .online-bell-icon{width:19px!important;height:19px!important}
+    .portal .bpe-online-indicator .online-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:23px!important;height:23px!important;padding:0 5px!important;border-radius:12px!important;background:#e6b94e!important;color:#102b4e!important;font:800 12px/1 'Kanit',sans-serif!important}
+    .portal .bpe-online-indicator .online-label{font:500 8px/1.1 'Kanit',sans-serif!important;color:#fff!important}
+  }
+</style>
 </head>
 <body>
   <main class="portal">
@@ -819,19 +847,17 @@
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-name"><strong>BPE MRT Operations Hub</strong><small>WORK PERMIT MANAGEMENT SYSTEM</small></span>
       </a>
-      <nav class="header-actions" aria-label="เครื่องมือด้านบน">
+      <div class="portal-user-tools" aria-label="เครื่องมือและการแจ้งเตือน">
         <label class="header-tool import-pill" for="portal-excel-import">
           <span class="header-tool-icon import-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M13 5.5h15l8 8V39a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V8.5a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M28 5.5v9h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 34V21m-5 5 5-5 5 5" fill="none" stroke="#D7A94B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 37h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
           <span class="header-tool-copy"><strong>แนบไฟล์อัพเดทข้อมูล</strong><small>Update Work Order</small></span>
         </label>
         <input id="portal-excel-import" type="file" accept=".xlsx,.xls,.csv" hidden>
-        <button class="header-tool install-pill" id="install-app" type="button" hidden>
-          <span class="header-tool-icon" aria-hidden="true">↓</span>
-          <span class="header-tool-copy"><strong>＋ ติดตั้งแอป</strong><small>Install App</small></span>
+        <button class="bpe-online-indicator" type="button" aria-label="ผู้ใช้งานออนไลน์">
+          <svg class="online-bell-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M24 12a8 8 0 0 0-16 0c0 9-3 9-3 11h22c0-2-3-2-3-11ZM13 27h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 3v2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span class="online-count" data-bpe-online-count>—</span>
+          <span class="online-label">ผู้ใช้งานออนไลน์</span>
         </button>
-      </nav>
-      <div class="portal-user-tools" aria-label="การแจ้งเตือน">
-        <span class="portal-notification bpe-online-indicator" aria-label="ผู้ใช้งานออนไลน์"><b data-bpe-online-count>—</b><small>ผู้ใช้งานออนไลน์</small></span>
       </div>
     </header>
 <section id="portal-import-status" class="portal-import-status" data-state="loading" aria-live="polite" role="status" hidden>
