@@ -835,6 +835,34 @@
     .portal .bpe-online-indicator .online-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:23px!important;height:23px!important;padding:0 5px!important;border-radius:12px!important;background:#e6b94e!important;color:#102b4e!important;font:800 12px/1 'Kanit',sans-serif!important}
     .portal .bpe-online-indicator .online-label{font:500 8px/1.1 'Kanit',sans-serif!important;color:#fff!important}
   }
+
+<style id="homepage-hero-background-card-fix-20261230">
+  /* Put the MRT maintenance photograph directly on the title card, not only behind the page. */
+  .portal .main-content .hero{
+    position:relative!important;
+    isolation:isolate!important;
+    overflow:hidden!important;
+    background-color:#082747!important;
+    background-image:
+      linear-gradient(90deg,rgba(3,22,46,.92) 0%,rgba(5,35,65,.78) 48%,rgba(5,35,65,.38) 100%),
+      linear-gradient(0deg,rgba(3,20,42,.48),rgba(3,20,42,.08)),
+      url("assets/mrt-maintenance.webp")!important;
+    background-size:cover,cover,cover!important;
+    background-position:center,center,center 46%!important;
+    background-repeat:no-repeat!important;
+    border-bottom:4px solid #d8b45d!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 12px 28px rgba(7,29,50,.16)!important;
+  }
+  .portal .main-content .hero-copy{position:relative!important;z-index:1!important}
+  .portal .main-content .hero-main-title,
+  .portal .main-content .hero-tagline{position:relative!important;z-index:1!important}
+  @media(max-width:760px){
+    .portal .main-content .hero{
+      background-position:center,center,60% center!important;
+      border-bottom-width:3px!important;
+    }
+  }
+</style>
 </style>
 </head>
 <body>
